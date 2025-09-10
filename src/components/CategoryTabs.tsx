@@ -7,6 +7,7 @@ const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('home');
+  const [loadingTab, setLoadingTab] = useState<string | null>(null);
   
 
   const routeMap: Record<string, string> = {
@@ -22,12 +23,17 @@ const CategoryTabs = () => {
   useEffect(() => {
     const entry = Object.entries(routeMap).find(([, path]) => path === location.pathname);
     setActiveTab(entry ? (entry[0] as string) : "home");
+    setLoadingTab(null); // Clear loading state when route changes
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
+    // Set loading state for the clicked tab
+    setLoadingTab(tab.id);
+    
     if (tab.id === 'home') {
       if (location.pathname === '/') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        setLoadingTab(null); // Clear loading for scroll action
       } else {
         navigate(routeMap[tab.id]);
       }
@@ -67,7 +73,11 @@ const CategoryTabs = () => {
                 title={tab.label}
               >
                 <IconComponent className={`h-5 w-5 transition-transform duration-300 ${
-                  isActive ? 'rotate-6' : 'group-hover:rotate-3'
+                  loadingTab === tab.id
+                    ? 'animate-spin'
+                    : isActive 
+                      ? 'rotate-6' 
+                      : 'group-hover:rotate-3'
                 }`} />
                 
                 {/* Tooltip */}
