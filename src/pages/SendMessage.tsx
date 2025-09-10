@@ -1,0 +1,232 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import Navigation from "@/components/Navigation";
+import SubpageFooter from "@/components/SubpageFooter";
+import { ArrowLeft, Send, Mail, Phone, MessageCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import OpeningAnimation from "@/components/OpeningAnimation";
+
+const SendMessage = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    // Construct WhatsApp message
+    const whatsappMessage = `Hi! I'm ${formData.name}%0A%0ASubject: ${formData.subject}%0A%0AMessage: ${formData.message}%0A%0AContact Details:%0AEmail: ${formData.email}%0APhone: ${formData.phone}`;
+    
+    // Open WhatsApp
+    window.open(`https://wa.me/254757033657?text=${whatsappMessage}`, '_blank');
+    
+    toast.success("Message prepared! WhatsApp opened for you to send.");
+    setIsSubmitting(false);
+    
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: ""
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <OpeningAnimation />
+      <Navigation />
+      
+      {/* Back Button */}
+      <div className="fixed top-24 left-4 z-40">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => navigate(-1)}
+          aria-label="Back"
+          className="bg-transparent backdrop-blur-none border border-border hover:bg-foreground/5 transition-all duration-300 cursor-pointer"
+        >
+          <ArrowLeft className="h-5 w-5" strokeWidth={3} />
+          <span className="sr-only">Back</span>
+        </Button>
+      </div>
+
+      {/* Hero Section */}
+      <section className="pt-20 pb-16 bg-transparent relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-4xl mx-auto animate-fade-in">
+            <div className="inline-flex items-center space-x-2 text-foreground mb-6">
+              <MessageCircle className="h-6 w-6 animate-glow" />
+              <span className="text-sm font-medium tracking-wide uppercase">Get In Touch</span>
+            </div>
+            
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <span className="bg-gradient-to-r from-foreground via-foreground to-foreground bg-clip-text text-transparent">Send a Message</span>
+            </h1>
+            
+            <p className="font-playfair text-lg md:text-xl text-foreground/80 mb-6 leading-relaxed">
+              Let's discuss your project and bring your ideas to life
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form Section */}
+      <section className="py-16 bg-transparent">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto">
+            <div className="bg-transparent rounded-2xl border border-border p-8 shadow-card">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-foreground font-medium">Full Name *</Label>
+                    <Input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      className="cursor-pointer"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-foreground font-medium">Email Address *</Label>
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      className="cursor-pointer"
+                      placeholder="your.email@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone" className="text-foreground font-medium">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    className="cursor-pointer"
+                    placeholder="+254 XXX XXX XXX"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="subject" className="text-foreground font-medium">Subject *</Label>
+                  <Input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    required
+                    className="cursor-pointer"
+                    placeholder="Brief description of your project"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="message" className="text-foreground font-medium">Message *</Label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    required
+                    rows={6}
+                    className="cursor-pointer resize-none"
+                    placeholder="Tell me more about your project, requirements, timeline, and any specific details..."
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-foreground text-background hover:bg-foreground/90 cursor-pointer hover-scale transition-all duration-300"
+                  size="lg"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-background mr-2"></div>
+                      Preparing Message...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-5 w-5 mr-2" />
+                      Send Message via WhatsApp
+                    </>
+                  )}
+                </Button>
+              </form>
+            </div>
+
+            {/* Contact Info */}
+            <div className="mt-12 text-center">
+              <h3 className="text-xl font-semibold mb-6 text-foreground">Or reach out directly</h3>
+              <div className="flex flex-col sm:flex-row gap-6 justify-center">
+                <a
+                  href="mailto:ibrahktech@gmail.com"
+                  className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
+                >
+                  <Mail className="h-5 w-5" />
+                  <span>ibrahktech@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+254757033657"
+                  className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
+                >
+                  <Phone className="h-5 w-5" />
+                  <span>+254 757 033 657</span>
+                </a>
+                <a
+                  href="https://wa.me/254757033657"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SubpageFooter />
+    </div>
+  );
+};
+
+export default SendMessage;

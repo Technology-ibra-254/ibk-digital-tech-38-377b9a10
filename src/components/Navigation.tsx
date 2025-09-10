@@ -1,0 +1,152 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Phone, Mail } from "lucide-react";
+import { useTheme } from "next-themes";
+import ThemeToggle from "./ThemeToggle";
+import { Link } from "react-router-dom";
+const Navigation = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { theme } = useTheme();
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+
+  return (
+    <nav className="fixed top-0 w-full z-[300] bg-white dark:bg-black backdrop-blur-md shadow-lg header-3d">
+      <div className="container mx-auto px-4 relative">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo with Theme-based Swapping and Slogan */}
+          <div className="flex items-center space-x-3 relative">
+            <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
+              {/* Light Mode Logo */}
+              <img 
+                src="/lovable-uploads/83f4abbc-6803-455c-ad77-2ad72fe162f6.png" 
+                alt="IBK Digital Tech" 
+                className={`w-18 h-14 object-contain absolute inset-0 m-auto logo-swap ${theme === 'light' ? 'show' : 'hide'}`}
+              />
+              {/* Dark Mode Logo */}
+              <img 
+                src="/lovable-uploads/9b4bdf09-095c-43e4-86c3-8a675076e9e7.png" 
+                alt="IBK Digital Tech" 
+                className={`w-18 h-14 object-contain absolute inset-0 m-auto logo-swap ${theme === 'dark' ? 'show' : 'hide'}`}
+              />
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <button
+              onClick={() => scrollToSection('home')}
+              className="text-foreground hover:text-foreground/70 transition-colors font-medium"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => scrollToSection('services')}
+              className="text-foreground hover:text-foreground/70 transition-colors font-medium"
+            >
+              Services
+            </button>
+            <button
+              onClick={() => window.location.href = '/streaming'}
+              className="text-foreground hover:text-foreground/70 transition-colors font-medium"
+            >
+              Streaming Hub
+            </button>
+          </div>
+
+          {/* Theme Toggle & Contact Bar */}
+          <div className="hidden lg:flex items-center space-x-4 text-sm">
+            <a
+              href="https://wa.me/254757033657"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 text-foreground hover:text-foreground/70 transition-colors"
+            >
+              <Phone className="h-4 w-4" />
+              <span>+254757033657</span>
+            </a>
+            <a
+              href="mailto:ibrahktech@gmail.com"
+              className="flex items-center space-x-1 text-foreground hover:text-foreground/70 transition-colors"
+            >
+              <Mail className="h-4 w-4" />
+              <span>ibrahktech@gmail.com</span>
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="flex items-center space-x-2 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-foreground"
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+
+          {/* Theme Toggle - Desktop */}
+          <div className="hidden md:flex items-center">
+            <ThemeToggle />
+          </div>
+        </div>
+
+        {/* Center Title */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 flex items-center justify-center">
+          <span className="uppercase tracking-widest text-sm font-semibold text-foreground">PORTFOLIO</span>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden py-4 space-y-4 animate-slide-in">
+            <button
+              onClick={() => scrollToSection('home')}
+              className="block w-full text-left text-foreground hover:text-primary transition-colors"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => scrollToSection('services')}
+              className="block w-full text-left text-foreground hover:text-primary transition-colors"
+            >
+              Services
+            </button>
+            <button
+              onClick={() => window.location.href = '/streaming'}
+              className="block w-full text-left text-foreground hover:text-primary transition-colors"
+            >
+              Streaming Hub
+            </button>
+            <div className="pt-4 border-t border-border space-y-2">
+              <a
+                href="https://wa.me/254757033657"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors"
+              >
+                <Phone className="h-4 w-4" />
+                <span>+254757033657</span>
+              </a>
+              <a
+                href="mailto:ibrahktech@gmail.com"
+                className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+                <span>ibrahktech@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default Navigation;
