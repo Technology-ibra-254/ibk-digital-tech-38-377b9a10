@@ -27,19 +27,20 @@ const CategoryTabs = () => {
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
-    // Set loading state for the clicked tab
-    setLoadingTab(tab.id);
-    
     if (tab.id === 'home') {
       if (location.pathname === '/') {
+        // Just scroll to top, no loading state needed
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        setLoadingTab(null); // Clear loading for scroll action
       } else {
+        // Only set loading state when actually navigating
+        setLoadingTab(tab.id);
         navigate(routeMap[tab.id]);
       }
       return;
     }
     
+    // Set loading state for navigation to other pages
+    setLoadingTab(tab.id);
     navigate(routeMap[tab.id]);
   };
 
