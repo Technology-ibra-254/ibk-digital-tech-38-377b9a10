@@ -59,14 +59,14 @@ const CategoryTabs = () => {
               <button
                 key={tab.id}
                 onClick={() => handleTabClick(tab)}
-                className={`p-3 rounded-full transition-all duration-300 ease-out group relative cursor-pointer ${
+                className={`p-3 rounded-full transition-colors duration-200 group relative cursor-pointer ${
                   isActive
-                    ? 'bg-foreground text-background shadow-lg'
+                    ? 'bg-foreground text-background'
                     : 'text-foreground/70 hover:bg-muted hover:text-foreground'
                 }`}
                 title={tab.label}
               >
-                <IconComponent className="h-5 w-5 transition-all duration-300" />
+                <IconComponent className="h-5 w-5" />
                 
                 {/* Tooltip */}
                 <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black/95 dark:bg-tech-navy/95 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">

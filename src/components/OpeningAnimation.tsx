@@ -49,13 +49,13 @@ const OpeningAnimation = ({ showWelcome = false }: OpeningAnimationProps) => {
         fadeOut ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
       }`}>
         {/* Cursor with Spinner */}
-        <div className="flex flex-col items-center space-y-6">
-          {/* Large Spinning Circle above cursor */}
-          <div className="w-8 h-8 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
+        <div className="flex flex-col items-center space-y-4">
+          {/* Spinning Circle above cursor */}
+          <div className="w-6 h-6 border border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
           
-          {/* Larger Cursor */}
+          {/* Cursor */}
           <div className="text-foreground">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path 
                 d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" 
                 fill="currentColor" 
@@ -67,7 +67,7 @@ const OpeningAnimation = ({ showWelcome = false }: OpeningAnimationProps) => {
           
           {/* Conditional Welcome Text */}
           {showWelcome && (
-            <p className="text-foreground font-semibold text-xl tracking-wide">
+            <p className="text-foreground font-medium text-base tracking-wide">
               Welcome
             </p>
           )}
