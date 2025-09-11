@@ -7,7 +7,9 @@ const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('home');
-  
+  const [loadedTabs, setLoadedTabs] = useState<Set<string>>(new Set(['home'])); // Track loaded tabs
+  const [loadingTab, setLoadingTab] = useState<string | null>(null);
+
 
   const routeMap: Record<string, string> = {
     home: "/",
@@ -21,20 +23,32 @@ const CategoryTabs = () => {
 
   useEffect(() => {
     const entry = Object.entries(routeMap).find(([, path]) => path === location.pathname);
-    setActiveTab(entry ? (entry[0] as string) : "home");
+    const currentTab = entry ? entry[0] : "home";
+    setActiveTab(currentTab);
+    
+    // Mark current tab as loaded
+    setLoadedTabs(prev => new Set([...prev, currentTab]));
+    setLoadingTab(null);
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
-    if (tab.id === 'home') {
-      if (location.pathname === '/') {
+    if (tab.id === activeTab) {
+      if (tab.id === 'home' && location.pathname === '/') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        navigate(routeMap[tab.id]);
       }
       return;
     }
+
+    // Show loading only if tab hasn't been loaded before
+    if (!loadedTabs.has(tab.id)) {
+      setLoadingTab(tab.id);
+    }
     
-    navigate(routeMap[tab.id]);
+    if (tab.id === 'home') {
+      navigate(routeMap[tab.id]);
+    } else {
+      navigate(routeMap[tab.id]);
+    }
   };
 
   const tabs = [
@@ -66,7 +80,18 @@ const CategoryTabs = () => {
                 }`}
                 title={tab.label}
               >
-                <IconComponent className="h-5 w-5" />
+                {/* Loading indicator for first-time loading tabs */}
+                {loadingTab === tab.id && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-3 h-3 border border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
+                  </div>
+                )}
+                
+                <IconComponent 
+                  className={`h-5 w-5 transition-opacity duration-200 ${
+                    loadingTab === tab.id ? 'opacity-20' : 'opacity-100'
+                  }`} 
+                />
                 
                 {/* Tooltip */}
                 <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black/95 dark:bg-tech-navy/95 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
