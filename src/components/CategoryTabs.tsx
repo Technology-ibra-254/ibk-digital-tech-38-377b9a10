@@ -48,8 +48,8 @@ const CategoryTabs = () => {
   ];
 
   return (
-    <div className="fixed top-20 left-1/2 -translate-x-1/2 flex justify-center py-3 z-[250] animate-fade-in backdrop-blur-sm">
-        <div className="bg-background/80 dark:bg-background/60 backdrop-blur-md rounded-full border border-border px-2 py-2 shadow-tech transition-all duration-300">
+    <div className="fixed top-20 left-1/2 -translate-x-1/2 flex justify-center py-3 z-[250] animate-fade-in">
+        <div className="bg-background/90 dark:bg-background/80 backdrop-blur-xl rounded-full border border-border/50 px-2 py-2 shadow-tech transition-all duration-300">
         <div className="flex items-center space-x-1">
           {tabs.map((tab) => {
             const IconComponent = tab.icon;
@@ -66,11 +66,7 @@ const CategoryTabs = () => {
                 }`}
                 title={tab.label}
               >
-                <IconComponent className={`h-5 w-5 transition-transform duration-300 ${
-                  isActive 
-                    ? 'rotate-6' 
-                    : 'group-hover:rotate-3'
-                }`} />
+                <IconComponent className="h-5 w-5 transition-all duration-300" />
                 
                 {/* Tooltip */}
                 <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black/95 dark:bg-tech-navy/95 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
