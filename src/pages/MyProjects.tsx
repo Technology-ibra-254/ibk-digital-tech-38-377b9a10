@@ -320,6 +320,88 @@ const MyProjects = () => {
                   </div>
                 </div>
 
+                {/* KIREWE HYBRID SENIOR SCHOOL */}
+                <div className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-border/80 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-green-400/5 to-blue-400/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  
+                  {/* Flip Container for Image */}
+                  <div className="perspective-1000 relative">
+                    <div 
+                      className={`relative w-full h-56 transform-style-preserve-3d transition-transform duration-700 cursor-pointer ${
+                        flippedCards['kirewe'] ? 'rotate-y-180' : ''
+                      }`}
+                      onClick={() => toggleCard('kirewe')}
+                    >
+                      {/* Front Side - Project Image */}
+                      <figure className="absolute inset-0 backface-hidden overflow-hidden">
+                        <img
+                          src="/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png"
+                          alt="Kirewe Hybrid Senior School website preview"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                          <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
+                            <svg className="w-5 h-5 text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 15l5-5m0 0l-5-5m5 5H9" />
+                            </svg>
+                          </div>
+                        </div>
+                      </figure>
+                      
+                      {/* Back Side - Tools Information */}
+                      <div className="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-foreground/10 to-foreground/15 border border-foreground/20 flex flex-col justify-center items-center p-6">
+                        <h4 className="text-lg font-bold text-foreground mb-4">Tools & Technologies</h4>
+                        <div className="grid grid-cols-2 gap-3 w-full">
+                          <div className="bg-background/50 backdrop-blur-sm rounded-lg p-2 text-center">
+                            <Code className="text-blue-500 w-5 h-5 mx-auto mb-1" />
+                            <span className="text-xs font-medium">React</span>
+                          </div>
+                          <div className="bg-background/50 backdrop-blur-sm rounded-lg p-2 text-center">
+                            <Layers className="text-cyan-500 w-5 h-5 mx-auto mb-1" />
+                            <span className="text-xs font-medium">Tailwind</span>
+                          </div>
+                          <div className="bg-background/50 backdrop-blur-sm rounded-lg p-2 text-center">
+                            <Zap className="text-yellow-500 w-5 h-5 mx-auto mb-1" />
+                            <span className="text-xs font-medium">JavaScript</span>
+                          </div>
+                          <div className="bg-background/50 backdrop-blur-sm rounded-lg p-2 text-center">
+                            <Globe className="text-green-500 w-5 h-5 mx-auto mb-1" />
+                            <span className="text-xs font-medium">Web</span>
+                          </div>
+                        </div>
+                        <p className="text-xs text-center mt-3 text-foreground/70">Tap image again to flip back</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Card Content */}
+                  <div className="p-6 relative z-10">
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-foreground/10 border border-foreground/20">
+                        <div className="w-2 h-2 bg-foreground rounded-full animate-pulse"></div>
+                        <span className="text-xs font-medium text-foreground dark:text-blue-500">Education</span>
+                      </div>
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-foreground/80 transition-colors leading-tight">
+                      Kirewe Hybrid Senior School
+                    </h3>
+                    <p className="text-foreground/70 text-sm leading-relaxed mb-4">
+                      Educational institution website showcasing academic programs, facilities, and student achievements.
+                    </p>
+                    <button 
+                      onClick={() => handleProjectLink('https://kirewehybridseniorschool.netlify.app/')}
+                      className="flex items-center text-foreground hover:text-foreground/80 transition-colors cursor-pointer"
+                    >
+                      <span className="text-sm font-medium">View Live Project</span>
+                      <svg className="w-4 h-4 ml-2 transition-transform hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
                 <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/60 to-background/30 backdrop-blur-sm border border-border/30 p-8 text-center group hover:border-tech-violet/30 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300">
                   <div className="absolute inset-0 bg-gradient-to-br from-tech-violet/5 to-tech-accent/5 opacity-50"></div>
                   <div className="relative z-10">
