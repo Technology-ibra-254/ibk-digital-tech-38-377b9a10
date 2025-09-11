@@ -59,10 +59,10 @@ const CategoryTabs = () => {
               <button
                 key={tab.id}
                 onClick={() => handleTabClick(tab)}
-                className={`p-3 rounded-full transition-all duration-500 ease-out group relative transform cursor-pointer hover-scale ${
+                className={`p-3 rounded-full transition-all duration-300 ease-out group relative cursor-pointer ${
                   isActive
-                    ? 'bg-foreground text-background scale-110 shadow-lg'
-                    : 'text-foreground/70 hover:bg-muted hover:text-foreground hover:scale-105'
+                    ? 'bg-foreground text-background shadow-lg'
+                    : 'text-foreground/70 hover:bg-muted hover:text-foreground'
                 }`}
                 title={tab.label}
               >
