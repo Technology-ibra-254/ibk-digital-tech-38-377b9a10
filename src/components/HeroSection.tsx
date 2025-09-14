@@ -14,10 +14,7 @@ const HeroSection = () => {
   
 
   const scrollToServices = () => {
-    const servicesSection = document.getElementById('services');
-    if (servicesSection) {
-      servicesSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigate('/services');
   };
 
   const handleViewProjects = () => {
