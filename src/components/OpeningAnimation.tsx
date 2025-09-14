@@ -9,29 +9,17 @@ const OpeningAnimation = ({ showWelcome = false }: OpeningAnimationProps) => {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // For homepage with welcome text, check if first visit
-    if (showWelcome) {
-      const hasSeenOpening = sessionStorage.getItem('hasSeenOpeningAnimation');
-      
-      if (!hasSeenOpening) {
-        setIsVisible(true);
-        sessionStorage.setItem('hasSeenOpeningAnimation', 'true');
-        
-        const timer = setTimeout(() => {
-          setFadeOut(true);
-          setTimeout(() => setIsVisible(false), 300);
-        }, 1500);
-
-        return () => clearTimeout(timer);
-      }
-    } else {
-      // For other pages, always show spinner animation
+    // Only show opening animation once per session
+    const hasSeenOpening = sessionStorage.getItem('hasSeenOpeningAnimation');
+    
+    if (!hasSeenOpening) {
       setIsVisible(true);
+      sessionStorage.setItem('hasSeenOpeningAnimation', 'true');
       
       const timer = setTimeout(() => {
         setFadeOut(true);
         setTimeout(() => setIsVisible(false), 300);
-      }, 1200);
+      }, showWelcome ? 1500 : 1200);
 
       return () => clearTimeout(timer);
     }
