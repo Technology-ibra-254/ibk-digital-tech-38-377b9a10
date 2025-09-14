@@ -2,13 +2,10 @@ import { useEffect, useState } from "react";
 import { Home, Wrench, Server, Calendar, HelpCircle, Folder, MessageCircle } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-
 const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('home');
-  const [loadedTabs, setLoadedTabs] = useState<Set<string>>(new Set(['home'])); // Track loaded tabs
-  const [loadingTab, setLoadingTab] = useState<string | null>(null);
 
 
   const routeMap: Record<string, string> = {
@@ -25,10 +22,6 @@ const CategoryTabs = () => {
     const entry = Object.entries(routeMap).find(([, path]) => path === location.pathname);
     const currentTab = entry ? entry[0] : "home";
     setActiveTab(currentTab);
-    
-    // Mark current tab as loaded
-    setLoadedTabs(prev => new Set([...prev, currentTab]));
-    setLoadingTab(null);
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
@@ -38,17 +31,8 @@ const CategoryTabs = () => {
       }
       return;
     }
-
-    // Show loading only if tab hasn't been loaded before
-    if (!loadedTabs.has(tab.id)) {
-      setLoadingTab(tab.id);
-    }
     
-    if (tab.id === 'home') {
-      navigate(routeMap[tab.id]);
-    } else {
-      navigate(routeMap[tab.id]);
-    }
+    navigate(routeMap[tab.id]);
   };
 
   const tabs = [
@@ -73,28 +57,17 @@ const CategoryTabs = () => {
               <button
                 key={tab.id}
                 onClick={() => handleTabClick(tab)}
-                className={`p-3 rounded-full transition-colors duration-200 group relative cursor-pointer ${
+                className={`p-3 rounded-full transition-all duration-300 group relative cursor-pointer transform hover:scale-110 active:scale-95 ${
                   isActive
-                    ? 'bg-foreground text-background'
-                    : 'text-foreground/70 hover:bg-muted hover:text-foreground'
+                    ? 'bg-foreground text-background shadow-lg'
+                    : 'text-foreground/70 hover:bg-muted hover:text-foreground hover:shadow-md'
                 }`}
                 title={tab.label}
               >
-                {/* Loading indicator for first-time loading tabs */}
-                {loadingTab === tab.id && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-3 h-3 border border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
-                  </div>
-                )}
+                <IconComponent className="h-5 w-5 transition-all duration-300" />
                 
-                <IconComponent 
-                  className={`h-5 w-5 transition-opacity duration-200 ${
-                    loadingTab === tab.id ? 'opacity-20' : 'opacity-100'
-                  }`} 
-                />
-                
-                {/* Tooltip */}
-                <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black/95 dark:bg-tech-navy/95 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                {/* Enhanced Tooltip */}
+                <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-foreground text-background text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap border border-border/20 shadow-lg scale-95 group-hover:scale-100">
                   {tab.label}
                 </div>
               </button>
