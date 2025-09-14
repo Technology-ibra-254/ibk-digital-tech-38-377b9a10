@@ -83,7 +83,7 @@ const Footer = () => {
                   href="mailto:ibrahktech@gmail.com"
                   className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 transition-all duration-300 hover:scale-110 group"
                 >
-                  <Mail className="h-4 w-4 text-[hsl(var(--accent))]" />
+                  <Mail className="h-4 w-4 text-[hsl(var(--accent))] dark:text-white" />
                 </a>
               </div>
             </div>
@@ -133,7 +133,7 @@ const Footer = () => {
                 <span className="text-sm">+254 757 033 657</span>
               </div>
               <div className="flex items-center space-x-3 text-foreground/80">
-                <Mail className="h-4 w-4 text-tech-accent" />
+                <Mail className="h-4 w-4 text-tech-accent dark:text-white" />
                 <span className="text-sm">ibrahktech@gmail.com</span>
               </div>
               <div className="flex items-center space-x-3 text-foreground/80">
