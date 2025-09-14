@@ -59,7 +59,7 @@ const HeroSection = () => {
 
             <div className="relative">
               {/* Main profile card */}
-              <div className="relative bg-transparent rounded-2xl p-8 shadow-2xl border-4 border-border/60 hover:border-border/80 transition-all duration-300 text-center shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.25)] transform hover:scale-[1.02] font-bold backdrop-blur-md bg-gradient-to-br from-background/80 to-background/60">
+              <div className="relative bg-transparent rounded-2xl p-8 shadow-lg border-2 border-border/40 hover:border-border/60 transition-all duration-300 text-center shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.18)] transform hover:scale-[1.02] font-bold backdrop-blur-md bg-gradient-to-br from-background/80 to-background/60">
                  {/* Profile Image with Book Flip Animation */}
                  <div className="mb-8 relative p-4">
                   <div 
@@ -69,7 +69,7 @@ const HeroSection = () => {
                     <img
                       src="/lovable-uploads/bf2757be-78f9-4881-a17d-4da80eddc46f.png"
                       alt="K.IBRAHIM - Development Mastery"
-                      className="w-full h-full rounded-lg object-cover object-top border-4 border-foreground/30 hover:border-tech-violet/60 transition-all duration-300 transform hover:scale-[1.02]"
+                      className="w-full h-full rounded-lg object-cover object-top border-2 border-foreground/20 hover:border-tech-violet/40 transition-all duration-300 transform hover:scale-[1.02] shadow-md shadow-black/10 dark:shadow-black/20"
                       loading="lazy"
                     />
                   </div>
