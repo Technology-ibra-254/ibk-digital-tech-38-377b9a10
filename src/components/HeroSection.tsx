@@ -152,7 +152,7 @@ const HeroSection = () => {
                     href="mailto:ibrahktech@gmail.com"
                     className="p-2 rounded-lg bg-tech-violet/10 hover:bg-tech-violet/20 transition-colors"
                   >
-                    <Mail className="h-5 w-5 text-tech-accent" />
+                    <Mail className="h-5 w-5 text-tech-accent dark:text-white" />
                   </a>
                 </div>
                 
