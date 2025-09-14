@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Phone, Facebook, Instagram, Mail, Linkedin } from "lucide-react";
+import { Phone, Facebook, Instagram, Mail, Linkedin, Loader2 } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const [loadingState, setLoadingState] = useState<string | null>(null);
   
 
   
@@ -19,15 +21,27 @@ const HeroSection = () => {
   };
 
   const handleViewProjects = () => {
-    navigate('/my-projects');
+    setLoadingState('projects');
+    setTimeout(() => {
+      navigate('/my-projects');
+      setLoadingState(null);
+    }, 300);
   };
 
   const handleStreamingHub = () => {
-    navigate('/streaming');
+    setLoadingState('streaming');
+    setTimeout(() => {
+      navigate('/streaming');
+      setLoadingState(null);
+    }, 300);
   };
 
   const handleLetsTalk = () => {
-    navigate('/send-message');
+    setLoadingState('talk');
+    setTimeout(() => {
+      navigate('/send-message');
+      setLoadingState(null);
+    }, 300);
   };
 
   return (
@@ -45,7 +59,7 @@ const HeroSection = () => {
 
             <div className="relative">
               {/* Main profile card */}
-              <div className="relative bg-transparent rounded-2xl p-8 shadow-2xl border-2 border-border/40 hover:border-border/60 transition-all duration-300 text-center shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.25)] transform hover:scale-[1.02]">
+              <div className="relative bg-transparent rounded-2xl p-8 shadow-2xl border-4 border-border/60 hover:border-border/80 transition-all duration-300 text-center shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.25)] transform hover:scale-[1.02] font-bold backdrop-blur-md bg-gradient-to-br from-background/80 to-background/60">
                  {/* Profile Image with Book Flip Animation */}
                  <div className="mb-8 relative p-4">
                   <div 
@@ -63,23 +77,31 @@ const HeroSection = () => {
                 
                  {/* Name and Title */}
                 <div className="space-y-2 mb-4">
-                  <h1 className="text-2xl font-bold text-foreground">K.IBRAHIM</h1>
-                  <p className="font-playfair text-base md:text-lg text-foreground font-semibold">Website developer | Graphics designer | Online service provider</p>
-                  <p className="text-foreground/90 text-base font-medium">Coast, Kenya</p>
+                  <h1 className="text-3xl font-black text-foreground tracking-wide">K.IBRAHIM</h1>
+                  <p className="font-playfair text-base md:text-lg text-foreground font-bold">Website developer | Graphics designer | Online service provider</p>
+                  <p className="text-foreground/90 text-base font-bold">Coast, Kenya</p>
                   
                    <div className="pt-3">
                      <Button 
                        onClick={handleViewProjects}
-                       className="w-full bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                       disabled={loadingState === 'projects'}
+                       className="w-full bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
                      >
-                       View My Projects →
+                       {loadingState === 'projects' ? (
+                         <>
+                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                           Loading...
+                         </>
+                       ) : (
+                         'View My Projects →'
+                       )}
                      </Button>
                    </div>
                 </div>
                 
-                {/* Founder Information */}
+                 {/* Founder Information */}
                 <div className="mb-6 p-6 bg-gradient-to-r from-muted/20 via-muted/10 to-muted/20 rounded-2xl border-2 border-border shadow-elevated backdrop-blur-sm">
-                  <p className="text-foreground text-base font-semibold italic leading-relaxed text-shadow-lg">
+                  <p className="text-foreground text-base font-bold italic leading-relaxed text-shadow-lg">
                     "Driven by my passion for digital transformation, I bring technical expertise with a creative edge—crafting innovative solutions that help startups, brands, and businesses thrive in the digital world."
                   </p>
                 </div>
@@ -138,24 +160,40 @@ const HeroSection = () => {
                 <div className="space-y-3">
                   <Button 
                     onClick={scrollToServices}
-                    className="w-full bg-foreground text-background hover:bg-foreground/90 font-medium rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                    className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
                   >
                     Explore Services →
                   </Button>
 
                   <Button 
                     onClick={handleStreamingHub}
+                    disabled={loadingState === 'streaming'}
                     variant="outline"
-                    className="w-full border-foreground/20 text-foreground hover:bg-foreground/10 rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                    className="w-full border-foreground/20 text-foreground hover:bg-foreground/10 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
                   >
-                    Online Streaming Hub →
+                    {loadingState === 'streaming' ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Loading...
+                      </>
+                    ) : (
+                      'Online Streaming Hub →'
+                    )}
                   </Button>
                   
                   <Button 
                     onClick={handleLetsTalk}
-                    className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                    disabled={loadingState === 'talk'}
+                    className="w-full bg-foreground hover:bg-foreground/90 text-background font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
                   >
-                    Let's Talk
+                    {loadingState === 'talk' ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Loading...
+                      </>
+                    ) : (
+                      "Let's Talk"
+                    )}
                   </Button>
                 </div>
               </div>
