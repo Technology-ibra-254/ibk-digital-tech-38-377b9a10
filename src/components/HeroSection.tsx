@@ -45,7 +45,7 @@ const HeroSection = () => {
 
             <div className="relative">
               {/* Main profile card */}
-              <div className="relative bg-transparent rounded-2xl p-8 shadow-2xl border-2 border-border/40 hover:border-border/60 transition-all duration-300 text-center shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.4)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.8)] transform hover:scale-[1.02]">
+              <div className="relative bg-transparent rounded-2xl p-8 shadow-2xl border-2 border-border/40 hover:border-border/60 transition-all duration-300 text-center shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.25)] transform hover:scale-[1.02]">
                  {/* Profile Image with Book Flip Animation */}
                  <div className="mb-8 relative p-4">
                   <div 
