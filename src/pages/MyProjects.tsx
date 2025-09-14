@@ -391,7 +391,7 @@ const MyProjects = () => {
                       Educational institution website showcasing academic programs, facilities, and student achievements.
                     </p>
                     <button 
-                      onClick={() => handleProjectLink('https://kirewehybridseniorschool.netlify.app/')}
+                      onClick={() => handleProjectLink('https://kirewesecondaryschool.netlify.app/')}
                       className="flex items-center text-foreground hover:text-foreground/80 transition-colors cursor-pointer"
                     >
                       <span className="text-sm font-medium">View Live Project</span>
