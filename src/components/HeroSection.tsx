@@ -55,9 +55,9 @@ const HeroSection = () => {
                     <img
                       src="/lovable-uploads/bf2757be-78f9-4881-a17d-4da80eddc46f.png"
                       alt="K.IBRAHIM - Development Mastery"
-                      className="w-full h-full rounded-lg object-cover border-4 border-foreground/30 hover:border-tech-violet/60 transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl"
+                      className="w-full h-full rounded-lg object-cover border-4 border-foreground/30 hover:border-tech-violet/60 transition-all duration-300 transform hover:scale-[1.02]"
                       loading="lazy"
-                      style={{ filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.3))' }}
+                      style={{ filter: 'drop-shadow(0 4px 8px rgba(192,192,192,0.5))' }}
                     />
                   </div>
                 </div>
