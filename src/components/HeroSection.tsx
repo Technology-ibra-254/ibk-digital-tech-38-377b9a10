@@ -47,7 +47,7 @@ const HeroSection = () => {
               {/* Main profile card */}
               <div className="relative bg-transparent rounded-2xl p-8 shadow-2xl border-2 border-border/40 hover:border-border/60 transition-all duration-300 text-center shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.4)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.8)] transform hover:scale-[1.02]">
                  {/* Profile Image with Book Flip Animation */}
-                <div className="mb-6 relative">
+                 <div className="mb-6 relative">
                   <div 
                     className="relative w-96 h-96 mx-auto"
                     style={{ maxWidth: '384px', maxHeight: '384px' }}
@@ -55,7 +55,7 @@ const HeroSection = () => {
                     <img
                       src="/lovable-uploads/bf2757be-78f9-4881-a17d-4da80eddc46f.png"
                       alt="K.IBRAHIM - Development Mastery"
-                      className="w-full h-full rounded-lg object-contain border-2 border-foreground/15 hover:border-tech-violet/40 transition-all duration-300 transform hover:scale-[1.02]"
+                      className="w-full h-full rounded-2xl object-cover border-2 border-foreground/15 hover:border-tech-violet/40 transition-all duration-300 transform hover:scale-[1.02]"
                       loading="lazy"
                     />
                   </div>
