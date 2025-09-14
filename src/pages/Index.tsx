@@ -48,8 +48,8 @@ const Index = () => {
           <div className="container mx-auto px-4 mt-4">
           <figure className="mx-auto rounded-2xl overflow-hidden bg-white/20 dark:bg-black/20 backdrop-blur-sm border border-white/30 dark:border-white/10 transition-all duration-500 transform hover:scale-[1.05] hover:-translate-y-4 hover:rotate-x-[5deg] perspective-1000 transform-gpu">
             <img
-              src="/lovable-uploads/485a7538-300a-4f81-a2f3-1ec00acb52bb.png"
-              alt="iBK Digital Tech developer with laptop showcasing technology stack including HTML5, Figma, Visual Studio Code, MySQL, C++, GitHub, Kotlin, Adobe Illustrator, Adobe After Effects, PHP, Photoshop, Python, Node.js, JavaScript, Bootstrap, React and more programming languages"
+              src="/lovable-uploads/tech-stack-new.png"
+              alt="iBK Digital Tech developer working on laptop with technology stack including HTML5, MySQL, GitHub, Node.js, React, PHP, Python, Bootstrap and more programming languages - delivering projects with dedication"
               className="w-full h-auto object-contain"
               loading="lazy"
               width={1280}
