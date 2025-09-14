@@ -76,7 +76,7 @@ const Navigation = () => {
               href="mailto:ibrahktech@gmail.com"
               className="flex items-center space-x-1 text-foreground hover:text-foreground/70 transition-colors"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4 text-foreground dark:text-white" />
               <span>ibrahktech@gmail.com</span>
             </a>
           </div>
@@ -138,7 +138,7 @@ const Navigation = () => {
                 href="mailto:ibrahktech@gmail.com"
                 className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-foreground dark:text-white" />
                 <span>ibrahktech@gmail.com</span>
               </a>
             </div>

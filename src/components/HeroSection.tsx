@@ -63,8 +63,8 @@ const HeroSection = () => {
                  {/* Profile Image with Book Flip Animation */}
                  <div className="mb-8 relative p-4">
                   <div 
-                    className="relative w-56 h-56 mx-auto rounded-lg"
-                    style={{ maxWidth: '224px', maxHeight: '224px' }}
+                    className="relative w-64 h-64 mx-auto rounded-lg"
+                    style={{ maxWidth: '256px', maxHeight: '256px' }}
                   >
                     <img
                       src="/lovable-uploads/bf2757be-78f9-4881-a17d-4da80eddc46f.png"

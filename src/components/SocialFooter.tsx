@@ -15,7 +15,7 @@ const SocialFooter = () => {
     { icon: SiX, url: "https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09", label: "X", color: "text-[hsl(var(--brand-x))]" },
     { icon: TikTokIcon, url: "https://tiktok.com/@ibkdigitaltech", label: "TikTok", color: "text-[hsl(var(--brand-tiktok))]" },
     { icon: Linkedin, url: "https://www.linkedin.com/in/ibrah-k-tech-aa6866258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", label: "LinkedIn", color: "text-[hsl(var(--brand-linkedin))]" },
-    { icon: Mail, url: "mailto:ibrahktech@gmail.com", label: "Email", color: "text-[hsl(var(--accent))]" }
+    { icon: Mail, url: "mailto:ibrahktech@gmail.com", label: "Email", color: "text-tech-accent dark:text-white" }
   ];
 
   return (
