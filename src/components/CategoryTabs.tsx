@@ -6,6 +6,7 @@ const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('home');
+  const [loadingTab, setLoadingTab] = useState<string | null>(null);
 
 
   const routeMap: Record<string, string> = {
@@ -22,6 +23,7 @@ const CategoryTabs = () => {
     const entry = Object.entries(routeMap).find(([, path]) => path === location.pathname);
     const currentTab = entry ? entry[0] : "home";
     setActiveTab(currentTab);
+    setLoadingTab(null); // Clear loading when route changes
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
@@ -30,6 +32,11 @@ const CategoryTabs = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       return;
+    }
+    
+    // Show loading indicator for non-home tabs
+    if (tab.id !== 'home') {
+      setLoadingTab(tab.id);
     }
     
     navigate(routeMap[tab.id]);
@@ -64,7 +71,18 @@ const CategoryTabs = () => {
                 }`}
                 title={tab.label}
               >
-                <IconComponent className="h-5 w-5 transition-all duration-300" />
+                {/* Loading indicator overlay for non-home tabs */}
+                {loadingTab === tab.id && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-3 h-3 border border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
+                  </div>
+                )}
+                
+                <IconComponent 
+                  className={`h-5 w-5 transition-all duration-300 ${
+                    loadingTab === tab.id ? 'opacity-20' : 'opacity-100'
+                  }`} 
+                />
                 
                 {/* Enhanced Tooltip */}
                 <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-foreground text-background text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap border border-border/20 shadow-lg scale-95 group-hover:scale-100">
