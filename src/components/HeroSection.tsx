@@ -49,13 +49,13 @@ const HeroSection = () => {
                  {/* Profile Image with Book Flip Animation */}
                  <div className="mb-6 relative">
                   <div 
-                    className="relative w-56 h-56 mx-auto"
+                    className="relative w-56 h-56 mx-auto shadow-2xl rounded-lg"
                     style={{ maxWidth: '224px', maxHeight: '224px' }}
                   >
                     <img
                       src="/lovable-uploads/bf2757be-78f9-4881-a17d-4da80eddc46f.png"
                       alt="K.IBRAHIM - Development Mastery"
-                      className="w-full h-full rounded-lg object-contain border-2 border-foreground/15 hover:border-tech-violet/40 transition-all duration-300 transform hover:scale-[1.02]"
+                      className="w-full h-full rounded-lg object-cover border-4 border-foreground/30 hover:border-tech-violet/60 transition-all duration-300 transform hover:scale-[1.02] shadow-xl hover:shadow-2xl font-bold"
                       loading="lazy"
                     />
                   </div>
