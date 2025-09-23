@@ -13,6 +13,7 @@ import Booking from "./pages/Booking";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import MyProjects from "./pages/MyProjects";
+import FloatingChatbot from "./components/FloatingChatbot";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +38,7 @@ const App = () => (
             <Route path="*" element={<div className="animate-fade-in transition-all duration-300 ease-out"><NotFound /></div>} />
           </Routes>
         </div>
+        <FloatingChatbot />
         </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
