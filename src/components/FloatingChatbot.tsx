@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -289,7 +289,7 @@ const FloatingChatbot = () => {
     <>
       {/* Chat Window */}
       {isOpen && (
-        <div className={`fixed bottom-24 right-4 ${isExpanded ? 'w-96 h-[500px]' : 'w-80 h-96'} bg-background border border-border rounded-lg shadow-elevated z-50 flex flex-col transition-all duration-300`}>
+        <div className={`fixed bottom-24 right-4 ${isExpanded ? 'w-96 h-[500px]' : 'w-80 h-96'} bg-background border border-border rounded-lg shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-border bg-card rounded-t-lg">
             <div className="flex items-center space-x-3">
@@ -344,13 +344,16 @@ const FloatingChatbot = () => {
                 >
                   <div className="space-y-2">
                     <div
-                      className={`max-w-[80%] rounded-lg px-3 py-2 text-sm whitespace-pre-line ${
+                      className={`max-w-[80%] rounded-lg px-3 py-2 text-sm whitespace-pre-line transition-all duration-200 animate-fade-in ${
                         message.isBot
                           ? 'bg-muted text-muted-foreground'
                           : 'bg-primary text-primary-foreground'
                       }`}
                     >
                       {message.text}
+                    </div>
+                    <div className="text-xs text-muted-foreground/60">
+                      {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
                     {message.options && message.isBot && (
                       <div className="flex flex-wrap gap-2 max-w-[80%]">
@@ -406,7 +409,7 @@ const FloatingChatbot = () => {
       {/* Floating Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-foreground dark:bg-background border-2 border-border hover:opacity-80 transition-all duration-300"
+        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-foreground dark:bg-white border-2 border-border hover:opacity-80 transition-all duration-300 hover:scale-105"
         size="sm"
       >
         {isOpen ? (

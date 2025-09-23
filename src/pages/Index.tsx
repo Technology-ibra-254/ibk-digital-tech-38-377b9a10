@@ -8,16 +8,39 @@ import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import OpeningAnimation from "@/components/OpeningAnimation";
+import SignupForm from "@/components/SignupForm";
 
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useState, useEffect } from "react";
 
 
 const Index = () => {
   // Initialize scroll reveal animations
   useScrollReveal();
+  
+  const [showSignupForm, setShowSignupForm] = useState(false);
+
+  useEffect(() => {
+    // Show signup form after opening animation completes
+    const hasSeenOpening = sessionStorage.getItem('hasSeenOpeningAnimation');
+    const hasSeenSignup = sessionStorage.getItem('hasSeenSignupForm');
+    
+    if (!hasSeenOpening && !hasSeenSignup) {
+      const timer = setTimeout(() => {
+        setShowSignupForm(true);
+      }, 2500); // Show after opening animation + 1 second delay
+      
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleCloseSignup = () => {
+    setShowSignupForm(false);
+    sessionStorage.setItem('hasSeenSignupForm', 'true');
+  };
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
@@ -79,6 +102,9 @@ const Index = () => {
             <SocialFooter />
           </div>
         </div>
+        
+        {/* Signup Form */}
+        <SignupForm isVisible={showSignupForm} onClose={handleCloseSignup} />
       </div>
   );
 };
