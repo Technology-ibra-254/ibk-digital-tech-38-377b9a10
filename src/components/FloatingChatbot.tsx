@@ -9,6 +9,7 @@ interface Message {
   text: string;
   isBot: boolean;
   timestamp: Date;
+  options?: string[];
 }
 
 const FloatingChatbot = () => {
@@ -16,9 +17,18 @@ const FloatingChatbot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: 'Hello! I\'m here to help answer questions about IBK Construction. What would you like to know?',
+      text: 'Hello! 👋 I\'m IBK Construction\'s virtual assistant. I\'m here to help you learn about our construction services and answer any questions you might have.\n\nTo get started, please select one of our services below:',
       isBot: true,
-      timestamp: new Date()
+      timestamp: new Date(),
+      options: [
+        'Construction Management',
+        'Residential Construction', 
+        'Commercial Construction',
+        'Renovations & Remodeling',
+        'Project Planning',
+        'Get Contact Information',
+        'Request a Quote'
+      ]
     }
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -59,47 +69,116 @@ const FloatingChatbot = () => {
     about: 'IBK Construction is a professional construction company offering comprehensive building and renovation services with a focus on quality, safety, and customer satisfaction.'
   };
 
-  const generateBotResponse = (userMessage: string): string => {
+  const generateBotResponse = (userMessage: string): { text: string; options?: string[] } => {
     const message = userMessage.toLowerCase();
     
-    if (message.includes('service') || message.includes('what do you do')) {
-      return `We offer a wide range of construction services including:\n\n• ${websiteInfo.services.join('\n• ')}\n\nWould you like to know more about any specific service?`;
+    // Service-specific responses
+    if (message === 'construction management') {
+      return {
+        text: '🏗️ Construction Management\n\nWe provide comprehensive project oversight including:\n• Project planning and scheduling\n• Budget management\n• Quality control and safety oversight\n• Coordination with subcontractors\n• Progress monitoring and reporting\n\nWould you like to know more about this service or explore other options?',
+        options: ['Request Quote', 'Contact Information', 'Back to Services', 'Project Timeline']
+      };
     }
     
-    if (message.includes('tool') || message.includes('equipment')) {
-      return `We use professional tools and equipment including:\n\n• ${websiteInfo.tools.join('\n• ')}\n\nOur team is trained on the latest construction technology.`;
+    if (message === 'residential construction') {
+      return {
+        text: '🏠 Residential Construction\n\nWe specialize in building beautiful homes including:\n• Custom home construction\n• Multi-family housing\n• Townhomes and condos\n• Additions and extensions\n• Garage and outdoor structures\n\nWhat would you like to know about residential construction?',
+        options: ['Request Quote', 'View Portfolio', 'Contact Information', 'Back to Services']
+      };
     }
     
-    if (message.includes('contact') || message.includes('reach') || message.includes('phone') || message.includes('email')) {
-      return `You can contact us through:\n\n📧 Email: ${websiteInfo.contact.email}\n📞 Phone: ${websiteInfo.contact.phone}\n📍 We serve clients ${websiteInfo.contact.location}\n\nWe typically respond within 24 hours!`;
+    if (message === 'commercial construction') {
+      return {
+        text: '🏢 Commercial Construction\n\nWe handle various commercial projects:\n• Office buildings\n• Retail spaces\n• Warehouses and industrial facilities\n• Restaurants and hospitality\n• Healthcare facilities\n\nHow can we help with your commercial project?',
+        options: ['Request Quote', 'Project Examples', 'Contact Information', 'Back to Services']
+      };
     }
     
-    if (message.includes('price') || message.includes('cost') || message.includes('quote')) {
-      return 'For accurate pricing, we provide free consultations and quotes. Each project is unique, so costs depend on factors like size, materials, and complexity. Contact us for a personalized estimate!';
+    if (message === 'renovations & remodeling') {
+      return {
+        text: '🔨 Renovations & Remodeling\n\nTransform your space with our renovation services:\n• Kitchen and bathroom remodeling\n• Basement finishing\n• Room additions\n• Interior and exterior updates\n• Accessibility modifications\n\nWhat type of renovation are you considering?',
+        options: ['Kitchen Remodel', 'Bathroom Remodel', 'Full House Renovation', 'Contact Information', 'Back to Services']
+      };
     }
     
-    if (message.includes('time') || message.includes('how long') || message.includes('duration')) {
-      return 'Project timelines vary based on scope and complexity. Small renovations might take weeks, while larger construction projects can take months. We provide detailed timelines during our consultation process.';
+    if (message === 'project planning') {
+      return {
+        text: '📋 Project Planning\n\nWe offer comprehensive planning services:\n• Architectural design consultation\n• Permit acquisition\n• Material sourcing and procurement\n• Timeline development\n• Budget estimation\n• 3D visualization\n\nWhat planning services do you need?',
+        options: ['Design Services', 'Permit Help', 'Budget Planning', 'Contact Information', 'Back to Services']
+      };
     }
     
-    if (message.includes('about') || message.includes('company') || message.includes('who are you')) {
-      return `${websiteInfo.about}\n\nWe pride ourselves on delivering high-quality construction projects on time and within budget. Our experienced team handles everything from initial planning to final inspection.`;
+    if (message === 'get contact information' || message === 'contact information') {
+      return {
+        text: '📞 Contact IBK Construction\n\n📧 Email: info@ibkconstruction.com\n📞 Phone: +1 (555) 123-4567\n📍 Service Area: Nationwide\n🕒 Hours: Mon-Fri 8AM-6PM\n\nWe typically respond within 24 hours!\n\nWould you like to take any other action?',
+        options: ['Request Quote', 'Schedule Consultation', 'Back to Services', 'Close Chat']
+      };
     }
     
-    if (message.includes('booking') || message.includes('appointment') || message.includes('consultation')) {
-      return 'You can book a free consultation through our booking page or contact us directly. We offer flexible scheduling and can meet at your convenience to discuss your project needs.';
+    if (message === 'request a quote' || message === 'request quote') {
+      return {
+        text: '💰 Request a Quote\n\nTo provide you with an accurate quote, we need to understand your project better. Our quotes include:\n• Detailed cost breakdown\n• Timeline estimates\n• Material specifications\n• Labor costs\n\nPlease contact us directly or visit our booking page to schedule a free consultation where we can discuss your specific needs.',
+        options: ['Contact Now', 'Book Consultation', 'Back to Services', 'More Information']
+      };
     }
     
+    // Navigation options
+    if (message === 'back to services') {
+      return {
+        text: 'Please select one of our main services:',
+        options: [
+          'Construction Management',
+          'Residential Construction', 
+          'Commercial Construction',
+          'Renovations & Remodeling',
+          'Project Planning',
+          'Get Contact Information',
+          'Request a Quote'
+        ]
+      };
+    }
+    
+    // Default responses for common queries
     if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
-      return 'Hello! Great to see you here. I\'m IBK Construction\'s assistant. I can help you learn about our services, get contact information, or answer questions about construction projects. What would you like to know?';
+      return {
+        text: 'Hello! 👋 Great to see you here. How can I help you with your construction needs today?',
+        options: [
+          'View Our Services',
+          'Get Contact Information',
+          'Request a Quote'
+        ]
+      };
+    }
+    
+    if (message === 'view our services') {
+      return {
+        text: 'Here are our main construction services:',
+        options: [
+          'Construction Management',
+          'Residential Construction', 
+          'Commercial Construction',
+          'Renovations & Remodeling',
+          'Project Planning'
+        ]
+      };
     }
     
     if (message.includes('thank') || message.includes('thanks')) {
-      return 'You\'re very welcome! If you have any other questions about IBK Construction or our services, feel free to ask. We\'re here to help!';
+      return {
+        text: 'You\'re very welcome! 😊 Is there anything else I can help you with today?',
+        options: ['Back to Services', 'Contact Information', 'Request Quote', 'Close Chat']
+      };
     }
     
     // Default response
-    return 'I\'d be happy to help you with information about IBK Construction! You can ask me about our services, tools, contact information, pricing, project timelines, or anything else related to construction. What would you like to know?';
+    return {
+      text: 'I\'m here to help you with IBK Construction services! You can ask me about our services, get contact information, or request a quote. What would you like to know?',
+      options: [
+        'View Our Services',
+        'Get Contact Information', 
+        'Request a Quote'
+      ]
+    };
   };
 
   const handleSendMessage = async () => {
@@ -118,11 +197,13 @@ const FloatingChatbot = () => {
 
     // Simulate thinking time
     setTimeout(() => {
+      const response = generateBotResponse(inputValue);
       const botResponse: Message = {
         id: (Date.now() + 1).toString(),
-        text: generateBotResponse(inputValue),
+        text: response.text,
         isBot: true,
-        timestamp: new Date()
+        timestamp: new Date(),
+        options: response.options
       };
 
       setMessages(prev => [...prev, botResponse]);
@@ -135,6 +216,32 @@ const FloatingChatbot = () => {
       e.preventDefault();
       handleSendMessage();
     }
+  };
+
+  const handleOptionClick = (option: string) => {
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      text: option,
+      isBot: false,
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setIsTyping(true);
+
+    setTimeout(() => {
+      const response = generateBotResponse(option);
+      const botResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        text: response.text,
+        isBot: true,
+        timestamp: new Date(),
+        options: response.options
+      };
+
+      setMessages(prev => [...prev, botResponse]);
+      setIsTyping(false);
+    }, 800);
   };
 
   return (
@@ -166,14 +273,31 @@ const FloatingChatbot = () => {
                   key={message.id}
                   className={`flex ${message.isBot ? 'justify-start' : 'justify-end'}`}
                 >
-                  <div
-                    className={`max-w-[80%] rounded-lg px-3 py-2 text-sm whitespace-pre-line ${
-                      message.isBot
-                        ? 'bg-muted text-muted-foreground'
-                        : 'bg-primary text-primary-foreground'
-                    }`}
-                  >
-                    {message.text}
+                  <div className="space-y-2">
+                    <div
+                      className={`max-w-[80%] rounded-lg px-3 py-2 text-sm whitespace-pre-line ${
+                        message.isBot
+                          ? 'bg-muted text-muted-foreground'
+                          : 'bg-primary text-primary-foreground'
+                      }`}
+                    >
+                      {message.text}
+                    </div>
+                    {message.options && message.isBot && (
+                      <div className="flex flex-wrap gap-2 max-w-[80%]">
+                        {message.options.map((option, index) => (
+                          <Button
+                            key={index}
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleOptionClick(option)}
+                            className="text-xs py-1 px-2 h-auto"
+                          >
+                            {option}
+                          </Button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
