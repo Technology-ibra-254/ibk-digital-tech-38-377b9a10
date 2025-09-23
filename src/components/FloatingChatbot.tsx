@@ -260,6 +260,23 @@ const FloatingChatbot = () => {
   };
 
   const handleOptionClick = (option: string) => {
+    // Handle WhatsApp redirection for specific options
+    const whatsappOptions = [
+      'Order Now',
+      'Request Quote', 
+      'WhatsApp Quote',
+      'WhatsApp Now',
+      'Get Quote'
+    ];
+
+    if (whatsappOptions.includes(option)) {
+      const phoneNumber = '254757033657';
+      const message = `Hi Ibrahim! I'm interested in ${option === 'Order Now' ? 'ordering a service' : 'getting a quote'} from IBK Digital Tech. Could you help me with more information?`;
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+      return;
+    }
+
     const userMessage: Message = {
       id: Date.now().toString(),
       text: option,
@@ -409,13 +426,13 @@ const FloatingChatbot = () => {
       {/* Floating Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-foreground dark:bg-white border-2 border-border hover:opacity-80 transition-all duration-300 hover:scale-105"
+        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-black dark:bg-white border-2 border-border hover:opacity-80 transition-all duration-300 hover:scale-105 animate-pulse"
         size="sm"
       >
         {isOpen ? (
-          <X className="h-6 w-6 text-background dark:text-foreground" />
+          <X className="h-6 w-6 text-white dark:text-black" />
         ) : (
-          <MessageCircle className="h-6 w-6 text-background dark:text-foreground" />
+          <MessageCircle className="h-6 w-6 text-white dark:text-black" />
         )}
       </Button>
     </>
