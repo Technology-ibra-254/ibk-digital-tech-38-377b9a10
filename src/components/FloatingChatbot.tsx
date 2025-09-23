@@ -15,6 +15,7 @@ interface Message {
 
 const FloatingChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -76,6 +77,14 @@ const FloatingChatbot = () => {
 
   const generateBotResponse = (userMessage: string): { text: string; options?: string[] } => {
     const message = userMessage.toLowerCase();
+    
+    // Handle close chat
+    if (message === 'close chat') {
+      return {
+        text: '👋 Thank you for visiting IBK Digital Tech! It was great chatting with you today.\n\nFeel free to reach out anytime at:\n📧 ibrahktech@gmail.com\n📱 +254757033657\n\nWe look forward to helping you with your digital needs soon!\n\nHave a wonderful day! 🌟',
+        options: ['Contact Us', 'Back to Services']
+      };
+    }
     
     // Service-specific responses
     if (message === 'personal brand website') {
@@ -280,30 +289,49 @@ const FloatingChatbot = () => {
     <>
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-20 right-4 w-80 h-96 bg-card border border-border rounded-lg shadow-elevated z-50 flex flex-col">
+        <div className={`fixed bottom-24 right-4 ${isExpanded ? 'w-96 h-[500px]' : 'w-80 h-96'} bg-background border border-border rounded-lg shadow-elevated z-50 flex flex-col transition-all duration-300`}>
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-primary rounded-t-lg">
+          <div className="flex items-center justify-between p-4 border-b border-border bg-card rounded-t-lg">
             <div className="flex items-center space-x-3">
               <div className="relative">
                 <Avatar className="h-8 w-8">
                   <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
                   <AvatarFallback>IB</AvatarFallback>
                 </Avatar>
-                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-background rounded-full"></div>
               </div>
               <div>
-                <span className="font-medium text-primary-foreground">Ibrahim's Assistant</span>
-                <div className="text-xs text-primary-foreground/80">Online</div>
+                <span className="font-medium text-foreground">Ibrahim's Assistant</span>
+                <div className="text-xs text-muted-foreground">Online</div>
               </div>
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsOpen(false)}
-              className="h-6 w-6 p-0 text-primary-foreground hover:bg-primary/80"
-            >
-              <X className="h-4 w-4" />
-            </Button>
+            <div className="flex items-center space-x-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsExpanded(!isExpanded)}
+                className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
+                title={isExpanded ? "Minimize" : "Expand"}
+              >
+                {isExpanded ? (
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                ) : (
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                  </svg>
+                )}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsOpen(false)}
+                className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
 
           {/* Messages */}
@@ -378,13 +406,13 @@ const FloatingChatbot = () => {
       {/* Floating Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-4 right-4 h-12 w-12 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-primary hover:bg-primary/90"
+        className="fixed bottom-6 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-background border-2 border-border hover:bg-muted transition-all duration-300"
         size="sm"
       >
         {isOpen ? (
-          <X className="h-6 w-6 text-primary-foreground" />
+          <X className="h-6 w-6 text-foreground" />
         ) : (
-          <MessageCircle className="h-6 w-6 text-primary-foreground" />
+          <MessageCircle className="h-6 w-6 text-foreground" />
         )}
       </Button>
     </>
