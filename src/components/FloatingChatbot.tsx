@@ -3,6 +3,7 @@ import { MessageCircle, X, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 interface Message {
   id: string;
@@ -17,15 +18,18 @@ const FloatingChatbot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: 'Hello! 👋 I\'m IBK Construction\'s virtual assistant. I\'m here to help you learn about our construction services and answer any questions you might have.\n\nTo get started, please select one of our services below:',
+      text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. I\'m here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
       isBot: true,
       timestamp: new Date(),
       options: [
-        'Construction Management',
-        'Residential Construction', 
-        'Commercial Construction',
-        'Renovations & Remodeling',
-        'Project Planning',
+        'Personal Brand Website',
+        'Mobile App Development', 
+        'E-Commerce Solutions',
+        'Professional Resume Design',
+        'Business Logo & Branding',
+        'Marketing Materials',
+        'Online IT Services',
+        'Online Stream Service',
         'Get Contact Information',
         'Request a Quote'
       ]
@@ -45,93 +49,118 @@ const FloatingChatbot = () => {
 
   const websiteInfo = {
     services: [
-      'Construction management',
-      'Residential construction', 
-      'Commercial construction',
-      'Renovations and remodeling',
-      'Project planning',
-      'Building permits',
-      'Quality assurance'
+      'Personal Brand Website',
+      'Mobile App Development', 
+      'E-Commerce Solutions',
+      'Professional Resume Design',
+      'Business Logo & Branding',
+      'Marketing Materials',
+      'Online IT Services',
+      'Online Stream Service'
     ],
     tools: [
-      'AutoCAD',
-      'SketchUp',
-      'Revit',
-      'Project management software',
-      'Safety equipment',
-      'Heavy machinery'
+      'Modern web technologies',
+      'Mobile development frameworks',
+      'E-commerce platforms',
+      'Design software',
+      'Government digital services',
+      'Streaming technology'
     ],
     contact: {
-      email: 'info@ibkconstruction.com',
-      phone: '+1 (555) 123-4567',
-      location: 'Available nationwide'
+      email: 'ibrahktech@gmail.com',
+      phone: '+254757033657',
+      location: 'Kenya & Worldwide'
     },
-    about: 'IBK Construction is a professional construction company offering comprehensive building and renovation services with a focus on quality, safety, and customer satisfaction.'
+    about: 'IBK Digital Tech is a comprehensive digital solutions provider offering web development, mobile apps, branding, and government digital services with a focus on quality and innovation.'
   };
 
   const generateBotResponse = (userMessage: string): { text: string; options?: string[] } => {
     const message = userMessage.toLowerCase();
     
     // Service-specific responses
-    if (message === 'construction management') {
+    if (message === 'personal brand website') {
       return {
-        text: '🏗️ Construction Management\n\nWe provide comprehensive project oversight including:\n• Project planning and scheduling\n• Budget management\n• Quality control and safety oversight\n• Coordination with subcontractors\n• Progress monitoring and reporting\n\nWould you like to know more about this service or explore other options?',
-        options: ['Request Quote', 'Contact Information', 'Back to Services', 'Project Timeline']
+        text: '🌐 Personal Brand Website\n\nCustom websites that showcase your personal brand including:\n• Modern responsive design\n• Professional layouts\n• Mobile-optimized experience\n• SEO optimization\n• Content management\n• Domain & hosting setup\n\nPrice: KES 20,000 – 35,000\n\nWould you like to know more about this service?',
+        options: ['Request Quote', 'Contact Information', 'Back to Services', 'View Portfolio']
       };
     }
     
-    if (message === 'residential construction') {
+    if (message === 'mobile app development') {
       return {
-        text: '🏠 Residential Construction\n\nWe specialize in building beautiful homes including:\n• Custom home construction\n• Multi-family housing\n• Townhomes and condos\n• Additions and extensions\n• Garage and outdoor structures\n\nWhat would you like to know about residential construction?',
+        text: '📱 Mobile App Development\n\nCustom mobile applications including:\n• iOS and Android apps\n• Cross-platform development\n• Modern UI/UX design\n• Backend integration\n• App store deployment\n• Ongoing support\n\nPrice: KES 35,000 – 50,000\n\nWhat type of app are you looking to build?',
+        options: ['Request Quote', 'App Examples', 'Contact Information', 'Back to Services']
+      };
+    }
+    
+    if (message === 'e-commerce solutions') {
+      return {
+        text: '🛒 E-Commerce Solutions\n\nComplete online store development:\n• Product catalog management\n• Payment gateway integration\n• Inventory management\n• Order processing system\n• Customer management\n• Mobile-responsive design\n\nPrice: KES 25,000 – 45,000\n\nReady to start selling online?',
+        options: ['Request Quote', 'Store Examples', 'Contact Information', 'Back to Services']
+      };
+    }
+    
+    if (message === 'professional resume design') {
+      return {
+        text: '📄 Professional Resume Design\n\nStand out with professionally designed resumes:\n• Modern templates\n• ATS-friendly formats\n• Professional layouts\n• Industry-specific designs\n• Quick turnaround\n• Unlimited revisions\n\nPrice: KES 500\n\nLet me help you create an impressive resume!',
+        options: ['Order Now', 'Resume Samples', 'Contact Information', 'Back to Services']
+      };
+    }
+    
+    if (message === 'business logo & branding') {
+      return {
+        text: '🎨 Business Logo & Branding\n\nCreate a memorable brand identity:\n• Custom logo design\n• Brand color schemes\n• Typography selection\n• Brand guidelines\n• Business card design\n• Social media branding\n\nPrice: KES 1,000 – 1,500\n\nReady to build your brand?',
         options: ['Request Quote', 'View Portfolio', 'Contact Information', 'Back to Services']
       };
     }
     
-    if (message === 'commercial construction') {
+    if (message === 'marketing materials') {
       return {
-        text: '🏢 Commercial Construction\n\nWe handle various commercial projects:\n• Office buildings\n• Retail spaces\n• Warehouses and industrial facilities\n• Restaurants and hospitality\n• Healthcare facilities\n\nHow can we help with your commercial project?',
-        options: ['Request Quote', 'Project Examples', 'Contact Information', 'Back to Services']
+        text: '📊 Marketing Materials\n\nProfessional marketing collateral:\n• Business cards\n• Posters and flyers\n• Brochures and catalogues\n• Social media graphics\n• Banner designs\n• Print-ready formats\n\nPrice: KES 1,000\n\nLet\'s create materials that promote your business!',
+        options: ['Request Quote', 'View Samples', 'Contact Information', 'Back to Services']
       };
     }
     
-    if (message === 'renovations & remodeling') {
+    if (message === 'online it services') {
       return {
-        text: '🔨 Renovations & Remodeling\n\nTransform your space with our renovation services:\n• Kitchen and bathroom remodeling\n• Basement finishing\n• Room additions\n• Interior and exterior updates\n• Accessibility modifications\n\nWhat type of renovation are you considering?',
-        options: ['Kitchen Remodel', 'Bathroom Remodel', 'Full House Renovation', 'Contact Information', 'Back to Services']
+        text: '💻 Online IT Services\n\nGovernment digital services including:\n• KRA PIN certificates\n• eCitizen services\n• Company registration (24 hours)\n• AGPO registration\n• NCA contractor licenses\n• Tax compliance services\n• Cyber services documentation\n\nPrice: KES 500 – 1,000\n\nWhich service do you need help with?',
+        options: ['KRA Services', 'Company Registration', 'Contact Information', 'Back to Services']
       };
     }
     
-    if (message === 'project planning') {
+    if (message === 'online stream service') {
       return {
-        text: '📋 Project Planning\n\nWe offer comprehensive planning services:\n• Architectural design consultation\n• Permit acquisition\n• Material sourcing and procurement\n• Timeline development\n• Budget estimation\n• 3D visualization\n\nWhat planning services do you need?',
-        options: ['Design Services', 'Permit Help', 'Budget Planning', 'Contact Information', 'Back to Services']
+        text: '📺 Online Stream Service\n\nAccess premium entertainment:\n• Sports channels\n• Live streaming\n• High-quality video\n• Multiple device support\n• 24/7 availability\n• Comprehensive entertainment platform\n\nExplore our streaming hub for more details!',
+        options: ['Visit Streaming Hub', 'Contact Information', 'Back to Services', 'Learn More']
       };
     }
     
     if (message === 'get contact information' || message === 'contact information') {
       return {
-        text: '📞 Contact IBK Construction\n\n📧 Email: info@ibkconstruction.com\n📞 Phone: +1 (555) 123-4567\n📍 Service Area: Nationwide\n🕒 Hours: Mon-Fri 8AM-6PM\n\nWe typically respond within 24 hours!\n\nWould you like to take any other action?',
-        options: ['Request Quote', 'Schedule Consultation', 'Back to Services', 'Close Chat']
+        text: '📞 Contact IBK Digital Tech\n\n📧 Email: ibrahktech@gmail.com\n📞 WhatsApp: +254757033657\n📍 Service Area: Kenya & Worldwide\n🕒 Hours: Mon-Fri 8AM-8PM\n\nWe typically respond within 2 hours!\n\nWould you like to take any other action?',
+        options: ['Request Quote', 'WhatsApp Now', 'Back to Services', 'Close Chat']
       };
     }
     
     if (message === 'request a quote' || message === 'request quote') {
       return {
-        text: '💰 Request a Quote\n\nTo provide you with an accurate quote, we need to understand your project better. Our quotes include:\n• Detailed cost breakdown\n• Timeline estimates\n• Material specifications\n• Labor costs\n\nPlease contact us directly or visit our booking page to schedule a free consultation where we can discuss your specific needs.',
-        options: ['Contact Now', 'Book Consultation', 'Back to Services', 'More Information']
+        text: '💰 Request a Quote\n\nTo provide you with an accurate quote, I need to understand your project better. Our quotes include:\n• Detailed cost breakdown\n• Timeline estimates\n• Project specifications\n• Deliverables outline\n\nPlease contact us directly via WhatsApp or email to discuss your specific needs and get a personalized quote.',
+        options: ['WhatsApp Quote', 'Email Quote', 'Back to Services', 'View Pricing']
       };
     }
     
     // Navigation options
     if (message === 'back to services') {
       return {
-        text: 'Please select one of our main services:',
+        text: 'Please select one of our digital services:',
         options: [
-          'Construction Management',
-          'Residential Construction', 
-          'Commercial Construction',
-          'Renovations & Remodeling',
-          'Project Planning',
+          'Personal Brand Website',
+          'Mobile App Development', 
+          'E-Commerce Solutions',
+          'Professional Resume Design',
+          'Business Logo & Branding',
+          'Marketing Materials',
+          'Online IT Services',
+          'Online Stream Service',
           'Get Contact Information',
           'Request a Quote'
         ]
@@ -141,7 +170,7 @@ const FloatingChatbot = () => {
     // Default responses for common queries
     if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
       return {
-        text: 'Hello! 👋 Great to see you here. How can I help you with your construction needs today?',
+        text: 'Hello! 👋 Great to see you here. How can I help you with your digital needs today?',
         options: [
           'View Our Services',
           'Get Contact Information',
@@ -152,13 +181,16 @@ const FloatingChatbot = () => {
     
     if (message === 'view our services') {
       return {
-        text: 'Here are our main construction services:',
+        text: 'Here are our main digital services:',
         options: [
-          'Construction Management',
-          'Residential Construction', 
-          'Commercial Construction',
-          'Renovations & Remodeling',
-          'Project Planning'
+          'Personal Brand Website',
+          'Mobile App Development', 
+          'E-Commerce Solutions',
+          'Professional Resume Design',
+          'Business Logo & Branding',
+          'Marketing Materials',
+          'Online IT Services',
+          'Online Stream Service'
         ]
       };
     }
@@ -172,7 +204,7 @@ const FloatingChatbot = () => {
     
     // Default response
     return {
-      text: 'I\'m here to help you with IBK Construction services! You can ask me about our services, get contact information, or request a quote. What would you like to know?',
+      text: 'I\'m here to help you with IBK Digital Tech services! You can ask me about our digital solutions, get contact information, or request a quote. What would you like to know?',
       options: [
         'View Our Services',
         'Get Contact Information', 
@@ -251,9 +283,18 @@ const FloatingChatbot = () => {
         <div className="fixed bottom-20 right-4 w-80 h-96 bg-card border border-border rounded-lg shadow-elevated z-50 flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-border bg-primary rounded-t-lg">
-            <div className="flex items-center space-x-2">
-              <MessageCircle className="h-5 w-5 text-primary-foreground" />
-              <span className="font-medium text-primary-foreground">IBK Assistant</span>
+            <div className="flex items-center space-x-3">
+              <div className="relative">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
+                  <AvatarFallback>IB</AvatarFallback>
+                </Avatar>
+                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+              </div>
+              <div>
+                <span className="font-medium text-primary-foreground">Ibrahim's Assistant</span>
+                <div className="text-xs text-primary-foreground/80">Online</div>
+              </div>
             </div>
             <Button
               variant="ghost"
