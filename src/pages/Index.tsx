@@ -24,7 +24,7 @@ const Index = () => {
   const [showSignupForm, setShowSignupForm] = useState(false);
 
   useEffect(() => {
-    // Show signup form after opening animation completes
+    // Show signup form immediately after opening animation completes
     const hasSeenSignup = sessionStorage.getItem('hasSeenSignupForm');
     
     if (!hasSeenSignup) {
@@ -32,15 +32,12 @@ const Index = () => {
       
       if (hasSeenOpening) {
         // If user has already seen opening animation, show signup immediately
-        const timer = setTimeout(() => {
-          setShowSignupForm(true);
-        }, 500);
-        return () => clearTimeout(timer);
+        setShowSignupForm(true);
       } else {
-        // If first visit, show signup after opening animation completes
+        // If first visit, show signup right after opening animation completes
         const timer = setTimeout(() => {
           setShowSignupForm(true);
-        }, 4000); // Show after opening animation completes (3s animation + 1s delay)
+        }, 3200); // Show immediately after opening animation (3s animation + 200ms)
         return () => clearTimeout(timer);
       }
     }
@@ -49,6 +46,12 @@ const Index = () => {
   const handleCloseSignup = () => {
     setShowSignupForm(false);
     sessionStorage.setItem('hasSeenSignupForm', 'true');
+  };
+
+  const handleSkipSignup = () => {
+    setShowSignupForm(false);
+    sessionStorage.setItem('hasSeenSignupForm', 'true');
+    sessionStorage.setItem('userSkippedSignup', 'true');
   };
 
   return (
@@ -113,7 +116,7 @@ const Index = () => {
         </div>
         
         {/* Signup Form */}
-        <SignupForm isVisible={showSignupForm} onClose={handleCloseSignup} />
+        <SignupForm isVisible={showSignupForm} onClose={handleCloseSignup} onSkip={handleSkipSignup} />
       </div>
   );
 };

@@ -3,16 +3,17 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { X, Mail, Lock, Eye, EyeOff, CheckCircle, AlertCircle } from 'lucide-react';
+import { X, Mail, Lock, Eye, EyeOff, CheckCircle, AlertCircle, ArrowRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
 interface SignupFormProps {
   isVisible: boolean;
   onClose: () => void;
+  onSkip: () => void;
 }
 
-const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
+const SignupForm = ({ isVisible, onClose, onSkip }: SignupFormProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -44,13 +45,11 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
     setIsLoading(true);
     
     try {
-      const redirectUrl = `${window.location.origin}/`;
-      
       const { error: signUpError } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
-          emailRedirectTo: redirectUrl
+          emailRedirectTo: `${window.location.origin}/`
         }
       });
 
@@ -62,8 +61,8 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
         }
       } else {
         setSuccess(true);
-        toast.success('Account created successfully! Check your email to verify your account.', {
-          duration: 5000,
+        toast.success('Account created successfully! You can now access all features.', {
+          duration: 3000,
         });
         
         // Reset form after short delay
@@ -72,7 +71,7 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
           setPassword('');
           setSuccess(false);
           onClose();
-        }, 2000);
+        }, 1500);
       }
     } catch (err) {
       setError('Something went wrong. Please try again.');
@@ -87,7 +86,7 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
   return (
     <div className="fixed inset-0 z-[150] flex items-center justify-center transition-all duration-300 bg-background/80 backdrop-blur-sm animate-fade-in">
       <Card className="w-full max-w-md mx-4 animate-scale-in transition-all duration-300 bg-white dark:bg-background border border-border shadow-elevated">
-        <CardHeader className="relative">
+        <CardHeader className="relative text-center">
           <Button
             variant="ghost"
             size="sm"
@@ -96,11 +95,21 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
           >
             <X className="h-4 w-4" />
           </Button>
+          
+          {/* Profile Image */}
+          <div className="flex justify-center mb-4">
+            <img
+              src="/lovable-uploads/2dec825e-20a1-45a6-9568-5a5f83629024.png"
+              alt="iBK Digital Tech Logo"
+              className="w-20 h-20 rounded-full object-contain bg-white p-2 shadow-lg"
+            />
+          </div>
+          
           <CardTitle className="text-xl font-semibold text-foreground">
-            Join IBK Digital Tech
+            Welcome to iBK Digital Tech
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            Get exclusive updates on our digital solutions and services
+            Join us to access exclusive digital solutions and services
           </CardDescription>
         </CardHeader>
         
@@ -167,20 +176,32 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
               </div>
             )}
             
-            <Button
-              type="submit"
-              className="w-full transition-all duration-200 hover:scale-[1.02] bg-primary text-primary-foreground hover:bg-primary/90"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <div className="flex items-center space-x-2">
-                  <div className="w-4 h-4 border-2 border-primary-foreground/20 border-t-primary-foreground rounded-full animate-spin"></div>
-                  <span>Creating Account...</span>
-                </div>
-              ) : (
-                'Sign Up'
-              )}
-            </Button>
+            <div className="space-y-3">
+              <Button
+                type="submit"
+                className="w-full transition-all duration-200 hover:scale-[1.02] bg-primary text-primary-foreground hover:bg-primary/90"
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <div className="flex items-center space-x-2">
+                    <div className="w-4 h-4 border-2 border-primary-foreground/20 border-t-primary-foreground rounded-full animate-spin"></div>
+                    <span>Creating Account...</span>
+                  </div>
+                ) : (
+                  'Sign Up'
+                )}
+              </Button>
+              
+              <Button
+                type="button"
+                variant="outline"
+                onClick={onSkip}
+                className="w-full transition-all duration-200 hover:scale-[1.02] border-muted-foreground/20 text-muted-foreground hover:text-foreground"
+              >
+                <ArrowRight className="w-4 h-4 mr-2" />
+                Skip for now
+              </Button>
+            </div>
             
             <p className="text-xs text-muted-foreground text-center">
               By signing up, you agree to receive updates about our services
