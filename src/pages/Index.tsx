@@ -25,15 +25,24 @@ const Index = () => {
 
   useEffect(() => {
     // Show signup form after opening animation completes
-    const hasSeenOpening = sessionStorage.getItem('hasSeenOpeningAnimation');
     const hasSeenSignup = sessionStorage.getItem('hasSeenSignupForm');
     
-    if (!hasSeenOpening && !hasSeenSignup) {
-      const timer = setTimeout(() => {
-        setShowSignupForm(true);
-      }, 2500); // Show after opening animation + 1 second delay
+    if (!hasSeenSignup) {
+      const hasSeenOpening = sessionStorage.getItem('hasSeenOpeningAnimation');
       
-      return () => clearTimeout(timer);
+      if (hasSeenOpening) {
+        // If user has already seen opening animation, show signup immediately
+        const timer = setTimeout(() => {
+          setShowSignupForm(true);
+        }, 500);
+        return () => clearTimeout(timer);
+      } else {
+        // If first visit, show signup after opening animation completes
+        const timer = setTimeout(() => {
+          setShowSignupForm(true);
+        }, 4000); // Show after opening animation completes (3s animation + 1s delay)
+        return () => clearTimeout(timer);
+      }
     }
   }, []);
 
