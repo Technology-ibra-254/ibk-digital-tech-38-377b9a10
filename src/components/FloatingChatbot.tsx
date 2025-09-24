@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface Message {
   id: string;
@@ -14,8 +15,27 @@ interface Message {
 }
 
 const FloatingChatbot = () => {
+  const { userSkippedSignup } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  
+  // Check if signup forms are visible
+  const [signupFormsVisible, setSignupFormsVisible] = useState(false);
+  
+  useEffect(() => {
+    const checkSignupForms = () => {
+      const signupForm = document.querySelector('[data-signup-form]');
+      const authModal = document.querySelector('[data-auth-modal]');
+      setSignupFormsVisible(!!(signupForm || authModal));
+    };
+    
+    // Check immediately and set up observer
+    checkSignupForms();
+    const observer = new MutationObserver(checkSignupForms);
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    return () => observer.disconnect();
+  }, []);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -301,6 +321,11 @@ const FloatingChatbot = () => {
       setIsTyping(false);
     }, 800);
   };
+
+  // Don't render chatbot if signup forms are visible
+  if (signupFormsVisible) {
+    return null;
+  }
 
   return (
     <>

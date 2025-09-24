@@ -1,6 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
+import AuthModal from '@/components/AuthModal';
 
 const HeroSectionButtons = () => {
+  const { user, userSkippedSignup } = useAuth();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
+  const handleActionClick = () => {
+    if (!user && userSkippedSignup) {
+      setShowAuthModal(true);
+      return;
+    }
+    // Add your action logic here
+    console.log('Action clicked');
+  };
+
   return (
     <section className="py-2 bg-transparent">
       <div className="container mx-auto px-4">
@@ -18,7 +33,31 @@ const HeroSectionButtons = () => {
             </h2>
           </div>
         </div>
+
+        {/* Action Buttons */}
+        <div className="text-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button 
+              onClick={handleActionClick}
+              className="px-6 py-3 text-lg font-medium transition-all duration-300 hover:scale-105"
+            >
+              Get Started
+            </Button>
+            <Button 
+              variant="outline"
+              onClick={handleActionClick}
+              className="px-6 py-3 text-lg font-medium transition-all duration-300 hover:scale-105"
+            >
+              Learn More
+            </Button>
+          </div>
+        </div>
       </div>
+      
+      <AuthModal 
+        isVisible={showAuthModal} 
+        onClose={() => setShowAuthModal(false)} 
+      />
     </section>
   );
 };

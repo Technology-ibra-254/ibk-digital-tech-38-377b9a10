@@ -84,7 +84,7 @@ const SignupForm = ({ isVisible, onClose, onSkip }: SignupFormProps) => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[150] flex items-center justify-center transition-all duration-300 bg-background/80 backdrop-blur-sm animate-fade-in">
+    <div data-signup-form className="fixed inset-0 z-[150] flex items-center justify-center transition-all duration-300 bg-background/80 backdrop-blur-sm animate-fade-in">
       <Card className="w-full max-w-md mx-4 animate-scale-in transition-all duration-300 bg-white dark:bg-background border border-border shadow-elevated">
         <CardHeader className="relative text-center">
           <Button
