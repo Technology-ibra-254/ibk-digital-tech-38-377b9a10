@@ -18,8 +18,8 @@ const OpeningAnimation = ({ showWelcome = false }: OpeningAnimationProps) => {
       
       const timer = setTimeout(() => {
         setFadeOut(true);
-        setTimeout(() => setIsVisible(false), 300);
-      }, showWelcome ? 1500 : 1200);
+        setTimeout(() => setIsVisible(false), 200);
+      }, 800);
 
       return () => clearTimeout(timer);
     }
