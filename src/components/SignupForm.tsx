@@ -1,9 +1,11 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { X, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { X, Mail, Lock, Eye, EyeOff, CheckCircle, AlertCircle } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 interface SignupFormProps {
   isVisible: boolean;
@@ -15,19 +17,69 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  const validateForm = () => {
+    if (!email || !email.includes('@')) {
+      setError('Please enter a valid email address');
+      return false;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters long');
+      return false;
+    }
+    return true;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+    setSuccess(false);
+    
+    if (!validateForm()) {
+      return;
+    }
+
     setIsLoading(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // Reset form and close
-    setEmail('');
-    setPassword('');
-    setIsLoading(false);
-    onClose();
+    try {
+      const redirectUrl = `${window.location.origin}/`;
+      
+      const { error: signUpError } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          emailRedirectTo: redirectUrl
+        }
+      });
+
+      if (signUpError) {
+        if (signUpError.message.includes('already registered')) {
+          setError('This email is already registered. Try signing in instead.');
+        } else {
+          setError(signUpError.message);
+        }
+      } else {
+        setSuccess(true);
+        toast.success('Account created successfully! Check your email to verify your account.', {
+          duration: 5000,
+        });
+        
+        // Reset form after short delay
+        setTimeout(() => {
+          setEmail('');
+          setPassword('');
+          setSuccess(false);
+          onClose();
+        }, 2000);
+      }
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+      console.error('Signup error:', err);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (!isVisible) return null;
@@ -98,6 +150,22 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
                 </Button>
               </div>
             </div>
+            
+            {/* Error Message */}
+            {error && (
+              <div className="flex items-center space-x-2 p-3 bg-destructive/10 border border-destructive/20 rounded-md animate-fade-in">
+                <AlertCircle className="h-4 w-4 text-destructive" />
+                <p className="text-sm text-destructive">{error}</p>
+              </div>
+            )}
+
+            {/* Success Message */}
+            {success && (
+              <div className="flex items-center space-x-2 p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-md animate-fade-in">
+                <CheckCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <p className="text-sm text-emerald-600 dark:text-emerald-400">Account created successfully! Check your email.</p>
+              </div>
+            )}
             
             <Button
               type="submit"
