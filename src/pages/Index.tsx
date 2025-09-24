@@ -1,7 +1,6 @@
 
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
-import HeroSectionButtons from "@/components/HeroSectionButtons";
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
 import BookingForm from "@/components/BookingForm";
@@ -74,10 +73,6 @@ const Index = () => {
         <div className="pt-32">
           <div className="animate-fade-in-up">
             <HeroSection />
-          </div>
-          
-          <div className="animate-fade-in-up">
-            <HeroSectionButtons />
           </div>
           
           {/* Technology stack image below hero */}

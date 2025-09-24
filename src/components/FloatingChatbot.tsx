@@ -323,9 +323,9 @@ const FloatingChatbot = () => {
     <>
       {/* Chat Window */}
       {isOpen && (
-        <div className={`fixed bottom-24 right-4 ${isExpanded ? 'w-96 h-[500px]' : 'w-80 h-96'} bg-background border border-border rounded-lg shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
+        <div className={`fixed bottom-24 right-4 ${isExpanded ? 'w-96 h-[500px]' : 'w-80 h-96'} bg-white dark:bg-white border border-border rounded-lg shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-card rounded-t-lg">
+          <div className="flex items-center justify-between p-4 border-b border-border bg-white dark:bg-white rounded-t-lg">
             <div className="flex items-center space-x-3">
               <div className="relative">
                 <Avatar className="h-8 w-8">
@@ -335,8 +335,8 @@ const FloatingChatbot = () => {
                 <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-background rounded-full"></div>
               </div>
               <div>
-                <span className="font-medium text-foreground">Ibrahim's Assistant</span>
-                <div className="text-xs text-muted-foreground">Online</div>
+                <span className="font-medium text-black">Ibrahim's Assistant</span>
+                <div className="text-xs text-gray-600">Online</div>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -344,7 +344,7 @@ const FloatingChatbot = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
+                className="h-6 w-6 p-0 text-gray-600 hover:text-black"
                 title={isExpanded ? "Minimize" : "Expand"}
               >
                 {isExpanded ? (
@@ -361,7 +361,7 @@ const FloatingChatbot = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsOpen(false)}
-                className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
+                className="h-6 w-6 p-0 text-gray-600 hover:text-black"
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -380,13 +380,13 @@ const FloatingChatbot = () => {
                     <div
                       className={`max-w-[80%] rounded-lg px-3 py-2 text-sm whitespace-pre-line transition-all duration-200 animate-fade-in ${
                         message.isBot
-                          ? 'bg-muted text-muted-foreground'
+                          ? 'bg-gray-100 text-gray-800'
                           : 'bg-primary text-primary-foreground'
                       }`}
                     >
                       {message.text}
                     </div>
-                    <div className="text-xs text-muted-foreground/60">
+                    <div className="text-xs text-gray-500">
                       {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
                     {message.options && message.isBot && (
@@ -409,7 +409,7 @@ const FloatingChatbot = () => {
               ))}
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="bg-muted text-muted-foreground rounded-lg px-3 py-2 text-sm">
+                  <div className="bg-gray-100 text-gray-800 rounded-lg px-3 py-2 text-sm">
                     <div className="flex space-x-1">
                       <div className="w-2 h-2 bg-current rounded-full animate-bounce"></div>
                       <div className="w-2 h-2 bg-current rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
@@ -423,7 +423,7 @@ const FloatingChatbot = () => {
           </ScrollArea>
 
           {/* Input */}
-          <div className="p-4 border-t border-border">
+          <div className="p-4 border-t border-border bg-white">
             <div className="flex space-x-2">
               <Input
                 value={inputValue}
