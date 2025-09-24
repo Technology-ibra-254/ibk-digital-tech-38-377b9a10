@@ -7,7 +7,6 @@ import ServicesSection from "@/components/ServicesSection";
 import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
-import OpeningAnimation from "@/components/OpeningAnimation";
 import SignupForm from "@/components/SignupForm";
 
 import CategoryTabs from "@/components/CategoryTabs";
@@ -22,25 +21,23 @@ const Index = () => {
   useScrollReveal();
   
   const [showSignupForm, setShowSignupForm] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Show signup form immediately after opening animation completes
+    // Simple lazy loading - show signup form immediately for new users
     const hasSeenSignup = sessionStorage.getItem('hasSeenSignupForm');
     
-    if (!hasSeenSignup) {
-      const hasSeenOpening = sessionStorage.getItem('hasSeenOpeningAnimation');
+    // Set loading to false after minimal delay for smooth UX
+    const loadingTimer = setTimeout(() => {
+      setIsLoading(false);
       
-      if (hasSeenOpening) {
-        // If user has already seen opening animation, show signup immediately
+      // Show signup form immediately for new users
+      if (!hasSeenSignup) {
         setShowSignupForm(true);
-      } else {
-        // If first visit, show signup right after opening animation completes
-        const timer = setTimeout(() => {
-          setShowSignupForm(true);
-        }, 3200); // Show immediately after opening animation (3s animation + 200ms)
-        return () => clearTimeout(timer);
       }
-    }
+    }, 300);
+    
+    return () => clearTimeout(loadingTimer);
   }, []);
 
   const handleCloseSignup = () => {
@@ -56,8 +53,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
-        {/* Opening Animation */}
-        <OpeningAnimation showWelcome={!sessionStorage.getItem('hasSeenOpeningAnimation')} />
+        {/* Simple loading overlay */}
+        {isLoading && (
+          <div className="fixed inset-0 z-[200] bg-background/80 backdrop-blur-sm flex items-center justify-center">
+            <div className="w-6 h-6 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
+          </div>
+        )}
         
         {/* Fixed header */}
         <div className="fixed top-0 left-0 right-0 z-[100]">
