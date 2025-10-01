@@ -175,10 +175,10 @@ const ServicesSection = () => {
             return (
               <Card
                 key={index}
-                className={`group relative border transition-all duration-300 shadow-3d-card hover:shadow-3d-card-hover hover:border-border/60 hover:scale-105 animate-slide-in ${
+                className={`group relative border transition-all duration-300 shadow-3d-card hover:shadow-3d-card-hover hover:border-border/60 hover:scale-105 animate-slide-in bg-white/80 dark:bg-white/5 backdrop-blur-md ${
                   service.isSpecial 
-                    ? 'border-border/50 bg-card/60' 
-                    : 'border-border/30 bg-card/40'
+                    ? 'border-border/50' 
+                    : 'border-border/30'
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >

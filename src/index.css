@@ -93,11 +93,11 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Dark mode colors - Gray background */
-    --background: 0 1% 18%;
+    /* Dark mode colors - #2F2E2E background */
+    --background: 0 2% 18%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 20%;
+    --card: 0 0% 100% / 0.05;
     --card-foreground: 0 0% 98%;
 
     --popover: 0 0% 10%;

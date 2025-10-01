@@ -10,10 +10,9 @@ import { toast } from 'sonner';
 interface SignupFormProps {
   isVisible: boolean;
   onClose: () => void;
-  onSkip: () => void;
 }
 
-const SignupForm = ({ isVisible, onClose, onSkip }: SignupFormProps) => {
+const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -176,32 +175,20 @@ const SignupForm = ({ isVisible, onClose, onSkip }: SignupFormProps) => {
               </div>
             )}
             
-            <div className="space-y-3">
-              <Button
-                type="submit"
-                className="w-full transition-all duration-200 hover:scale-[1.02] bg-primary text-primary-foreground hover:bg-primary/90"
-                disabled={isLoading}
-              >
-                {isLoading ? (
-                  <div className="flex items-center space-x-2">
-                    <div className="w-4 h-4 border-2 border-primary-foreground/20 border-t-primary-foreground rounded-full animate-spin"></div>
-                    <span>Creating Account...</span>
-                  </div>
-                ) : (
-                  'Sign Up'
-                )}
-              </Button>
-              
-              <Button
-                type="button"
-                variant="outline"
-                onClick={onSkip}
-                className="w-full transition-all duration-200 hover:scale-[1.02] border-muted-foreground/20 text-muted-foreground hover:text-foreground"
-              >
-                <ArrowRight className="w-4 h-4 mr-2" />
-                Skip for now
-              </Button>
-            </div>
+            <Button
+              type="submit"
+              className="w-full transition-all duration-200 hover:scale-[1.02] bg-primary text-primary-foreground hover:bg-primary/90"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <div className="flex items-center space-x-2">
+                  <div className="w-4 h-4 border-2 border-primary-foreground/20 border-t-primary-foreground rounded-full animate-spin"></div>
+                  <span>Creating Account...</span>
+                </div>
+              ) : (
+                'Sign Up'
+              )}
+            </Button>
             
             <p className="text-xs text-muted-foreground text-center">
               By signing up, you agree to receive updates about our services

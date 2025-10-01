@@ -16,7 +16,7 @@ interface Message {
 }
 
 const FloatingChatbot = () => {
-  const { userSkippedSignup } = useAuth();
+  const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   
@@ -230,8 +230,8 @@ const FloatingChatbot = () => {
   const handleSendMessage = async () => {
     if (!inputValue.trim()) return;
     
-    // Check if user skipped signup and require auth
-    if (userSkippedSignup) {
+    // Check if user is authenticated
+    if (!user) {
       setShowAuthModal(true);
       return;
     }
@@ -271,8 +271,8 @@ const FloatingChatbot = () => {
   };
 
   const handleOptionClick = (option: string) => {
-    // Check if user skipped signup and require auth
-    if (userSkippedSignup) {
+    // Check if user is authenticated
+    if (!user) {
       setShowAuthModal(true);
       return;
     }

@@ -6,14 +6,12 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  userSkippedSignup: boolean;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   session: null,
   loading: true,
-  userSkippedSignup: false,
 });
 
 export const useAuth = () => {
@@ -28,25 +26,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [userSkippedSignup, setUserSkippedSignup] = useState(false);
 
   useEffect(() => {
-    // Check if user skipped signup
-    const skipped = sessionStorage.getItem('userSkippedSignup') === 'true';
-    setUserSkippedSignup(skipped);
-
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
-        
-        // If user signed in successfully, remove skip flag
-        if (session?.user) {
-          sessionStorage.removeItem('userSkippedSignup');
-          setUserSkippedSignup(false);
-        }
       }
     );
 
@@ -64,7 +51,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     user,
     session,
     loading,
-    userSkippedSignup,
   };
 
   return (

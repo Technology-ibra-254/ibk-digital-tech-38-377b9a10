@@ -7,7 +7,7 @@ import AuthModal from "@/components/AuthModal";
 const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, userSkippedSignup, loading } = useAuth();
+  const { user, loading } = useAuth();
   const [activeTab, setActiveTab] = useState('home');
   const [loadingTab, setLoadingTab] = useState<string | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -31,16 +31,14 @@ const CategoryTabs = () => {
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
-    // Allow access to home page for everyone
+    // Require authentication for all tabs except home
+    if (tab.id !== 'home' && !user) {
+      setShowAuthModal(true);
+      return;
+    }
+    
+    // Allow access to home page
     if (tab.id === 'home') {
-      // Check if user skipped signup and show signup form
-      if (userSkippedSignup && location.pathname === '/') {
-        // Trigger signup form by removing hasSeenSignupForm
-        sessionStorage.removeItem('hasSeenSignupForm');
-        window.location.reload();
-        return;
-      }
-      
       if (tab.id === activeTab && location.pathname === '/') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -49,13 +47,7 @@ const CategoryTabs = () => {
       return;
     }
 
-    // Check if user needs to authenticate for other tabs
-    if (!user && userSkippedSignup) {
-      setShowAuthModal(true);
-      return;
-    }
-
-    // For authenticated users or those who haven't skipped signup
+    // For authenticated users
     if (tab.id === activeTab) {
       return;
     }

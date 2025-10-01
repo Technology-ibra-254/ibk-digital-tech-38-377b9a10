@@ -10,7 +10,7 @@ import AuthModal from '@/components/AuthModal';
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  const { user, userSkippedSignup } = useAuth();
+  const { user } = useAuth();
   const [loadingState, setLoadingState] = useState<string | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   
@@ -22,7 +22,7 @@ const HeroSection = () => {
   };
 
   const handleViewProjects = () => {
-    if (!user && userSkippedSignup) {
+    if (!user) {
       setShowAuthModal(true);
       return;
     }
@@ -34,7 +34,7 @@ const HeroSection = () => {
   };
 
   const handleStreamingHub = () => {
-    if (!user && userSkippedSignup) {
+    if (!user) {
       setShowAuthModal(true);
       return;
     }
@@ -46,7 +46,7 @@ const HeroSection = () => {
   };
 
   const handleLetsTalk = () => {
-    if (!user && userSkippedSignup) {
+    if (!user) {
       setShowAuthModal(true);
       return;
     }
@@ -171,18 +171,18 @@ const HeroSection = () => {
                 
                  {/* CTA Buttons */}
                 <div className="space-y-3">
-                   <Button 
-                     onClick={() => {
-                       if (!user && userSkippedSignup) {
-                         setShowAuthModal(true);
-                         return;
-                       }
-                       scrollToServices();
-                     }}
-                     className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
-                   >
-                     Explore Services →
-                   </Button>
+                 <Button 
+                   onClick={() => {
+                     if (!user) {
+                       setShowAuthModal(true);
+                       return;
+                     }
+                     scrollToServices();
+                   }}
+                   className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                 >
+                   Explore Services →
+                 </Button>
 
                   <Button 
                     onClick={handleStreamingHub}

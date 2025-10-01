@@ -44,12 +44,6 @@ const Index = () => {
     sessionStorage.setItem('hasSeenSignupForm', 'true');
   };
 
-  const handleSkipSignup = () => {
-    setShowSignupForm(false);
-    sessionStorage.setItem('hasSeenSignupForm', 'true');
-    sessionStorage.setItem('userSkippedSignup', 'true');
-  };
-
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
         {/* Simple loading overlay */}
@@ -112,7 +106,7 @@ const Index = () => {
         </div>
         
         {/* Signup Form */}
-        <SignupForm isVisible={showSignupForm} onClose={handleCloseSignup} onSkip={handleSkipSignup} />
+        <SignupForm isVisible={showSignupForm} onClose={handleCloseSignup} />
       </div>
   );
 };
