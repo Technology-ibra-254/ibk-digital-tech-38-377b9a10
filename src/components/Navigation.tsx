@@ -32,7 +32,7 @@ const Navigation = () => {
               />
               {/* Dark Mode Logo */}
               <img 
-                src="/lovable-uploads/9b4bdf09-095c-43e4-86c3-8a675076e9e7.png" 
+                src="/lovable-uploads/ibk-logo-dark.png" 
                 alt="IBK Digital Tech" 
                 className={`w-18 h-14 object-contain absolute inset-0 m-auto logo-swap ${theme === 'dark' ? 'show' : 'hide'}`}
               />

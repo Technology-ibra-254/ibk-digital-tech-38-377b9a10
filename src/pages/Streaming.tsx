@@ -73,7 +73,7 @@ const Streaming = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent">
+    <div className="min-h-screen bg-transparent dark:bg-[hsl(var(--background))]">
       <OpeningAnimation />
       <Navigation />
       
