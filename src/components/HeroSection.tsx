@@ -92,7 +92,7 @@ const HeroSection = () => {
                 <div className="space-y-2 mb-4">
                   <h1 className="text-3xl font-black text-foreground tracking-wide">K.IBRAHIM</h1>
                   <p className="font-playfair text-base md:text-lg text-foreground font-bold">Website developer | Graphics designer | Online service provider</p>
-                  <p className="text-foreground/90 text-base font-bold">Coast, Kenya</p>
+                  <p className="text-foreground/90 text-base font-bold">Kenya</p>
                   
                    <div className="pt-3">
                      <Button 

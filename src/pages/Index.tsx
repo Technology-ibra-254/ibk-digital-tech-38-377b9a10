@@ -1,4 +1,3 @@
-
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
@@ -13,31 +12,36 @@ import SocialFooter from "@/components/SocialFooter";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
+import { useAuth } from '@/contexts/AuthContext';
 
 
 const Index = () => {
   // Initialize scroll reveal animations
   useScrollReveal();
   
+  const { user, loading } = useAuth();
   const [showSignupForm, setShowSignupForm] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simple lazy loading - show signup form immediately for new users
+    // Wait for auth to load
+    if (loading) return;
+    
+    // Simple lazy loading - show signup form immediately for users not logged in
     const hasSeenSignup = sessionStorage.getItem('hasSeenSignupForm');
     
     // Set loading to false after minimal delay for smooth UX
     const loadingTimer = setTimeout(() => {
       setIsLoading(false);
       
-      // Show signup form immediately for new users
-      if (!hasSeenSignup) {
+      // Show signup form if user is not authenticated
+      if (!user && !hasSeenSignup) {
         setShowSignupForm(true);
       }
     }, 300);
     
     return () => clearTimeout(loadingTimer);
-  }, []);
+  }, [user, loading]);
 
   const handleCloseSignup = () => {
     setShowSignupForm(false);
@@ -47,10 +51,15 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
         {/* Simple loading overlay */}
-        {isLoading && (
+        {(isLoading || loading) && (
           <div className="fixed inset-0 z-[200] bg-background/80 backdrop-blur-sm flex items-center justify-center">
             <div className="w-6 h-6 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
           </div>
+        )}
+        
+        {/* Block entire page content if not authenticated */}
+        {!user && !loading && (
+          <div className="fixed inset-0 z-[150] bg-background/95 backdrop-blur-md" />
         )}
         
         {/* Fixed header */}
