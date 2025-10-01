@@ -33,6 +33,14 @@ const CategoryTabs = () => {
   const handleTabClick = (tab: { id: string; label: string }) => {
     // Allow access to home page for everyone
     if (tab.id === 'home') {
+      // Check if user skipped signup and show signup form
+      if (userSkippedSignup && location.pathname === '/') {
+        // Trigger signup form by removing hasSeenSignupForm
+        sessionStorage.removeItem('hasSeenSignupForm');
+        window.location.reload();
+        return;
+      }
+      
       if (tab.id === activeTab && location.pathname === '/') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {

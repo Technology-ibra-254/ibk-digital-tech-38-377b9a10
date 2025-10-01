@@ -323,7 +323,7 @@ const FloatingChatbot = () => {
     <>
       {/* Chat Window */}
       {isOpen && (
-        <div className={`fixed bottom-24 right-4 ${isExpanded ? 'w-96 h-[500px]' : 'w-80 h-96'} bg-white dark:bg-white border border-border rounded-lg shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
+        <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white dark:bg-white border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-border bg-white dark:bg-white rounded-t-lg">
             <div className="flex items-center space-x-3">

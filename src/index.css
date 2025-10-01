@@ -94,7 +94,7 @@ All colors MUST be HSL.
 
   .dark {
     /* Dark mode colors - Gray background */
-    --background: 220 13% 18%;
+    --background: 0 1% 18%;
     --foreground: 0 0% 98%;
 
     --card: 0 0% 20%;
