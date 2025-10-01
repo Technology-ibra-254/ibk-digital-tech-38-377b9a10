@@ -93,8 +93,8 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Dark mode colors - Dark background */
-    --background: 207 4% 4%;
+    /* Dark mode colors - Gray background */
+    --background: 220 13% 18%;
     --foreground: 0 0% 98%;
 
     --card: 0 0% 20%;
@@ -129,7 +129,7 @@ All colors MUST be HSL.
     --tech-glow: 0 0% 95%;
 
     /* Header and navigation colors */
-    --header-bg: 0 0% 14%;
+    --header-bg: 220 13% 20%;
     --nav-text: 0 0% 90%;
     --nav-text-hover: 0 0% 100%;
     

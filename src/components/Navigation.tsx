@@ -18,7 +18,7 @@ const Navigation = () => {
 
 
   return (
-    <nav className="fixed top-0 w-full z-[300] bg-white dark:bg-black backdrop-blur-md shadow-lg header-3d">
+    <nav className="fixed top-0 w-full z-[300] bg-white dark:bg-[hsl(var(--header-bg))] backdrop-blur-md shadow-lg header-3d">
       <div className="container mx-auto px-4 relative">
         <div className="flex items-center justify-between h-16">
           {/* Logo with Theme-based Swapping and Slogan */}
