@@ -72,7 +72,7 @@ const HeroSection = () => {
 
             <div className="relative">
               {/* Main profile card */}
-              <div className="relative bg-transparent rounded-2xl p-8 shadow-lg border-2 border-border/40 hover:border-border/60 transition-all duration-300 text-center shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.18)] transform hover:scale-[1.02] font-bold backdrop-blur-md bg-gradient-to-br from-background/80 to-background/60">
+              <div className="relative bg-transparent rounded-2xl p-8 shadow-lg border-2 border-border/40 hover:border-border/60 dark:border-border/80 dark:hover:border-border transition-all duration-300 text-center shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.6)] transform hover:scale-[1.02] font-bold backdrop-blur-md bg-gradient-to-br from-background/80 to-background/60 dark:from-background/95 dark:to-background/90">
                  {/* Profile Image with Book Flip Animation */}
                  <div className="mb-8 relative p-4">
                   <div 
@@ -92,7 +92,7 @@ const HeroSection = () => {
                 <div className="space-y-2 mb-4">
                   <h1 className="text-3xl font-black text-foreground tracking-wide">K.IBRAHIM</h1>
                   <p className="font-playfair text-base md:text-lg text-foreground font-bold">Website developer | Graphics designer | Online service provider</p>
-                  <p className="text-foreground/90 text-base font-bold">Coast, Kenya</p>
+                  <p className="text-foreground/90 text-base font-bold">Kenya</p>
                   
                    <div className="pt-3">
                      <Button 
