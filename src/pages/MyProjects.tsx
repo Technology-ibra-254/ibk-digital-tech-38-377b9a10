@@ -94,29 +94,6 @@ const MyProjects = () => {
                       <p className="text-foreground/70 text-base leading-relaxed mb-4">
                         Professional construction and building services website showcasing project portfolio and expertise.
                       </p>
-                      
-                      {/* Tech Stack */}
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="text-xs font-medium text-foreground/60 uppercase tracking-wide">Built with:</span>
-                        <div className="flex gap-2">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-orange-500/10 border border-orange-500/20">
-                            <Code className="w-3.5 h-3.5 text-orange-500" />
-                            <span className="text-xs font-medium">HTML5</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-foreground/10 border border-foreground/20">
-                            <Palette className="w-3.5 h-3.5" />
-                            <span className="text-xs font-medium">CSS3</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 border border-yellow-500/20">
-                            <Zap className="w-3.5 h-3.5 text-yellow-500" />
-                            <span className="text-xs font-medium">JavaScript</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20">
-                            <Layers className="w-3.5 h-3.5 text-cyan-500" />
-                            <span className="text-xs font-medium">Tailwind</span>
-                          </span>
-                        </div>
-                      </div>
                     </div>
                     
                     {/* Action Button */}
@@ -160,28 +137,6 @@ const MyProjects = () => {
                       <p className="text-foreground/70 text-base leading-relaxed mb-4">
                         E-commerce site offering custom printing services with modern UI/UX design.
                       </p>
-                      
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="text-xs font-medium text-foreground/60 uppercase tracking-wide">Built with:</span>
-                        <div className="flex gap-2">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-foreground/10 border border-foreground/20">
-                            <Code className="w-3.5 h-3.5" />
-                            <span className="text-xs font-medium">React</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20">
-                            <Layers className="w-3.5 h-3.5 text-cyan-500" />
-                            <span className="text-xs font-medium">Tailwind</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 border border-yellow-500/20">
-                            <Zap className="w-3.5 h-3.5 text-yellow-500" />
-                            <span className="text-xs font-medium">JavaScript</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-green-500/10 border border-green-500/20">
-                            <ShoppingCart className="w-3.5 h-3.5 text-green-500" />
-                            <span className="text-xs font-medium">E-commerce</span>
-                          </span>
-                        </div>
-                      </div>
                     </div>
                     
                     <button 
@@ -224,28 +179,6 @@ const MyProjects = () => {
                       <p className="text-foreground/70 text-base leading-relaxed mb-4">
                         Professional photography portfolio showcasing portraits, couples, weddings, and events.
                       </p>
-                      
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="text-xs font-medium text-foreground/60 uppercase tracking-wide">Built with:</span>
-                        <div className="flex gap-2">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-orange-500/10 border border-orange-500/20">
-                            <Code className="w-3.5 h-3.5 text-orange-500" />
-                            <span className="text-xs font-medium">HTML5</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-foreground/10 border border-foreground/20">
-                            <Palette className="w-3.5 h-3.5" />
-                            <span className="text-xs font-medium">CSS3</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 border border-yellow-500/20">
-                            <Zap className="w-3.5 h-3.5 text-yellow-500" />
-                            <span className="text-xs font-medium">JavaScript</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-purple-500/10 border border-purple-500/20">
-                            <Camera className="w-3.5 h-3.5 text-purple-500" />
-                            <span className="text-xs font-medium">Gallery</span>
-                          </span>
-                        </div>
-                      </div>
                     </div>
                     
                     <button 
@@ -288,28 +221,6 @@ const MyProjects = () => {
                       <p className="text-foreground/70 text-base leading-relaxed mb-4">
                         Educational institution website showcasing academic programs, facilities, and student achievements.
                       </p>
-                      
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="text-xs font-medium text-foreground/60 uppercase tracking-wide">Built with:</span>
-                        <div className="flex gap-2">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-500/10 border border-blue-500/20">
-                            <Code className="w-3.5 h-3.5 text-blue-500" />
-                            <span className="text-xs font-medium">React</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20">
-                            <Layers className="w-3.5 h-3.5 text-cyan-500" />
-                            <span className="text-xs font-medium">Tailwind</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 border border-yellow-500/20">
-                            <Zap className="w-3.5 h-3.5 text-yellow-500" />
-                            <span className="text-xs font-medium">JavaScript</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-green-500/10 border border-green-500/20">
-                            <Globe className="w-3.5 h-3.5 text-green-500" />
-                            <span className="text-xs font-medium">Web</span>
-                          </span>
-                        </div>
-                      </div>
                     </div>
                     
                     <button 
