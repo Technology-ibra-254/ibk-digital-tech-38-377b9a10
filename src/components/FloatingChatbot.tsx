@@ -398,7 +398,7 @@ const FloatingChatbot = () => {
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4">
+          <ScrollArea className="flex-1 p-4 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)' }}>
             <div className="space-y-4">
               {messages.map((message) => (
                 <div
