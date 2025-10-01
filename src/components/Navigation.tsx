@@ -1,12 +1,26 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { Menu, X, Phone, Mail, LogOut, LogIn, User } from "lucide-react";
 import { useTheme } from "next-themes";
 import ThemeToggle from "./ThemeToggle";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme } = useTheme();
+  const { user } = useAuth();
+
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast.error("Error signing out");
+    } else {
+      toast.success("Signed out successfully");
+      setIsMenuOpen(false);
+    }
+  };
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -105,42 +119,75 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 space-y-4 animate-slide-in">
-            <button
-              onClick={() => scrollToSection('home')}
-              className="block w-full text-left text-foreground hover:text-primary transition-colors"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection('services')}
-              className="block w-full text-left text-foreground hover:text-primary transition-colors"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => window.location.href = '/streaming'}
-              className="block w-full text-left text-foreground hover:text-primary transition-colors"
-            >
-              Streaming Hub
-            </button>
-            <div className="pt-4 border-t border-border space-y-2">
-              <a
-                href="https://wa.me/254757033657"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors"
+          <div className="md:hidden py-4 space-y-3 animate-slide-in bg-gradient-to-b from-background to-muted/20 rounded-lg shadow-lg">
+            <div className="px-4 space-y-3">
+              <button
+                onClick={() => scrollToSection('home')}
+                className="flex items-center w-full text-left px-4 py-3 rounded-lg text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-200"
               >
-                <Phone className="h-4 w-4" />
-                <span>+254757033657</span>
-              </a>
-              <a
-                href="mailto:ibrahktech@gmail.com"
-                className="flex items-center space-x-2 text-foreground hover:text-primary transition-colors"
+                <span className="font-medium">Home</span>
+              </button>
+              <button
+                onClick={() => scrollToSection('services')}
+                className="flex items-center w-full text-left px-4 py-3 rounded-lg text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-200"
               >
-                <Mail className="h-4 w-4 text-foreground dark:text-white" />
-                <span>ibrahktech@gmail.com</span>
-              </a>
+                <span className="font-medium">Services</span>
+              </button>
+              <button
+                onClick={() => window.location.href = '/streaming'}
+                className="flex items-center w-full text-left px-4 py-3 rounded-lg text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-200"
+              >
+                <span className="font-medium">Streaming Hub</span>
+              </button>
+              
+              <div className="pt-3 border-t border-border space-y-2">
+                <a
+                  href="https://wa.me/254757033657"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 px-4 py-2 rounded-lg text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-200"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span className="text-sm">+254757033657</span>
+                </a>
+                <a
+                  href="mailto:ibrahktech@gmail.com"
+                  className="flex items-center space-x-3 px-4 py-2 rounded-lg text-foreground hover:bg-accent hover:text-accent-foreground transition-all duration-200"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span className="text-sm">ibrahktech@gmail.com</span>
+                </a>
+              </div>
+
+              {/* Auth Section */}
+              <div className="pt-3 border-t border-border">
+                {user ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-3 px-4 py-2 rounded-lg bg-accent/50">
+                      <User className="h-4 w-4 text-foreground" />
+                      <span className="text-sm font-medium text-foreground truncate">{user.email}</span>
+                    </div>
+                    <button
+                      onClick={handleSignOut}
+                      className="flex items-center space-x-3 w-full px-4 py-3 rounded-lg text-destructive hover:bg-destructive/10 transition-all duration-200"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      <span className="font-medium">Sign Out</span>
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => {
+                      window.location.href = '/';
+                      setIsMenuOpen(false);
+                    }}
+                    className="flex items-center space-x-3 w-full px-4 py-3 rounded-lg text-primary hover:bg-primary/10 transition-all duration-200"
+                  >
+                    <LogIn className="h-4 w-4" />
+                    <span className="font-medium">Sign In</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         )}

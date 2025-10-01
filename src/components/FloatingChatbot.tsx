@@ -162,6 +162,35 @@ const FloatingChatbot = () => {
       };
     }
     
+    // Additional service details
+    if (message === 'view portfolio' || message === 'app examples' || message === 'store examples' || message === 'resume samples' || message === 'view samples') {
+      return {
+        text: '📁 Portfolio & Examples\n\nWe have successfully completed numerous projects across various industries. Our portfolio showcases:\n\n• Professional websites for individuals and businesses\n• Mobile applications with modern UI/UX\n• E-commerce platforms with payment integration\n• Stunning brand identities and logos\n• Professional resume designs that get results\n\nContact us directly to view specific examples relevant to your project needs!',
+        options: ['Contact Information', 'Request Quote', 'Back to Services']
+      };
+    }
+    
+    if (message === 'kra services' || message === 'company registration') {
+      return {
+        text: '🏢 Government Digital Services\n\nWe handle all your government documentation needs:\n\n• KRA PIN Registration & Certificates\n• Company Registration (24-hour turnaround)\n• Business Name Registration\n• Tax Compliance Certificates\n• AGPO Registration\n• NCA Contractor Licenses\n• eCitizen Services\n\nAll services are processed quickly and professionally!',
+        options: ['Contact Information', 'Request Quote', 'Back to Services']
+      };
+    }
+    
+    if (message === 'visit streaming hub' || message === 'learn more') {
+      return {
+        text: '🎬 Streaming Entertainment Hub\n\nExplore our comprehensive streaming platform featuring:\n\n• Live Sports Channels (Football, Basketball, etc.)\n• International TV Networks\n• Movies & Series\n• HD Quality Streaming\n• Multi-device Support\n• 24/7 Availability\n\nVisit our Streaming Hub page to discover all available channels and packages!',
+        options: ['Contact Information', 'Back to Services']
+      };
+    }
+    
+    if (message === 'email quote' || message === 'view pricing') {
+      return {
+        text: '💰 Pricing & Quotes\n\nOur transparent pricing includes:\n\n📱 Personal Website: KES 20,000-35,000\n📱 Mobile Apps: KES 35,000-50,000\n🛒 E-Commerce: KES 25,000-45,000\n📄 Resume Design: KES 500\n🎨 Logo & Branding: KES 1,000-1,500\n📊 Marketing Materials: KES 1,000\n💻 IT Services: KES 500-1,000\n\nPrices vary based on project scope and requirements. Contact us for a detailed quote!',
+        options: ['Email Quote', 'WhatsApp Quote', 'Contact Information', 'Back to Services']
+      };
+    }
+    
     // Navigation options
     if (message === 'back to services') {
       return {
@@ -378,9 +407,9 @@ const FloatingChatbot = () => {
                 >
                   <div className="space-y-2">
                     <div
-                      className={`max-w-[80%] rounded-lg px-3 py-2 text-sm whitespace-pre-line transition-all duration-200 animate-fade-in ${
+                      className={`max-w-[80%] rounded-lg px-4 py-3 text-sm font-semibold whitespace-pre-line transition-all duration-200 animate-fade-in shadow-md ${
                         message.isBot
-                          ? 'bg-gray-100 text-gray-800'
+                          ? 'bg-gray-100 text-gray-900'
                           : 'bg-primary text-primary-foreground'
                       }`}
                     >
