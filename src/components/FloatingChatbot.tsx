@@ -4,8 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { useAuth } from '@/contexts/AuthContext';
-import AuthModal from '@/components/AuthModal';
 
 interface Message {
   id: string;
@@ -16,11 +14,8 @@ interface Message {
 }
 
 const FloatingChatbot = () => {
-  const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -258,12 +253,6 @@ const FloatingChatbot = () => {
 
   const handleSendMessage = async () => {
     if (!inputValue.trim()) return;
-    
-    // Check if user is authenticated
-    if (!user) {
-      setShowAuthModal(true);
-      return;
-    }
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -300,11 +289,6 @@ const FloatingChatbot = () => {
   };
 
   const handleOptionClick = (option: string) => {
-    // Check if user is authenticated
-    if (!user) {
-      setShowAuthModal(true);
-      return;
-    }
     // Handle WhatsApp redirection for specific options
     const whatsappOptions = [
       'Order Now',
@@ -481,11 +465,6 @@ const FloatingChatbot = () => {
           <MessageCircle className="h-6 w-6 text-white dark:text-black" />
         )}
       </Button>
-      
-      <AuthModal 
-        isVisible={showAuthModal} 
-        onClose={() => setShowAuthModal(false)} 
-      />
     </>
   );
 };
