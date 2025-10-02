@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
 import { Home, Wrench, Server, Calendar, HelpCircle, Folder, MessageCircle } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "@/contexts/AuthContext";
-import AuthModal from "@/components/AuthModal";
 
 const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, loading } = useAuth();
   const [activeTab, setActiveTab] = useState('home');
   const [loadingTab, setLoadingTab] = useState<string | null>(null);
-  const [showAuthModal, setShowAuthModal] = useState(false);
 
 
   const routeMap: Record<string, string> = {
@@ -31,12 +27,6 @@ const CategoryTabs = () => {
   }, [location.pathname]);
 
   const handleTabClick = (tab: { id: string; label: string }) => {
-    // Require authentication for all tabs except home
-    if (tab.id !== 'home' && !user) {
-      setShowAuthModal(true);
-      return;
-    }
-    
     // Allow access to home page
     if (tab.id === 'home') {
       if (tab.id === activeTab && location.pathname === '/') {
@@ -47,7 +37,7 @@ const CategoryTabs = () => {
       return;
     }
 
-    // For authenticated users
+    // Check if already on the same tab
     if (tab.id === activeTab) {
       return;
     }
@@ -86,7 +76,6 @@ const CategoryTabs = () => {
                       : 'text-foreground/70 hover:bg-muted hover:text-foreground hover:shadow-md'
                   }`}
                   title={tab.label}
-                  disabled={loading}
                 >
                   {/* Loading indicator overlay for non-home tabs */}
                   {loadingTab === tab.id && (
@@ -111,11 +100,6 @@ const CategoryTabs = () => {
           </div>
         </div>
       </div>
-      
-      <AuthModal 
-        isVisible={showAuthModal} 
-        onClose={() => setShowAuthModal(false)} 
-      />
     </>
   );
 };

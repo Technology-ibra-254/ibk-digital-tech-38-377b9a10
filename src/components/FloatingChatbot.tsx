@@ -382,8 +382,9 @@ const FloatingChatbot = () => {
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)' }}>
-            <div className="space-y-4">
+          <ScrollArea className="flex-1 p-4 bg-cover bg-center bg-no-repeat relative">
+            <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)' }}></div>
+            <div className="relative z-10 space-y-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -444,8 +445,13 @@ const FloatingChatbot = () => {
                 onKeyPress={handleKeyPress}
                 placeholder="Ask me anything..."
                 className="flex-1"
+                disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
               />
-              <Button onClick={handleSendMessage} size="sm">
+              <Button 
+                onClick={handleSendMessage} 
+                size="sm"
+                disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
+              >
                 <Send className="h-4 w-4" />
               </Button>
             </div>
