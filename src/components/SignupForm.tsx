@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { X, Mail, Lock, Eye, EyeOff, CheckCircle, AlertCircle, ArrowRight } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { X, User, CheckCircle, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface SignupFormProps {
@@ -12,21 +12,28 @@ interface SignupFormProps {
   onClose: () => void;
 }
 
+const SERVICES = [
+  { id: 'web-development', label: 'Web Development' },
+  { id: 'graphics-design', label: 'Graphics Design' },
+  { id: 'digital-marketing', label: 'Digital Marketing' },
+  { id: 'branding', label: 'Branding & Identity' },
+  { id: 'consulting', label: 'Tech Consulting' },
+];
+
 const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [fullName, setFullName] = useState('');
+  const [selectedService, setSelectedService] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
   const validateForm = () => {
-    if (!email || !email.includes('@')) {
-      setError('Please enter a valid email address');
+    if (!fullName.trim() || fullName.trim().length < 2) {
+      setError('Please enter your full name');
       return false;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long');
+    if (!selectedService) {
+      setError('Please select a service you are interested in');
       return false;
     }
     return true;
@@ -44,37 +51,28 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
     setIsLoading(true);
     
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/`
-        }
-      });
+      // Store user preferences in localStorage
+      localStorage.setItem('userPreferences', JSON.stringify({
+        fullName: fullName.trim(),
+        selectedService,
+        timestamp: new Date().toISOString()
+      }));
 
-      if (signUpError) {
-        if (signUpError.message.includes('already registered')) {
-          setError('This email is already registered. Try signing in instead.');
-        } else {
-          setError(signUpError.message);
-        }
-      } else {
-        setSuccess(true);
-        toast.success('Account created successfully! You can now access all features.', {
-          duration: 3000,
-        });
-        
-        // Reset form after short delay
-        setTimeout(() => {
-          setEmail('');
-          setPassword('');
-          setSuccess(false);
-          onClose();
-        }, 1500);
-      }
+      setSuccess(true);
+      toast.success('Welcome! Enjoy exploring our services.', {
+        duration: 3000,
+      });
+      
+      // Reset form and close after short delay
+      setTimeout(() => {
+        setFullName('');
+        setSelectedService('');
+        setSuccess(false);
+        onClose();
+      }, 1500);
     } catch (err) {
       setError('Something went wrong. Please try again.');
-      console.error('Signup error:', err);
+      console.error('Form error:', err);
     } finally {
       setIsLoading(false);
     }
@@ -108,55 +106,49 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
             Welcome to iBK Digital Tech
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            Join us to access exclusive digital solutions and services
+            Tell us about yourself to get started
           </CardDescription>
         </CardHeader>
         
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium text-foreground">
-                Email Address
+              <Label htmlFor="fullName" className="text-sm font-medium text-foreground">
+                Full Name <span className="text-destructive">*</span>
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
+                  id="fullName"
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Enter your full name"
                   className="pl-10 transition-all duration-200 focus:scale-[1.02] bg-background text-foreground border-border focus:border-primary"
                   required
                 />
               </div>
             </div>
             
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-medium text-foreground">
-                Password
+            <div className="space-y-3">
+              <Label className="text-sm font-medium text-foreground">
+                Which service are you interested in? <span className="text-destructive">*</span>
               </Label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Create a password"
-                  className="pl-10 pr-10 transition-all duration-200 focus:scale-[1.02] bg-background text-foreground border-border focus:border-primary"
-                  required
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-2 h-6 w-6 p-0 text-muted-foreground hover:text-foreground transition-colors duration-200"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </Button>
-              </div>
+              <RadioGroup value={selectedService} onValueChange={setSelectedService}>
+                <div className="space-y-3">
+                  {SERVICES.map((service) => (
+                    <div key={service.id} className="flex items-center space-x-3 p-3 rounded-lg border border-border hover:bg-accent/50 transition-colors">
+                      <RadioGroupItem value={service.id} id={service.id} />
+                      <Label 
+                        htmlFor={service.id} 
+                        className="flex-1 cursor-pointer text-foreground font-normal"
+                      >
+                        {service.label}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+              </RadioGroup>
             </div>
             
             {/* Error Message */}
@@ -183,15 +175,15 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
               {isLoading ? (
                 <div className="flex items-center space-x-2">
                   <div className="w-4 h-4 border-2 border-primary-foreground/20 border-t-primary-foreground rounded-full animate-spin"></div>
-                  <span>Creating Account...</span>
+                  <span>Getting Started...</span>
                 </div>
               ) : (
-                'Sign Up'
+                'Continue'
               )}
             </Button>
             
             <p className="text-xs text-muted-foreground text-center">
-              By signing up, you agree to receive updates about our services
+              No account needed. Just tell us what you're interested in!
             </p>
           </form>
         </CardContent>
