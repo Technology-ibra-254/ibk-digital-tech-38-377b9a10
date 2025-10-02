@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { X, User, CheckCircle, AlertCircle } from 'lucide-react';
+import { User, CheckCircle, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface SignupFormProps {
@@ -83,16 +83,7 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
   return (
     <div data-signup-form className="fixed inset-0 z-[150] flex items-center justify-center animate-fade-in pointer-events-none">
       <Card className="w-full max-w-md mx-4 animate-scale-in transition-all duration-300 bg-white dark:bg-background border border-border shadow-elevated pointer-events-auto">
-        <CardHeader className="relative text-center">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClose}
-            className="absolute top-2 right-2 h-8 w-8 p-0 text-muted-foreground hover:text-foreground transition-colors duration-200"
-          >
-            <X className="h-4 w-4" />
-          </Button>
-          
+        <CardHeader className="text-center">
           {/* Profile Image */}
           <div className="flex justify-center mb-4">
             <img
