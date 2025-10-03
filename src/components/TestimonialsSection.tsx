@@ -24,28 +24,32 @@ const testimonials: Testimonial[] = [
     name: "Salim Lecqay",
     company: "Lecqay Ventures",
     projectType: "Construction Website",
-    testimonial: "Outstanding work on our construction company website. The professional design perfectly showcases our projects and expertise. Highly recommended for anyone looking for quality web development!"
+    testimonial: "Outstanding work on our construction company website. The professional design perfectly showcases our projects and expertise. Highly recommended for anyone looking for quality web development!",
+    avatar: "/lovable-uploads/salim-lecqay.jpg"
   },
   {
     id: 2,
     name: "Amason Kadenge",
     company: "Pokoloko Photography",
     projectType: "Photography Portfolio",
-    testimonial: "Incredible portfolio website that beautifully displays my photography work. The design is elegant, user-friendly, and has helped attract more clients. Exceptional attention to detail!"
+    testimonial: "Incredible portfolio website that beautifully displays my photography work. The design is elegant, user-friendly, and has helped attract more clients. Exceptional attention to detail!",
+    avatar: "/lovable-uploads/amason-kadenge.jpg"
   },
   {
     id: 3,
     name: "Juma Kamah",
     company: "YB Printing Solutions",
     projectType: "E-commerce Platform",
-    testimonial: "The e-commerce platform built for our printing business exceeded expectations. Modern UI, smooth functionality, and excellent customer experience. A true professional!"
+    testimonial: "The e-commerce platform built for our printing business exceeded expectations. Modern UI, smooth functionality, and excellent customer experience. A true professional!",
+    avatar: "/lovable-uploads/juma-kamah.jpg"
   },
   {
     id: 4,
     name: "Mr. Daniel Musimbi, Principal",
     company: "Kirewe Hybrid Senior School",
     projectType: "Educational Website",
-    testimonial: "Our school website is now a powerful tool for communication with parents and students. The design is professional, easy to navigate, and perfectly represents our institution. Excellent work!"
+    testimonial: "Our school website is now a powerful tool for communication with parents and students. The design is professional, easy to navigate, and perfectly represents our institution. Excellent work!",
+    avatar: "/lovable-uploads/daniel-musimbi.jpg"
   }
 ];
 
@@ -116,10 +120,18 @@ const TestimonialsSection = () => {
 
                   {/* Client Info */}
                   <div className="flex items-center gap-3 pt-4 border-t border-border/50">
-                    {/* Avatar Placeholder */}
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-base">
-                      {testimonial.name.charAt(0)}
-                    </div>
+                    {/* Avatar */}
+                    {testimonial.avatar ? (
+                      <img 
+                        src={testimonial.avatar} 
+                        alt={testimonial.name}
+                        className="w-10 h-10 rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-base">
+                        {testimonial.name.charAt(0)}
+                      </div>
+                    )}
                     
                     <div className="flex-1">
                       <h4 className="font-bold text-foreground text-sm">
