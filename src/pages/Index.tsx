@@ -28,10 +28,8 @@ const Index = () => {
     const userPreferences = localStorage.getItem('userPreferences');
     if (userPreferences) {
       setHasCompletedSignup(true);
-      const loadingTimer = setTimeout(() => {
-        setIsLoading(false);
-      }, 300);
-      return () => clearTimeout(loadingTimer);
+      setShowSignupForm(false);
+      setIsLoading(false);
     } else {
       // Show signup form immediately if not completed
       setIsLoading(false);
