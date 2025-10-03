@@ -53,11 +53,11 @@ const Index = () => {
           </div>
         )}
         
-        {/* Signup Form */}
-        <SignupForm isVisible={showSignupForm} onClose={handleSignupClose} />
+        {/* Signup Form - shown when needed */}
+        {showSignupForm && <SignupForm isVisible={showSignupForm} onClose={handleSignupClose} />}
         
-        {/* Main scrollable content - Only show after signup is completed */}
-        {hasCompletedSignup && (
+        {/* Main scrollable content */}
+        {!showSignupForm && (
         <div>
           {/* Fixed header */}
           <div className="fixed top-0 left-0 right-0 z-[100]">

@@ -81,8 +81,8 @@ const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
   if (!isVisible) return null;
 
   return (
-    <div data-signup-form className="fixed inset-0 z-[150] flex items-center justify-center animate-fade-in pointer-events-none">
-      <Card className="w-full max-w-md mx-4 animate-scale-in transition-all duration-300 bg-white dark:bg-background border border-border shadow-elevated pointer-events-auto">
+    <div data-signup-form className="fixed inset-0 z-[150] flex items-center justify-center animate-fade-in bg-black/60 backdrop-blur-sm">
+      <Card className="w-full max-w-md mx-4 animate-scale-in transition-all duration-300 bg-white dark:bg-background border border-border shadow-elevated">
         <CardHeader className="text-center">
           {/* Profile Image */}
           <div className="flex justify-center mb-4">
