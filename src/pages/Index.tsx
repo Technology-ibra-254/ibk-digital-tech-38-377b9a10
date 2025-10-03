@@ -76,17 +76,19 @@ const Index = () => {
             </div>
             
             {/* Technology stack image below hero */}
-            <div className="container mx-auto px-4 mt-4">
-            <figure className="mx-auto rounded-2xl overflow-hidden bg-white/20 dark:bg-black/20 backdrop-blur-sm border border-white/30 dark:border-white/10 transition-all duration-500 transform hover:scale-[1.05] hover:-translate-y-4 hover:rotate-x-[5deg] perspective-1000 transform-gpu">
-              <img
-                src="/lovable-uploads/tech-stack-new.png"
-                alt="iBK Digital Tech developer working on laptop with technology stack including HTML5, MySQL, GitHub, Node.js, React, PHP, Python, Bootstrap and more programming languages - delivering projects with dedication"
-                className="w-full h-auto object-contain"
-                loading="lazy"
-                width={1280}
-                height={720}
-              />
-            </figure>
+            <div className="container mx-auto px-4 py-16 relative z-10">
+              <div className="animate-fade-in scroll-reveal">
+                <figure className="mx-auto max-w-5xl rounded-3xl overflow-hidden bg-gradient-card backdrop-blur-xl border-2 border-primary/20 shadow-tech transition-all duration-500 transform hover:scale-[1.02] hover:shadow-glow hover:border-primary/40">
+                  <img
+                    src="/lovable-uploads/tech-stack-new.png"
+                    alt="iBK Digital Tech developer working on laptop with technology stack including HTML5, MySQL, GitHub, Node.js, React, PHP, Python, Bootstrap and more programming languages - delivering projects with dedication"
+                    className="w-full h-auto object-contain"
+                    loading="eager"
+                    width={1280}
+                    height={720}
+                  />
+                </figure>
+              </div>
             </div>
             
             <div id="tools" className="scroll-reveal stagger-1">
