@@ -22,11 +22,30 @@ export const useScrollReveal = () => {
       });
     }, observerOptions);
 
-    // Observe all elements with scroll-reveal class
-    const scrollElements = document.querySelectorAll('.scroll-reveal');
-    scrollElements.forEach((el) => observer.observe(el));
+    // Small delay to ensure DOM is ready
+    const initObserver = () => {
+      const scrollElements = document.querySelectorAll('.scroll-reveal');
+      
+      scrollElements.forEach((el) => {
+        // Immediately show elements already in viewport on initial load
+        const rect = el.getBoundingClientRect();
+        const isInViewport = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (isInViewport) {
+          el.classList.add('visible');
+        }
+        
+        observer.observe(el);
+      });
+    };
+
+    // Use requestAnimationFrame to ensure DOM is painted
+    requestAnimationFrame(() => {
+      setTimeout(initObserver, 50);
+    });
 
     return () => {
+      const scrollElements = document.querySelectorAll('.scroll-reveal');
       scrollElements.forEach((el) => observer.unobserve(el));
     };
   }, []);
