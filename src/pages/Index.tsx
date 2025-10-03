@@ -6,7 +6,6 @@ import ServicesSection from "@/components/ServicesSection";
 import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
-import SignupForm from "@/components/SignupForm";
 
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
@@ -19,30 +18,16 @@ const Index = () => {
   // Initialize scroll reveal animations
   useScrollReveal();
   
-  const [showSignupForm, setShowSignupForm] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simple lazy loading - show signup form immediately for new users
-    const hasSeenSignup = sessionStorage.getItem('hasSeenSignupForm');
-    
     // Set loading to false after minimal delay for smooth UX
     const loadingTimer = setTimeout(() => {
       setIsLoading(false);
-      
-      // Show signup form immediately for new users
-      if (!hasSeenSignup) {
-        setShowSignupForm(true);
-      }
     }, 300);
     
     return () => clearTimeout(loadingTimer);
   }, []);
-
-  const handleCloseSignup = () => {
-    setShowSignupForm(false);
-    sessionStorage.setItem('hasSeenSignupForm', 'true');
-  };
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
@@ -53,13 +38,8 @@ const Index = () => {
           </div>
         )}
         
-        {/* Blurred overlay when signup form is visible */}
-        {showSignupForm && (
-          <div className="fixed inset-0 z-[149] bg-background/60 backdrop-blur-md pointer-events-none"></div>
-        )}
-        
         {/* Main scrollable content */}
-        <div className={showSignupForm ? "blur-sm" : ""}>
+        <div>
           {/* Fixed header */}
           <div className="fixed top-0 left-0 right-0 z-[100]">
             <Navigation />
@@ -112,9 +92,6 @@ const Index = () => {
             </div>
           </div>
         </div>
-        
-        {/* Signup Form - Fixed and Centered */}
-        <SignupForm isVisible={showSignupForm} onClose={handleCloseSignup} />
       </div>
   );
 };

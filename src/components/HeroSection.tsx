@@ -4,15 +4,11 @@ import { Phone, Facebook, Instagram, Mail, Linkedin, Loader2 } from "lucide-reac
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useAuth } from '@/contexts/AuthContext';
-import AuthModal from '@/components/AuthModal';
 
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
   const [loadingState, setLoadingState] = useState<string | null>(null);
-  const [showAuthModal, setShowAuthModal] = useState(false);
   
 
   
@@ -22,10 +18,6 @@ const HeroSection = () => {
   };
 
   const handleViewProjects = () => {
-    if (!user) {
-      setShowAuthModal(true);
-      return;
-    }
     setLoadingState('projects');
     setTimeout(() => {
       navigate('/my-projects');
@@ -34,10 +26,6 @@ const HeroSection = () => {
   };
 
   const handleStreamingHub = () => {
-    if (!user) {
-      setShowAuthModal(true);
-      return;
-    }
     setLoadingState('streaming');
     setTimeout(() => {
       navigate('/streaming');
@@ -46,10 +34,6 @@ const HeroSection = () => {
   };
 
   const handleLetsTalk = () => {
-    if (!user) {
-      setShowAuthModal(true);
-      return;
-    }
     setLoadingState('talk');
     setTimeout(() => {
       navigate('/send-message');
@@ -170,15 +154,9 @@ const HeroSection = () => {
                 </div>
                 
                  {/* CTA Buttons */}
-                <div className="space-y-3">
+                 <div className="space-y-3">
                  <Button 
-                   onClick={() => {
-                     if (!user) {
-                       setShowAuthModal(true);
-                       return;
-                     }
-                     scrollToServices();
-                   }}
+                   onClick={scrollToServices}
                    className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
                  >
                    Explore Services →
@@ -221,11 +199,6 @@ const HeroSection = () => {
           
         </div>
       </div>
-
-      <AuthModal 
-        isVisible={showAuthModal} 
-        onClose={() => setShowAuthModal(false)} 
-      />
     </section>
   );
 };
