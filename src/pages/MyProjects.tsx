@@ -15,14 +15,8 @@ const MyProjects = () => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-gray-500/5 relative overflow-hidden">
+    <div className="min-h-screen bg-background relative overflow-hidden">
       <OpeningAnimation />
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-gradient-to-r from-gray-400/20 to-gray-300/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-80 h-80 bg-gradient-to-r from-gray-300/20 to-gray-500/20 rounded-full blur-3xl" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-gray-500/30 to-gray-400/30 rounded-full blur-2xl" style={{ animationDelay: '2s' }}></div>
-      </div>
 
       <Navigation />
       <CategoryTabs />
