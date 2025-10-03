@@ -1,5 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Quote } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import type { CarouselApi } from "@/components/ui/carousel";
 
 interface Testimonial {
   id: number;
@@ -34,7 +42,7 @@ const testimonials: Testimonial[] = [
   },
   {
     id: 4,
-    name: "School Administrator",
+    name: "Mr. Daniel Musimbi, Principal",
     company: "Kirewe Hybrid Senior School",
     projectType: "Educational Website",
     testimonial: "Our school website is now a powerful tool for communication with parents and students. The design is professional, easy to navigate, and perfectly represents our institution. Excellent work!"
@@ -42,43 +50,18 @@ const testimonials: Testimonial[] = [
 ];
 
 const TestimonialsSection = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [api, setApi] = useState<CarouselApi>();
 
   useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
+    if (!api) return;
 
-    let animationId: number;
-    let scrollPosition = 0;
-    const scrollSpeed = 1.2; // Adjust speed (lower = slower)
+    // Auto-play functionality - slide every 4 seconds
+    const intervalId = setInterval(() => {
+      api.scrollNext();
+    }, 4000);
 
-    const scroll = () => {
-      scrollPosition += scrollSpeed;
-      
-      if (scrollContainer) {
-        const maxScroll = scrollContainer.scrollWidth / 2;
-        
-        if (scrollPosition >= maxScroll) {
-          scrollPosition = 0;
-        }
-        
-        scrollContainer.scrollLeft = scrollPosition;
-      }
-      
-      animationId = requestAnimationFrame(scroll);
-    };
-
-    animationId = requestAnimationFrame(scroll);
-
-    return () => {
-      if (animationId) {
-        cancelAnimationFrame(animationId);
-      }
-    };
-  }, []);
-
-  // Double the testimonials for seamless loop
-  const doubledTestimonials = [...testimonials, ...testimonials];
+    return () => clearInterval(intervalId);
+  }, [api]);
 
   return (
     <section className="py-20 bg-gradient-to-br from-background via-background to-muted/20 relative overflow-hidden">
@@ -106,58 +89,57 @@ const TestimonialsSection = () => {
           </p>
         </div>
 
-        {/* Scrolling Testimonials */}
-        <div 
-          ref={scrollRef}
-          className="flex gap-6 overflow-hidden"
-          style={{ 
-            scrollBehavior: 'auto',
-            WebkitOverflowScrolling: 'touch'
+        {/* Testimonials Carousel */}
+        <Carousel
+          setApi={setApi}
+          opts={{
+            align: "center",
+            loop: true,
           }}
+          className="w-full max-w-5xl mx-auto"
         >
-          {doubledTestimonials.map((testimonial, index) => (
-            <div
-              key={`${testimonial.id}-${index}`}
-              className="flex-shrink-0 w-[80%] sm:w-[340px] bg-card border border-border/50 rounded-xl p-5 transition-all duration-300"
-            >
-              {/* Quote Icon */}
-              <div className="mb-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Quote className="w-5 h-5 text-primary" />
-                </div>
-              </div>
+          <CarouselContent>
+            {testimonials.map((testimonial) => (
+              <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
+                <div className="bg-card border border-border/50 rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] transition-all duration-300">
+                  {/* Quote Icon */}
+                  <div className="mb-4">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Quote className="w-5 h-5 text-primary" />
+                    </div>
+                  </div>
 
-              {/* Testimonial Text */}
-              <p className="text-foreground/90 text-sm leading-relaxed mb-4 min-h-[90px]">
-                "{testimonial.testimonial}"
-              </p>
-
-              {/* Client Info */}
-              <div className="flex items-center gap-3 pt-4 border-t border-border/50">
-                {/* Avatar Placeholder */}
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-base">
-                  {testimonial.name.charAt(0)}
-                </div>
-                
-                <div className="flex-1">
-                  <h4 className="font-bold text-foreground text-sm">
-                    {testimonial.name}
-                  </h4>
-                  <p className="text-xs text-muted-foreground">
-                    {testimonial.company}
+                  {/* Testimonial Text */}
+                  <p className="text-foreground/90 text-sm leading-relaxed mb-4 min-h-[90px]">
+                    "{testimonial.testimonial}"
                   </p>
-                  <p className="text-xs text-muted-foreground/70 mt-0.5">
-                    {testimonial.projectType}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Gradient Overlays for fade effect */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent pointer-events-none"></div>
+                  {/* Client Info */}
+                  <div className="flex items-center gap-3 pt-4 border-t border-border/50">
+                    {/* Avatar Placeholder */}
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-base">
+                      {testimonial.name.charAt(0)}
+                    </div>
+                    
+                    <div className="flex-1">
+                      <h4 className="font-bold text-foreground text-sm">
+                        {testimonial.name}
+                      </h4>
+                      <p className="text-xs text-muted-foreground">
+                        {testimonial.company}
+                      </p>
+                      <p className="text-xs text-muted-foreground/70 mt-0.5">
+                        {testimonial.projectType}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="left-0" />
+          <CarouselNext className="right-0" />
+        </Carousel>
       </div>
     </section>
   );
