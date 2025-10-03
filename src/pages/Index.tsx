@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
+import SignupForm from "@/components/SignupForm";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
@@ -19,15 +20,29 @@ const Index = () => {
   useScrollReveal();
   
   const [isLoading, setIsLoading] = useState(true);
+  const [showSignupForm, setShowSignupForm] = useState(false);
+  const [hasCompletedSignup, setHasCompletedSignup] = useState(false);
 
   useEffect(() => {
-    // Set loading to false after minimal delay for smooth UX
-    const loadingTimer = setTimeout(() => {
+    // Check if user has already completed signup
+    const userPreferences = localStorage.getItem('userPreferences');
+    if (userPreferences) {
+      setHasCompletedSignup(true);
+      const loadingTimer = setTimeout(() => {
+        setIsLoading(false);
+      }, 300);
+      return () => clearTimeout(loadingTimer);
+    } else {
+      // Show signup form immediately if not completed
       setIsLoading(false);
-    }, 300);
-    
-    return () => clearTimeout(loadingTimer);
+      setShowSignupForm(true);
+    }
   }, []);
+
+  const handleSignupClose = () => {
+    setShowSignupForm(false);
+    setHasCompletedSignup(true);
+  };
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
@@ -38,7 +53,11 @@ const Index = () => {
           </div>
         )}
         
-        {/* Main scrollable content */}
+        {/* Signup Form */}
+        <SignupForm isVisible={showSignupForm} onClose={handleSignupClose} />
+        
+        {/* Main scrollable content - Only show after signup is completed */}
+        {hasCompletedSignup && (
         <div>
           {/* Fixed header */}
           <div className="fixed top-0 left-0 right-0 z-[100]">
@@ -92,6 +111,7 @@ const Index = () => {
             </div>
           </div>
         </div>
+        )}
       </div>
   );
 };
