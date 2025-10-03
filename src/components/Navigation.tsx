@@ -1,26 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, LogOut, LogIn, User } from "lucide-react";
+import { Menu, X, Phone, Mail } from "lucide-react";
 import { useTheme } from "next-themes";
 import ThemeToggle from "./ThemeToggle";
 import { Link } from "react-router-dom";
-import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme } = useTheme();
-  const { user } = useAuth();
-
-  const handleSignOut = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast.error("Error signing out");
-    } else {
-      toast.success("Signed out successfully");
-      setIsMenuOpen(false);
-    }
-  };
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -157,36 +143,6 @@ const Navigation = () => {
                   <Mail className="h-4 w-4" />
                   <span className="text-sm">ibrahktech@gmail.com</span>
                 </a>
-              </div>
-
-              {/* Auth Section */}
-              <div className="pt-3 border-t border-border">
-                {user ? (
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-3 px-4 py-2 rounded-lg bg-accent/50">
-                      <User className="h-4 w-4 text-foreground" />
-                      <span className="text-sm font-medium text-foreground truncate">{user.email}</span>
-                    </div>
-                    <button
-                      onClick={handleSignOut}
-                      className="flex items-center space-x-3 w-full px-4 py-3 rounded-lg text-destructive hover:bg-destructive/10 transition-all duration-200"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      <span className="font-medium">Sign Out</span>
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => {
-                      window.location.href = '/';
-                      setIsMenuOpen(false);
-                    }}
-                    className="flex items-center space-x-3 w-full px-4 py-3 rounded-lg text-primary hover:bg-primary/10 transition-all duration-200"
-                  >
-                    <LogIn className="h-4 w-4" />
-                    <span className="font-medium">Sign In</span>
-                  </button>
-                )}
               </div>
             </div>
           </div>
