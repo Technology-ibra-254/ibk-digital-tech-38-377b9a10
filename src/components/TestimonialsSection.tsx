@@ -31,6 +31,13 @@ const testimonials: Testimonial[] = [
     company: "YB Printing Solutions",
     projectType: "E-commerce Platform",
     testimonial: "The e-commerce platform built for our printing business exceeded expectations. Modern UI, smooth functionality, and excellent customer experience. A true professional!"
+  },
+  {
+    id: 4,
+    name: "School Administrator",
+    company: "Kirewe Hybrid Senior School",
+    projectType: "Educational Website",
+    testimonial: "Our school website is now a powerful tool for communication with parents and students. The design is professional, easy to navigate, and perfectly represents our institution. Excellent work!"
   }
 ];
 
@@ -43,7 +50,7 @@ const TestimonialsSection = () => {
 
     let animationId: number;
     let scrollPosition = 0;
-    const scrollSpeed = 0.5; // Adjust speed (lower = slower)
+    const scrollSpeed = 1.2; // Adjust speed (lower = slower)
 
     const scroll = () => {
       scrollPosition += scrollSpeed;
@@ -111,7 +118,7 @@ const TestimonialsSection = () => {
           {doubledTestimonials.map((testimonial, index) => (
             <div
               key={`${testimonial.id}-${index}`}
-              className="flex-shrink-0 w-[90%] sm:w-[450px] bg-gradient-card backdrop-blur-xl border-2 border-primary/10 rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300"
+              className="flex-shrink-0 w-[85%] sm:w-[380px] bg-gradient-card backdrop-blur-xl border-2 border-primary/10 rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300"
             >
               {/* Quote Icon */}
               <div className="mb-6">
@@ -121,25 +128,25 @@ const TestimonialsSection = () => {
               </div>
 
               {/* Testimonial Text */}
-              <p className="text-foreground/90 text-lg leading-relaxed mb-6 min-h-[120px]">
+              <p className="text-foreground/90 text-base leading-relaxed mb-5 min-h-[100px]">
                 "{testimonial.testimonial}"
               </p>
 
               {/* Client Info */}
-              <div className="flex items-center gap-4 pt-6 border-t border-border/50">
+              <div className="flex items-center gap-3 pt-5 border-t border-border/50">
                 {/* Avatar Placeholder */}
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-xl">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-lg">
                   {testimonial.name.charAt(0)}
                 </div>
                 
                 <div className="flex-1">
-                  <h4 className="font-bold text-foreground text-lg">
+                  <h4 className="font-bold text-foreground text-base">
                     {testimonial.name}
                   </h4>
                   <p className="text-sm text-muted-foreground">
                     {testimonial.company}
                   </p>
-                  <p className="text-xs text-muted-foreground/70 mt-1">
+                  <p className="text-xs text-muted-foreground/70 mt-0.5">
                     {testimonial.projectType}
                   </p>
                 </div>
