@@ -118,32 +118,32 @@ const TestimonialsSection = () => {
           {doubledTestimonials.map((testimonial, index) => (
             <div
               key={`${testimonial.id}-${index}`}
-              className="flex-shrink-0 w-[85%] sm:w-[380px] bg-gradient-card backdrop-blur-xl border-2 border-primary/10 rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300"
+              className="flex-shrink-0 w-[80%] sm:w-[340px] bg-card border border-border/50 rounded-xl p-5 transition-all duration-300"
             >
               {/* Quote Icon */}
-              <div className="mb-6">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Quote className="w-6 h-6 text-primary" />
+              <div className="mb-4">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Quote className="w-5 h-5 text-primary" />
                 </div>
               </div>
 
               {/* Testimonial Text */}
-              <p className="text-foreground/90 text-base leading-relaxed mb-5 min-h-[100px]">
+              <p className="text-foreground/90 text-sm leading-relaxed mb-4 min-h-[90px]">
                 "{testimonial.testimonial}"
               </p>
 
               {/* Client Info */}
-              <div className="flex items-center gap-3 pt-5 border-t border-border/50">
+              <div className="flex items-center gap-3 pt-4 border-t border-border/50">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-lg">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-base">
                   {testimonial.name.charAt(0)}
                 </div>
                 
                 <div className="flex-1">
-                  <h4 className="font-bold text-foreground text-base">
+                  <h4 className="font-bold text-foreground text-sm">
                     {testimonial.name}
                   </h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {testimonial.company}
                   </p>
                   <p className="text-xs text-muted-foreground/70 mt-0.5">
