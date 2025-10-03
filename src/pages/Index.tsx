@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
 import SignupForm from "@/components/SignupForm";
+import TestimonialsSection from "@/components/TestimonialsSection";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState, useEffect } from "react";
@@ -94,6 +95,9 @@ const Index = () => {
             </div>
             <div id="services" className="scroll-reveal stagger-2">
               <ServicesSection />
+            </div>
+            <div className="scroll-reveal stagger-25">
+              <TestimonialsSection />
             </div>
             <div id="booking" className="scroll-reveal stagger-3">
               <BookingForm />
