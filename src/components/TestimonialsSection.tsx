@@ -55,10 +55,10 @@ const TestimonialsSection = () => {
   useEffect(() => {
     if (!api) return;
 
-    // Auto-play functionality - slide every 4 seconds
+    // Auto-play functionality - slide every 8 seconds
     const intervalId = setInterval(() => {
       api.scrollNext();
-    }, 4000);
+    }, 8000);
 
     return () => clearInterval(intervalId);
   }, [api]);
@@ -137,8 +137,6 @@ const TestimonialsSection = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="left-0" />
-          <CarouselNext className="right-0" />
         </Carousel>
       </div>
     </section>
