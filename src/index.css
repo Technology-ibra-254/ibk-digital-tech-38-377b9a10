@@ -8,9 +8,9 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Default light mode colors */
-    --background: 36 47% 96%;
-    --foreground: 0 0% 0%;
+    /* Default light mode colors - Enhanced */
+    --background: 220 40% 97%;
+    --foreground: 220 20% 10%;
 
     --card: 0 0% 100%;
     --card-foreground: 220 25% 10%;
@@ -18,30 +18,30 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 220 100% 6%;
 
-    --primary: 210 100% 45%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 36 40% 92%;
+    --secondary: 204 94% 94%;
     --secondary-foreground: 220 25% 15%;
 
-    --muted: 36 35% 90%;
-    --muted-foreground: 24 15% 35%;
+    --muted: 220 20% 92%;
+    --muted-foreground: 220 15% 40%;
 
-    --accent: 200 100% 40%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 36 20% 82%;
-    --input: 36 25% 88%;
-    --ring: 210 100% 45%;
+    --border: 220 20% 88%;
+    --input: 220 18% 92%;
+    --ring: 262 83% 58%;
 
-    /* Windows-style tech colors for light mode */
-    --tech-violet: 210 100% 45%;
-    --tech-navy: 220 30% 96%;
-    --tech-accent: 200 100% 40%;
-    --tech-glow: 210 100% 50%;
+    /* Vibrant tech colors for light mode */
+    --tech-violet: 262 83% 58%;
+    --tech-navy: 233 47% 25%;
+    --tech-accent: 199 89% 48%;
+    --tech-glow: 280 100% 70%;
 
     /* Header and navigation colors for light mode */
     --header-bg: 0 0% 14%;
@@ -56,11 +56,11 @@ All colors MUST be HSL.
     --silver-shine: 220 30% 80%;
     --silver-edge: 220 40% 70%;
 
-    /* Windows-style gradients for light mode */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--tech-violet)), hsl(var(--tech-accent)));
-    --gradient-hero: linear-gradient(135deg, hsl(36 47% 98%), hsl(36 40% 92%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(36 40% 96%));
-    --gradient-glow: radial-gradient(circle, hsl(var(--tech-glow) / 0.15), transparent);
+    /* Vibrant gradients for light mode */
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(199 89% 48%) 50%, hsl(280 100% 70%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220 40% 98%) 0%, hsl(204 94% 96%) 50%, hsl(262 30% 96%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(220 40% 98%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(280 100% 70% / 0.2), hsl(199 89% 48% / 0.1), transparent);
 
     /* Brand colors */
     --brand-whatsapp: 142 70% 45%;
@@ -70,12 +70,12 @@ All colors MUST be HSL.
     --brand-x: 0 0% 0%;
     --brand-tiktok: 0 0% 0%;
 
-    /* Enhanced All-Around Shadows for light mode */
-    --shadow-tech: 0 0 20px -2px hsl(0 0% 0% / 0.15), 0 8px 25px -8px hsl(0 0% 0% / 0.12), 0 -8px 25px -8px hsl(0 0% 0% / 0.08);
-    --shadow-glow: 0 0 30px -5px hsl(0 0% 0% / 0.15), 0 15px 40px -10px hsl(0 0% 0% / 0.12), 0 -15px 40px -10px hsl(0 0% 0% / 0.08);
-    --shadow-card: 0 0 40px -8px hsl(0 0% 0% / 0.15), 0 20px 50px -15px hsl(0 0% 0% / 0.12), 0 -20px 50px -15px hsl(0 0% 0% / 0.08);
-    --shadow-card-hover: 0 0 60px -10px hsl(0 0% 0% / 0.25), 0 30px 70px -20px hsl(0 0% 0% / 0.2), 0 -30px 70px -20px hsl(0 0% 0% / 0.15);
-    --shadow-elevated: 0 0 35px -8px hsl(0 0% 0% / 0.15), 0 18px 45px -12px hsl(0 0% 0% / 0.12), 0 -18px 45px -12px hsl(0 0% 0% / 0.08);
+    /* Enhanced colorful shadows for light mode */
+    --shadow-tech: 0 0 25px -2px hsl(262 83% 58% / 0.25), 0 10px 35px -8px hsl(199 89% 48% / 0.15), 0 5px 20px -5px hsl(280 100% 70% / 0.2);
+    --shadow-glow: 0 0 40px -5px hsl(280 100% 70% / 0.3), 0 15px 50px -10px hsl(262 83% 58% / 0.2), 0 8px 30px -8px hsl(199 89% 48% / 0.25);
+    --shadow-card: 0 0 50px -8px hsl(262 83% 58% / 0.2), 0 20px 60px -15px hsl(199 89% 48% / 0.15), 0 10px 35px -10px hsl(280 100% 70% / 0.18);
+    --shadow-card-hover: 0 0 70px -10px hsl(280 100% 70% / 0.35), 0 30px 80px -20px hsl(262 83% 58% / 0.25), 0 15px 50px -15px hsl(199 89% 48% / 0.3);
+    --shadow-elevated: 0 0 45px -8px hsl(262 83% 58% / 0.22), 0 20px 55px -12px hsl(199 89% 48% / 0.18), 0 10px 40px -10px hsl(280 100% 70% / 0.2);
 
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -93,40 +93,40 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Dark mode colors - #2F2E2E background */
-    --background: 0 2% 18%;
+    /* Dark mode colors - Enhanced with subtle color */
+    --background: 0 2% 10%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 100% / 0.05;
+    --card: 240 10% 15%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 10%;
+    --popover: 240 10% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 8%;
+    --primary: 262 83% 70%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 15%;
+    --secondary: 240 8% 18%;
     --secondary-foreground: 0 0% 95%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 70%;
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 70%;
 
-    --accent: 0 0% 18%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 199 89% 55%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 12%;
-    --ring: 0 0% 98%;
+    --border: 240 6% 22%;
+    --input: 240 8% 14%;
+    --ring: 262 83% 70%;
 
-    /* Pure gray tech colors */
-    --tech-violet: 0 0% 90%;
-    --tech-navy: 0 0% 8%;
-    --tech-accent: 0 0% 85%;
-    --tech-glow: 0 0% 95%;
+    /* Vibrant tech colors for dark mode */
+    --tech-violet: 262 83% 70%;
+    --tech-navy: 233 47% 15%;
+    --tech-accent: 199 89% 55%;
+    --tech-glow: 280 100% 75%;
 
     /* Header and navigation colors */
     --header-bg: 220 13% 20%;
@@ -141,11 +141,11 @@ All colors MUST be HSL.
     --silver-shine: 0 0% 95%;
     --silver-edge: 0 0% 90%;
 
-    /* Clean gray gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(0 0% 12%), hsl(0 0% 18%));
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 10%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 10%), hsl(0 0% 12%));
-    --gradient-glow: linear-gradient(135deg, hsl(0 0% 15%), hsl(0 0% 10%));
+    /* Vibrant gradients for dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 70%) 0%, hsl(199 89% 55%) 50%, hsl(280 100% 75%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(240 10% 10%) 0%, hsl(262 40% 12%) 50%, hsl(199 40% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(240 10% 15%) 0%, hsl(262 20% 18%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(280 100% 75% / 0.15), hsl(199 89% 55% / 0.08), transparent);
 
     /* Brand colors */
     --brand-whatsapp: 142 70% 45%;
@@ -155,12 +155,12 @@ All colors MUST be HSL.
     --brand-x: 0 0% 100%;
     --brand-tiktok: 0 0% 100%;
 
-    /* Enhanced All-Around Shadows for dark mode */
-    --shadow-tech: 0 0 25px -3px hsl(0 0% 0% / 0.4), 0 10px 30px -10px hsl(0 0% 0% / 0.35), 0 -10px 30px -10px hsl(0 0% 0% / 0.25);
-    --shadow-glow: 0 0 35px -5px hsl(0 0% 0% / 0.4), 0 20px 45px -12px hsl(0 0% 0% / 0.35), 0 -20px 45px -12px hsl(0 0% 0% / 0.25);
-    --shadow-card: 0 0 50px -10px hsl(0 0% 0% / 0.4), 0 25px 60px -18px hsl(0 0% 0% / 0.35), 0 -25px 60px -18px hsl(0 0% 0% / 0.25);
-    --shadow-card-hover: 0 0 70px -12px hsl(0 0% 0% / 0.5), 0 35px 80px -22px hsl(0 0% 0% / 0.4), 0 -35px 80px -22px hsl(0 0% 0% / 0.3);
-    --shadow-elevated: 0 0 45px -10px hsl(0 0% 0% / 0.4), 0 22px 55px -15px hsl(0 0% 0% / 0.35), 0 -22px 55px -15px hsl(0 0% 0% / 0.25);
+    /* Enhanced colorful shadows for dark mode */
+    --shadow-tech: 0 0 30px -3px hsl(262 83% 70% / 0.3), 0 10px 40px -10px hsl(199 89% 55% / 0.25), 0 5px 25px -8px hsl(280 100% 75% / 0.2);
+    --shadow-glow: 0 0 50px -5px hsl(280 100% 75% / 0.35), 0 20px 60px -12px hsl(262 83% 70% / 0.3), 0 10px 40px -10px hsl(199 89% 55% / 0.25);
+    --shadow-card: 0 0 60px -10px hsl(262 83% 70% / 0.28), 0 25px 70px -18px hsl(199 89% 55% / 0.22), 0 12px 45px -15px hsl(280 100% 75% / 0.25);
+    --shadow-card-hover: 0 0 80px -12px hsl(280 100% 75% / 0.4), 0 35px 90px -22px hsl(262 83% 70% / 0.35), 0 18px 60px -20px hsl(199 89% 55% / 0.3);
+    --shadow-elevated: 0 0 55px -10px hsl(262 83% 70% / 0.3), 0 22px 65px -15px hsl(199 89% 55% / 0.25), 0 12px 45px -12px hsl(280 100% 75% / 0.22);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -544,7 +544,7 @@ All colors MUST be HSL.
   overflow: hidden;
 }
 
-.shining-frame::before {
+  .shining-frame::before {
   content: '';
   position: absolute;
   top: -2px;
@@ -552,22 +552,30 @@ All colors MUST be HSL.
   right: -2px;
   bottom: -2px;
   background: linear-gradient(45deg, 
-    hsl(0 0% 75%), 
-    hsl(210 100% 50%), 
-    hsl(0 0% 90%), 
-    hsl(220 100% 60%),
-    hsl(0 0% 85%),
-    hsl(210 100% 45%)
+    hsl(262 83% 58%), 
+    hsl(199 89% 48%), 
+    hsl(280 100% 70%), 
+    hsl(199 89% 48%),
+    hsl(262 83% 58%),
+    hsl(280 100% 70%)
   );
   background-size: 300% 300%;
   border-radius: 14px;
   z-index: -1;
   animation: diamondShine 6s ease-in-out infinite;
-  opacity: 0.9;
+  opacity: 0.8;
 }
 
 .dark .shining-frame::before {
-  opacity: 0.9;
+  background: linear-gradient(45deg, 
+    hsl(262 83% 70%), 
+    hsl(199 89% 55%), 
+    hsl(280 100% 75%), 
+    hsl(199 89% 55%),
+    hsl(262 83% 70%),
+    hsl(280 100% 75%)
+  );
+  opacity: 0.7;
 }
 
 /* Smooth scrolling */

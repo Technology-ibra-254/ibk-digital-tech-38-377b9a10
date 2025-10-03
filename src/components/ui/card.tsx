@@ -9,7 +9,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-2xl border bg-card/50 backdrop-blur-md text-card-foreground shadow-card hover:shadow-card-hover dark:shadow-enhanced-dark dark:hover:shadow-enhanced-dark transition-all duration-500 hover:scale-[1.02] hover:bg-card/70 border-border/20 hover:border-border/40",
+      "rounded-2xl border-2 bg-gradient-card backdrop-blur-xl text-card-foreground shadow-card hover:shadow-card-hover transition-all duration-500 hover:scale-[1.03] hover:rotate-x-[2deg] border-primary/10 hover:border-primary/30 relative overflow-hidden group",
       className
     )}
     {...props}
@@ -36,7 +36,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-2xl font-bold leading-tight tracking-tight bg-gradient-to-b from-foreground via-foreground to-foreground/60 bg-clip-text text-shadow-3d transform-gpu hover:scale-105 transition-all duration-300 drop-shadow-lg",
+      "text-2xl font-bold leading-tight tracking-tight bg-gradient-primary bg-clip-text text-transparent hover:scale-105 transition-all duration-300 drop-shadow-lg animate-fade-in",
       className
     )}
     {...props}
