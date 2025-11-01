@@ -42,11 +42,14 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-[90vh] py-20 relative overflow-hidden bg-transparent">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-10 left-10 w-72 h-72 bg-gray-300/10 dark:bg-gray-600/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-gray-400/10 dark:bg-gray-500/10 rounded-full blur-3xl"></div>
+    <section id="home" className="min-h-[90vh] py-20 relative overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/lovable-uploads/hero-background.jpg)' }}
+      >
+        {/* Overlay for readability */}
+        <div className="absolute inset-0 bg-background/40 dark:bg-background/60 backdrop-blur-sm"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
