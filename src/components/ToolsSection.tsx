@@ -8,8 +8,7 @@ const ToolCard = ({ title, description, imageSrc, imageAlt }: { title: string; d
   
   return (
     <div ref={cardRef} className="w-full aspect-square">
-      <Card className="group relative overflow-hidden bg-card/40 border border-border/30 hover:border-border/60 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover h-full flex flex-col">
-        <div className="absolute inset-0 bg-gradient-to-br from-tech-violet/5 to-tech-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <Card className="group relative overflow-hidden bg-card/40 border border-border/30 transition-all duration-500 shadow-3d-card h-full flex flex-col">
         <CardContent className="p-6 relative z-10 flex flex-col h-full">
           <div className="relative mb-4 flex-shrink-0">
             <div className="shining-frame">

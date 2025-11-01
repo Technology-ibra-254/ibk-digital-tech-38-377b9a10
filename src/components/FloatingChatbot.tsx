@@ -462,7 +462,7 @@ const FloatingChatbot = () => {
       {/* Floating Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-black dark:bg-white border-2 border-border hover:opacity-80 transition-all duration-300 hover:scale-105 animate-pulse"
+        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-black dark:bg-white border-2 border-border hover:opacity-80 transition-all duration-300 hover:scale-105"
         size="sm"
       >
         {isOpen ? (

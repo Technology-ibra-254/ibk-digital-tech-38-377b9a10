@@ -24,7 +24,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div ref={cardRef} className="w-full aspect-square">
       <Card
-        className={`group relative border h-full flex flex-col transition-all duration-300 shadow-3d-card hover:shadow-3d-card-hover hover:border-border/60 animate-slide-in bg-white/80 dark:bg-white/5 backdrop-blur-md ${
+        className={`group relative border h-full flex flex-col transition-all duration-300 shadow-3d-card animate-slide-in bg-white/80 dark:bg-white/5 backdrop-blur-md ${
           isSpecial 
             ? 'border-border/50' 
             : 'border-border/30'
@@ -39,14 +39,14 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg mb-3 ${
             isSpecial 
               ? 'bg-foreground/10' 
-              : 'bg-tech-violet/10 group-hover:bg-tech-violet/20'
+              : 'bg-tech-violet/10'
           } transition-all duration-300`}>
             <IconComponent className={`h-5 w-5 ${
               isSpecial ? 'text-foreground' : 'text-tech-violet'
             }`} />
           </div>
           
-          <h3 className="text-base font-semibold mb-2 text-foreground group-hover:text-tech-accent transition-colors line-clamp-2">
+          <h3 className="text-base font-semibold mb-2 text-foreground transition-colors line-clamp-2">
             {title}
           </h3>
           
@@ -92,7 +92,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className="flex items-center gap-1 hover:bg-foreground/10 hover:text-foreground transition-colors text-xs px-2 h-7"
+                className="flex items-center gap-1 transition-colors text-xs px-2 h-7"
               >
                 <a 
                   href={`https://wa.me/254757033657?text=Hi! I'm interested in learning more about ${title}. Can you provide more details?`}

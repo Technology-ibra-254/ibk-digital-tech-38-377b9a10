@@ -16,7 +16,7 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar }: Te
 
   return (
     <div ref={cardRef} className="w-full aspect-square p-2">
-      <div className="bg-card border border-border/50 rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] transition-all duration-300 h-full flex flex-col">
+      <div className="bg-card border border-border/50 rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-300 h-full flex flex-col">
         {/* Quote Icon */}
         <div className="mb-3 flex-shrink-0">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">

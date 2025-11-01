@@ -1,4 +1,3 @@
-
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
@@ -6,52 +5,21 @@ import ServicesSection from "@/components/ServicesSection";
 import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
-
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
-
 import TestimonialsSection from "@/components/TestimonialsSection";
-
+import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { useState, useEffect } from "react";
 
 
 const Index = () => {
   // Initialize scroll reveal animations
   useScrollReveal();
-  
-  const [showOpeningAnimation, setShowOpeningAnimation] = useState(false);
-
-  useEffect(() => {
-    // Check if user has seen the opening animation
-    const hasSeenAnimation = sessionStorage.getItem('hasSeenOpeningAnimation');
-    if (!hasSeenAnimation) {
-      setShowOpeningAnimation(true);
-      sessionStorage.setItem('hasSeenOpeningAnimation', 'true');
-      
-      // Hide animation after it finishes (adjust timing as needed)
-      setTimeout(() => {
-        setShowOpeningAnimation(false);
-      }, 3000); // 3 seconds - adjust based on your video length
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
         {/* Opening Animation */}
-        {showOpeningAnimation && (
-          <div className="fixed inset-0 z-[200] bg-background flex items-center justify-center animate-fade-in">
-            <video 
-              autoPlay 
-              muted 
-              playsInline
-              className="w-full h-full object-cover"
-              onEnded={() => setShowOpeningAnimation(false)}
-            >
-              <source src="/opening-animation.mp4" type="video/mp4" />
-            </video>
-          </div>
-        )}
+        <OpeningAnimation />
         
         {/* Main scrollable content */}
         <div>
