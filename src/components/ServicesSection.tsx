@@ -1,7 +1,4 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import {
   Globe,
   Server,
@@ -13,7 +10,7 @@ import {
   Shield,
   ArrowRight
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import ServiceCard from "@/components/ServiceCard";
 
 const ServicesSection = () => {
   const services = [
@@ -170,110 +167,18 @@ const ServicesSection = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => {
-            const IconComponent = service.icon;
             const price = priceByTitle[service.title as keyof typeof priceByTitle];
             return (
-              <Card
+              <ServiceCard
                 key={index}
-                className={`group relative border transition-all duration-300 shadow-3d-card hover:shadow-3d-card-hover hover:border-border/60 hover:scale-105 animate-slide-in bg-white/80 dark:bg-white/5 backdrop-blur-md ${
-                  service.isSpecial 
-                    ? 'border-border/50' 
-                    : 'border-border/30'
-                }`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {service.isSpecial && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 rounded-2xl opacity-20 animate-glow"></div>
-                )}
-                
-                <CardContent className="p-6 relative z-10">
-                  <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg mb-4 ${
-                    service.isSpecial 
-                      ? 'bg-foreground/10' 
-                      : 'bg-tech-violet/10 group-hover:bg-tech-violet/20'
-                  } transition-all duration-300`}>
-                    <IconComponent className={`h-6 w-6 ${
-                      service.isSpecial ? 'text-foreground' : 'text-tech-violet'
-                    }`} />
-                  </div>
-                  
-                  <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-tech-accent transition-colors">
-                    {service.title}
-                  </h3>
-                  
-                  {service.images.length > 0 && (
-                    <div className="mb-4 rounded-lg border border-border overflow-hidden shadow-sm">
-                      <CrossfadeSlideshow 
-                        images={service.images} 
-                        title={service.title}
-                        autoplayDelay={3000}
-                      />
-                    </div>
-                  )}
-
-                  <div className="relative">
-                    <p className="text-foreground/70 text-sm md:text-base mb-3 leading-relaxed bg-white/40 dark:bg-black/20 p-2 rounded-lg border border-white/20 dark:border-white/10 relative z-10">
-                      {service.description}
-                    </p>
-                    {/* Separation edge */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-tech-violet/20 to-transparent h-[1px] top-0 rounded-full"></div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-tech-accent/20 to-transparent h-[1px] bottom-0 rounded-full"></div>
-                  </div>
-
-                  <div className="flex items-center justify-between mt-4">
-                    <div>
-                      {price && (
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button 
-                              variant="outline" 
-                              size="sm"
-                              className="gap-2"
-                            >
-                              View Pricing
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent className="z-[500] min-w-[220px]">
-                            <DropdownMenuItem className="pointer-events-none">
-                              {price}
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        asChild
-                        className="flex items-center gap-2 hover:bg-foreground/10 hover:text-foreground transition-colors"
-                      >
-                        <a 
-                          href={`https://wa.me/254757033657?text=Hi! I'm interested in learning more about ${service.title}. Can you provide more details?`}
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                        >
-                          Learn More
-                          <ArrowRight className="h-4 w-4" />
-                        </a>
-                      </Button>
-
-                      {service.isSpecial && (
-                        <Button 
-                          size="sm" 
-                          className="bg-foreground text-background hover:bg-foreground/90"
-                          asChild
-                        >
-                          <Link to="/streaming">
-                            Explore Hub
-                            <ArrowRight className="h-4 w-4" />
-                          </Link>
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                icon={service.icon}
+                title={service.title}
+                description={service.description}
+                images={service.images}
+                isSpecial={service.isSpecial}
+                price={price}
+                index={index}
+              />
             );
           })}
         </div>

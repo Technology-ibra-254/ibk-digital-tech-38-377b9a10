@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Quote } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -8,6 +7,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import type { CarouselApi } from "@/components/ui/carousel";
+import TestimonialCard from "@/components/TestimonialCard";
 
 interface Testimonial {
   id: number;
@@ -105,47 +105,13 @@ const TestimonialsSection = () => {
           <CarouselContent>
             {testimonials.map((testimonial) => (
               <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
-                <div className="bg-card border border-border/50 rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] transition-all duration-300">
-                  {/* Quote Icon */}
-                  <div className="mb-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                      <Quote className="w-5 h-5 text-primary" />
-                    </div>
-                  </div>
-
-                  {/* Testimonial Text */}
-                  <p className="text-foreground/90 text-sm leading-relaxed mb-4 min-h-[90px]">
-                    "{testimonial.testimonial}"
-                  </p>
-
-                  {/* Client Info */}
-                  <div className="flex items-center gap-3 pt-4 border-t border-border/50">
-                    {/* Avatar */}
-                    {testimonial.avatar ? (
-                      <img 
-                        src={testimonial.avatar} 
-                        alt={testimonial.name}
-                        className="w-10 h-10 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-base">
-                        {testimonial.name.charAt(0)}
-                      </div>
-                    )}
-                    
-                    <div className="flex-1">
-                      <h4 className="font-bold text-foreground text-sm">
-                        {testimonial.name}
-                      </h4>
-                      <p className="text-xs text-muted-foreground">
-                        {testimonial.company}
-                      </p>
-                      <p className="text-xs text-muted-foreground/70 mt-0.5">
-                        {testimonial.projectType}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <TestimonialCard
+                  name={testimonial.name}
+                  company={testimonial.company}
+                  projectType={testimonial.projectType}
+                  testimonial={testimonial.testimonial}
+                  avatar={testimonial.avatar}
+                />
               </CarouselItem>
             ))}
           </CarouselContent>
