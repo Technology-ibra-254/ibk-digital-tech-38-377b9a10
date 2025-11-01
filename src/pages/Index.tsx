@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
-import SignupForm from "@/components/SignupForm";
+
 import TestimonialsSection from "@/components/TestimonialsSection";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -20,43 +20,40 @@ const Index = () => {
   // Initialize scroll reveal animations
   useScrollReveal();
   
-  const [isLoading, setIsLoading] = useState(true);
-  const [showSignupForm, setShowSignupForm] = useState(false);
-  const [hasCompletedSignup, setHasCompletedSignup] = useState(false);
+  const [showOpeningAnimation, setShowOpeningAnimation] = useState(false);
 
   useEffect(() => {
-    // Check if user has already completed signup
-    const userPreferences = localStorage.getItem('userPreferences');
-    if (userPreferences) {
-      setHasCompletedSignup(true);
-      setShowSignupForm(false);
-      setIsLoading(false);
-    } else {
-      // Show signup form immediately if not completed
-      setIsLoading(false);
-      setShowSignupForm(true);
+    // Check if user has seen the opening animation
+    const hasSeenAnimation = sessionStorage.getItem('hasSeenOpeningAnimation');
+    if (!hasSeenAnimation) {
+      setShowOpeningAnimation(true);
+      sessionStorage.setItem('hasSeenOpeningAnimation', 'true');
+      
+      // Hide animation after it finishes (adjust timing as needed)
+      setTimeout(() => {
+        setShowOpeningAnimation(false);
+      }, 3000); // 3 seconds - adjust based on your video length
     }
   }, []);
 
-  const handleSignupClose = () => {
-    setShowSignupForm(false);
-    setHasCompletedSignup(true);
-  };
-
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
-        {/* Simple loading overlay */}
-        {isLoading && (
-          <div className="fixed inset-0 z-[200] bg-background/80 backdrop-blur-sm flex items-center justify-center">
-            <div className="w-6 h-6 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
+        {/* Opening Animation */}
+        {showOpeningAnimation && (
+          <div className="fixed inset-0 z-[200] bg-background flex items-center justify-center animate-fade-in">
+            <video 
+              autoPlay 
+              muted 
+              playsInline
+              className="w-full h-full object-cover"
+              onEnded={() => setShowOpeningAnimation(false)}
+            >
+              <source src="/opening-animation.mp4" type="video/mp4" />
+            </video>
           </div>
         )}
         
-        {/* Signup Form - shown when needed */}
-        {showSignupForm && <SignupForm isVisible={showSignupForm} onClose={handleSignupClose} />}
-        
         {/* Main scrollable content */}
-        {!showSignupForm && (
         <div>
           {/* Fixed header */}
           <div className="fixed top-0 left-0 right-0 z-[100]">
@@ -115,7 +112,6 @@ const Index = () => {
             </div>
           </div>
         </div>
-        )}
       </div>
   );
 };
