@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head><meta name="google-site-verification" content="ksfLGPXJW8-xGdfXW46nsucsoFCT0Wsty3-GdKeNrO8" />
+  <head>
+    <meta name="google-site-verification" content="ksfLGPXJW8-xGdfXW46nsucsoFCT0Wsty3-GdKeNrO8" />
     <meta charset="UTF-8" />
     <link rel="icon" href="/lovable-uploads/3198efff-bfac-4274-b276-c9f4d9bd48d3.png" type="image/png">
 
@@ -49,11 +50,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="iBK Digital Tech">
     <link rel="apple-touch-icon" href="/lovable-uploads/3198efff-bfac-4274-b276-c9f4d9bd48d3.png">
-    
+
     <!-- Theme Color for Mobile Devices -->
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#2F2E2E" media="(prefers-color-scheme: dark)">
-    
+
     <!-- Mobile Viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
@@ -62,10 +63,56 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ✅ Added AOS (Animate On Scroll) CSS for WordPress-like scroll effects -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- ✅ Added smooth scroll globally -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
   </head>
 
   <body>
+    <!-- Example of AOS applied safely -->
+    <header data-aos="fade-down">
+      <h1>Welcome to iBK Digital Tech</h1>
+    </header>
+
+    <main>
+      <section data-aos="fade-up">
+        <h2>About Us</h2>
+        <p>We deliver professional web development and creative digital solutions.</p>
+      </section>
+
+      <section data-aos="fade-right">
+        <h2>Our Services</h2>
+        <p>Explore our range of tech and design services for your business.</p>
+      </section>
+
+      <section data-aos="zoom-in">
+        <h2>Portfolio</h2>
+        <p>Recent projects and success stories.</p>
+      </section>
+    </main>
+
+    <footer data-aos="fade-up">
+      <p>© 2025 iBK Digital Tech. All rights reserved.</p>
+    </footer>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- ✅ Added AOS (Animate On Scroll) JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,  // animation speed
+        offset: 100,    // start animation distance
+        once: true      // run only once
+      });
+    </script>
   </body>
 </html>
