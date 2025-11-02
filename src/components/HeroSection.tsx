@@ -73,15 +73,15 @@ const HeroSection = () => {
                 
                  {/* Name and Title */}
                 <div className="space-y-2 mb-4">
-                  <h1 className="text-3xl font-black text-foreground tracking-wide">K.IBRAHIM</h1>
-                  <p className="font-playfair text-base md:text-lg text-foreground font-bold">Website developer | Graphics designer | Online service provider</p>
-                  <p className="text-foreground/90 text-base font-bold">Kenya</p>
+                  <h1 className="text-3xl md:text-4xl font-black text-tech-orange tracking-wide drop-shadow-lg">K.IBRAHIM</h1>
+                  <p className="font-playfair text-base md:text-lg text-white font-bold drop-shadow-md">Website developer | Graphics designer | Online service provider</p>
+                  <p className="text-white/90 text-base font-bold">Kenya</p>
                   
                    <div className="pt-3">
                      <Button 
                        onClick={handleViewProjects}
                        disabled={loadingState === 'projects'}
-                       className="w-full bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
+                       className="w-full bg-tech-red text-white hover:bg-tech-red/90 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
                      >
                        {loadingState === 'projects' ? (
                          <>
@@ -96,8 +96,8 @@ const HeroSection = () => {
                 </div>
                 
                  {/* Founder Information */}
-                <div className="mb-6 p-6 bg-gradient-to-r from-muted/20 via-muted/10 to-muted/20 rounded-2xl border-2 border-border shadow-elevated backdrop-blur-sm">
-                  <p className="text-foreground text-base font-bold italic leading-relaxed text-shadow-lg">
+                <div className="mb-6 p-6 bg-white/10 rounded-2xl border-2 border-white/20 shadow-elevated backdrop-blur-sm">
+                  <p className="text-white text-base font-bold italic leading-relaxed drop-shadow-md">
                     "Driven by my passion for digital transformation, I bring technical expertise with a creative edge—crafting innovative solutions that help startups, brands, and businesses thrive in the digital world."
                   </p>
                 </div>
@@ -156,7 +156,7 @@ const HeroSection = () => {
                  <div className="space-y-3">
                  <Button 
                    onClick={scrollToServices}
-                   className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                   className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
                  >
                    Explore Services →
                  </Button>
@@ -165,7 +165,7 @@ const HeroSection = () => {
                     onClick={handleStreamingHub}
                     disabled={loadingState === 'streaming'}
                     variant="outline"
-                    className="w-full border-foreground/20 text-foreground hover:bg-foreground/10 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
+                    className="w-full border-white/30 bg-white/10 text-white hover:bg-white/20 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
                   >
                     {loadingState === 'streaming' ? (
                       <>
@@ -180,7 +180,7 @@ const HeroSection = () => {
                   <Button 
                     onClick={handleLetsTalk}
                     disabled={loadingState === 'talk'}
-                    className="w-full bg-foreground hover:bg-foreground/90 text-background font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
+                    className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
                   >
                     {loadingState === 'talk' ? (
                       <>

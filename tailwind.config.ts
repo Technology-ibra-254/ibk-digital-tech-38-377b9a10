@@ -69,7 +69,9 @@ export default {
 					violet: 'hsl(var(--tech-violet))',
 					navy: 'hsl(var(--tech-navy))',
 					accent: 'hsl(var(--tech-accent))',
-					glow: 'hsl(var(--tech-glow))'
+					glow: 'hsl(var(--tech-glow))',
+					orange: 'hsl(var(--tech-orange))',
+					red: 'hsl(var(--tech-red))'
 				},
 				'hero-background': 'hsl(var(--hero-background))'
 			},

@@ -37,11 +37,13 @@ All colors MUST be HSL.
     --input: 220 18% 92%;
     --ring: 262 83% 58%;
 
-    /* Vibrant tech colors for light mode */
+    /* Vibrant tech colors for light mode - Elvis W inspired */
     --tech-violet: 262 83% 58%;
-    --tech-navy: 233 47% 25%;
-    --tech-accent: 199 89% 48%;
-    --tech-glow: 280 100% 70%;
+    --tech-navy: 193 100% 13%;
+    --tech-accent: 36 100% 50%;
+    --tech-glow: 1 77% 55%;
+    --tech-orange: 36 100% 50%;
+    --tech-red: 1 77% 55%;
 
     /* Header and navigation colors for light mode */
     --header-bg: 0 0% 14%;
@@ -122,11 +124,13 @@ All colors MUST be HSL.
     --input: 240 8% 14%;
     --ring: 262 83% 70%;
 
-    /* Vibrant tech colors for dark mode */
+    /* Vibrant tech colors for dark mode - Elvis W inspired */
     --tech-violet: 262 83% 70%;
-    --tech-navy: 233 47% 15%;
-    --tech-accent: 199 89% 55%;
-    --tech-glow: 280 100% 75%;
+    --tech-navy: 193 100% 13%;
+    --tech-accent: 36 100% 50%;
+    --tech-glow: 1 77% 55%;
+    --tech-orange: 36 100% 50%;
+    --tech-red: 1 77% 55%;
 
     /* Header and navigation colors */
     --header-bg: 220 13% 20%;

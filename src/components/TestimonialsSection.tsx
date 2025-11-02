@@ -103,7 +103,7 @@ const TestimonialsSection = () => {
           className="w-full max-w-5xl mx-auto"
         >
           <CarouselContent>
-            {testimonials.map((testimonial) => (
+            {testimonials.map((testimonial, index) => (
               <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
                 <TestimonialCard
                   name={testimonial.name}
@@ -111,6 +111,7 @@ const TestimonialsSection = () => {
                   projectType={testimonial.projectType}
                   testimonial={testimonial.testimonial}
                   avatar={testimonial.avatar}
+                  index={index}
                 />
               </CarouselItem>
             ))}

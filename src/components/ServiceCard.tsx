@@ -24,29 +24,31 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div ref={cardRef} className="w-full aspect-square">
       <Card
-        className={`group relative border h-full flex flex-col transition-all duration-300 shadow-3d-card animate-slide-in bg-white/80 dark:bg-white/5 backdrop-blur-md ${
-          isSpecial 
-            ? 'border-border/50' 
-            : 'border-border/30'
+        className={`group relative border h-full flex flex-col transition-all duration-300 shadow-3d-card animate-slide-in backdrop-blur-md ${
+          index % 2 === 0
+            ? 'bg-tech-navy border-tech-navy'
+            : 'bg-tech-orange border-tech-orange'
         }`}
         style={{ animationDelay: `${index * 0.1}s` }}
       >
         {isSpecial && (
-          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 rounded-2xl opacity-20 animate-glow"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 rounded-2xl opacity-20 animate-glow"></div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
           <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg mb-3 ${
-            isSpecial 
-              ? 'bg-foreground/10' 
-              : 'bg-tech-violet/10'
+            index % 2 === 0
+              ? 'bg-tech-orange/20'
+              : 'bg-tech-navy/20'
           } transition-all duration-300`}>
             <IconComponent className={`h-5 w-5 ${
-              isSpecial ? 'text-foreground' : 'text-tech-violet'
+              index % 2 === 0 ? 'text-tech-orange' : 'text-tech-navy'
             }`} />
           </div>
           
-          <h3 className="text-base font-semibold mb-2 text-foreground transition-colors line-clamp-2">
+          <h3 className={`text-base font-semibold mb-2 transition-colors line-clamp-2 ${
+            index % 2 === 0 ? 'text-tech-orange' : 'text-tech-navy'
+          }`}>
             {title}
           </h3>
           
@@ -61,7 +63,11 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           )}
 
           <div className="relative mb-2 flex-grow">
-            <p className="text-foreground/70 text-xs leading-relaxed bg-white/40 dark:bg-black/20 p-2 rounded-lg border border-white/20 dark:border-white/10 relative z-10 line-clamp-3">
+            <p className={`text-xs leading-relaxed p-2 rounded-lg border relative z-10 line-clamp-3 ${
+              index % 2 === 0
+                ? 'text-white bg-white/10 border-white/20'
+                : 'text-tech-navy bg-tech-navy/10 border-tech-navy/20'
+            }`}>
               {description}
             </p>
           </div>
@@ -74,7 +80,11 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                     <Button 
                       variant="outline" 
                       size="sm"
-                      className="gap-1 text-xs px-2 h-7"
+                      className={`gap-1 text-xs px-2 h-7 ${
+                        index % 2 === 0
+                          ? 'border-white/30 text-white hover:bg-white/10'
+                          : 'border-tech-navy/30 text-tech-navy hover:bg-tech-navy/10'
+                      }`}
                     >
                       Pricing
                     </Button>
@@ -92,7 +102,11 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className="flex items-center gap-1 transition-colors text-xs px-2 h-7"
+                className={`flex items-center gap-1 transition-colors text-xs px-2 h-7 ${
+                  index % 2 === 0
+                    ? 'border-white/30 text-white hover:bg-white/10'
+                    : 'border-tech-navy/30 text-tech-navy hover:bg-tech-navy/10'
+                }`}
               >
                 <a 
                   href={`https://wa.me/254757033657?text=Hi! I'm interested in learning more about ${title}. Can you provide more details?`}
@@ -107,7 +121,11 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
               {isSpecial && (
                 <Button 
                   size="sm" 
-                  className="bg-foreground text-background hover:bg-foreground/90 text-xs px-2 h-7"
+                  className={`text-xs px-2 h-7 ${
+                    index % 2 === 0
+                      ? 'bg-tech-orange text-tech-navy hover:bg-tech-orange/90'
+                      : 'bg-tech-navy text-white hover:bg-tech-navy/90'
+                  }`}
                   asChild
                 >
                   <Link to="/streaming">
