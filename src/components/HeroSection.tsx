@@ -54,13 +54,9 @@ const HeroSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="flex justify-center items-center min-h-[calc(90vh-10rem)]">
-          {/* Centered Profile Card */}
-          <div className="relative animate-fade-in max-w-3xl w-full mx-auto">
-
-            <div className="relative">
-              {/* Main profile card */}
-              <div className="relative bg-transparent rounded-2xl p-8 shadow-lg border-2 border-border/40 hover:border-border/60 dark:border-border/80 dark:hover:border-border transition-all duration-300 text-center shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.6)] transform hover:scale-[1.02] font-bold backdrop-blur-md bg-gradient-to-br from-background/80 to-background/60 dark:from-background/95 dark:to-background/90">
-                 {/* Profile Image with Book Flip Animation */}
+          {/* Hero Content */}
+          <div className="relative animate-fade-in max-w-3xl w-full mx-auto text-center">
+                 {/* Profile Image */}
                  <div className="mb-8 relative p-4">
                   <div 
                     className="relative w-64 h-64 mx-auto rounded-lg"
@@ -196,10 +192,7 @@ const HeroSection = () => {
                     )}
                   </Button>
                 </div>
-              </div>
-            </div>
           </div>
-          
         </div>
       </div>
     </section>
