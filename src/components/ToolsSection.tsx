@@ -8,7 +8,7 @@ const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: st
   
   return (
     <div ref={cardRef} className="w-full aspect-square">
-      <Card className={`group relative overflow-hidden border transition-all duration-500 shadow-3d-card h-full flex flex-col ${
+      <Card className={`group relative overflow-hidden border transition-all duration-500 h-full flex flex-col ${
         index % 2 === 0
           ? 'bg-tech-navy border-tech-navy'
           : 'bg-tech-orange border-tech-orange'
@@ -20,14 +20,14 @@ const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: st
                 src={imageSrc} 
                 alt={imageAlt}
                 loading="lazy"
-                className="w-full h-32 object-contain rounded-lg bg-transparent p-2"
+                className="w-full h-32 object-contain bg-transparent p-2"
               />
             </div>
           </div>
-          <h3 className={`text-xl font-bold mb-3 flex-shrink-0 ${
+          <h3 className={`text-xl font-normal mb-3 flex-shrink-0 ${
             index % 2 === 0 ? 'text-tech-orange' : 'text-tech-navy'
           }`}>{title}</h3>
-          <p className={`leading-relaxed text-sm line-clamp-6 flex-grow ${
+          <p className={`leading-relaxed text-sm font-normal line-clamp-6 flex-grow ${
             index % 2 === 0 ? 'text-white' : 'text-tech-navy'
           }`}>
             {description}

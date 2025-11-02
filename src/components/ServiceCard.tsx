@@ -24,7 +24,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div ref={cardRef} className="w-full aspect-square">
       <Card
-        className={`group relative border h-full flex flex-col transition-all duration-300 shadow-3d-card animate-slide-in backdrop-blur-md ${
+        className={`group relative border h-full flex flex-col transition-all duration-300 animate-slide-in ${
           index % 2 === 0
             ? 'bg-tech-navy border-tech-navy'
             : 'bg-tech-orange border-tech-orange'
@@ -36,7 +36,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
-          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg mb-3 ${
+          <div className={`inline-flex items-center justify-center w-10 h-10 mb-3 ${
             index % 2 === 0
               ? 'bg-tech-orange/20'
               : 'bg-tech-navy/20'
@@ -46,14 +46,14 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
             }`} />
           </div>
           
-          <h3 className={`text-base font-semibold mb-2 transition-colors line-clamp-2 ${
+          <h3 className={`text-base font-normal mb-2 transition-colors line-clamp-2 ${
             index % 2 === 0 ? 'text-tech-orange' : 'text-tech-navy'
           }`}>
             {title}
           </h3>
           
           {images.length > 0 && (
-            <div className="mb-2 rounded-lg border border-border overflow-hidden shadow-sm flex-shrink-0">
+            <div className="mb-2 border border-border overflow-hidden flex-shrink-0">
               <CrossfadeSlideshow 
                 images={images} 
                 title={title}
@@ -63,7 +63,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           )}
 
           <div className="relative mb-2 flex-grow">
-            <p className={`text-xs leading-relaxed p-2 rounded-lg border relative z-10 line-clamp-3 ${
+            <p className={`text-xs font-normal leading-relaxed p-2 border relative z-10 line-clamp-3 ${
               index % 2 === 0
                 ? 'text-white bg-white/10 border-white/20'
                 : 'text-tech-navy bg-tech-navy/10 border-tech-navy/20'

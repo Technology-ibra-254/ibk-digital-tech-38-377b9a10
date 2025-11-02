@@ -17,14 +17,14 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar, inde
 
   return (
     <div ref={cardRef} className="w-full aspect-square p-2">
-      <div className={`border rounded-xl p-5 shadow-3d-card transition-all duration-300 h-full flex flex-col ${
+      <div className={`border p-5 transition-all duration-300 h-full flex flex-col ${
         index % 2 === 0
           ? 'bg-tech-navy border-tech-navy'
           : 'bg-tech-orange border-tech-orange'
       }`}>
         {/* Quote Icon */}
         <div className="mb-3 flex-shrink-0">
-          <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+          <div className={`w-10 h-10 flex items-center justify-center ${
             index % 2 === 0 ? 'bg-tech-orange/20' : 'bg-tech-navy/20'
           }`}>
             <Quote className={`w-5 h-5 ${
@@ -35,7 +35,7 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar, inde
 
         {/* Testimonial Text - scrollable if needed */}
         <div className="flex-grow overflow-hidden mb-3">
-          <p className={`text-sm leading-relaxed line-clamp-6 ${
+          <p className={`text-sm font-normal leading-relaxed line-clamp-6 ${
             index % 2 === 0 ? 'text-white' : 'text-tech-navy'
           }`}>
             "{testimonial}"
@@ -51,10 +51,10 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar, inde
             <img 
               src={avatar} 
               alt={name}
-              className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+              className="w-10 h-10 object-cover flex-shrink-0"
             />
           ) : (
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-base flex-shrink-0 ${
+            <div className={`w-10 h-10 flex items-center justify-center font-normal text-base flex-shrink-0 ${
               index % 2 === 0
                 ? 'bg-tech-orange text-tech-navy'
                 : 'bg-tech-navy text-white'
@@ -64,17 +64,17 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar, inde
           )}
           
           <div className="flex-1 min-w-0">
-            <h4 className={`font-bold text-sm truncate ${
+            <h4 className={`font-normal text-sm truncate ${
               index % 2 === 0 ? 'text-white' : 'text-tech-navy'
             }`}>
               {name}
             </h4>
-            <p className={`text-xs truncate ${
+            <p className={`text-xs font-normal truncate ${
               index % 2 === 0 ? 'text-white/70' : 'text-tech-navy/70'
             }`}>
               {company}
             </p>
-            <p className={`text-xs mt-0.5 truncate ${
+            <p className={`text-xs font-normal mt-0.5 truncate ${
               index % 2 === 0 ? 'text-white/60' : 'text-tech-navy/60'
             }`}>
               {projectType}
