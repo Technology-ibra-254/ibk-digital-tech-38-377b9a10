@@ -42,7 +42,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-[90vh] py-20 relative overflow-hidden">
+    <section id="home" className="min-h-[90vh] pb-20 relative overflow-hidden">
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
