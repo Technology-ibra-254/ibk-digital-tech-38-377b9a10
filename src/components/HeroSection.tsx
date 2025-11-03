@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Phone, Facebook, Instagram, Mail, Linkedin, Loader2 } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
@@ -56,139 +56,100 @@ const HeroSection = () => {
         <div className="flex justify-center items-center min-h-[calc(90vh-10rem)]">
           {/* Hero Content */}
           <div className="relative animate-fade-in max-w-3xl w-full mx-auto text-center">
-                 {/* Profile Image */}
-                 <div className="mb-8 relative p-4">
-                  <div 
-                    className="relative w-64 h-64 mx-auto rounded-lg"
-                    style={{ maxWidth: '256px', maxHeight: '256px' }}
-                  >
-                    <img
-                      src="/lovable-uploads/bf2757be-78f9-4881-a17d-4da80eddc46f.png"
-                      alt="K.IBRAHIM - Development Mastery"
-                      className="w-full h-full rounded-lg object-cover object-top border-2 border-foreground/20 hover:border-tech-violet/40 transition-all duration-300 transform hover:scale-[1.02] shadow-md shadow-black/10 dark:shadow-black/20"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                
-                 {/* Name and Title */}
-                <div className="space-y-2 mb-4">
-                  <h1 className="text-3xl md:text-4xl font-black text-tech-orange tracking-wide drop-shadow-lg">K.IBRAHIM</h1>
-                  <p className="font-playfair text-base md:text-lg text-white font-bold drop-shadow-md">Website developer | Graphics designer | Online service provider</p>
-                  <p className="text-white/90 text-base font-bold">Kenya</p>
+                 {/* Heading */}
+                <div className="space-y-4 mb-8">
+                  <h2 className="text-2xl md:text-3xl font-bold text-tech-orange">Skills. Strategy. Real Impact.</h2>
+                  <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">Who is K.IBRAHIM?</h1>
                   
-                   <div className="pt-3">
-                     <Button 
-                       onClick={handleViewProjects}
-                       disabled={loadingState === 'projects'}
-                       className="w-full bg-tech-red text-white hover:bg-tech-red/90 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
-                     >
-                       {loadingState === 'projects' ? (
-                         <>
-                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                           Loading...
-                         </>
-                       ) : (
-                         'View My Projects →'
-                       )}
-                     </Button>
-                   </div>
-                </div>
-                
-                 {/* Founder Information */}
-                <div className="mb-6 p-6 bg-white/10 rounded-2xl border-2 border-white/20 shadow-elevated backdrop-blur-sm">
-                  <p className="text-white text-base font-bold italic leading-relaxed drop-shadow-md">
-                    "Driven by my passion for digital transformation, I bring technical expertise with a creative edge—crafting innovative solutions that help startups, brands, and businesses thrive in the digital world."
+                  {/* Description */}
+                  <p className="text-white text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                    Driven by my passion for digital transformation, I bring technical expertise with a creative edge—crafting innovative solutions that help startups, brands, and businesses thrive in the digital world.
                   </p>
                 </div>
                 
-                {/* Social Media Icons */}
-                <div className="flex justify-center space-x-4 mb-6">
-                  <a
-                    href="https://wa.me/254757033657"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-green-500 hover:bg-green-600 transition-colors"
-                  >
-                    <SiWhatsapp className="h-5 w-5 text-white" />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/ibrahim-khazri"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                     className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 transition-colors"
-                  >
-                    <Linkedin className="h-5 w-5 text-foreground" />
-                  </a>
-                  <a
-                    href="https://www.facebook.com/ibrahim.khazri.12"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                     className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 transition-colors"
-                  >
-                    <Facebook className="h-5 w-5 text-foreground" />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/officialahim11.ke"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 transition-colors"
-                  >
-                    <Instagram className="h-5 w-5 text-pink-500" />
-                  </a>
-                  <a
-                    href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-black hover:bg-gray-900 transition-colors"
-                  >
-                    <SiX className="h-5 w-5 text-white" />
-                  </a>
-                  <a
-                    href="mailto:ibrahktech@gmail.com"
-                    className="p-2 rounded-lg bg-tech-violet/10 hover:bg-tech-violet/20 transition-colors"
-                  >
-                    <Mail className="h-5 w-5 text-tech-accent dark:text-white" />
-                  </a>
-                </div>
-                
                  {/* CTA Buttons */}
-                 <div className="space-y-3">
-                 <Button 
-                   onClick={scrollToServices}
-                   className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
-                 >
-                   Explore Services →
-                 </Button>
+                 <div className="space-y-3 max-w-md mx-auto">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button 
+                        className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-6 transition-colors cursor-pointer hover-scale text-lg"
+                      >
+                        Contact Me
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-md">
+                      <div className="space-y-4">
+                        <h3 className="text-xl font-bold text-center">Let's Connect</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                          <a
+                            href="https://wa.me/254757033657"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex flex-col items-center gap-2 p-4 bg-green-500 hover:bg-green-600 transition-colors"
+                          >
+                            <SiWhatsapp className="h-8 w-8 text-white" />
+                            <span className="text-sm font-medium text-white">WhatsApp</span>
+                          </a>
+                          <a
+                            href="https://www.linkedin.com/in/ibrahim-khazri"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex flex-col items-center gap-2 p-4 bg-blue-600 hover:bg-blue-700 transition-colors"
+                          >
+                            <Linkedin className="h-8 w-8 text-white" />
+                            <span className="text-sm font-medium text-white">LinkedIn</span>
+                          </a>
+                          <a
+                            href="https://www.facebook.com/ibrahim.khazri.12"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex flex-col items-center gap-2 p-4 bg-blue-500 hover:bg-blue-600 transition-colors"
+                          >
+                            <Facebook className="h-8 w-8 text-white" />
+                            <span className="text-sm font-medium text-white">Facebook</span>
+                          </a>
+                          <a
+                            href="https://www.instagram.com/officialahim11.ke"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex flex-col items-center gap-2 p-4 bg-pink-500 hover:bg-pink-600 transition-colors"
+                          >
+                            <Instagram className="h-8 w-8 text-white" />
+                            <span className="text-sm font-medium text-white">Instagram</span>
+                          </a>
+                          <a
+                            href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex flex-col items-center gap-2 p-4 bg-black hover:bg-gray-900 transition-colors"
+                          >
+                            <SiX className="h-8 w-8 text-white" />
+                            <span className="text-sm font-medium text-white">X (Twitter)</span>
+                          </a>
+                          <a
+                            href="mailto:ibrahktech@gmail.com"
+                            className="flex flex-col items-center gap-2 p-4 bg-tech-orange hover:bg-tech-orange/90 transition-colors"
+                          >
+                            <Mail className="h-8 w-8 text-white" />
+                            <span className="text-sm font-medium text-white">Email</span>
+                          </a>
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
 
                   <Button 
-                    onClick={handleStreamingHub}
-                    disabled={loadingState === 'streaming'}
-                    variant="outline"
-                    className="w-full border-white/30 bg-white/10 text-white hover:bg-white/20 rounded-full py-3 transition-colors cursor-pointer hover-scale font-bold"
+                    onClick={handleViewProjects}
+                    disabled={loadingState === 'projects'}
+                    className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold py-6 transition-colors cursor-pointer hover-scale text-lg"
                   >
-                    {loadingState === 'streaming' ? (
+                    {loadingState === 'projects' ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                         Loading...
                       </>
                     ) : (
-                      'Online Streaming Hub →'
-                    )}
-                  </Button>
-                  
-                  <Button 
-                    onClick={handleLetsTalk}
-                    disabled={loadingState === 'talk'}
-                    className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold rounded-full py-3 transition-colors cursor-pointer hover-scale"
-                  >
-                    {loadingState === 'talk' ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Loading...
-                      </>
-                    ) : (
-                      "Let's Talk"
+                      'View My Projects'
                     )}
                   </Button>
                 </div>

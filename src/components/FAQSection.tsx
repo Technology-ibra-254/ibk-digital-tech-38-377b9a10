@@ -55,13 +55,13 @@ const FAQSection = () => {
           {faqs.map((faq, index) => (
             <Card
               key={index}
-              className="group bg-transparent border border-border/30 hover:border-border/60 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300 animate-slide-in hover:scale-[1.01]"
+              className="group bg-transparent border-2 border-border/30 hover:border-border/60 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300 animate-slide-in hover:scale-[1.01]"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardContent className="p-0">
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full p-6 text-left flex items-center justify-between hover:bg-foreground/5 transition-colors rounded-lg"
+                  className="w-full p-6 text-left flex items-center justify-between hover:bg-foreground/5 transition-colors"
                 >
                   <h3 className="text-lg font-semibold text-foreground transition-colors">
                     {faq.question}

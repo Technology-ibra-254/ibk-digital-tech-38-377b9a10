@@ -8,10 +8,10 @@ const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: st
   
   return (
     <div ref={cardRef} className="w-full aspect-square">
-      <Card className={`group relative overflow-hidden border transition-all duration-500 h-full flex flex-col ${
+      <Card className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col ${
         index % 2 === 0
-          ? 'bg-tech-navy border-tech-navy'
-          : 'bg-tech-orange border-tech-orange'
+          ? 'bg-tech-navy border-2 border-tech-navy'
+          : 'bg-tech-orange border-2 border-tech-orange'
       }`}>
         <CardContent className="p-6 relative z-10 flex flex-col h-full">
           <div className="relative mb-4 flex-shrink-0">

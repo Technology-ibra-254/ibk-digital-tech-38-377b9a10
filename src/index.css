@@ -278,7 +278,7 @@ All colors MUST be HSL.
 
   body {
     color: hsl(var(--foreground));
-    background: hsl(var(--background));
+    background: #FDFDF8;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
     position: relative;
