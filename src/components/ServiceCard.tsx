@@ -53,7 +53,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           </h3>
           
           {images.length > 0 && (
-            <div className="mb-2 border border-border overflow-hidden flex-shrink-0">
+            <div className="mb-2 border border-border overflow-hidden flex-shrink-0 rounded-lg">
               <CrossfadeSlideshow 
                 images={images} 
                 title={title}
