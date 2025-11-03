@@ -75,19 +75,19 @@ const SendMessage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="pt-20 pb-16 bg-transparent relative overflow-hidden">
+      <section className="pt-20 pb-16 bg-tech-navy relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-4xl mx-auto animate-fade-in">
-            <div className="inline-flex items-center space-x-2 text-foreground mb-6">
+            <div className="inline-flex items-center space-x-2 text-white mb-6">
               <MessageCircle className="h-6 w-6 animate-glow" />
               <span className="text-sm font-medium tracking-wide uppercase">Get In Touch</span>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-foreground via-foreground to-foreground bg-clip-text text-transparent">Send a Message</span>
+              <span className="text-tech-orange">Send a Message</span>
             </h1>
             
-            <p className="font-playfair text-lg md:text-xl text-foreground/80 mb-6 leading-relaxed">
+            <p className="font-playfair text-lg md:text-xl text-white/80 mb-6 leading-relaxed">
               Let's discuss your project and bring your ideas to life
             </p>
           </div>

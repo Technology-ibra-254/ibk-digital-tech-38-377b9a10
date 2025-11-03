@@ -1,6 +1,5 @@
 import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Shield, Zap, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
-import { useTheme } from "next-themes";
 
 const TikTokIcon = () => (
   <svg viewBox="0 0 24 24" className="h-5 w-5 text-black dark:text-white group-hover:text-[#ff0050]" fill="currentColor">
@@ -9,27 +8,26 @@ const TikTokIcon = () => (
 );
 
 const Footer = () => {
-  const { theme } = useTheme();
   return (
-    <footer className="bg-gradient-to-t from-tech-navy to-background border-t border-tech-violet/20 py-12">
+    <footer className="bg-tech-navy border-t border-white/20 py-12">
       <div className="container mx-auto px-4">
-        <div className="bg-card/80 backdrop-blur-sm rounded-xl shadow-2xl border border-border/20 p-8">
+        <div className="bg-white/5 backdrop-blur-sm border border-white/20 p-8">
         <div className="grid md:grid-cols-3 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <img 
-                src={theme === 'dark' ? "/lovable-uploads/1e6654c0-d433-489e-aaa9-f0f56dd8789a.png" : "/lovable-uploads/85da8bc5-c341-457e-a927-8573c86724c7.png"} 
+                src="/lovable-uploads/ibk-logo-dark.png" 
                 alt="IBK Digital Tech" 
                 className="w-10 h-10 object-contain"
               />
-              <h3 className="text-xl font-bold text-foreground">IBK DIGITAL TECH</h3>
+              <h3 className="text-xl font-bold text-white">IBK DIGITAL TECH</h3>
             </div>
-            <p className="text-tech-accent font-medium">Innovation & Technology</p>
+            <p className="text-tech-orange font-medium">Innovation & Technology</p>
             
             {/* Social Links */}
             <div className="space-y-2">
-              <h4 className="text-lg font-semibold text-foreground">Follow Me</h4>
+              <h4 className="text-lg font-semibold text-white">Follow Me</h4>
               <div className="flex space-x-3">
                 <a
                   href="https://wa.me/254757033657"
@@ -87,18 +85,18 @@ const Footer = () => {
                 </a>
               </div>
             </div>
-            <p className="text-sm text-foreground/70 leading-relaxed">
+            <p className="text-sm text-white/70 leading-relaxed">
               Transforming businesses through innovative web development, premium streaming solutions, and comprehensive digital services tailored for modern enterprises.
             </p>
             
             {/* Key Features */}
             <div className="space-y-2 pt-2">
-              <div className="flex items-center space-x-2 text-sm text-foreground/60">
-                <Shield className="h-4 w-4 text-tech-accent" />
+              <div className="flex items-center space-x-2 text-sm text-white/60">
+                <Shield className="h-4 w-4 text-tech-orange" />
                 <span>Secure & Reliable</span>
               </div>
-              <div className="flex items-center space-x-2 text-sm text-foreground/60">
-                <Zap className="h-4 w-4 text-tech-accent" />
+              <div className="flex items-center space-x-2 text-sm text-white/60">
+                <Zap className="h-4 w-4 text-tech-orange" />
                 <span>24/7 Tech Support</span>
               </div>
             </div>
@@ -106,18 +104,18 @@ const Footer = () => {
 
           {/* Services */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground mb-4">My Services</h3>
+            <h3 className="text-lg font-semibold text-white mb-4">My Services</h3>
             <div className="space-y-2">
-              <a href="/streaming" className="block text-foreground/70 hover:text-tech-accent transition-colors text-sm">
+              <a href="/streaming" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
                 Online streaming services
               </a>
-              <a href="#" className="block text-foreground/70 hover:text-tech-accent transition-colors text-sm">
+              <a href="#" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
                 Digital Solutions
               </a>
-              <a href="#" className="block text-foreground/70 hover:text-tech-accent transition-colors text-sm">
+              <a href="#" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
                 Tech Support
               </a>
-              <a href="#" className="block text-foreground/70 hover:text-tech-accent transition-colors text-sm">
+              <a href="#" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
                 Website development
               </a>
             </div>
@@ -126,22 +124,22 @@ const Footer = () => {
 
           {/* Contact Information */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground mb-4">Contact Info</h3>
+            <h3 className="text-lg font-semibold text-white mb-4">Contact Info</h3>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-foreground/80">
-                <Phone className="h-4 w-4 text-tech-accent" />
+              <div className="flex items-center space-x-3 text-white/80">
+                <Phone className="h-4 w-4 text-tech-orange" />
                 <span className="text-sm">+254 757 033 657</span>
               </div>
-              <div className="flex items-center space-x-3 text-foreground/80">
-                <Mail className="h-4 w-4 text-tech-accent dark:text-white" />
+              <div className="flex items-center space-x-3 text-white/80">
+                <Mail className="h-4 w-4 text-tech-orange" />
                 <span className="text-sm">ibrahktech@gmail.com</span>
               </div>
-              <div className="flex items-center space-x-3 text-foreground/80">
-                <MapPin className="h-4 w-4 text-tech-accent" />
+              <div className="flex items-center space-x-3 text-white/80">
+                <MapPin className="h-4 w-4 text-tech-orange" />
                 <span className="text-sm">Kenya, Nairobi</span>
               </div>
-              <div className="flex items-center space-x-3 text-foreground/80">
-                <Clock className="h-4 w-4 text-tech-accent" />
+              <div className="flex items-center space-x-3 text-white/80">
+                <Clock className="h-4 w-4 text-tech-orange" />
                 <span className="text-sm">24/7 Support</span>
               </div>
             </div>
@@ -149,18 +147,18 @@ const Footer = () => {
         </div>
 
         {/* Copyright & Additional Info */}
-        <div className="border-t border-tech-violet/20 mt-12 pt-8">
+        <div className="border-t border-white/20 mt-12 pt-8">
           <div className="grid md:grid-cols-2 gap-4 items-center">
             <div className="text-center md:text-left">
-              <p className="text-foreground/60 text-sm">
+              <p className="text-white/60 text-sm">
                 © 2025 IBK DIGITAL TECH. All rights reserved.
               </p>
-              <p className="text-foreground/50 text-xs mt-1">
+              <p className="text-white/50 text-xs mt-1">
                 Online services • Secure payments • Premium quality
               </p>
             </div>
             <div className="text-center md:text-right">
-              <div className="flex justify-center md:justify-end space-x-4 text-xs text-foreground/50">
+              <div className="flex justify-center md:justify-end space-x-4 text-xs text-white/50">
                 <span>Privacy Policy</span>
                 <span>•</span>
                 <span>Terms of Service</span>
