@@ -24,7 +24,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div ref={cardRef} className="w-full aspect-square">
       <Card
-        className={`group relative border h-full flex flex-col transition-all duration-300 animate-slide-in ${
+        className={`group relative border h-full flex flex-col transition-all duration-300 animate-slide-in rounded-none ${
           index % 2 === 0
             ? 'bg-tech-navy border-tech-navy'
             : 'bg-tech-orange border-tech-orange'
@@ -32,7 +32,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         style={{ animationDelay: `${index * 0.1}s` }}
       >
         {isSpecial && (
-          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 rounded-2xl opacity-20 animate-glow"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 opacity-20 animate-glow"></div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
