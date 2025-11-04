@@ -1,6 +1,4 @@
-import { useRef } from "react";
 import { Quote } from "lucide-react";
-import { useScrollZoom } from "@/hooks/useScrollZoom";
 
 interface TestimonialCardProps {
   name: string;
@@ -12,11 +10,8 @@ interface TestimonialCardProps {
 }
 
 const TestimonialCard = ({ name, company, projectType, testimonial, avatar, index }: TestimonialCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  useScrollZoom(cardRef, { startScale: 0.85, endScale: 1 });
-
   return (
-    <div ref={cardRef} className="w-full aspect-square p-2">
+    <div className="w-full aspect-square p-2">
       <div className={`border p-5 transition-all duration-300 h-full flex flex-col ${
         index % 2 === 0
           ? 'bg-tech-navy border-tech-navy'

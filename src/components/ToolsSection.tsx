@@ -1,13 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { useRef } from "react";
-import { useScrollZoom } from "@/hooks/useScrollZoom";
 
 const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: string; description: string; imageSrc: string; imageAlt: string; index: number }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  useScrollZoom(cardRef, { startScale: 0.85, endScale: 1 });
-  
   return (
-    <div ref={cardRef} className="w-full aspect-square">
+    <div className="w-full aspect-square">
       <Card className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col ${
         index % 2 === 0
           ? 'bg-tech-navy border-2 border-tech-navy'

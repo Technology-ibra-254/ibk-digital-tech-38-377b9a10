@@ -1,11 +1,9 @@
-import { useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useScrollZoom } from "@/hooks/useScrollZoom";
 
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -18,11 +16,8 @@ interface ServiceCardProps {
 }
 
 const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index }: ServiceCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  useScrollZoom(cardRef, { startScale: 0.85, endScale: 1 });
-
   return (
-    <div ref={cardRef} className="w-full aspect-square">
+    <div className="w-full aspect-square">
       <Card
         className={`group relative border h-full flex flex-col transition-all duration-300 animate-slide-in rounded-none ${
           index % 2 === 0
