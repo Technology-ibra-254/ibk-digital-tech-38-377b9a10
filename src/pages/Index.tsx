@@ -1,4 +1,3 @@
-import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
@@ -23,18 +22,13 @@ const Index = () => {
         
         {/* Main scrollable content */}
         <div>
-          {/* Fixed header */}
-          <div className="fixed top-0 left-0 right-0 z-[100]">
-            <Navigation />
-          </div>
-          
           {/* Fixed category tabs */}
-          <div className="fixed top-16 left-0 right-0 z-[99] pt-4">
+          <div className="fixed top-0 left-0 right-0 z-[99] pt-4">
             <CategoryTabs />
           </div>
           
-          {/* Main content with top padding for fixed elements */}
-          <div className="pt-32">
+          {/* Main content with top padding for fixed tabs */}
+          <div className="pt-16">
             <div className="animate-fade-in-up">
               <HeroSection />
             </div>
