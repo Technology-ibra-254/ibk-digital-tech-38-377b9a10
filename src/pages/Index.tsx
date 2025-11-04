@@ -1,10 +1,10 @@
+import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
 import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
-import CategoryTabs from "@/components/CategoryTabs";
 import SocialFooter from "@/components/SocialFooter";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import OpeningAnimation from "@/components/OpeningAnimation";
@@ -22,12 +22,12 @@ const Index = () => {
         
         {/* Main scrollable content */}
         <div>
-          {/* Fixed category tabs */}
-          <div className="fixed top-0 left-0 right-0 z-[99] pt-4">
-            <CategoryTabs />
+          {/* Fixed header */}
+          <div className="fixed top-0 left-0 right-0 z-[100]">
+            <Navigation />
           </div>
           
-          {/* Main content with top padding for fixed tabs */}
+          {/* Main content with top padding for fixed header */}
           <div className="pt-16">
             <div className="animate-fade-in-up">
               <HeroSection />
