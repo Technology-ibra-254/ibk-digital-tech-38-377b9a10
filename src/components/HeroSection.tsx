@@ -42,7 +42,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-[90vh] py-20 relative overflow-hidden">
+    <section id="home" className="min-h-screen pt-0 pb-20 relative overflow-hidden">
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -53,7 +53,7 @@ const HeroSection = () => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="flex justify-center items-center min-h-[calc(90vh-10rem)]">
+        <div className="flex justify-center items-center min-h-screen pt-20">
           {/* Hero Content */}
           <div className="relative animate-fade-in max-w-3xl w-full mx-auto text-center">
                  {/* Heading */}
