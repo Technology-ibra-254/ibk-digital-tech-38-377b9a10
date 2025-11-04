@@ -58,8 +58,8 @@ const HeroSection = () => {
           <div className="relative animate-fade-in max-w-3xl w-full mx-auto text-center">
                  {/* Heading */}
                 <div className="space-y-4 mb-8">
-                  <h2 className="text-2xl md:text-3xl font-bold text-tech-orange">Skills. Strategy. Real Impact.</h2>
-                  <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">Who is K.IBRAHIM?</h1>
+                  <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">Hi, I'm K. Ibrahim</h1>
+                  <h2 className="text-xl md:text-2xl font-bold text-tech-orange">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
                   
                   {/* Description */}
                   <p className="text-white text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
