@@ -55,7 +55,7 @@ const FAQSection = () => {
           {faqs.map((faq, index) => (
             <Card
               key={index}
-              className="group bg-transparent border-2 border-border/30 hover:border-border/60 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300 animate-slide-in hover:scale-[1.01]"
+              className="group bg-transparent border-2 border-border/30 hover:border-border/60 transition-all duration-300 animate-slide-in rounded-none shadow-none"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardContent className="p-0">

@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import laptopImage from "@/assets/cartoon-laptop.png";
 
 const OpeningAnimation = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -20,40 +19,21 @@ const OpeningAnimation = () => {
   return (
     <div className={`fixed inset-0 z-[200] flex items-center justify-center transition-all duration-300 ${
       fadeOut 
-        ? 'bg-background/0 opacity-0' 
-        : 'bg-background/95 backdrop-blur-sm opacity-100'
+        ? 'bg-tech-navy/0 opacity-0' 
+        : 'bg-tech-navy opacity-100'
     }`}>
       <div className={`transition-all duration-300 ${
         fadeOut ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
       }`}>
-        {/* Computer, Cursor and Spinner Animation */}
+        {/* Spinner and Welcome Animation */}
         <div className="flex flex-col items-center space-y-6">
-          {/* Computer Image */}
+          {/* Large Spinning Circle */}
           <div className="relative">
-            <img 
-              src={laptopImage} 
-              alt="Computer" 
-              className="w-32 h-32 object-contain"
-            />
-          </div>
-          
-          {/* Small Spinning Circle */}
-          <div className="relative">
-            <div className="w-6 h-6 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
-          </div>
-          
-          {/* Cursor Pointer */}
-          <div className="text-foreground">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="transform rotate-12">
-              <path 
-                d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" 
-                fill="currentColor" 
-              />
-            </svg>
+            <div className="w-16 h-16 border-4 border-tech-orange/30 border-t-tech-orange rounded-full animate-spin"></div>
           </div>
           
           {/* Welcome Text */}
-          <p className="text-foreground/90 font-medium text-lg tracking-tight">
+          <p className="text-white font-bold text-2xl tracking-tight animate-pulse">
             Welcome
           </p>
         </div>

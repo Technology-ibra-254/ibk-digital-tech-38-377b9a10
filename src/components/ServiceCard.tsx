@@ -58,10 +58,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           )}
 
           <div className="relative mb-2 flex-grow">
-            <p className={`text-xs font-normal leading-relaxed p-2 border relative z-10 line-clamp-3 ${
+            <p className={`text-xs font-normal leading-relaxed p-3 border relative z-10 ${
               index % 2 === 0
-                ? 'text-white bg-white/10 border-white/20'
-                : 'text-tech-navy bg-tech-navy/10 border-tech-navy/20'
+                ? 'text-white bg-black/20 border-white/20'
+                : 'text-white bg-black/30 border-tech-navy/30'
             }`}>
               {description}
             </p>

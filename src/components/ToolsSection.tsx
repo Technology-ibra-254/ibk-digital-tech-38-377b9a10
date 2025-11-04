@@ -3,11 +3,16 @@ import { Card, CardContent } from "@/components/ui/card";
 const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: string; description: string; imageSrc: string; imageAlt: string; index: number }) => {
   return (
     <div className="w-full aspect-square">
-      <Card className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col ${
-        index % 2 === 0
-          ? 'bg-tech-navy border-2 border-tech-navy'
-          : 'bg-tech-orange border-2 border-tech-orange'
-      }`}>
+      <Card 
+        className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col rounded-none ${
+          index % 2 === 0
+            ? 'bg-tech-navy border-2 border-tech-navy'
+            : 'bg-tech-orange border-2 border-tech-orange'
+        }`}
+        style={{
+          clipPath: 'polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)'
+        }}
+      >
         <CardContent className="p-6 relative z-10 flex flex-col h-full">
           <div className="relative mb-4 flex-shrink-0">
             <div className="shining-frame">
