@@ -45,11 +45,6 @@ const HeroSection = () => {
             <div className="space-y-4 mb-8 animate-slide-in">
               <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">Hi, I'm K. Ibrahim</h1>
               <h2 className="text-xl md:text-2xl font-bold text-tech-orange">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
-              
-              {/* Description */}
-              <p className="text-white text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-                Driven by my passion for digital transformation, I bring technical expertise with a creative edge—crafting innovative solutions that help startups, brands, and businesses thrive in the digital world.
-              </p>
             </div>
             
             {/* CTA Buttons */}
