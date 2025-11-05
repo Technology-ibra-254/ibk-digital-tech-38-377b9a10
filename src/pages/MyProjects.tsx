@@ -1,5 +1,4 @@
 import Navigation from "@/components/Navigation";
-import CategoryTabs from "@/components/CategoryTabs";
 import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -19,7 +18,6 @@ const MyProjects = () => {
       <OpeningAnimation />
 
       <Navigation />
-      <CategoryTabs />
       
       <main className="pt-32 pb-20 relative z-10">
         <div className="container mx-auto px-4">
