@@ -2,32 +2,27 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: string; description: string; imageSrc: string; imageAlt: string; index: number }) => {
   return (
-    <div className="w-full aspect-square">
+    <div className="w-full aspect-square scroll-reveal">
       <Card 
-        className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col rounded-none ${
+        className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col ${
           index % 2 === 0
             ? 'bg-tech-navy border-2 border-tech-navy'
             : 'bg-tech-orange border-2 border-tech-orange'
         }`}
-        style={{
-          clipPath: 'polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)'
-        }}
       >
         <CardContent className="p-6 relative z-10 flex flex-col h-full">
           <div className="relative mb-4 flex-shrink-0">
-            <div className="shining-frame">
-              <img 
-                src={imageSrc} 
-                alt={imageAlt}
-                loading="lazy"
-                className="w-full h-32 object-contain bg-transparent p-2"
-              />
-            </div>
+            <img 
+              src={imageSrc} 
+              alt={imageAlt}
+              loading="lazy"
+              className="w-full h-32 object-contain bg-transparent p-2"
+            />
           </div>
-          <h3 className={`text-xl font-normal mb-3 flex-shrink-0 ${
+          <h3 className={`text-xl font-normal mb-3 flex-shrink-0 font-poppins ${
             index % 2 === 0 ? 'text-tech-orange' : 'text-tech-navy'
           }`}>{title}</h3>
-          <p className={`leading-relaxed text-sm font-normal line-clamp-6 flex-grow ${
+          <p className={`leading-relaxed text-sm font-normal line-clamp-6 flex-grow font-nunito ${
             index % 2 === 0 ? 'text-white' : 'text-tech-navy'
           }`}>
             {description}
@@ -40,7 +35,7 @@ const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: st
 
 const ToolsSection = () => {
   return (
-    <section className="py-20 bg-transparent relative overflow-hidden">
+    <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-30">
       </div>

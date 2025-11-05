@@ -279,6 +279,7 @@ All colors MUST be HSL.
   body {
     color: hsl(var(--foreground));
     background: #FDFDF8;
+    font-family: 'Nunito Sans', 'Poppins', sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
     position: relative;
@@ -303,6 +304,7 @@ All colors MUST be HSL.
     margin: 0;
     color: hsl(0 0% 98%);
     background: hsl(0 2% 18%);
+    font-family: 'Nunito Sans', 'Poppins', sans-serif;
   }
 
   .dark body::before {

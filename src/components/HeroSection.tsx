@@ -38,27 +38,30 @@ const HeroSection = () => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="flex justify-center items-center min-h-screen pt-20">
-          {/* Hero Content */}
-          <div className="relative animate-fade-in-up max-w-3xl w-full mx-auto text-center space-y-6">
-            {/* Heading */}
-            <div className="space-y-4 mb-8 animate-slide-in">
-              <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">Hi, I'm K. Ibrahim</h1>
-              <h2 className="text-xl md:text-2xl font-bold text-tech-orange">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
-            </div>
+        <div className="flex flex-col min-h-screen pt-20">
+          {/* Top Section - Heading near logo */}
+          <div className="pt-8 pb-4 animate-fade-in">
+            <h1 className="text-2xl md:text-3xl font-bold text-white tracking-wide font-poppins">Hi, I'm K. IBRAHIM</h1>
+            <h2 className="text-base md:text-lg font-normal text-tech-orange mt-2 font-nunito">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
+          </div>
 
+          {/* Spacer to push content to bottom */}
+          <div className="flex-grow"></div>
+
+          {/* Bottom Section - Main Content */}
+          <div className="pb-20 animate-fade-in-up max-w-3xl w-full mx-auto space-y-6">
             {/* About Text Section */}
-            <div className="mt-8 p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4 animate-fade-in">
-              <p className="text-sm md:text-base leading-relaxed">
+            <div className="p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4">
+              <p className="text-sm md:text-base leading-relaxed font-nunito">
                 Welcome to <span className="font-bold text-tech-orange">iBk Digital Tech</span>. I'm the founder and owner of this private digital enterprise, based in Kenya. I work on projects from around the world and offer a variety of services, including:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-sm md:text-base">
+              <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-nunito">
                 <li><span className="font-semibold">Website and Mobile App Development</span> (with SEO Optimization)</li>
                 <li><span className="font-semibold">Graphics Design</span> (including logos, posters, flyers, etc.)</li>
                 <li><span className="font-semibold">Online Services</span> (Company Registration, KRA PIN Registration, SHA Registration, Formal Letter Writing, Professional CV Creation, and more)</li>
                 <li><span className="font-semibold">Online Streaming Applications</span> (for Sports, TV, Movies, and Series)</li>
               </ul>
-              <p className="text-sm md:text-base leading-relaxed">
+              <p className="text-sm md:text-base leading-relaxed font-nunito">
                 My main goal is to help your startups, brands, and businesses establish an online presence with easy customer access while keeping you entertained. Feel free to get started and learn more about my services and portfolio below.
               </p>
             </div>
@@ -67,7 +70,7 @@ const HeroSection = () => {
             <div className="space-y-3 max-w-md mx-auto animate-scale-in">
               <Button 
                 onClick={() => setShowContactOptions(!showContactOptions)}
-                className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg"
+                className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
               >
                 Contact Me
               </Button>
@@ -82,7 +85,7 @@ const HeroSection = () => {
                     className="flex flex-col items-center gap-2 p-4 bg-green-500 hover:bg-green-600 transition-all duration-300 hover:scale-105"
                   >
                     <SiWhatsapp className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white">WhatsApp</span>
+                    <span className="text-sm font-medium text-white font-nunito">WhatsApp</span>
                   </a>
                   <a
                     href="https://www.linkedin.com/in/ibrahim-khazri"
@@ -91,7 +94,7 @@ const HeroSection = () => {
                     className="flex flex-col items-center gap-2 p-4 bg-blue-600 hover:bg-blue-700 transition-all duration-300 hover:scale-105"
                   >
                     <Linkedin className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white">LinkedIn</span>
+                    <span className="text-sm font-medium text-white font-nunito">LinkedIn</span>
                   </a>
                   <a
                     href="https://www.facebook.com/ibrahim.khazri.12"
@@ -100,7 +103,7 @@ const HeroSection = () => {
                     className="flex flex-col items-center gap-2 p-4 bg-blue-500 hover:bg-blue-600 transition-all duration-300 hover:scale-105"
                   >
                     <Facebook className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white">Facebook</span>
+                    <span className="text-sm font-medium text-white font-nunito">Facebook</span>
                   </a>
                   <a
                     href="https://www.instagram.com/officialahim11.ke"
@@ -109,7 +112,7 @@ const HeroSection = () => {
                     className="flex flex-col items-center gap-2 p-4 bg-pink-500 hover:bg-pink-600 transition-all duration-300 hover:scale-105"
                   >
                     <Instagram className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white">Instagram</span>
+                    <span className="text-sm font-medium text-white font-nunito">Instagram</span>
                   </a>
                   <a
                     href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
@@ -118,14 +121,14 @@ const HeroSection = () => {
                     className="flex flex-col items-center gap-2 p-4 bg-black hover:bg-gray-900 transition-all duration-300 hover:scale-105"
                   >
                     <SiX className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white">X (Twitter)</span>
+                    <span className="text-sm font-medium text-white font-nunito">X (Twitter)</span>
                   </a>
                   <a
                     href="mailto:ibrahktech@gmail.com"
                     className="flex flex-col items-center gap-2 p-4 bg-tech-orange hover:bg-tech-orange/90 transition-all duration-300 hover:scale-105"
                   >
                     <Mail className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white">Email</span>
+                    <span className="text-sm font-medium text-white font-nunito">Email</span>
                   </a>
                 </div>
               )}
@@ -133,7 +136,7 @@ const HeroSection = () => {
               <Button 
                 onClick={handleViewProjects}
                 disabled={loadingState === 'projects'}
-                className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg"
+                className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
               >
                 {loadingState === 'projects' ? (
                   <>
@@ -148,7 +151,7 @@ const HeroSection = () => {
               <Button 
                 onClick={handleStreamingHub}
                 disabled={loadingState === 'streaming'}
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg"
+                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
               >
                 {loadingState === 'streaming' ? (
                   <>

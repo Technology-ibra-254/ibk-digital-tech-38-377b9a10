@@ -3,25 +3,43 @@ import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SubpageFooter from "@/components/SubpageFooter";
 import lecqayVenturesPreview from "/lovable-uploads/add86777-1930-4013-858d-ab12157067d5.png";
-import { Code, Palette, Zap, Layers, ShoppingCart, Camera, Globe, ExternalLink } from "lucide-react";
+import { Code, Palette, Zap, Layers, ShoppingCart, Camera, Globe, ExternalLink, ArrowLeft } from "lucide-react";
 import OpeningAnimation from "@/components/OpeningAnimation";
+import { useNavigate } from "react-router-dom";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 
 const MyProjects = () => {
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+  const navigate = useNavigate();
+  useScrollReveal();
 
   const handleProjectLink = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+  
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <OpeningAnimation />
 
       <Navigation />
       
-      <main className="pt-32 pb-20 relative z-10">
+      {/* Header Section with transparent logo color */}
+      <div className="pt-20 pb-4 bg-tech-orange/10 backdrop-blur-sm border-b border-tech-orange/20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-20 animate-fade-in">
+          <button 
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-2 text-foreground hover:text-tech-orange transition-colors mb-4 font-poppins"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span>Back to Home</span>
+          </button>
+        </div>
+      </div>
+      
+      <main className="pt-12 pb-20 relative z-10">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-20 scroll-reveal">
             <div className="inline-block p-1 rounded-full bg-gradient-to-r from-gray-400 via-gray-300 to-gray-500 mb-6">
               <div className="bg-background rounded-full px-6 py-2">
                 <span className="text-sm font-medium bg-gradient-to-r from-gray-600 to-gray-400 bg-clip-text text-transparent">
@@ -29,12 +47,12 @@ const MyProjects = () => {
                 </span>
               </div>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight font-poppins">
               <span className="text-foreground">
                 My Projects
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-foreground/70 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-foreground/70 max-w-3xl mx-auto leading-relaxed font-nunito">
               Showcasing innovative digital solutions that transform ideas into reality across web development and visual design.
             </p>
             <div className="mt-8 flex justify-center">
@@ -43,7 +61,7 @@ const MyProjects = () => {
           </div>
 
           {/* Website Development Projects */}
-          <div className="space-y-6 animate-fade-in mb-16" style={{ animationDelay: '0.2s' }}>
+          <div className="space-y-6 scroll-reveal mb-16">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gray-400/10 to-gray-300/10 border border-gray-400/20 mb-4">
                 <div className="w-2 h-2 bg-gradient-to-r from-gray-400 to-gray-300 rounded-full animate-pulse"></div>
@@ -240,7 +258,7 @@ const MyProjects = () => {
           </div>
 
           {/* Graphics Design Projects */}
-          <div className="space-y-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+          <div className="space-y-6 scroll-reveal">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-foreground/10 to-foreground/15 border border-foreground/20 mb-4">
                 <div className="w-2 h-2 bg-gradient-to-r from-foreground to-foreground rounded-full animate-pulse"></div>

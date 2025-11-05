@@ -19,7 +19,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				playfair: ['"Playfair Display"', 'serif'],
+				sans: ['Poppins', 'Nunito Sans', 'sans-serif'],
+				poppins: ['Poppins', 'sans-serif'],
+				nunito: ['Nunito Sans', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
