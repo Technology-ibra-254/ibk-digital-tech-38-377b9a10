@@ -46,6 +46,22 @@ const HeroSection = () => {
               <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">Hi, I'm K. Ibrahim</h1>
               <h2 className="text-xl md:text-2xl font-bold text-tech-orange">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
             </div>
+
+            {/* About Text Section */}
+            <div className="mt-8 p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4 animate-fade-in">
+              <p className="text-sm md:text-base leading-relaxed">
+                Welcome to <span className="font-bold text-tech-orange">iBk Digital Tech</span>. I'm the founder and owner of this private digital enterprise, based in Kenya. I work on projects from around the world and offer a variety of services, including:
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-sm md:text-base">
+                <li><span className="font-semibold">Website and Mobile App Development</span> (with SEO Optimization)</li>
+                <li><span className="font-semibold">Graphics Design</span> (including logos, posters, flyers, etc.)</li>
+                <li><span className="font-semibold">Online Services</span> (Company Registration, KRA PIN Registration, SHA Registration, Formal Letter Writing, Professional CV Creation, and more)</li>
+                <li><span className="font-semibold">Online Streaming Applications</span> (for Sports, TV, Movies, and Series)</li>
+              </ul>
+              <p className="text-sm md:text-base leading-relaxed">
+                My main goal is to help your startups, brands, and businesses establish an online presence with easy customer access while keeping you entertained. Feel free to get started and learn more about my services and portfolio below.
+              </p>
+            </div>
             
             {/* CTA Buttons */}
             <div className="space-y-3 max-w-md mx-auto animate-scale-in">
@@ -143,22 +159,6 @@ const HeroSection = () => {
                   'Streaming Hub'
                 )}
               </Button>
-            </div>
-
-            {/* About Text Section */}
-            <div className="mt-8 p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4 animate-fade-in">
-              <p className="text-sm md:text-base leading-relaxed">
-                Welcome to <span className="font-bold text-tech-orange">iBk Digital Tech</span>. I'm the founder and owner of this private digital enterprise, based in Kenya. I work on projects from around the world and offer a variety of services, including:
-              </p>
-              <ul className="list-disc list-inside space-y-2 text-sm md:text-base">
-                <li><span className="font-semibold">Website and Mobile App Development</span> (with SEO Optimization)</li>
-                <li><span className="font-semibold">Graphics Design</span> (including logos, posters, flyers, etc.)</li>
-                <li><span className="font-semibold">Online Services</span> (Company Registration, KRA PIN Registration, SHA Registration, Formal Letter Writing, Professional CV Creation, and more)</li>
-                <li><span className="font-semibold">Online Streaming Applications</span> (for Sports, TV, Movies, and Series)</li>
-              </ul>
-              <p className="text-sm md:text-base leading-relaxed">
-                My main goal is to help your startups, brands, and businesses establish an online presence with easy customer access while keeping you entertained. Feel free to get started and learn more about my services and portfolio below.
-              </p>
             </div>
           </div>
         </div>
