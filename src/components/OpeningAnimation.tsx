@@ -41,16 +41,16 @@ const OpeningAnimation = () => {
   return (
     <div className={`fixed inset-0 z-[200] flex items-center justify-center transition-all duration-300 ${
       fadeOut 
-        ? 'bg-background/0 opacity-0' 
-        : 'bg-background opacity-100'
+        ? 'bg-tech-navy/0 opacity-0' 
+        : 'bg-tech-navy opacity-100'
     }`}>
       <div className={`transition-all duration-300 ${
         fadeOut ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
       }`}>
         {/* Small Circle and Cursor */}
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-col items-center space-y-3">
           {/* Small Spinning Circle */}
-          <div className="w-6 h-6 border-2 border-foreground/20 border-t-foreground rounded-full animate-spin"></div>
+          <div className="w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
           
           {/* Cursor */}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="animate-pulse">
@@ -59,7 +59,7 @@ const OpeningAnimation = () => {
               fill="currentColor" 
               stroke="currentColor" 
               strokeWidth="1"
-              className="text-foreground"
+              className="text-white"
             />
           </svg>
         </div>
