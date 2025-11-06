@@ -92,36 +92,41 @@ const Streaming = () => {
       </div>
       
       {/* Hero Section */}
-      <section className="pt-20 pb-16 bg-transparent relative overflow-hidden">
-        {/* Background Elements */}
+      <section className="pt-20 pb-16 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
+        >
+          <div className="absolute inset-0 bg-tech-navy/70"></div>
+        </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto animate-slide-in">
-            <div className="inline-flex items-center space-x-2 text-foreground mb-6">
-              <Play className="h-6 w-6 animate-glow" />
-              <span className="text-sm font-medium tracking-wide uppercase">Premium Streaming</span>
+          <div className="text-center max-w-4xl mx-auto scroll-reveal stagger-1">
+            <div className="inline-flex items-center space-x-2 text-tech-orange mb-6">
+              <Play className="h-6 w-6" />
+              <span className="text-sm font-medium tracking-wide uppercase font-nunito">Premium Streaming</span>
             </div>
             
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-foreground via-foreground to-foreground bg-clip-text text-transparent">Online Streaming Hub</span>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
+              Online Streaming Hub
             </h1>
             
-            <p className="font-playfair text-lg md:text-xl text-foreground/80 mb-6 leading-relaxed">
+            <p className="text-lg md:text-xl text-white/90 mb-6 leading-relaxed font-nunito">
               Access Premium Live & On-Demand Content Instantly
             </p>
 
-            <div className="flex items-center justify-center space-x-8 text-sm text-foreground/70 mb-8">
+            <div className="flex items-center justify-center space-x-8 text-sm text-white/80 mb-8">
               <div className="flex items-center space-x-2">
-                <Users className="h-5 w-5 text-foreground" />
-                <span>Thousands of Channels</span>
+                <Users className="h-5 w-5 text-tech-orange" />
+                <span className="font-nunito">Thousands of Channels</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Star className="h-5 w-5 text-foreground" />
-                <span>Premium Quality</span>
+                <Star className="h-5 w-5 text-tech-orange" />
+                <span className="font-nunito">Premium Quality</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Clock className="h-5 w-5 text-foreground" />
-                <span>24/7 Access</span>
+                <Clock className="h-5 w-5 text-tech-orange" />
+                <span className="font-nunito">24/7 Access</span>
               </div>
             </div>
           </div>

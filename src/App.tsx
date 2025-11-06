@@ -15,6 +15,7 @@ import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import MyProjects from "./pages/MyProjects";
 import FloatingChatbot from "./components/FloatingChatbot";
+import ServiceDetail from "./pages/ServiceDetail";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
               <Route path="/" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Index /></div>} />
               <Route path="/tools" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Tools /></div>} />
               <Route path="/services" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Services /></div>} />
+              <Route path="/service/:serviceId" element={<div className="animate-fade-in transition-all duration-300 ease-out"><ServiceDetail /></div>} />
               <Route path="/booking" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Booking /></div>} />
               <Route path="/faq" element={<div className="animate-fade-in transition-all duration-300 ease-out"><FAQ /></div>} />
               <Route path="/contact" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Contact /></div>} />

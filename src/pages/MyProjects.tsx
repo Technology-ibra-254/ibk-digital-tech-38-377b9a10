@@ -24,44 +24,39 @@ const MyProjects = () => {
 
       <Navigation />
       
-      {/* Header Section with transparent logo color */}
-      <div className="pt-20 pb-4 bg-tech-orange/10 backdrop-blur-sm border-b border-tech-orange/20">
-        <div className="container mx-auto px-4">
+      {/* Hero Section with Background Image */}
+      <section className="pt-32 pb-16 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
+        >
+          <div className="absolute inset-0 bg-tech-navy/70"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-foreground hover:text-tech-orange transition-colors mb-4 font-poppins"
+            className="inline-flex items-center gap-2 text-white hover:text-tech-orange transition-colors mb-8 font-poppins"
           >
             <ArrowLeft className="w-5 h-5" />
             <span>Back to Home</span>
           </button>
+          
+          <div className="text-center max-w-4xl mx-auto scroll-reveal stagger-1">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
+              My Projects Portfolio
+            </h1>
+            <p className="text-xl text-tech-orange mb-8 leading-relaxed font-nunito">
+              Showcasing innovative solutions and creative implementations across various domains
+            </p>
+          </div>
         </div>
-      </div>
-      
+      </section>
+
       <main className="pt-12 pb-20 relative z-10">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-20 scroll-reveal">
-            <div className="inline-block p-1 rounded-full bg-gradient-to-r from-gray-400 via-gray-300 to-gray-500 mb-6">
-              <div className="bg-background rounded-full px-6 py-2">
-                <span className="text-sm font-medium bg-gradient-to-r from-gray-600 to-gray-400 bg-clip-text text-transparent">
-                  Portfolio Showcase
-                </span>
-              </div>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight font-poppins">
-              <span className="text-foreground">
-                My Projects
-              </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-foreground/70 max-w-3xl mx-auto leading-relaxed font-nunito">
-              Showcasing innovative digital solutions that transform ideas into reality across web development and visual design.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <div className="w-24 h-1 bg-gradient-to-r from-gray-600 to-gray-400 rounded-full"></div>
-            </div>
-          </div>
-
           {/* Website Development Projects */}
-          <div className="space-y-6 scroll-reveal mb-16">
+          <div className="space-y-6 scroll-reveal stagger-2 mb-16">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gray-400/10 to-gray-300/10 border border-gray-400/20 mb-4">
                 <div className="w-2 h-2 bg-gradient-to-r from-gray-400 to-gray-300 rounded-full animate-pulse"></div>
@@ -258,7 +253,7 @@ const MyProjects = () => {
           </div>
 
           {/* Graphics Design Projects */}
-          <div className="space-y-6 scroll-reveal">
+          <div className="space-y-6 scroll-reveal stagger-3">
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-foreground/10 to-foreground/15 border border-foreground/20 mb-4">
                 <div className="w-2 h-2 bg-gradient-to-r from-foreground to-foreground rounded-full animate-pulse"></div>

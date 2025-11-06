@@ -338,14 +338,14 @@ const FloatingChatbot = () => {
       {isOpen && (
         <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white dark:bg-white border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-white dark:bg-white rounded-t-lg">
+          <div className="flex items-center justify-between p-4 border-b border-border bg-white rounded-t-lg">
             <div className="flex items-center space-x-3">
               <div className="relative">
                 <Avatar className="h-8 w-8">
                   <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
                   <AvatarFallback>IB</AvatarFallback>
                 </Avatar>
-                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-background rounded-full"></div>
+                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
               <div>
                 <span className="font-medium text-black">Ibrahim's Assistant</span>
@@ -357,7 +357,7 @@ const FloatingChatbot = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="h-6 w-6 p-0 text-gray-600 hover:text-black"
+                className="h-6 w-6 p-0 text-gray-600 hover:text-gray-800 hover:bg-gray-100"
                 title={isExpanded ? "Minimize" : "Expand"}
               >
                 {isExpanded ? (
@@ -374,7 +374,7 @@ const FloatingChatbot = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsOpen(false)}
-                className="h-6 w-6 p-0 text-gray-600 hover:text-black"
+                className="h-6 w-6 p-0 text-gray-600 hover:text-gray-800 hover:bg-gray-100"
               >
                 <X className="h-4 w-4" />
               </Button>
