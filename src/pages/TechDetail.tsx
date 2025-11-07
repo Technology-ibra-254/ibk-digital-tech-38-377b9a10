@@ -644,38 +644,42 @@ const TechDetail = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 relative overflow-hidden bg-gradient-to-br from-tech-navy via-tech-navy/90 to-tech-orange/20">
+      <section className="pt-32 pb-16 relative overflow-hidden">
+        {/* Background Image */}
+        {tech.heroImage && (
+          <div 
+            className="absolute inset-0 z-0"
+            style={{
+              backgroundImage: `url(${tech.heroImage})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
+          >
+            {/* Dark overlay for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-br from-tech-navy/95 via-tech-navy/90 to-tech-orange/40"></div>
+          </div>
+        )}
+        
+        {/* Fallback gradient if no hero image */}
+        {!tech.heroImage && (
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-tech-navy via-tech-navy/90 to-tech-orange/20"></div>
+        )}
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center scroll-reveal stagger-1">
-            <div className="inline-block px-4 py-2 bg-tech-orange/20 rounded-full mb-6">
+            <div className="inline-block px-4 py-2 bg-tech-orange/20 backdrop-blur-sm rounded-full mb-6">
               <span className="text-tech-orange font-semibold font-nunito">{tech.category}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins drop-shadow-lg">
               {tech.title}
             </h1>
-            <p className="text-xl text-white/80 font-nunito">
+            <p className="text-xl text-white/90 font-nunito drop-shadow-md">
               {tech.description}
             </p>
           </div>
         </div>
       </section>
-
-      {/* Hero Image Section */}
-      {tech.heroImage && (
-        <section className="py-12 bg-gradient-to-b from-tech-navy/5 to-background">
-          <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto">
-              <div className="scroll-reveal stagger-2 overflow-hidden rounded-2xl shadow-2xl border border-border/20">
-                <img 
-                  src={tech.heroImage} 
-                  alt={`${tech.title} technology banner`}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Content Section */}
       <section className="py-20 bg-background">
