@@ -164,7 +164,7 @@ const ToolsSection = () => {
 
         <div className="max-w-3xl mx-auto animate-fade-in mb-16">
           <div 
-            className="rounded-2xl overflow-hidden shadow-lg backdrop-blur-sm border border-border/20 p-4 md:p-8 relative aspect-square"
+            className="overflow-hidden shadow-lg backdrop-blur-sm border border-border/20 p-4 md:p-8 relative aspect-square"
             style={{
               backgroundImage: `url(/lovable-uploads/workspace-background.jpg)`,
               backgroundSize: 'cover',
