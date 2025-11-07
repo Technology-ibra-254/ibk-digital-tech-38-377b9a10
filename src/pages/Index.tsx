@@ -33,22 +33,6 @@ const Index = () => {
               <HeroSection />
             </div>
             
-            {/* Technology stack image below hero */}
-            <div className="container mx-auto px-4 py-16 relative z-10">
-              <div className="animate-fade-in">
-                <figure className="mx-auto max-w-5xl rounded-3xl overflow-hidden bg-gradient-card backdrop-blur-xl border-2 border-primary/20 shadow-tech transition-all duration-500 transform hover:scale-[1.02] hover:shadow-glow hover:border-primary/40">
-                  <img
-                    src="/lovable-uploads/tech-stack-new.png"
-                    alt="iBK Digital Tech developer working on laptop with technology stack including HTML5, MySQL, GitHub, Node.js, React, PHP, Python, Bootstrap and more programming languages - delivering projects with dedication"
-                    className="w-full h-auto object-contain"
-                    loading="eager"
-                    width={1280}
-                    height={720}
-                  />
-                </figure>
-              </div>
-            </div>
-            
             <div id="tools" className="scroll-reveal stagger-1">
               <ToolsSection />
             </div>
