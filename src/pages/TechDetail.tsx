@@ -23,6 +23,7 @@ const techData: Record<string, TechInfo> = {
     title: "Canva",
     category: "Design Tool",
     description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
+    heroImage: "/lovable-uploads/canva-hero.jpg",
     detailedDescription: "Canva is a user-friendly graphic design platform that democratizes design by making it accessible to everyone. With its intuitive drag-and-drop interface, vast library of templates, and powerful editing tools, Canva enables rapid creation of professional-quality graphics without requiring extensive design experience.",
     useCases: [
       "Social media graphics and post designs",
@@ -142,6 +143,7 @@ const techData: Record<string, TechInfo> = {
     title: "HTML5",
     category: "Markup Language",
     description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
+    heroImage: "/lovable-uploads/css-hero.jpeg",
     detailedDescription: "HTML5 is the fifth and current major version of HTML, the standard markup language for creating web pages. It introduces semantic elements, native audio and video support, canvas for graphics, and improved form controls, making it essential for modern web development.",
     useCases: [
       "Structuring web page content and layout",
@@ -379,6 +381,7 @@ const techData: Record<string, TechInfo> = {
     title: "React.js",
     category: "JavaScript Library",
     description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
+    heroImage: "/lovable-uploads/react-hero.jpg",
     detailedDescription: "React is a powerful JavaScript library for building user interfaces, developed and maintained by Meta. It revolutionizes web development with its component-based architecture, virtual DOM, and declarative approach to building interactive UIs.",
     useCases: [
       "Single-page applications (SPAs)",
@@ -408,6 +411,7 @@ const techData: Record<string, TechInfo> = {
     title: "Java",
     category: "Programming Language",
     description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
+    heroImage: "/lovable-uploads/java-hero.png",
     detailedDescription: "Java is a versatile, object-oriented programming language that has been a cornerstone of enterprise development for decades. Known for its 'write once, run anywhere' philosophy, Java powers everything from Android apps to large-scale enterprise systems.",
     useCases: [
       "Enterprise application development",
@@ -467,6 +471,7 @@ const techData: Record<string, TechInfo> = {
     title: "PHP",
     category: "Programming Language",
     description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
+    heroImage: "/lovable-uploads/php-hero.jpg",
     detailedDescription: "PHP is a widely-used server-side scripting language designed for web development. It powers a significant portion of the web, including popular platforms like WordPress, and remains a solid choice for building dynamic websites and applications.",
     useCases: [
       "Content management systems (WordPress, Drupal)",
@@ -496,6 +501,7 @@ const techData: Record<string, TechInfo> = {
     title: "SQL",
     category: "Database Language",
     description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
+    heroImage: "/lovable-uploads/sql-hero.png",
     detailedDescription: "SQL (Structured Query Language) is the standard language for managing relational databases. It's essential for storing, retrieving, updating, and managing data in database systems like MySQL, PostgreSQL, and SQL Server.",
     useCases: [
       "Database design and management",
@@ -525,6 +531,7 @@ const techData: Record<string, TechInfo> = {
     title: "Github",
     category: "Version Control Platform",
     description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows.",
+    heroImage: "/lovable-uploads/github-hero.jpeg",
     detailedDescription: "GitHub is the world's leading platform for version control and collaboration. It allows developers to host code repositories, track changes, collaborate with teams, and manage project workflows using Git version control system.",
     useCases: [
       "Source code management",
@@ -554,6 +561,7 @@ const techData: Record<string, TechInfo> = {
     title: "Gitlab",
     category: "DevOps Platform",
     description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system.",
+    heroImage: "/lovable-uploads/gitlab-hero.jpg",
     detailedDescription: "GitLab is a complete DevOps platform delivered as a single application. It provides Git repository management, CI/CD pipelines, security scanning, and project management tools, making it a comprehensive solution for the entire development lifecycle.",
     useCases: [
       "Version control and repository hosting",
