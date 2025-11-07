@@ -162,28 +162,6 @@ const ToolsSection = () => {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto animate-fade-in mb-16">
-          <div 
-            className="overflow-hidden shadow-lg backdrop-blur-sm border border-border/20 p-4 md:p-8 relative"
-            style={{
-              backgroundImage: `url(/lovable-uploads/workspace-background.jpg)`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
-          >
-            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
-            <div className="relative z-10">
-              <img 
-                src="/lovable-uploads/tech-stack-final.png"
-                alt="Tech Stack - Vue.js, Canva, Figma, Photoshop, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
-                className="w-full h-auto object-contain"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-
         <div className="max-w-6xl mx-auto">
           <h3 className="text-3xl font-bold text-foreground mb-8 text-center font-poppins">How I Use Each Technology</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
