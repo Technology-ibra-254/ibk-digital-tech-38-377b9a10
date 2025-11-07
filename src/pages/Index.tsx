@@ -33,11 +33,11 @@ const Index = () => {
               <HeroSection />
             </div>
             
-            <div id="tools" className="scroll-reveal stagger-1">
-              <ToolsSection />
-            </div>
-            <div id="services" className="scroll-reveal stagger-2">
+            <div id="services" className="scroll-reveal stagger-1">
               <ServicesSection />
+            </div>
+            <div id="tools" className="scroll-reveal stagger-2">
+              <ToolsSection />
             </div>
             <div className="scroll-reveal stagger-25">
               <TestimonialsSection />
