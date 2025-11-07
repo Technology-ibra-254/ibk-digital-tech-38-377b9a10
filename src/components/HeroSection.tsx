@@ -99,19 +99,19 @@ const HeroSection = () => {
                     href="https://www.linkedin.com/in/ibrahim-khazri"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-blue-600 hover:bg-blue-700 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-2 p-4 bg-foreground hover:bg-foreground/90 transition-all duration-300 hover:scale-105"
                   >
-                    <Linkedin className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white font-nunito">LinkedIn</span>
+                    <Linkedin className="h-8 w-8 text-background" />
+                    <span className="text-sm font-medium text-background font-nunito">LinkedIn</span>
                   </a>
                   <a
                     href="https://www.facebook.com/ibrahim.khazri.12"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-blue-500 hover:bg-blue-600 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-2 p-4 bg-foreground hover:bg-foreground/90 transition-all duration-300 hover:scale-105"
                   >
-                    <Facebook className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white font-nunito">Facebook</span>
+                    <Facebook className="h-8 w-8 text-background" />
+                    <span className="text-sm font-medium text-background font-nunito">Facebook</span>
                   </a>
                   <a
                     href="https://www.instagram.com/officialahim11.ke"
@@ -174,7 +174,7 @@ const HeroSection = () => {
               <Button 
                 onClick={handleStreamingHub}
                 disabled={loadingState === 'streaming'}
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
+                className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
               >
                 {loadingState === 'streaming' ? (
                   <>

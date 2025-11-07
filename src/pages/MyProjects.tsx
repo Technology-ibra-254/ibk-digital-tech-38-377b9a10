@@ -60,7 +60,7 @@ const MyProjects = () => {
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gray-400/10 to-gray-300/10 border border-gray-400/20 mb-4">
                 <div className="w-2 h-2 bg-gradient-to-r from-gray-400 to-gray-300 rounded-full animate-pulse"></div>
-                <span className="text-sm font-medium text-foreground dark:text-blue-500">Web Development</span>
+                <span className="text-sm font-medium text-foreground">Web Development</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
                 Website Development
@@ -257,7 +257,7 @@ const MyProjects = () => {
             <div className="mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-foreground/10 to-foreground/15 border border-foreground/20 mb-4">
                 <div className="w-2 h-2 bg-gradient-to-r from-foreground to-foreground rounded-full animate-pulse"></div>
-                <span className="text-sm font-medium text-foreground dark:text-blue-500">Graphics Design</span>
+                <span className="text-sm font-medium text-foreground">Graphics Design</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
                 Visual Design
