@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -52,53 +51,31 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
             </p>
           </div>
 
-          <div className="flex items-center justify-between mt-auto gap-2">
-            <div>
-              {price && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      className="gap-1 text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-bold rounded-lg"
-                    >
-                      Pricing
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="z-[500] min-w-[220px]">
-                    <DropdownMenuItem className="pointer-events-none">
-                      {price}
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
-            </div>
-            <div className="flex items-center gap-1">
+          <div className="flex items-center justify-end mt-auto gap-1">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              asChild
+              className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-bold rounded-lg"
+            >
+              <Link to={`/service/${serviceId}`}>
+                Learn More
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </Button>
+
+            {isSpecial && (
               <Button 
-                variant="outline" 
                 size="sm" 
+                className="text-xs px-2 h-7 bg-foreground text-background hover:bg-foreground/90 font-nunito font-bold rounded-lg"
                 asChild
-                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-bold rounded-lg"
               >
-                <Link to={`/service/${serviceId}`}>
-                  Learn More
+                <Link to="/streaming">
+                  Hub
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </Button>
-
-              {isSpecial && (
-                <Button 
-                  size="sm" 
-                  className="text-xs px-2 h-7 bg-foreground text-background hover:bg-foreground/90 font-nunito font-bold rounded-lg"
-                  asChild
-                >
-                  <Link to="/streaming">
-                    Hub
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </Button>
-              )}
-            </div>
+            )}
           </div>
         </CardContent>
       </Card>
