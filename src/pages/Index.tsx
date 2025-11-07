@@ -5,7 +5,6 @@ import ServicesSection from "@/components/ServicesSection";
 import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
-import SocialFooter from "@/components/SocialFooter";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -49,12 +48,7 @@ const Index = () => {
               <FAQSection />
             </div>
             <div id="contact" className="scroll-reveal stagger-5">
-              <div className="py-0 bg-background/80 backdrop-blur-sm border-t border-border/20">
-                <div className="container mx-auto text-center"></div>
-              </div>
-              
-              {/* Social Footer */}
-              <SocialFooter />
+              <Footer />
             </div>
           </div>
         </div>
