@@ -175,7 +175,7 @@ const ToolsSection = () => {
             <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px]"></div>
             <div className="relative z-10">
               <img 
-                src="/lovable-uploads/tech-stack-latest.png"
+                src="/lovable-uploads/tech-stack-final.png"
                 alt="Tech Stack - Vue.js, Canva, Figma, Photoshop, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
                 className="w-full h-auto object-contain"
                 loading="lazy"
