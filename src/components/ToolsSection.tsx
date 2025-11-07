@@ -36,6 +36,12 @@ const TechCard = ({ title, description, techId, heroImage }: { title: string; de
 const ToolsSection = () => {
   const technologies = [
     {
+      id: "vue",
+      title: "Vue.js",
+      description: "Progressive JavaScript framework for building user interfaces",
+      heroImage: "/lovable-uploads/vue-hero.jpg"
+    },
+    {
       id: "canva",
       title: "Canva",
       description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
@@ -52,12 +58,6 @@ const ToolsSection = () => {
       title: "Photoshop",
       description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
       heroImage: "/lovable-uploads/photoshop-hero.jpeg"
-    },
-    {
-      id: "wix",
-      title: "WIX",
-      description: "Website builder platform for creating professional websites with customizable templates and drag-and-drop functionality.",
-      heroImage: "/lovable-uploads/wix-hero.jpg"
     },
     {
       id: "html5",
@@ -165,8 +165,8 @@ const ToolsSection = () => {
         <div className="max-w-4xl mx-auto animate-fade-in mb-16">
           <div className="rounded-2xl overflow-hidden shadow-lg bg-background/50 backdrop-blur-sm border border-border/20 p-4 md:p-8">
             <img 
-              src="/lovable-uploads/tech-stack-icons.jpg"
-              alt="Tech Stack - Canva, Figma, Photoshop, WIX, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
+              src="/lovable-uploads/tech-stack-updated.jpg"
+              alt="Tech Stack - Vue.js, Canva, Figma, Photoshop, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
               className="w-full h-auto object-contain"
               loading="lazy"
             />

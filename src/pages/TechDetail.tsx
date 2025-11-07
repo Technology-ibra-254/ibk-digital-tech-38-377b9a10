@@ -19,6 +19,32 @@ interface TechInfo {
 }
 
 const techData: Record<string, TechInfo> = {
+  vue: {
+    title: "Vue.js",
+    category: "Frontend Framework",
+    description: "Progressive JavaScript framework for building user interfaces",
+    detailedDescription: "Vue.js is a progressive, incrementally-adoptable JavaScript framework for building web interfaces. With an approachable core library focused on the view layer and an ecosystem that supports advanced features, Vue enables developers to create sophisticated single-page applications with ease.",
+    useCases: [
+      "Single-page applications (SPAs)",
+      "Progressive web apps (PWAs)",
+      "Interactive user interfaces",
+      "Component-based architectures",
+      "Real-time dashboards"
+    ],
+    advantages: [
+      "Gentle learning curve and clear documentation",
+      "Flexible and incrementally adoptable",
+      "Reactive data binding system",
+      "Powerful component system",
+      "Excellent performance with virtual DOM"
+    ],
+    myExperience: "I've worked with Vue.js to build dynamic and responsive user interfaces. Its intuitive API and component-based architecture make it a pleasure to work with for creating maintainable applications.",
+    projects: [
+      "Built a real-time analytics dashboard using Vue.js with reactive data visualization",
+      "Developed a full-featured e-commerce SPA with Vue Router and Vuex state management"
+    ],
+    heroImage: "/lovable-uploads/vue-hero.jpg"
+  },
   canva: {
     title: "Canva",
     category: "Design Tool",
