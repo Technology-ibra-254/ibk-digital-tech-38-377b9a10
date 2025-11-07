@@ -162,9 +162,9 @@ const ToolsSection = () => {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto animate-fade-in mb-16">
+        <div className="max-w-3xl mx-auto animate-fade-in mb-16">
           <div 
-            className="rounded-2xl overflow-hidden shadow-lg backdrop-blur-sm border border-border/20 p-4 md:p-8 relative"
+            className="rounded-2xl overflow-hidden shadow-lg backdrop-blur-sm border border-border/20 p-4 md:p-8 relative aspect-square"
             style={{
               backgroundImage: `url(/lovable-uploads/workspace-background.jpg)`,
               backgroundSize: 'cover',
@@ -172,8 +172,8 @@ const ToolsSection = () => {
               backgroundRepeat: 'no-repeat'
             }}
           >
-            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
-            <div className="relative z-10">
+            <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px]"></div>
+            <div className="relative z-10 h-full flex items-center justify-center">
               <img 
                 src="/lovable-uploads/tech-stack-latest.png"
                 alt="Tech Stack - Vue.js, Canva, Figma, Photoshop, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
