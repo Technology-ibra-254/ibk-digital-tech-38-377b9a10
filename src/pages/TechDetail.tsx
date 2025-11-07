@@ -15,6 +15,7 @@ interface TechInfo {
   advantages: string[];
   myExperience: string;
   projects: string[];
+  heroImage?: string;
 }
 
 const techData: Record<string, TechInfo> = {
@@ -51,6 +52,7 @@ const techData: Record<string, TechInfo> = {
     title: "Figma",
     category: "UI/UX Design Tool",
     description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration.",
+    heroImage: "/lovable-uploads/figma-hero.jpg",
     detailedDescription: "Figma is a powerful cloud-based design tool that revolutionizes the way teams collaborate on interface design. It combines the power of traditional design tools with real-time collaboration features, making it the industry standard for modern UI/UX design workflows.",
     useCases: [
       "Website and mobile app interface design",
@@ -80,6 +82,7 @@ const techData: Record<string, TechInfo> = {
     title: "Photoshop",
     category: "Image Editing Software",
     description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
+    heroImage: "/lovable-uploads/photoshop-hero.jpeg",
     detailedDescription: "Adobe Photoshop is the industry-standard raster graphics editor used by professionals worldwide. With its comprehensive suite of tools for photo editing, digital painting, and graphic design, Photoshop offers unmatched power and precision for visual content creation.",
     useCases: [
       "Professional photo retouching and enhancement",
@@ -109,6 +112,7 @@ const techData: Record<string, TechInfo> = {
     title: "WIX",
     category: "Website Builder",
     description: "Website builder platform for creating professional websites with customizable templates and drag-and-drop functionality.",
+    heroImage: "/lovable-uploads/wix-hero.jpg",
     detailedDescription: "WIX is a versatile website building platform that allows users to create professional websites without coding knowledge. It offers a wide range of templates, a powerful drag-and-drop editor, and integrated features for e-commerce, blogging, and business management.",
     useCases: [
       "Small business websites and portfolios",
@@ -167,6 +171,7 @@ const techData: Record<string, TechInfo> = {
     title: "CSS",
     category: "Styling Language",
     description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
+    heroImage: "/lovable-uploads/css-hero.jpeg",
     detailedDescription: "Cascading Style Sheets (CSS) is the language used to describe the presentation of web pages. Modern CSS3 includes powerful features like flexbox, grid, animations, and transitions, enabling the creation of beautiful, responsive designs without JavaScript.",
     useCases: [
       "Responsive layout design",
@@ -196,6 +201,7 @@ const techData: Record<string, TechInfo> = {
     title: "JavaScript",
     category: "Programming Language",
     description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
+    heroImage: "/lovable-uploads/javascript-hero.jpeg",
     detailedDescription: "JavaScript is the programming language of the web, enabling interactive and dynamic user experiences. As a versatile, high-level language, it powers everything from simple website interactions to complex single-page applications and server-side development.",
     useCases: [
       "Interactive web applications",
@@ -225,6 +231,7 @@ const techData: Record<string, TechInfo> = {
     title: "jQuery",
     category: "JavaScript Library",
     description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
+    heroImage: "/lovable-uploads/jquery-hero.jpg",
     detailedDescription: "jQuery is a fast, small, and feature-rich JavaScript library that simplifies HTML document traversal, event handling, animation, and Ajax. While modern frameworks have reduced its necessity, it remains valuable for legacy projects and quick prototyping.",
     useCases: [
       "Simplified DOM manipulation",
@@ -283,6 +290,7 @@ const techData: Record<string, TechInfo> = {
     title: "Bootstrap",
     category: "CSS Framework",
     description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
+    heroImage: "/lovable-uploads/bootstrap-hero.png",
     detailedDescription: "Bootstrap is the world's most popular front-end framework for building responsive, mobile-first websites. It provides a comprehensive collection of pre-styled components, a powerful grid system, and JavaScript plugins for common UI patterns.",
     useCases: [
       "Responsive website layouts",
@@ -341,6 +349,7 @@ const techData: Record<string, TechInfo> = {
     title: "SASS",
     category: "CSS Preprocessor",
     description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets.",
+    heroImage: "/lovable-uploads/sass-hero.png",
     detailedDescription: "SASS (Syntactically Awesome Style Sheets) is a CSS preprocessor that extends CSS with features like variables, nesting, mixins, and functions. It helps write more maintainable and organized stylesheets, especially in large projects.",
     useCases: [
       "Large-scale stylesheet organization",
@@ -428,6 +437,7 @@ const techData: Record<string, TechInfo> = {
     title: "API Integration",
     category: "Development Skill",
     description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
+    heroImage: "/lovable-uploads/api-hero.jpg",
     detailedDescription: "APIs (Application Programming Interfaces) are the backbone of modern web development, enabling different applications to communicate and share data. I specialize in both consuming third-party APIs and building custom APIs for various applications.",
     useCases: [
       "Third-party service integration",
@@ -641,6 +651,23 @@ const TechDetail = () => {
           </div>
         </div>
       </section>
+
+      {/* Hero Image Section */}
+      {tech.heroImage && (
+        <section className="py-12 bg-gradient-to-b from-tech-navy/5 to-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-5xl mx-auto">
+              <div className="scroll-reveal stagger-2 overflow-hidden rounded-2xl shadow-2xl border border-border/20">
+                <img 
+                  src={tech.heroImage} 
+                  alt={`${tech.title} technology banner`}
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Content Section */}
       <section className="py-20 bg-background">
