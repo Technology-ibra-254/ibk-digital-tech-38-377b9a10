@@ -78,16 +78,11 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <div className="inline-block p-1 rounded-full bg-black mb-6">
-            <div className="bg-background rounded-full px-6 py-2">
-              <span className="text-sm font-medium text-black">
-                Client Success Stories
-              </span>
-            </div>
+          <div className="inline-block mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold px-8 py-4 bg-black text-white border border-black">
+              What Clients Say
+            </h2>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">
-            What Clients Say
-          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Trusted by businesses to deliver exceptional digital solutions
           </p>
@@ -104,7 +99,7 @@ const TestimonialsSection = () => {
         >
           <CarouselContent>
             {testimonials.map((testimonial, index) => (
-              <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/2 xl:basis-1/3">
                 <TestimonialCard
                   name={testimonial.name}
                   company={testimonial.company}

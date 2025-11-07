@@ -55,7 +55,7 @@ const ToolsSection = () => {
       id: "canva",
       title: "Canva",
       description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
-      heroImage: "/lovable-uploads/canva-hero.jpg"
+      heroImage: "/lovable-uploads/canva-hero-new.webp"
     },
     {
       id: "figma",
@@ -73,7 +73,7 @@ const ToolsSection = () => {
       id: "html5",
       title: "HTML5",
       description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
-      heroImage: "/lovable-uploads/css-hero.jpeg"
+      heroImage: "/lovable-uploads/html5-hero-new.jpg"
     },
     {
       id: "css",
@@ -85,7 +85,7 @@ const ToolsSection = () => {
       id: "javascript",
       title: "JavaScript",
       description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
-      heroImage: "/lovable-uploads/javascript-hero.jpeg"
+      heroImage: "/lovable-uploads/javascript-hero-new.png"
     },
     {
       id: "jquery",
@@ -96,7 +96,8 @@ const ToolsSection = () => {
     {
       id: "nodejs",
       title: "Node.js",
-      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services."
+      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
+      heroImage: "/lovable-uploads/nodejs-hero-new.png"
     },
     {
       id: "bootstrap",
@@ -126,7 +127,7 @@ const ToolsSection = () => {
       id: "java",
       title: "Java",
       description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
-      heroImage: "/lovable-uploads/java-hero.png"
+      heroImage: "/lovable-uploads/java-hero-new.jpg"
     },
     {
       id: "api",
@@ -164,9 +165,11 @@ const ToolsSection = () => {
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-poppins">
-            <span className="dark:bg-gradient-to-r dark:from-white dark:via-white dark:to-white dark:bg-clip-text dark:text-transparent">Tech Stack</span>
-          </h2>
+          <div className="inline-block mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground px-8 py-4 bg-foreground/5 border border-border font-poppins">
+              Tech Stack
+            </h2>
+          </div>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed font-nunito">
             Mastering industry-leading tools and programming languages to deliver 
             exceptional digital solutions tailored to your needs.

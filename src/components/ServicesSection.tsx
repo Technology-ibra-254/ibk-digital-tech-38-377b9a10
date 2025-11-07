@@ -155,15 +155,15 @@ const ServicesSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16 animate-slide-in">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-foreground dark:bg-gradient-to-r dark:from-primary dark:via-tech-accent dark:to-tech-violet dark:bg-clip-text dark:text-transparent">
+          <div className="inline-block mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold px-8 py-4 bg-foreground/5 border border-border">
               What I Offer
-            </span>
-          </h2>
-            <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
-              Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
-            </p>
+            </h2>
           </div>
+          <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
+            Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
+          </p>
+        </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => {

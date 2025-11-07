@@ -98,7 +98,7 @@ const SendMessage = () => {
       <section className="py-16 bg-transparent">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
-            <div className="bg-transparent border-2 border-border p-8 shadow-card">
+            <div className="bg-transparent border-2 border-border p-8 rounded-none shadow-none">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">

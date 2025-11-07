@@ -18,9 +18,13 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   const serviceId = title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '');
 
   return (
-    <div className="w-full aspect-square scroll-reveal" style={{ animationDelay: `${index * 0.1}s` }}>
+    <div className={`${isSpecial ? 'w-full md:w-3/4 lg:w-2/3 mx-auto' : 'w-full'} aspect-square scroll-reveal`} style={{ animationDelay: `${index * 0.1}s` }}>
       <Card
-        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-lg rounded-none overflow-hidden"
+        className={`group relative border h-full flex flex-col transition-all duration-300 hover:scale-105 hover:shadow-lg rounded-none overflow-hidden ${
+          isSpecial 
+            ? 'border-white/30 bg-black/90 hover:border-white/40' 
+            : 'border-border bg-card hover:border-foreground/20'
+        }`}
       >
         {/* Background Image */}
         {images.length > 0 && (
@@ -39,11 +43,15 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
-          <div className="inline-flex items-center justify-center w-10 h-10 mb-3 bg-foreground/10 transition-all duration-300 rounded-lg">
-            <IconComponent className="h-5 w-5 text-foreground" />
+          <div className={`inline-flex items-center justify-center w-10 h-10 mb-3 transition-all duration-300 rounded-lg ${
+            isSpecial ? 'bg-white/20' : 'bg-foreground/10'
+          }`}>
+            <IconComponent className={`h-5 w-5 ${isSpecial ? 'text-white' : 'text-foreground'}`} />
           </div>
           
-          <h3 className="text-base font-bold mb-2 transition-colors line-clamp-2 text-foreground font-poppins">
+          <h3 className={`text-base font-bold mb-2 transition-colors line-clamp-2 font-poppins ${
+            isSpecial ? 'text-white' : 'text-foreground'
+          }`}>
             {title}
           </h3>
           
@@ -58,7 +66,11 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           )}
 
           <div className="relative mb-2 flex-grow">
-            <p className="text-xs font-bold leading-relaxed p-3 border relative z-10 text-foreground bg-foreground/5 border-border font-nunito rounded-lg">
+            <p className={`text-xs font-bold leading-relaxed p-3 border relative z-10 font-nunito rounded-lg ${
+              isSpecial 
+                ? 'text-white bg-white/10 border-white/30' 
+                : 'text-foreground bg-foreground/5 border-border'
+            }`}>
               {description}
             </p>
           </div>
@@ -79,7 +91,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
             {isSpecial && (
               <Button 
                 size="sm" 
-                className="text-xs px-2 h-7 bg-foreground text-background hover:bg-foreground/90 font-nunito font-bold rounded-lg"
+                className="text-xs px-2 h-7 bg-yellow-500 text-black hover:bg-yellow-400 font-nunito font-bold rounded-lg"
                 asChild
               >
                 <Link to="/streaming">
