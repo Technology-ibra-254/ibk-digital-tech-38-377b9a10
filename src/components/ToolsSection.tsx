@@ -165,7 +165,7 @@ const ToolsSection = () => {
         <div className="max-w-4xl mx-auto animate-fade-in mb-16">
           <div className="rounded-2xl overflow-hidden shadow-lg bg-background/50 backdrop-blur-sm border border-border/20 p-4 md:p-8">
           <img 
-            src="/lovable-uploads/tech-stack-new.png"
+            src="/lovable-uploads/tech-stack-latest.png"
               alt="Tech Stack - Vue.js, Canva, Figma, Photoshop, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
               className="w-full h-auto object-contain"
               loading="lazy"
