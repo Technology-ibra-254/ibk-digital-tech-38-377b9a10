@@ -1,4 +1,92 @@
+const TechCard = ({ title, description }: { title: string; description: string }) => {
+  return (
+    <div className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg">
+      <h3 className="text-xl font-bold text-foreground mb-3 font-poppins">{title}</h3>
+      <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
+    </div>
+  );
+};
+
 const ToolsSection = () => {
+  const technologies = [
+    {
+      title: "Canva",
+      description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity."
+    },
+    {
+      title: "Figma",
+      description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration."
+    },
+    {
+      title: "Photoshop",
+      description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork."
+    },
+    {
+      title: "WIX",
+      description: "Website builder platform for creating professional websites with customizable templates and drag-and-drop functionality."
+    },
+    {
+      title: "HTML5",
+      description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support."
+    },
+    {
+      title: "CSS",
+      description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations."
+    },
+    {
+      title: "JavaScript",
+      description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications."
+    },
+    {
+      title: "jQuery",
+      description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development."
+    },
+    {
+      title: "Node.js",
+      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services."
+    },
+    {
+      title: "Bootstrap",
+      description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development."
+    },
+    {
+      title: "Tailwind CSS",
+      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes."
+    },
+    {
+      title: "SASS",
+      description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets."
+    },
+    {
+      title: "React.js",
+      description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering."
+    },
+    {
+      title: "Java",
+      description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems."
+    },
+    {
+      title: "API",
+      description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly."
+    },
+    {
+      title: "PHP",
+      description: "Server-side scripting language for building dynamic websites, content management systems, and web applications."
+    },
+    {
+      title: "SQL",
+      description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently."
+    },
+    {
+      title: "Github",
+      description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows."
+    },
+    {
+      title: "Gitlab",
+      description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system."
+    }
+  ];
+
   return (
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
       <div className="container mx-auto px-4 relative z-10">
@@ -12,7 +100,7 @@ const ToolsSection = () => {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto animate-fade-in">
+        <div className="max-w-4xl mx-auto animate-fade-in mb-16">
           <div className="rounded-2xl overflow-hidden shadow-lg bg-background/50 backdrop-blur-sm border border-border/20 p-4 md:p-8">
             <img 
               src="/lovable-uploads/tech-stack-icons.jpg"
@@ -20,6 +108,17 @@ const ToolsSection = () => {
               className="w-full h-auto object-contain"
               loading="lazy"
             />
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-3xl font-bold text-foreground mb-8 text-center font-poppins">How I Use Each Technology</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {technologies.map((tech, index) => (
+              <div key={index} className="scroll-reveal" style={{ animationDelay: `${index * 0.05}s` }}>
+                <TechCard title={tech.title} description={tech.description} />
+              </div>
+            ))}
           </div>
         </div>
       </div>
