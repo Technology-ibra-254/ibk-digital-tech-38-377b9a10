@@ -46,6 +46,16 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           <h3 className="text-base font-bold mb-2 transition-colors line-clamp-2 text-foreground font-poppins">
             {title}
           </h3>
+          
+          {images.length > 1 && (
+            <div className="mb-2 border border-border overflow-hidden flex-shrink-0 rounded-xl bg-background/90">
+              <img 
+                src={images[1] || images[0]} 
+                alt={`${title} preview`}
+                className="w-full h-32 object-cover"
+              />
+            </div>
+          )}
 
           <div className="relative mb-2 flex-grow">
             <p className="text-xs font-bold leading-relaxed p-3 border relative z-10 text-foreground bg-foreground/5 border-border font-nunito rounded-lg">
