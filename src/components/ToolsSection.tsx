@@ -21,6 +21,16 @@ const TechCard = ({ title, description, techId, heroImage }: { title: string; de
         
         {/* Content */}
         <div className="relative z-10">
+          {/* Logo Icon */}
+          {heroImage && (
+            <div className="mb-4 w-16 h-16 rounded-lg overflow-hidden border border-border/30 bg-background/80">
+              <img 
+                src={heroImage} 
+                alt={`${title} logo`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
           <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-orange transition-colors">{title}</h3>
           <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
           <div className="mt-4 text-tech-orange text-sm font-semibold flex items-center gap-2 font-nunito">
