@@ -57,7 +57,7 @@ const HeroSection = () => {
           <div className="flex-grow"></div>
 
           {/* Bottom Section - Main Content */}
-          <div className="pb-20 animate-fade-in-up max-w-3xl w-full mx-auto space-y-6">
+          <div className="pb-8 md:pb-12 animate-fade-in-up max-w-3xl w-full mx-auto space-y-6">
             {/* About Text Section */}
             <div className="p-4 md:p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4">
               <p className="text-sm md:text-base leading-relaxed font-nunito">
@@ -141,22 +141,7 @@ const HeroSection = () => {
                 </div>
               )}
 
-              <Button 
-                onClick={handleServices}
-                disabled={loadingState === 'services'}
-                className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
-              >
-                {loadingState === 'services' ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Loading...
-                  </>
-                ) : (
-                  'My Services'
-                )}
-              </Button>
-
-              <Button 
+              <Button
                 onClick={handleViewProjects}
                 disabled={loadingState === 'projects'}
                 className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"

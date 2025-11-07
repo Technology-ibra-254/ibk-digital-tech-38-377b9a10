@@ -12,7 +12,7 @@ interface TestimonialCardProps {
 const TestimonialCard = ({ name, company, projectType, testimonial, avatar, index }: TestimonialCardProps) => {
   return (
     <div className="w-full aspect-square p-2">
-      <div className="border border-border bg-card p-5 transition-all duration-300 h-full flex flex-col hover:border-foreground/20 hover:shadow-card">
+      <div className="border border-border bg-black/80 p-5 transition-all duration-300 h-full flex flex-col hover:border-foreground/20 hover:shadow-lg">
         {/* Quote Icon */}
         <div className="mb-3 flex-shrink-0">
           <div className="w-10 h-10 flex items-center justify-center bg-foreground/10">

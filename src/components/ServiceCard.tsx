@@ -21,7 +21,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div className="w-full aspect-square scroll-reveal" style={{ animationDelay: `${index * 0.1}s` }}>
       <Card
-        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-card rounded-none"
+        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-lg rounded-none"
       >
         {isSpecial && (
           <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20 animate-glow"></div>

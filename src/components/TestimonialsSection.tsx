@@ -78,14 +78,14 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <div className="inline-block p-1 rounded-full bg-gradient-to-r from-primary via-secondary to-accent mb-6">
+          <div className="inline-block p-1 rounded-full bg-black mb-6">
             <div className="bg-background rounded-full px-6 py-2">
-              <span className="text-sm font-medium bg-gradient-primary bg-clip-text text-transparent">
+              <span className="text-sm font-medium text-black">
                 Client Success Stories
               </span>
             </div>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">
             What Clients Say
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
