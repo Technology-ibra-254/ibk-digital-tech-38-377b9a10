@@ -16,34 +16,24 @@ interface ServiceCardProps {
 }
 
 const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index }: ServiceCardProps) => {
-  // Define color schemes for each card
-  const colorSchemes = [
-    { bg: 'bg-tech-orange', border: 'border-tech-orange', text: 'text-white', icon: 'bg-white/20', iconColor: 'text-white' },
-    { bg: 'bg-black', border: 'border-black', text: 'text-white', icon: 'bg-tech-orange/30', iconColor: 'text-tech-orange' },
-    { bg: 'bg-tech-red', border: 'border-tech-red', text: 'text-white', icon: 'bg-white/20', iconColor: 'text-white' },
-    { bg: 'bg-tech-navy', border: 'border-tech-navy', text: 'text-white', icon: 'bg-tech-orange/30', iconColor: 'text-tech-orange' },
-  ];
-  
-  const colorScheme = colorSchemes[index % colorSchemes.length];
-  
   // Create URL-friendly service ID
   const serviceId = title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '');
 
   return (
     <div className="w-full aspect-square scroll-reveal" style={{ animationDelay: `${index * 0.1}s` }}>
       <Card
-        className={`group relative border h-full flex flex-col transition-all duration-300 hover:scale-105 ${colorScheme.bg} ${colorScheme.border}`}
+        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-card"
       >
         {isSpecial && (
-          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 opacity-20 animate-glow"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20 animate-glow"></div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
-          <div className={`inline-flex items-center justify-center w-10 h-10 mb-3 ${colorScheme.icon} transition-all duration-300`}>
-            <IconComponent className={`h-5 w-5 ${colorScheme.iconColor}`} />
+          <div className="inline-flex items-center justify-center w-10 h-10 mb-3 bg-foreground/10 transition-all duration-300">
+            <IconComponent className="h-5 w-5 text-foreground" />
           </div>
           
-          <h3 className={`text-base font-bold mb-2 transition-colors line-clamp-2 ${colorScheme.text} font-poppins`}>
+          <h3 className="text-base font-bold mb-2 transition-colors line-clamp-2 text-foreground font-poppins">
             {title}
           </h3>
           
@@ -58,7 +48,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           )}
 
           <div className="relative mb-2 flex-grow">
-            <p className={`text-xs font-normal leading-relaxed p-3 border relative z-10 ${colorScheme.text} bg-white/10 border-white/30 font-nunito`}>
+            <p className="text-xs font-normal leading-relaxed p-3 border relative z-10 text-foreground bg-foreground/5 border-border font-nunito">
               {description}
             </p>
           </div>
@@ -71,7 +61,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                     <Button 
                       variant="outline" 
                       size="sm"
-                      className="gap-1 text-xs px-2 h-7 border-white bg-white/10 text-white hover:bg-white/30 font-nunito font-semibold"
+                      className="gap-1 text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-semibold"
                     >
                       Pricing
                     </Button>
@@ -89,7 +79,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-white bg-white/10 text-white hover:bg-white/30 font-nunito font-semibold"
+                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-semibold"
               >
                 <Link to={`/service/${serviceId}`}>
                   Learn More
@@ -100,7 +90,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
               {isSpecial && (
                 <Button 
                   size="sm" 
-                  className="text-xs px-2 h-7 bg-white text-tech-navy hover:bg-white/90 font-nunito"
+                  className="text-xs px-2 h-7 bg-foreground text-background hover:bg-foreground/90 font-nunito"
                   asChild
                 >
                   <Link to="/streaming">

@@ -153,25 +153,25 @@ const Streaming = () => {
               return (
                   <div 
                   key={index}
-                  className="bg-transparent rounded-2xl border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer"
+                  className="bg-card rounded-2xl border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20"
                 >
                   {/* Service Header */}
-                  <div className="streaming-card-header bg-foreground text-background p-6 relative overflow-hidden border-b border-border">
-                    <div className="absolute top-0 right-0 w-32 h-32 opacity-10 transform rotate-12">
+                  <div className="streaming-card-header bg-card text-foreground p-6 relative overflow-hidden border-b border-border">
+                    <div className="absolute top-0 right-0 w-32 h-32 opacity-5 transform rotate-12">
                       <IconComponent className="w-full h-full" />
                     </div>
                     <div className="relative z-10">
                       <div className="flex items-center space-x-3 mb-3">
                         <div className="p-3 bg-foreground/10 rounded-lg">
-                          <IconComponent className="h-8 w-8" />
+                          <IconComponent className="h-8 w-8 text-foreground" />
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold">{service.title}</h3>
-                          <p className="text-background/80 text-sm">{service.description}</p>
+                          <h3 className="text-xl font-bold text-foreground">{service.title}</h3>
+                          <p className="text-foreground/70 text-sm">{service.description}</p>
                         </div>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-2xl font-bold">{service.price}</span>
+                        <span className="text-2xl font-bold text-foreground">{service.price}</span>
                       </div>
                     </div>
                   </div>
@@ -197,7 +197,7 @@ const Streaming = () => {
                     </div>
 
                     <Button 
-                      className="w-full bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 cursor-pointer hover-scale"
+                      className="w-full bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 cursor-pointer hover-scale border border-border"
                       asChild
                     >
                       <a 
@@ -217,9 +217,9 @@ const Streaming = () => {
 
           {/* CTA Section */}
           <div className="text-center mt-16 animate-slide-in">
-            <div className="bg-transparent rounded-2xl p-8 border border-border max-w-2xl mx-auto shadow-card">
+            <div className="bg-card rounded-2xl p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
             <h2 className="text-3xl font-bold mb-4 text-foreground">
-              <span className="dark:bg-gradient-to-r dark:from-white dark:via-white dark:to-white dark:bg-clip-text dark:text-transparent">Ready to Get Started?</span>
+              <span className="dark:bg-gradient-to-r dark:from-foreground dark:via-foreground dark:to-foreground dark:bg-clip-text dark:text-transparent">Ready to Get Started?</span>
             </h2>
               <p className="text-foreground/70 mb-6 text-lg">
                 Subscribe now and enjoy unlimited access to all my premium streaming content.
@@ -227,7 +227,7 @@ const Streaming = () => {
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
-                  className="bg-foreground text-background hover:bg-foreground/90 cursor-pointer hover-scale"
+                  className="bg-foreground text-background hover:bg-foreground/90 cursor-pointer hover-scale border border-border"
                   size="lg"
                   asChild
                 >
@@ -241,7 +241,7 @@ const Streaming = () => {
                   variant="outline" 
                   size="lg"
                   asChild
-                  className="border-foreground/20 text-foreground hover:bg-foreground/10 cursor-pointer hover-scale"
+                  className="border-border text-foreground hover:bg-foreground/10 cursor-pointer hover-scale"
                 >
                   <a href="mailto:ibrahktech@gmail.com">
                     Email for Inquiries
