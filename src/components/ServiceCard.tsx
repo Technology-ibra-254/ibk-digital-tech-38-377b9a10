@@ -68,7 +68,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
               variant="outline" 
               size="sm" 
               asChild
-              className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-bold rounded-lg"
+              className="flex items-center gap-1 transition-colors text-xs px-2 h-7 bg-black border-black text-white hover:bg-black/90 hover:border-black font-nunito font-bold rounded-lg"
             >
               <Link to={`/service/${serviceId}`}>
                 Learn More
