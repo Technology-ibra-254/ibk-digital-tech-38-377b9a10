@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -39,10 +38,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           
           {images.length > 0 && (
             <div className="mb-2 border border-border overflow-hidden flex-shrink-0 rounded-lg">
-              <CrossfadeSlideshow 
-                images={images} 
-                title={title}
-                autoplayDelay={3000}
+              <img 
+                src={images[0]} 
+                alt={`${title} preview`}
+                className="w-full h-32 object-cover"
               />
             </div>
           )}
