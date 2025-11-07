@@ -1,87 +1,114 @@
-const TechCard = ({ title, description }: { title: string; description: string }) => {
+import { Link } from "react-router-dom";
+
+const TechCard = ({ title, description, techId }: { title: string; description: string; techId: string }) => {
   return (
-    <div className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg">
-      <h3 className="text-xl font-bold text-foreground mb-3 font-poppins">{title}</h3>
-      <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
-    </div>
+    <Link to={`/tech/${techId}`}>
+      <div className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg cursor-pointer group">
+        <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-orange transition-colors">{title}</h3>
+        <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
+        <div className="mt-4 text-tech-orange text-sm font-semibold flex items-center gap-2 font-nunito">
+          Learn more
+          <span className="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+    </Link>
   );
 };
 
 const ToolsSection = () => {
   const technologies = [
     {
+      id: "canva",
       title: "Canva",
       description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity."
     },
     {
+      id: "figma",
       title: "Figma",
       description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration."
     },
     {
+      id: "photoshop",
       title: "Photoshop",
       description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork."
     },
     {
+      id: "wix",
       title: "WIX",
       description: "Website builder platform for creating professional websites with customizable templates and drag-and-drop functionality."
     },
     {
+      id: "html5",
       title: "HTML5",
       description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support."
     },
     {
+      id: "css",
       title: "CSS",
       description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations."
     },
     {
+      id: "javascript",
       title: "JavaScript",
       description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications."
     },
     {
+      id: "jquery",
       title: "jQuery",
       description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development."
     },
     {
+      id: "nodejs",
       title: "Node.js",
       description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services."
     },
     {
+      id: "bootstrap",
       title: "Bootstrap",
       description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development."
     },
     {
+      id: "tailwind",
       title: "Tailwind CSS",
       description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes."
     },
     {
+      id: "sass",
       title: "SASS",
       description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets."
     },
     {
+      id: "react",
       title: "React.js",
       description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering."
     },
     {
+      id: "java",
       title: "Java",
       description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems."
     },
     {
+      id: "api",
       title: "API",
       description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly."
     },
     {
+      id: "php",
       title: "PHP",
       description: "Server-side scripting language for building dynamic websites, content management systems, and web applications."
     },
     {
+      id: "sql",
       title: "SQL",
       description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently."
     },
     {
+      id: "github",
       title: "Github",
       description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows."
     },
     {
+      id: "gitlab",
       title: "Gitlab",
       description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system."
     }
@@ -116,7 +143,7 @@ const ToolsSection = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {technologies.map((tech, index) => (
               <div key={index} className="scroll-reveal" style={{ animationDelay: `${index * 0.05}s` }}>
-                <TechCard title={tech.title} description={tech.description} />
+                <TechCard title={tech.title} description={tech.description} techId={tech.id} />
               </div>
             ))}
           </div>

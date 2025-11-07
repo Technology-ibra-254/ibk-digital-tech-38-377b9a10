@@ -1,0 +1,736 @@
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Navigation from "@/components/Navigation";
+import SubpageFooter from "@/components/SubpageFooter";
+import OpeningAnimation from "@/components/OpeningAnimation";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+
+interface TechInfo {
+  title: string;
+  category: string;
+  description: string;
+  detailedDescription: string;
+  useCases: string[];
+  advantages: string[];
+  myExperience: string;
+  projects: string[];
+}
+
+const techData: Record<string, TechInfo> = {
+  canva: {
+    title: "Canva",
+    category: "Design Tool",
+    description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
+    detailedDescription: "Canva is a user-friendly graphic design platform that democratizes design by making it accessible to everyone. With its intuitive drag-and-drop interface, vast library of templates, and powerful editing tools, Canva enables rapid creation of professional-quality graphics without requiring extensive design experience.",
+    useCases: [
+      "Social media graphics and post designs",
+      "Marketing materials and promotional content",
+      "Presentations and pitch decks",
+      "Business cards and branding materials",
+      "Infographics and data visualizations",
+      "Video content and animations"
+    ],
+    advantages: [
+      "Intuitive drag-and-drop interface",
+      "Extensive template library",
+      "Cloud-based collaboration",
+      "Brand kit for consistent branding",
+      "Quick turnaround for projects",
+      "Affordable pricing options"
+    ],
+    myExperience: "I use Canva extensively for rapid prototyping of marketing materials and social media content. It's my go-to tool for client presentations and quick design iterations. The platform's collaborative features make it easy to work with clients in real-time.",
+    projects: [
+      "Social media campaigns for multiple clients",
+      "Marketing materials for product launches",
+      "Presentation decks for business pitches",
+      "Brand identity packages for small businesses"
+    ]
+  },
+  figma: {
+    title: "Figma",
+    category: "UI/UX Design Tool",
+    description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration.",
+    detailedDescription: "Figma is a powerful cloud-based design tool that revolutionizes the way teams collaborate on interface design. It combines the power of traditional design tools with real-time collaboration features, making it the industry standard for modern UI/UX design workflows.",
+    useCases: [
+      "Website and mobile app interface design",
+      "Interactive prototypes and user flows",
+      "Design systems and component libraries",
+      "Wireframing and low-fidelity mockups",
+      "User experience testing and feedback",
+      "Team collaboration and design handoff"
+    ],
+    advantages: [
+      "Real-time multiplayer collaboration",
+      "Browser-based, no installation required",
+      "Powerful prototyping capabilities",
+      "Component and variant systems",
+      "Developer handoff with code export",
+      "Version history and branching"
+    ],
+    myExperience: "Figma is my primary tool for all UI/UX design work. I've built complete design systems and interactive prototypes for web and mobile applications. The collaboration features have streamlined my workflow with developers and clients significantly.",
+    projects: [
+      "Complete website redesigns with interactive prototypes",
+      "Mobile app UI/UX for iOS and Android",
+      "Design systems for enterprise applications",
+      "Dashboard and admin panel interfaces"
+    ]
+  },
+  photoshop: {
+    title: "Photoshop",
+    category: "Image Editing Software",
+    description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
+    detailedDescription: "Adobe Photoshop is the industry-standard raster graphics editor used by professionals worldwide. With its comprehensive suite of tools for photo editing, digital painting, and graphic design, Photoshop offers unmatched power and precision for visual content creation.",
+    useCases: [
+      "Professional photo retouching and enhancement",
+      "Digital art and illustration creation",
+      "Web graphics and UI elements",
+      "Photo manipulation and compositing",
+      "Print design and advertising materials",
+      "Mockups and visual presentations"
+    ],
+    advantages: [
+      "Industry-standard professional tool",
+      "Extensive editing capabilities",
+      "Advanced layer and masking system",
+      "Powerful selection and retouching tools",
+      "Support for various file formats",
+      "Integration with Adobe Creative Cloud"
+    ],
+    myExperience: "I leverage Photoshop for all high-end image editing, creating custom graphics, and preparing assets for web and print. My expertise includes photo manipulation, color correction, and creating polished marketing visuals.",
+    projects: [
+      "Product photography editing for e-commerce",
+      "Marketing campaign visuals and hero images",
+      "Website graphics and custom illustrations",
+      "Brand photography and portrait retouching"
+    ]
+  },
+  wix: {
+    title: "WIX",
+    category: "Website Builder",
+    description: "Website builder platform for creating professional websites with customizable templates and drag-and-drop functionality.",
+    detailedDescription: "WIX is a versatile website building platform that allows users to create professional websites without coding knowledge. It offers a wide range of templates, a powerful drag-and-drop editor, and integrated features for e-commerce, blogging, and business management.",
+    useCases: [
+      "Small business websites and portfolios",
+      "E-commerce stores and online shops",
+      "Blog and content websites",
+      "Landing pages and promotional sites",
+      "Event websites and booking systems",
+      "Restaurant and hospitality websites"
+    ],
+    advantages: [
+      "No coding knowledge required",
+      "Extensive template library",
+      "Built-in SEO tools",
+      "E-commerce integration",
+      "Mobile-responsive designs",
+      "App marketplace for extended functionality"
+    ],
+    myExperience: "I use WIX for clients who need quick deployment and easy content management. It's excellent for small businesses that want professional websites without the complexity of custom development.",
+    projects: [
+      "Business websites for local companies",
+      "Portfolio sites for creative professionals",
+      "E-commerce stores for small retailers",
+      "Event and booking websites"
+    ]
+  },
+  html5: {
+    title: "HTML5",
+    category: "Markup Language",
+    description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
+    detailedDescription: "HTML5 is the fifth and current major version of HTML, the standard markup language for creating web pages. It introduces semantic elements, native audio and video support, canvas for graphics, and improved form controls, making it essential for modern web development.",
+    useCases: [
+      "Structuring web page content and layout",
+      "Semantic markup for accessibility and SEO",
+      "Embedding multimedia content",
+      "Creating interactive canvas graphics",
+      "Building progressive web applications",
+      "Form creation and validation"
+    ],
+    advantages: [
+      "Semantic elements for better structure",
+      "Native multimedia support",
+      "Improved accessibility features",
+      "Better SEO optimization",
+      "Canvas and SVG support",
+      "Offline application support"
+    ],
+    myExperience: "HTML5 is the foundation of all my web development projects. I use semantic HTML to create well-structured, accessible, and SEO-friendly websites. My expertise includes leveraging HTML5 APIs for advanced functionality.",
+    projects: [
+      "Progressive web applications",
+      "Responsive websites with semantic markup",
+      "Interactive web experiences with Canvas",
+      "Accessible websites for diverse users"
+    ]
+  },
+  css: {
+    title: "CSS",
+    category: "Styling Language",
+    description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
+    detailedDescription: "Cascading Style Sheets (CSS) is the language used to describe the presentation of web pages. Modern CSS3 includes powerful features like flexbox, grid, animations, and transitions, enabling the creation of beautiful, responsive designs without JavaScript.",
+    useCases: [
+      "Responsive layout design",
+      "Visual styling and theming",
+      "Animations and transitions",
+      "Typography and color management",
+      "Grid and flexbox layouts",
+      "Mobile-first design"
+    ],
+    advantages: [
+      "Complete control over visual presentation",
+      "Responsive design capabilities",
+      "Animation without JavaScript",
+      "CSS Grid and Flexbox for layouts",
+      "Custom properties (variables)",
+      "Browser support and compatibility"
+    ],
+    myExperience: "I'm proficient in modern CSS3, including advanced layout techniques with Grid and Flexbox. I create responsive, mobile-first designs and leverage CSS animations for engaging user experiences.",
+    projects: [
+      "Responsive websites with complex layouts",
+      "Animated UI components and interactions",
+      "Custom design systems and themes",
+      "Mobile-first web applications"
+    ]
+  },
+  javascript: {
+    title: "JavaScript",
+    category: "Programming Language",
+    description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
+    detailedDescription: "JavaScript is the programming language of the web, enabling interactive and dynamic user experiences. As a versatile, high-level language, it powers everything from simple website interactions to complex single-page applications and server-side development.",
+    useCases: [
+      "Interactive web applications",
+      "Dynamic content updates",
+      "Form validation and processing",
+      "API integration and data fetching",
+      "Browser automation and manipulation",
+      "Single-page applications (SPAs)"
+    ],
+    advantages: [
+      "Runs in all modern browsers",
+      "Versatile for front-end and back-end",
+      "Large ecosystem and community",
+      "Asynchronous programming support",
+      "Event-driven architecture",
+      "Extensive library and framework support"
+    ],
+    myExperience: "JavaScript is my primary programming language for web development. I use modern ES6+ features, async/await patterns, and functional programming principles to build robust applications.",
+    projects: [
+      "Interactive web applications with dynamic content",
+      "Real-time data visualization dashboards",
+      "Single-page applications with complex state",
+      "API integrations and data processing"
+    ]
+  },
+  jquery: {
+    title: "jQuery",
+    category: "JavaScript Library",
+    description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
+    detailedDescription: "jQuery is a fast, small, and feature-rich JavaScript library that simplifies HTML document traversal, event handling, animation, and Ajax. While modern frameworks have reduced its necessity, it remains valuable for legacy projects and quick prototyping.",
+    useCases: [
+      "Simplified DOM manipulation",
+      "Cross-browser compatibility",
+      "AJAX requests and data loading",
+      "Event handling and delegation",
+      "Animation and effects",
+      "Plugin ecosystem integration"
+    ],
+    advantages: [
+      "Simplifies JavaScript syntax",
+      "Excellent cross-browser support",
+      "Large plugin ecosystem",
+      "Easy DOM traversal and manipulation",
+      "Simplified AJAX operations",
+      "Quick prototyping capabilities"
+    ],
+    myExperience: "I use jQuery primarily for maintaining legacy projects and for rapid prototyping. It's excellent for adding quick interactions without the overhead of larger frameworks.",
+    projects: [
+      "Legacy website maintenance and updates",
+      "Quick prototypes and proof-of-concepts",
+      "WordPress theme development",
+      "Interactive landing pages"
+    ]
+  },
+  nodejs: {
+    title: "Node.js",
+    category: "JavaScript Runtime",
+    description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
+    detailedDescription: "Node.js is a powerful JavaScript runtime built on Chrome's V8 engine that enables server-side JavaScript execution. It's designed for building scalable network applications and is particularly well-suited for real-time, data-intensive applications.",
+    useCases: [
+      "RESTful API development",
+      "Real-time applications (chat, gaming)",
+      "Microservices architecture",
+      "Server-side rendering",
+      "Command-line tools and utilities",
+      "Backend services and APIs"
+    ],
+    advantages: [
+      "JavaScript on both client and server",
+      "Non-blocking I/O for high performance",
+      "Large npm package ecosystem",
+      "Excellent for real-time applications",
+      "Scalable and efficient",
+      "Active community support"
+    ],
+    myExperience: "I build robust backend services with Node.js, specializing in RESTful APIs, authentication systems, and real-time applications. I'm experienced with Express.js and various Node.js frameworks.",
+    projects: [
+      "RESTful APIs for web and mobile apps",
+      "Real-time chat and notification systems",
+      "Authentication and user management systems",
+      "Data processing and automation tools"
+    ]
+  },
+  bootstrap: {
+    title: "Bootstrap",
+    category: "CSS Framework",
+    description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
+    detailedDescription: "Bootstrap is the world's most popular front-end framework for building responsive, mobile-first websites. It provides a comprehensive collection of pre-styled components, a powerful grid system, and JavaScript plugins for common UI patterns.",
+    useCases: [
+      "Responsive website layouts",
+      "Admin dashboards and panels",
+      "Rapid prototyping",
+      "Business websites and landing pages",
+      "Mobile-first applications",
+      "Internal tools and applications"
+    ],
+    advantages: [
+      "Comprehensive component library",
+      "Responsive grid system",
+      "Mobile-first approach",
+      "Customizable with Sass variables",
+      "Extensive documentation",
+      "Large community and resources"
+    ],
+    myExperience: "I use Bootstrap for rapid prototyping and building responsive layouts quickly. It's my framework of choice for admin dashboards and internal tools where speed of development is crucial.",
+    projects: [
+      "Admin dashboards and control panels",
+      "Business websites and portfolios",
+      "Rapid prototypes and MVPs",
+      "Internal business applications"
+    ]
+  },
+  tailwind: {
+    title: "Tailwind CSS",
+    category: "CSS Framework",
+    description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
+    detailedDescription: "Tailwind CSS is a utility-first CSS framework that provides low-level utility classes to build custom designs directly in your markup. Unlike traditional frameworks, it doesn't impose design decisions, giving you complete creative freedom while maintaining consistency.",
+    useCases: [
+      "Custom design implementations",
+      "Component-based architectures",
+      "Rapid UI development",
+      "Design system creation",
+      "Responsive layouts",
+      "Modern web applications"
+    ],
+    advantages: [
+      "Highly customizable and flexible",
+      "No opinionated design decisions",
+      "Excellent performance with purging",
+      "Responsive design utilities",
+      "Active development and community",
+      "JIT compiler for optimal output"
+    ],
+    myExperience: "Tailwind CSS is my preferred framework for modern web development. I use it to build custom, responsive designs efficiently. This very portfolio is built with Tailwind CSS, showcasing its power and flexibility.",
+    projects: [
+      "Modern web applications and SPAs",
+      "Custom design systems",
+      "E-commerce platforms",
+      "This portfolio website"
+    ]
+  },
+  sass: {
+    title: "SASS",
+    category: "CSS Preprocessor",
+    description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets.",
+    detailedDescription: "SASS (Syntactically Awesome Style Sheets) is a CSS preprocessor that extends CSS with features like variables, nesting, mixins, and functions. It helps write more maintainable and organized stylesheets, especially in large projects.",
+    useCases: [
+      "Large-scale stylesheet organization",
+      "Theme and variable management",
+      "Reusable style mixins",
+      "Complex CSS calculations",
+      "Modular stylesheet architecture",
+      "Design system implementation"
+    ],
+    advantages: [
+      "Variables for consistent theming",
+      "Nesting for better organization",
+      "Mixins for reusable styles",
+      "Functions and calculations",
+      "Modular file structure",
+      "Better code maintainability"
+    ],
+    myExperience: "I use SASS to structure complex stylesheets with variables, mixins, and modular architecture. It's essential for maintaining large projects and creating flexible design systems.",
+    projects: [
+      "Design systems with theming",
+      "Large-scale web applications",
+      "Component libraries",
+      "Enterprise websites"
+    ]
+  },
+  react: {
+    title: "React.js",
+    category: "JavaScript Library",
+    description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
+    detailedDescription: "React is a powerful JavaScript library for building user interfaces, developed and maintained by Meta. It revolutionizes web development with its component-based architecture, virtual DOM, and declarative approach to building interactive UIs.",
+    useCases: [
+      "Single-page applications (SPAs)",
+      "Progressive web applications",
+      "Dynamic user interfaces",
+      "Mobile applications (React Native)",
+      "Component-based architectures",
+      "Real-time data applications"
+    ],
+    advantages: [
+      "Component reusability",
+      "Virtual DOM for performance",
+      "Large ecosystem and community",
+      "React Hooks for state management",
+      "Server-side rendering support",
+      "Strong developer tools"
+    ],
+    myExperience: "React is my primary framework for building modern web applications. I'm proficient with React Hooks, state management, and performance optimization. This portfolio is built entirely with React, demonstrating my expertise.",
+    projects: [
+      "Single-page applications",
+      "E-commerce platforms",
+      "Real-time dashboards",
+      "This portfolio website"
+    ]
+  },
+  java: {
+    title: "Java",
+    category: "Programming Language",
+    description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
+    detailedDescription: "Java is a versatile, object-oriented programming language that has been a cornerstone of enterprise development for decades. Known for its 'write once, run anywhere' philosophy, Java powers everything from Android apps to large-scale enterprise systems.",
+    useCases: [
+      "Enterprise application development",
+      "Android mobile applications",
+      "Backend services and APIs",
+      "Microservices architecture",
+      "Desktop applications",
+      "Big data processing"
+    ],
+    advantages: [
+      "Platform independence",
+      "Strong typing and reliability",
+      "Extensive standard library",
+      "Robust security features",
+      "Excellent performance",
+      "Large enterprise ecosystem"
+    ],
+    myExperience: "I use Java for building robust backend systems and enterprise applications. My experience includes Spring Boot for microservices and Java for Android development.",
+    projects: [
+      "Enterprise backend systems",
+      "RESTful API services",
+      "Microservices architectures",
+      "Data processing applications"
+    ]
+  },
+  api: {
+    title: "API Integration",
+    category: "Development Skill",
+    description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
+    detailedDescription: "APIs (Application Programming Interfaces) are the backbone of modern web development, enabling different applications to communicate and share data. I specialize in both consuming third-party APIs and building custom APIs for various applications.",
+    useCases: [
+      "Third-party service integration",
+      "Microservices communication",
+      "Mobile app backends",
+      "Data synchronization",
+      "Payment processing",
+      "Social media integration"
+    ],
+    advantages: [
+      "Seamless system integration",
+      "Reusable services",
+      "Platform independence",
+      "Scalable architecture",
+      "Data standardization",
+      "Efficient development"
+    ],
+    myExperience: "I have extensive experience building RESTful APIs and integrating various third-party services including payment gateways, social media APIs, and cloud services. I focus on security, performance, and proper documentation.",
+    projects: [
+      "Custom RESTful API development",
+      "Payment gateway integrations",
+      "Social media API integrations",
+      "Cloud service implementations"
+    ]
+  },
+  php: {
+    title: "PHP",
+    category: "Programming Language",
+    description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
+    detailedDescription: "PHP is a widely-used server-side scripting language designed for web development. It powers a significant portion of the web, including popular platforms like WordPress, and remains a solid choice for building dynamic websites and applications.",
+    useCases: [
+      "Content management systems (WordPress, Drupal)",
+      "E-commerce platforms",
+      "Dynamic website development",
+      "RESTful API development",
+      "Database-driven applications",
+      "Custom web applications"
+    ],
+    advantages: [
+      "Easy to learn and use",
+      "Excellent web hosting support",
+      "Large community and resources",
+      "Strong database integration",
+      "Mature ecosystem",
+      "Cost-effective development"
+    ],
+    myExperience: "I use PHP for custom web applications, WordPress development, and building dynamic websites. My expertise includes modern PHP practices with frameworks and custom CMS development.",
+    projects: [
+      "Custom WordPress themes and plugins",
+      "E-commerce websites",
+      "Custom content management systems",
+      "Dynamic web applications"
+    ]
+  },
+  sql: {
+    title: "SQL",
+    category: "Database Language",
+    description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
+    detailedDescription: "SQL (Structured Query Language) is the standard language for managing relational databases. It's essential for storing, retrieving, updating, and managing data in database systems like MySQL, PostgreSQL, and SQL Server.",
+    useCases: [
+      "Database design and management",
+      "Data querying and retrieval",
+      "Database optimization",
+      "Data analysis and reporting",
+      "Transaction management",
+      "Data integrity enforcement"
+    ],
+    advantages: [
+      "Industry-standard language",
+      "Powerful data manipulation",
+      "ACID compliance",
+      "Excellent performance",
+      "Strong data integrity",
+      "Mature and reliable"
+    ],
+    myExperience: "I'm proficient in SQL database design, query optimization, and data management. I work with MySQL and PostgreSQL for building efficient, scalable database solutions.",
+    projects: [
+      "Database schema design and optimization",
+      "Complex query development",
+      "Data migration and transformation",
+      "Reporting and analytics systems"
+    ]
+  },
+  github: {
+    title: "Github",
+    category: "Version Control Platform",
+    description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows.",
+    detailedDescription: "GitHub is the world's leading platform for version control and collaboration. It allows developers to host code repositories, track changes, collaborate with teams, and manage project workflows using Git version control system.",
+    useCases: [
+      "Source code management",
+      "Team collaboration",
+      "Code review and pull requests",
+      "Project documentation",
+      "CI/CD pipelines",
+      "Open source contributions"
+    ],
+    advantages: [
+      "Industry-standard platform",
+      "Excellent collaboration features",
+      "Integrated CI/CD with Actions",
+      "Large developer community",
+      "Project management tools",
+      "Free for public repositories"
+    ],
+    myExperience: "I use GitHub daily for version control, collaboration, and project management. I'm proficient with Git workflows, branching strategies, and GitHub Actions for continuous integration.",
+    projects: [
+      "All development projects with version control",
+      "Open source contributions",
+      "Team collaboration and code reviews",
+      "Automated deployments with GitHub Actions"
+    ]
+  },
+  gitlab: {
+    title: "Gitlab",
+    category: "DevOps Platform",
+    description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system.",
+    detailedDescription: "GitLab is a complete DevOps platform delivered as a single application. It provides Git repository management, CI/CD pipelines, security scanning, and project management tools, making it a comprehensive solution for the entire development lifecycle.",
+    useCases: [
+      "Version control and repository hosting",
+      "CI/CD pipeline automation",
+      "DevOps workflows",
+      "Security scanning and testing",
+      "Project management and tracking",
+      "Container registry"
+    ],
+    advantages: [
+      "Complete DevOps platform",
+      "Built-in CI/CD pipelines",
+      "Self-hosting options",
+      "Integrated security features",
+      "Project management tools",
+      "Container registry included"
+    ],
+    myExperience: "I use GitLab for enterprise projects requiring comprehensive DevOps workflows. I'm experienced with GitLab CI/CD pipelines, merge requests, and project management features.",
+    projects: [
+      "Enterprise development workflows",
+      "Automated CI/CD pipelines",
+      "Team collaboration and code reviews",
+      "DevOps automation"
+    ]
+  }
+};
+
+const TechDetail = () => {
+  const { techId } = useParams<{ techId: string }>();
+  const navigate = useNavigate();
+  useScrollReveal();
+
+  const tech = techId ? techData[techId] : null;
+
+  if (!tech) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold mb-4">Technology Not Found</h1>
+          <Button onClick={() => {
+            navigate('/');
+            setTimeout(() => {
+              const toolsSection = document.getElementById('tools');
+              if (toolsSection) {
+                toolsSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }, 100);
+          }}>
+            Back to Home
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <OpeningAnimation />
+      <Navigation />
+      
+      {/* Back Button */}
+      <div className="fixed top-24 left-4 z-40">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            navigate('/');
+            setTimeout(() => {
+              const toolsSection = document.getElementById('tools');
+              if (toolsSection) {
+                toolsSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }, 100);
+          }}
+          className="bg-background/80 backdrop-blur-sm"
+        >
+          <ArrowLeft className="h-5 w-5" />
+          <span className="sr-only">Back</span>
+        </Button>
+      </div>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 relative overflow-hidden bg-gradient-to-br from-tech-navy via-tech-navy/90 to-tech-orange/20">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center scroll-reveal stagger-1">
+            <div className="inline-block px-4 py-2 bg-tech-orange/20 rounded-full mb-6">
+              <span className="text-tech-orange font-semibold font-nunito">{tech.category}</span>
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
+              {tech.title}
+            </h1>
+            <p className="text-xl text-white/80 font-nunito">
+              {tech.description}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto space-y-12">
+            
+            {/* Overview */}
+            <div className="scroll-reveal stagger-2">
+              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Overview</h2>
+              <p className="text-lg text-foreground/80 leading-relaxed font-nunito">
+                {tech.detailedDescription}
+              </p>
+            </div>
+
+            {/* Use Cases */}
+            <div className="scroll-reveal stagger-3">
+              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Common Use Cases</h2>
+              <div className="grid md:grid-cols-2 gap-4">
+                {tech.useCases.map((useCase, index) => (
+                  <div key={index} className="flex items-start bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-4 hover:border-tech-orange/50 transition-all duration-300">
+                    <div className="w-2 h-2 rounded-full bg-tech-orange mt-2 mr-3 flex-shrink-0"></div>
+                    <span className="text-foreground/80 font-nunito">{useCase}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Advantages */}
+            <div className="scroll-reveal stagger-4">
+              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Key Advantages</h2>
+              <div className="space-y-3">
+                {tech.advantages.map((advantage, index) => (
+                  <div key={index} className="flex items-start bg-gradient-to-r from-tech-orange/10 to-transparent border-l-4 border-tech-orange rounded-r-lg p-4">
+                    <span className="text-foreground/80 font-nunito">{advantage}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* My Experience */}
+            <div className="scroll-reveal stagger-5">
+              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">My Experience</h2>
+              <div className="bg-tech-navy/5 dark:bg-tech-navy/20 border border-tech-orange/20 rounded-xl p-6">
+                <p className="text-lg text-foreground/80 leading-relaxed font-nunito">
+                  {tech.myExperience}
+                </p>
+              </div>
+            </div>
+
+            {/* Projects */}
+            <div className="scroll-reveal stagger-6">
+              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Projects Using {tech.title}</h2>
+              <div className="grid md:grid-cols-2 gap-4">
+                {tech.projects.map((project, index) => (
+                  <div key={index} className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-5 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg">
+                    <div className="flex items-start">
+                      <div className="w-8 h-8 rounded-full bg-tech-orange/20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <span className="text-tech-orange font-bold font-poppins">{index + 1}</span>
+                      </div>
+                      <span className="text-foreground/80 font-nunito">{project}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="scroll-reveal stagger-7 text-center pt-8">
+              <div className="bg-gradient-to-r from-tech-navy/10 via-tech-orange/10 to-tech-navy/10 border border-tech-orange/20 rounded-2xl p-8">
+                <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">Interested in working together?</h3>
+                <p className="text-foreground/70 mb-6 font-nunito">Let's discuss how I can leverage {tech.title} for your next project.</p>
+                <Button 
+                  size="lg"
+                  className="bg-tech-orange hover:bg-tech-orange/90 text-tech-navy font-bold font-poppins"
+                  asChild
+                >
+                  <Link to="/send-message">
+                    Get in Touch
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <SubpageFooter />
+    </div>
+  );
+};
+
+export default TechDetail;
