@@ -21,14 +21,14 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div className="w-full aspect-square scroll-reveal" style={{ animationDelay: `${index * 0.1}s` }}>
       <Card
-        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-card"
+        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-card rounded-none"
       >
         {isSpecial && (
           <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20 animate-glow"></div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
-          <div className="inline-flex items-center justify-center w-10 h-10 mb-3 bg-foreground/10 transition-all duration-300">
+          <div className="inline-flex items-center justify-center w-10 h-10 mb-3 bg-foreground/10 transition-all duration-300 rounded-lg">
             <IconComponent className="h-5 w-5 text-foreground" />
           </div>
           
@@ -37,7 +37,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           </h3>
           
           {images.length > 0 && (
-            <div className="mb-2 border border-border overflow-hidden flex-shrink-0 rounded-lg">
+            <div className="mb-2 border border-border overflow-hidden flex-shrink-0 rounded-xl">
               <img 
                 src={images[0]} 
                 alt={`${title} preview`}
@@ -47,7 +47,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           )}
 
           <div className="relative mb-2 flex-grow">
-            <p className="text-xs font-normal leading-relaxed p-3 border relative z-10 text-foreground bg-foreground/5 border-border font-nunito">
+            <p className="text-xs font-bold leading-relaxed p-3 border relative z-10 text-foreground bg-foreground/5 border-border font-nunito rounded-lg">
               {description}
             </p>
           </div>
@@ -60,7 +60,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                     <Button 
                       variant="outline" 
                       size="sm"
-                      className="gap-1 text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-semibold"
+                      className="gap-1 text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-bold rounded-lg"
                     >
                       Pricing
                     </Button>
@@ -78,7 +78,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-semibold"
+                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-border bg-foreground/5 text-foreground hover:bg-foreground/10 font-nunito font-bold rounded-lg"
               >
                 <Link to={`/service/${serviceId}`}>
                   Learn More
@@ -89,7 +89,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
               {isSpecial && (
                 <Button 
                   size="sm" 
-                  className="text-xs px-2 h-7 bg-foreground text-background hover:bg-foreground/90 font-nunito"
+                  className="text-xs px-2 h-7 bg-foreground text-background hover:bg-foreground/90 font-nunito font-bold rounded-lg"
                   asChild
                 >
                   <Link to="/streaming">
