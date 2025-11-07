@@ -40,7 +40,7 @@ const HeroSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="flex flex-col min-h-screen pt-20">
           {/* Top Section - Heading near logo */}
-          <div className="pt-8 pb-4 animate-fade-in">
+          <div className="pt-2 md:pt-8 pb-4 animate-fade-in">
             <h1 className="text-2xl md:text-3xl font-bold text-white tracking-wide font-poppins">Hi, I'm K. IBRAHIM</h1>
             <h2 className="text-base md:text-lg font-normal text-tech-orange mt-2 font-nunito">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
           </div>
