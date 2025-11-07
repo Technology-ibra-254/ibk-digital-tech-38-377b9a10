@@ -30,7 +30,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
               alt={`${title} background`}
               className="w-full h-full object-cover opacity-40"
             />
-            <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
+            <div className="absolute inset-0 bg-background/75"></div>
           </div>
         )}
         
