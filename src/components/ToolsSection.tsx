@@ -55,7 +55,7 @@ const ToolsSection = () => {
       id: "canva",
       title: "Canva",
       description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
-      heroImage: "/lovable-uploads/canva-logo.webp"
+      heroImage: "/lovable-uploads/canva-hero.jpg"
     },
     {
       id: "figma",
@@ -73,7 +73,7 @@ const ToolsSection = () => {
       id: "html5",
       title: "HTML5",
       description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
-      heroImage: "/lovable-uploads/html5-logo.jpg"
+      heroImage: "/lovable-uploads/css-hero.jpeg"
     },
     {
       id: "css",
@@ -85,7 +85,7 @@ const ToolsSection = () => {
       id: "javascript",
       title: "JavaScript",
       description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
-      heroImage: "/lovable-uploads/javascript-logo.png"
+      heroImage: "/lovable-uploads/javascript-hero.jpeg"
     },
     {
       id: "jquery",
@@ -96,8 +96,7 @@ const ToolsSection = () => {
     {
       id: "nodejs",
       title: "Node.js",
-      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
-      heroImage: "/lovable-uploads/nodejs-logo.png"
+      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services."
     },
     {
       id: "bootstrap",
@@ -108,8 +107,7 @@ const ToolsSection = () => {
     {
       id: "tailwind",
       title: "Tailwind CSS",
-      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
-      heroImage: "/lovable-uploads/tailwind-logo.jpg"
+      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes."
     },
     {
       id: "sass",
@@ -127,7 +125,7 @@ const ToolsSection = () => {
       id: "java",
       title: "Java",
       description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
-      heroImage: "/lovable-uploads/java-logo.jpg"
+      heroImage: "/lovable-uploads/java-hero.png"
     },
     {
       id: "api",
