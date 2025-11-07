@@ -172,7 +172,7 @@ const ToolsSection = () => {
               backgroundRepeat: 'no-repeat'
             }}
           >
-            <div className="absolute inset-0 bg-background/30 backdrop-blur-[2px]"></div>
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
             <div className="relative z-10">
               <img 
                 src="/lovable-uploads/tech-stack-final.png"
