@@ -20,10 +20,22 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div className="w-full aspect-square scroll-reveal" style={{ animationDelay: `${index * 0.1}s` }}>
       <Card
-        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-lg rounded-none"
+        className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-lg rounded-none overflow-hidden"
       >
+        {/* Background Image */}
+        {images.length > 0 && (
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={images[0]} 
+              alt={`${title} background`}
+              className="w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
+          </div>
+        )}
+        
         {isSpecial && (
-          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20 z-[1]"></div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
@@ -34,16 +46,6 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           <h3 className="text-base font-bold mb-2 transition-colors line-clamp-2 text-foreground font-poppins">
             {title}
           </h3>
-          
-          {images.length > 0 && (
-            <div className="mb-2 border border-border overflow-hidden flex-shrink-0 rounded-xl">
-              <img 
-                src={images[0]} 
-                alt={`${title} preview`}
-                className="w-full h-32 object-cover"
-              />
-            </div>
-          )}
 
           <div className="relative mb-2 flex-grow">
             <p className="text-xs font-bold leading-relaxed p-3 border relative z-10 text-foreground bg-foreground/5 border-border font-nunito rounded-lg">
