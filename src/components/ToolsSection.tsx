@@ -1,74 +1,26 @@
-import { Card, CardContent } from "@/components/ui/card";
-
-const ToolCard = ({ title, description, imageSrc, imageAlt, index }: { title: string; description: string; imageSrc: string; imageAlt: string; index: number }) => {
-  return (
-    <div className="w-full aspect-square scroll-reveal">
-      <Card 
-        className={`group relative overflow-hidden transition-all duration-500 h-full flex flex-col ${
-          index % 2 === 0
-            ? 'bg-tech-navy border-2 border-tech-navy'
-            : 'bg-tech-orange border-2 border-tech-orange'
-        }`}
-      >
-        <CardContent className="p-6 relative z-10 flex flex-col h-full">
-          <div className="relative mb-4 flex-shrink-0">
-            <img 
-              src={imageSrc} 
-              alt={imageAlt}
-              loading="lazy"
-              className="w-full h-32 object-contain bg-transparent p-2"
-            />
-          </div>
-          <h3 className={`text-xl font-normal mb-3 flex-shrink-0 font-poppins ${
-            index % 2 === 0 ? 'text-tech-orange' : 'text-tech-navy'
-          }`}>{title}</h3>
-          <p className={`leading-relaxed text-sm font-normal line-clamp-6 flex-grow font-nunito ${
-            index % 2 === 0 ? 'text-white' : 'text-tech-navy'
-          }`}>
-            {description}
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
-
 const ToolsSection = () => {
   return (
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-30">
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            <span className="dark:bg-gradient-to-r dark:from-white dark:via-white dark:to-white dark:bg-clip-text dark:text-transparent">My working tools</span>
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-poppins">
+            <span className="dark:bg-gradient-to-r dark:from-white dark:via-white dark:to-white dark:bg-clip-text dark:text-transparent">Tech Stack</span>
           </h2>
-          <p className="text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed font-nunito">
             Mastering industry-leading tools and programming languages to deliver 
             exceptional digital solutions tailored to your needs.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Design Tools */}
-          <ToolCard 
-            title="Design Excellence"
-            description="I leverage powerful design tools like Webflow for responsive web development, Figma for collaborative UI/UX design, and Adobe's creative suite including InDesign and Illustrator for professional graphics. Canva rounds out my toolkit for quick, impactful visual content creation."
-            imageSrc="/lovable-uploads/9aeeb950-de51-47da-8a1d-923f197ed8b9.png"
-            imageAlt="Tools Covered - Webflow, Figma, Adobe InDesign, Adobe Illustrator, Canva"
-            index={0}
-          />
-
-          {/* Programming Languages */}
-          <ToolCard 
-            title="Development Mastery"
-            description="I build robust full-stack websites and applications using HTML, CSS, and JavaScript as the foundation. I specialize in React.JS for dynamic frontends, Node.JS and Express.JS for scalable backends, and MongoDB for flexible database solutions."
-            imageSrc="/lovable-uploads/c1986773-fe62-42cf-9a3e-1bc7e9114627.png"
-            imageAlt="Master Technologies - Express.JS, React.JS, Node.JS, MongoDB, HTML, CSS, JavaScript"
-            index={1}
-          />
+        <div className="max-w-4xl mx-auto animate-fade-in">
+          <div className="rounded-2xl overflow-hidden shadow-lg bg-background/50 backdrop-blur-sm border border-border/20 p-4 md:p-8">
+            <img 
+              src="/lovable-uploads/tech-stack-icons.jpg"
+              alt="Tech Stack - Canva, Figma, Photoshop, WIX, HTML5, CSS, JavaScript, jQuery, Node JS, Bootstrap, Tailwind, SASS, React JS, Java, API, PHP, SQL, Github, Gitlab"
+              className="w-full h-auto object-contain"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </section>
