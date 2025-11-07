@@ -201,8 +201,11 @@ const ServiceDetail = () => {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4">Service Not Found</h1>
-          <Button onClick={() => navigate('/services')}>
-            Back to Services
+          <Button onClick={() => {
+            navigate('/');
+            setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+          }}>
+            Back to Home
           </Button>
         </div>
       </div>
@@ -219,7 +222,10 @@ const ServiceDetail = () => {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => navigate('/services')}
+          onClick={() => {
+            navigate('/');
+            setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+          }}
           className="bg-background/80 backdrop-blur-sm"
         >
           <ArrowLeft className="h-5 w-5" />
