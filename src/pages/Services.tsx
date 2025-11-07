@@ -9,10 +9,7 @@ const Services = () => {
     <div className="min-h-screen bg-background">
       <OpeningAnimation />
       <Navigation />
-      <div className="py-16">
-        <CategoryTabs />
-      </div>
-      <main id="services">
+      <main id="services" className="pt-16">
         <ServicesSection />
       </main>
       <SubpageFooter />
