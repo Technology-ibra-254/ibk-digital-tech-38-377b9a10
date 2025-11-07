@@ -71,7 +71,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                     <Button 
                       variant="outline" 
                       size="sm"
-                      className="gap-1 text-xs px-2 h-7 border-white/50 text-white hover:bg-white/20 font-nunito"
+                      className="gap-1 text-xs px-2 h-7 border-white bg-white/10 text-white hover:bg-white/30 font-nunito font-semibold"
                     >
                       Pricing
                     </Button>
@@ -89,7 +89,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-white/50 text-white hover:bg-white/20 font-nunito"
+                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 border-white bg-white/10 text-white hover:bg-white/30 font-nunito font-semibold"
               >
                 <Link to={`/service/${serviceId}`}>
                   Learn More
