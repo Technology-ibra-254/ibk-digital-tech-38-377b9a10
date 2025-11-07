@@ -107,7 +107,8 @@ const ToolsSection = () => {
     {
       id: "tailwind",
       title: "Tailwind CSS",
-      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes."
+      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
+      heroImage: "/lovable-uploads/tailwind-css-hero.jpeg"
     },
     {
       id: "sass",
