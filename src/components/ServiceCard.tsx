@@ -23,7 +23,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         className="group relative border border-border bg-card h-full flex flex-col transition-all duration-300 hover:scale-105 hover:border-foreground/20 hover:shadow-lg rounded-none"
       >
         {isSpecial && (
-          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20 animate-glow"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20"></div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
