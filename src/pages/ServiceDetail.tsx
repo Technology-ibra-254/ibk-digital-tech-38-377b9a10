@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -193,6 +194,11 @@ const ServiceDetail = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const navigate = useNavigate();
   useScrollReveal();
+
+  // Scroll to top when page loads or serviceId changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [serviceId]);
 
   const service = serviceId ? serviceData[serviceId] : null;
 
