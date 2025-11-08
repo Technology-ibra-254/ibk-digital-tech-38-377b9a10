@@ -14,6 +14,7 @@ interface ServiceInfo {
   features: string[];
   price: string;
   images: string[];
+  heroImage: string;
   whatsappMessage: string;
 }
 
@@ -40,6 +41,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/1172e4cb-d129-4b36-b48e-68c63f306d33.png",
       "/lovable-uploads/52fd1f69-c460-4ae0-8992-4897140e601d.png"
     ],
+    heroImage: "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
     whatsappMessage: "Hi! I'm interested in the Personal Brand Website service. Can you provide more details and a custom quote?"
   },
   "mobile-app-development": {
@@ -65,6 +67,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/186db623-5bbc-4bd2-ba71-d5d972a3f379.png",
       "/lovable-uploads/2b147351-496c-4dcf-b302-f4025f81a4a7.png"
     ],
+    heroImage: "/lovable-uploads/ebb5475c-7257-46a8-8e21-02ebf8843664.png",
     whatsappMessage: "Hi! I'm interested in Mobile App Development services. Can you provide more details and a custom quote?"
   },
   "e-commerce-solutions": {
@@ -90,6 +93,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/638b1116-4fd1-471a-b9dd-dce5ef49ac33.png",
       "/lovable-uploads/cf6e3bcf-02db-42cd-b747-c04e70ee669d.png"
     ],
+    heroImage: "/lovable-uploads/630fb8b0-f132-4b6c-8709-2eb3de957b62.png",
     whatsappMessage: "Hi! I'm interested in E-Commerce Solutions. Can you provide more details and a custom quote?"
   },
   "professional-resume-design": {
@@ -114,6 +118,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/721bab05-c6ae-46f3-aed4-b89160a83a06.png",
       "/lovable-uploads/bfcce9bf-ed8a-45d4-b783-cbe096192286.png"
     ],
+    heroImage: "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
     whatsappMessage: "Hi! I'm interested in Professional Resume Design. Can you provide more details?"
   },
   "business-logo-branding": {
@@ -138,6 +143,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/2f1227ec-d7bf-4149-b2cc-484019dca876.png",
       "/lovable-uploads/a623589c-f6d8-4b6f-889b-f5c3974209cb.png"
     ],
+    heroImage: "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
     whatsappMessage: "Hi! I'm interested in Business Logo & Branding services. Can you provide more details?"
   },
   "marketing-materials": {
@@ -162,6 +168,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/44f5a9ea-b5af-4953-a994-4156d8fb1282.png",
       "/lovable-uploads/921017d4-51f2-4104-94fc-a3db1aebc903.png"
     ],
+    heroImage: "/lovable-uploads/70f64047-2774-4825-9ebc-eb89358aed3c.png",
     whatsappMessage: "Hi! I'm interested in Marketing Materials design. Can you provide more details?"
   },
   "online-it-services": {
@@ -186,6 +193,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/4e378a88-a7ad-4d84-970e-ee2ba1425519.png",
       "/lovable-uploads/d29274fe-9308-460f-95d7-37deb7bdd5f9.png"
     ],
+    heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?"
   }
 };
@@ -239,13 +247,13 @@ const ServiceDetail = () => {
         </Button>
       </div>
 
-      {/* Hero Section with Background Image */}
+      {/* Hero Section with Service-Specific Background Image */}
       <section className="pt-32 pb-16 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
+          style={{ backgroundImage: `url(${service.heroImage})` }}
         >
-          <div className="absolute inset-0 bg-tech-navy/70"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
