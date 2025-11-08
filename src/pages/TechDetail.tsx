@@ -1,4 +1,5 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
+import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
@@ -621,6 +622,11 @@ const TechDetail = () => {
   const { techId } = useParams<{ techId: string }>();
   const navigate = useNavigate();
   useScrollReveal();
+
+  // Scroll to top when page loads or techId changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [techId]);
 
   const tech = techId ? techData[techId] : null;
 
