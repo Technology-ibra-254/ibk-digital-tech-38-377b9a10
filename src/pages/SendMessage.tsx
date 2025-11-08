@@ -100,11 +100,11 @@ const SendMessage = () => {
       <section className="py-16 bg-transparent">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
-            <div className="bg-transparent border-2 border-border p-8 rounded-none shadow-none">
+            <div className="bg-tech-navy border-2 border-tech-navy/50 p-8 shadow-lg">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="name" className="text-foreground font-medium">Full Name *</Label>
+                    <Label htmlFor="name" className="text-white font-medium">Full Name *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -112,12 +112,12 @@ const SendMessage = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="cursor-pointer"
+                      className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
                       placeholder="Enter your full name"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-foreground font-medium">Email Address *</Label>
+                    <Label htmlFor="email" className="text-white font-medium">Email Address *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -125,27 +125,27 @@ const SendMessage = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="cursor-pointer"
+                      className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
                       placeholder="your.email@example.com"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-foreground font-medium">Phone Number</Label>
+                  <Label htmlFor="phone" className="text-white font-medium">Phone Number</Label>
                   <Input
                     id="phone"
                     name="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="cursor-pointer"
+                    className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
                     placeholder="+254 XXX XXX XXX"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-foreground font-medium">Subject *</Label>
+                  <Label htmlFor="subject" className="text-white font-medium">Subject *</Label>
                   <Input
                     id="subject"
                     name="subject"
@@ -153,13 +153,13 @@ const SendMessage = () => {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    className="cursor-pointer"
+                    className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
                     placeholder="Brief description of your project"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-foreground font-medium">Message *</Label>
+                  <Label htmlFor="message" className="text-white font-medium">Message *</Label>
                   <Textarea
                     id="message"
                     name="message"
@@ -167,7 +167,7 @@ const SendMessage = () => {
                     onChange={handleInputChange}
                     required
                     rows={6}
-                    className="cursor-pointer resize-none"
+                    className="cursor-pointer resize-none bg-white/10 border-white/20 text-white placeholder:text-white/50"
                     placeholder="Tell me more about your project, requirements, timeline, and any specific details..."
                   />
                 </div>

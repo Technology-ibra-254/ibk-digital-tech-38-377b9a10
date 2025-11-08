@@ -69,7 +69,7 @@ const MyProjects = () => {
             </div>
             <div className="space-y-6">
               {/* LECQAY VENTURES */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-left">
                 <div className="flex flex-col md:flex-row gap-6 p-6">
                   {/* Project Image */}
                   <div className="md:w-72 flex-shrink-0">
@@ -114,7 +114,7 @@ const MyProjects = () => {
               </div>
 
               {/* YB PRINTING SOLUTIONS */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-right">
                 <div className="flex flex-col md:flex-row gap-6 p-6">
                   <div className="md:w-72 flex-shrink-0">
                     <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">
@@ -156,7 +156,7 @@ const MyProjects = () => {
               </div>
 
               {/* POKOLOKO PHOTOGRAPHY */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-left">
                 <div className="flex flex-col md:flex-row gap-6 p-6">
                   <div className="md:w-72 flex-shrink-0">
                     <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">
@@ -198,7 +198,7 @@ const MyProjects = () => {
               </div>
 
               {/* KIREWE HYBRID SENIOR SCHOOL */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-right">
                 <div className="flex flex-col md:flex-row gap-6 p-6">
                   <div className="md:w-72 flex-shrink-0">
                     <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">

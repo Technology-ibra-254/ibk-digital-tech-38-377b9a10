@@ -9,9 +9,9 @@ const TikTokIcon = () => (
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white border-t border-white/10 py-12 scroll-reveal">
+    <footer className="bg-tech-navy text-white border-t border-white/10 py-12 scroll-reveal">
       <div className="container mx-auto px-4">
-        <div className="bg-black backdrop-blur-sm p-8">
+        <div className="bg-tech-navy backdrop-blur-sm p-8">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">

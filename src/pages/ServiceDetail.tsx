@@ -303,20 +303,22 @@ const ServiceDetail = () => {
                   ))}
                 </ul>
 
-                <Button 
-                  size="lg"
-                  className="w-full bg-tech-orange hover:bg-tech-orange/90 text-tech-navy font-bold font-poppins"
-                  asChild
-                >
-                  <a 
-                    href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="bg-tech-navy p-6 border-2 border-tech-navy/50">
+                  <Button 
+                    size="lg"
+                    className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-bold font-poppins"
+                    asChild
                   >
-                    Book This Service
-                    <ArrowRight className="h-5 w-5 ml-2" />
-                  </a>
-                </Button>
+                    <a 
+                      href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Book This Service
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </a>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

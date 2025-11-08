@@ -155,7 +155,7 @@ const Streaming = () => {
               return (
                   <div 
                   key={index}
-                  className="bg-card rounded-2xl border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 scroll-reveal-scale stagger-3"
+                  className={`bg-card border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 ${index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right'}`}
                 >
                   {/* Service Header */}
                   <div className="streaming-card-header bg-card text-foreground p-6 relative overflow-hidden border-b border-border">

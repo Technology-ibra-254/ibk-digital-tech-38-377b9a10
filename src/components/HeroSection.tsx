@@ -85,58 +85,58 @@ const HeroSection = () => {
 
               {/* Contact Options - Shows below button */}
               {showContactOptions && (
-                <div className="grid grid-cols-2 gap-3 animate-fade-in-up p-4 bg-black/40 backdrop-blur-sm border border-white/20">
+                <div className="grid grid-cols-3 gap-2 animate-fade-in-up p-3 bg-black/40 backdrop-blur-sm border border-white/20 rounded-lg">
                   <a
                     href="https://wa.me/254757033657"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-green-500 hover:bg-green-600 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-1 p-2 bg-green-500 hover:bg-green-600 transition-all duration-300 hover:scale-105 rounded-lg"
                   >
-                    <SiWhatsapp className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white font-nunito">WhatsApp</span>
+                    <SiWhatsapp className="h-5 w-5 text-white" />
+                    <span className="text-xs font-medium text-white font-nunito">WhatsApp</span>
                   </a>
                   <a
                     href="https://www.linkedin.com/in/ibrahim-khazri"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-foreground hover:bg-foreground/90 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-1 p-2 bg-blue-700 hover:bg-blue-800 transition-all duration-300 hover:scale-105 rounded-lg"
                   >
-                    <Linkedin className="h-8 w-8 text-background" />
-                    <span className="text-sm font-medium text-background font-nunito">LinkedIn</span>
+                    <Linkedin className="h-5 w-5 text-white" />
+                    <span className="text-xs font-medium text-white font-nunito">LinkedIn</span>
                   </a>
                   <a
                     href="https://www.facebook.com/ibrahim.khazri.12"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-foreground hover:bg-foreground/90 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-1 p-2 bg-blue-600 hover:bg-blue-700 transition-all duration-300 hover:scale-105 rounded-lg"
                   >
-                    <Facebook className="h-8 w-8 text-background" />
-                    <span className="text-sm font-medium text-background font-nunito">Facebook</span>
+                    <Facebook className="h-5 w-5 text-white" />
+                    <span className="text-xs font-medium text-white font-nunito">Facebook</span>
                   </a>
                   <a
                     href="https://www.instagram.com/officialahim11.ke"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-pink-500 hover:bg-pink-600 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-1 p-2 bg-pink-500 hover:bg-pink-600 transition-all duration-300 hover:scale-105 rounded-lg"
                   >
-                    <Instagram className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white font-nunito">Instagram</span>
+                    <Instagram className="h-5 w-5 text-white" />
+                    <span className="text-xs font-medium text-white font-nunito">Instagram</span>
                   </a>
                   <a
                     href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-2 p-4 bg-black hover:bg-gray-900 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-1 p-2 bg-black hover:bg-gray-900 transition-all duration-300 hover:scale-105 rounded-lg"
                   >
-                    <SiX className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white font-nunito">X (Twitter)</span>
+                    <SiX className="h-5 w-5 text-white" />
+                    <span className="text-xs font-medium text-white font-nunito">X</span>
                   </a>
                   <a
                     href="mailto:ibrahktech@gmail.com"
-                    className="flex flex-col items-center gap-2 p-4 bg-tech-orange hover:bg-tech-orange/90 transition-all duration-300 hover:scale-105"
+                    className="flex flex-col items-center gap-1 p-2 bg-tech-orange hover:bg-tech-orange/90 transition-all duration-300 hover:scale-105 rounded-lg"
                   >
-                    <Mail className="h-8 w-8 text-white" />
-                    <span className="text-sm font-medium text-white font-nunito">Email</span>
+                    <Mail className="h-5 w-5 text-white" />
+                    <span className="text-xs font-medium text-white font-nunito">Email</span>
                   </a>
                 </div>
               )}

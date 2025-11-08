@@ -58,8 +58,10 @@ const LoadingAnimation = () => {
                 <div className="absolute inset-2 flex flex-col items-center justify-center space-y-2">
                   {/* Spinner on screen */}
                   <div className="w-6 h-6 border-2 border-gray-400 border-t-tech-accent rounded-full animate-spin"></div>
-                  {/* Welcome text between spinner and cursor */}
-                  <div className="text-white/90 text-xs tracking-wide uppercase">welcome</div>
+                  {/* Loading text between spinner and cursor */}
+                  <div className="text-white/90 text-xs tracking-wide uppercase">
+                    {clickCount < 3 ? 'Loading...' : 'Home Loaded'}
+                  </div>
                   {/* Click effect on screen */}
                   {clickCount > 0 && (
                     <div className="absolute bg-tech-accent/30 rounded-full animate-ping w-8 h-8"></div>
