@@ -78,11 +78,9 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <div className="inline-block mb-6">
-            <h2 className="text-4xl md:text-5xl font-bold px-8 py-4 bg-black text-white border border-black">
-              What Clients Say
-            </h2>
-          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            What clients say
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Trusted by businesses to deliver exceptional digital solutions
           </p>

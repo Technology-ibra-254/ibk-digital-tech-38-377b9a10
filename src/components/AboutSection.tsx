@@ -35,13 +35,11 @@ const AboutSection = () => {
           {/* Content */}
           <div className="space-y-8 animate-slide-in">
             <div>
-              <div className="inline-block mb-6">
-                <h2 className="text-4xl md:text-5xl font-bold px-8 py-4 bg-foreground/5 border border-border">
-                  Meet the Face Behind
-                  <br />
-                  IBK DIGITAL TECH
-                </h2>
-              </div>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+                Meet the face behind
+                <br />
+                IBK DIGITAL TECH
+              </h2>
               
               <div className="space-y-4 text-lg text-foreground/80 leading-relaxed">
                 <p>
