@@ -27,23 +27,21 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
-          <div className="transition-all duration-300 ease-in-out">
             <Routes>
-              <Route path="/" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Index /></div>} />
-              <Route path="/tools" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Tools /></div>} />
-              <Route path="/services" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Services /></div>} />
-              <Route path="/service/:serviceId" element={<div className="animate-fade-in transition-all duration-300 ease-out"><ServiceDetail /></div>} />
-              <Route path="/tech/:techId" element={<div className="animate-fade-in transition-all duration-300 ease-out"><TechDetail /></div>} />
-              <Route path="/booking" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Booking /></div>} />
-              <Route path="/faq" element={<div className="animate-fade-in transition-all duration-300 ease-out"><FAQ /></div>} />
-              <Route path="/contact" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Contact /></div>} />
-              <Route path="/my-projects" element={<div className="animate-fade-in transition-all duration-300 ease-out"><MyProjects /></div>} />
-              <Route path="/streaming" element={<div className="animate-fade-in transition-all duration-300 ease-out"><Streaming /></div>} />
-              <Route path="/send-message" element={<div className="animate-fade-in transition-all duration-300 ease-out"><SendMessage /></div>} />
+              <Route path="/" element={<Index />} />
+              <Route path="/tools" element={<Tools />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/service/:serviceId" element={<ServiceDetail />} />
+              <Route path="/tech/:techId" element={<TechDetail />} />
+              <Route path="/booking" element={<Booking />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/my-projects" element={<MyProjects />} />
+              <Route path="/streaming" element={<Streaming />} />
+              <Route path="/send-message" element={<SendMessage />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<div className="animate-fade-in transition-all duration-300 ease-out"><NotFound /></div>} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
-          </div>
           <FloatingChatbot />
           </BrowserRouter>
       </TooltipProvider>
