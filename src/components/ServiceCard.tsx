@@ -15,7 +15,7 @@ interface ServiceCardProps {
 
 const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index }: ServiceCardProps) => {
   // Create URL-friendly service ID
-  const serviceId = title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '');
+  const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 
   const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
   
