@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 
-const TechCard = ({ title, description, techId, heroImage }: { title: string; description: string; techId: string; heroImage?: string }) => {
+const TechCard = ({ title, description, techId, heroImage, index }: { title: string; description: string; techId: string; heroImage?: string; index: number }) => {
+  const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
+  
   return (
-    <Link to={`/tech/${techId}`}>
+    <Link to={`/tech/${techId}`} className={scrollClass} style={{ transitionDelay: `${index * 0.08}s` }}>
       <div className="relative bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg cursor-pointer group overflow-hidden">
         {/* Background Image */}
         {heroImage && (
@@ -178,9 +180,14 @@ const ToolsSection = () => {
           <h3 className="text-3xl font-bold text-foreground mb-8 text-center font-poppins">How I Use Each Technology</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {technologies.map((tech, index) => (
-              <div key={index} className="scroll-reveal" style={{ animationDelay: `${index * 0.05}s` }}>
-                <TechCard title={tech.title} description={tech.description} techId={tech.id} heroImage={tech.heroImage} />
-              </div>
+              <TechCard 
+                key={tech.id} 
+                title={tech.title} 
+                description={tech.description} 
+                techId={tech.id} 
+                heroImage={tech.heroImage}
+                index={index}
+              />
             ))}
           </div>
         </div>

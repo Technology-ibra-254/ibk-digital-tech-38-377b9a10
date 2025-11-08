@@ -52,12 +52,14 @@ const FAQSection = () => {
         </div>
 
         <div className="max-w-4xl mx-auto space-y-4">
-          {faqs.map((faq, index) => (
-            <Card
-              key={index}
-              className="group bg-transparent border-2 border-border/30 hover:border-border/60 transition-all duration-300 animate-slide-in rounded-none shadow-none"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
+          {faqs.map((faq, index) => {
+            const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
+            return (
+              <Card
+                key={index}
+                className={`group bg-transparent border-2 border-border/30 hover:border-border/60 transition-all duration-300 ${scrollClass} rounded-none shadow-none`}
+                style={{ transitionDelay: `${index * 0.1}s` }}
+              >
               <CardContent className="p-0">
                 <button
                   onClick={() => toggleFAQ(index)}
@@ -82,7 +84,8 @@ const FAQSection = () => {
                 )}
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

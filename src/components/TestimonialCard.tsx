@@ -10,8 +10,10 @@ interface TestimonialCardProps {
 }
 
 const TestimonialCard = ({ name, company, projectType, testimonial, avatar, index }: TestimonialCardProps) => {
+  const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
+  
   return (
-    <div className="w-full aspect-square p-2">
+    <div className={`w-full aspect-square p-2 ${scrollClass}`} style={{ transitionDelay: `${index * 0.15}s` }}>
       <div className="border border-white/30 bg-black/90 p-5 transition-all duration-300 h-full flex flex-col hover:border-white/40 hover:shadow-lg">
         {/* Quote Icon */}
         <div className="mb-3 flex-shrink-0">

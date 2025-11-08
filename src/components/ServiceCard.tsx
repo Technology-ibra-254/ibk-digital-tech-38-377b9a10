@@ -17,8 +17,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   // Create URL-friendly service ID
   const serviceId = title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, '');
 
+  const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
+  
   return (
-    <div className={`${isSpecial ? 'w-full md:w-3/4 lg:w-2/3 mx-auto' : 'w-full'} aspect-square scroll-reveal`} style={{ animationDelay: `${index * 0.1}s` }}>
+    <div className={`${isSpecial ? 'w-full md:w-3/4 lg:w-2/3 mx-auto' : 'w-full'} aspect-square ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
       <Card
         className={`group relative border h-full flex flex-col transition-all duration-300 hover:scale-105 hover:shadow-lg rounded-none overflow-hidden ${
           isSpecial 
