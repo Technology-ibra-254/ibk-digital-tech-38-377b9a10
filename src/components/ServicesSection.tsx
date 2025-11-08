@@ -154,11 +154,11 @@ const ServicesSection = () => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16 animate-slide-in">
+        <div className="text-left mb-16 animate-slide-in">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             What I offer
           </h2>
-          <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
+          <p className="text-xl text-foreground/70 max-w-2xl">
             Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
           </p>
         </div>
