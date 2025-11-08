@@ -49,7 +49,7 @@ const techData: Record<string, TechInfo> = {
     title: "Canva",
     category: "Design Tool",
     description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
-    heroImage: "/lovable-uploads/canva-hero.jpg",
+    heroImage: "/lovable-uploads/canva-hero-new.webp",
     detailedDescription: "Canva is a user-friendly graphic design platform that democratizes design by making it accessible to everyone. With its intuitive drag-and-drop interface, vast library of templates, and powerful editing tools, Canva enables rapid creation of professional-quality graphics without requiring extensive design experience.",
     useCases: [
       "Social media graphics and post designs",
@@ -169,7 +169,7 @@ const techData: Record<string, TechInfo> = {
     title: "HTML5",
     category: "Markup Language",
     description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
-    heroImage: "/lovable-uploads/css-hero.jpeg",
+    heroImage: "/lovable-uploads/html5-hero-new.jpg",
     detailedDescription: "HTML5 is the fifth and current major version of HTML, the standard markup language for creating web pages. It introduces semantic elements, native audio and video support, canvas for graphics, and improved form controls, making it essential for modern web development.",
     useCases: [
       "Structuring web page content and layout",
@@ -229,7 +229,7 @@ const techData: Record<string, TechInfo> = {
     title: "JavaScript",
     category: "Programming Language",
     description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
-    heroImage: "/lovable-uploads/javascript-hero.jpeg",
+    heroImage: "/lovable-uploads/javascript-hero-new.png",
     detailedDescription: "JavaScript is the programming language of the web, enabling interactive and dynamic user experiences. As a versatile, high-level language, it powers everything from simple website interactions to complex single-page applications and server-side development.",
     useCases: [
       "Interactive web applications",
@@ -289,6 +289,7 @@ const techData: Record<string, TechInfo> = {
     title: "Node.js",
     category: "JavaScript Runtime",
     description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
+    heroImage: "/lovable-uploads/nodejs-hero-new.png",
     detailedDescription: "Node.js is a powerful JavaScript runtime built on Chrome's V8 engine that enables server-side JavaScript execution. It's designed for building scalable network applications and is particularly well-suited for real-time, data-intensive applications.",
     useCases: [
       "RESTful API development",
@@ -348,6 +349,7 @@ const techData: Record<string, TechInfo> = {
     title: "Tailwind CSS",
     category: "CSS Framework",
     description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
+    heroImage: "/lovable-uploads/tailwind-css-hero.jpeg",
     detailedDescription: "Tailwind CSS is a utility-first CSS framework that provides low-level utility classes to build custom designs directly in your markup. Unlike traditional frameworks, it doesn't impose design decisions, giving you complete creative freedom while maintaining consistency.",
     useCases: [
       "Custom design implementations",
@@ -437,7 +439,7 @@ const techData: Record<string, TechInfo> = {
     title: "Java",
     category: "Programming Language",
     description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
-    heroImage: "/lovable-uploads/java-hero.png",
+    heroImage: "/lovable-uploads/java-hero-new.jpg",
     detailedDescription: "Java is a versatile, object-oriented programming language that has been a cornerstone of enterprise development for decades. Known for its 'write once, run anywhere' philosophy, Java powers everything from Android apps to large-scale enterprise systems.",
     useCases: [
       "Enterprise application development",
