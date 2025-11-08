@@ -82,7 +82,7 @@ const Navigation = () => {
         </div>
 
         {/* Center Title */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 flex items-center justify-center md:hidden">
           <span className="uppercase tracking-widest text-sm font-semibold text-tech-orange">PORTFOLIO</span>
         </div>
 
