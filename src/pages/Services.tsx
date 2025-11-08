@@ -12,7 +12,7 @@ const Services = () => {
     <div className="min-h-screen bg-background">
       <OpeningAnimation />
       <Navigation />
-      <main id="services" className="pt-16">
+      <main id="services" className="pt-16 scroll-reveal stagger-1">
         <ServicesSection />
       </main>
       <SubpageFooter />

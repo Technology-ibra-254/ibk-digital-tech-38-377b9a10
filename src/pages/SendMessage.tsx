@@ -9,9 +9,11 @@ import { ArrowLeft, Send, Mail, Phone, MessageCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import OpeningAnimation from "@/components/OpeningAnimation";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const SendMessage = () => {
   const navigate = useNavigate();
+  useScrollReveal();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -97,7 +99,7 @@ const SendMessage = () => {
       {/* Contact Form Section */}
       <section className="py-16 bg-transparent">
         <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
             <div className="bg-transparent border-2 border-border p-8 rounded-none shadow-none">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -192,7 +194,7 @@ const SendMessage = () => {
             </div>
 
             {/* Contact Info */}
-            <div className="mt-12 text-center">
+            <div className="mt-12 text-center scroll-reveal-fade stagger-3">
               <h3 className="text-xl font-semibold mb-6 text-foreground">Or reach out directly</h3>
               <div className="flex flex-col sm:flex-row gap-6 justify-center">
                 <a

@@ -3,49 +3,56 @@ import { useEffect } from 'react';
 export const useScrollReveal = () => {
   useEffect(() => {
     const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -80px 0px'
+      threshold: 0.15,
+      rootMargin: '0px 0px -100px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          // Add staggered animation delay based on element class
+          // Add visible class to trigger animation
           const element = entry.target as HTMLElement;
-          const staggerClass = [...element.classList].find(cls => cls.startsWith('stagger-'));
-          const delay = staggerClass ? parseInt(staggerClass.split('-')[1]) * 0.1 : 0;
           
+          // Add a small delay to create a smoother effect
           setTimeout(() => {
             element.classList.add('visible');
-          }, delay * 1000);
+          }, 50);
+          
+          // Stop observing once animated
+          observer.unobserve(element);
         }
       });
     }, observerOptions);
 
-    // Small delay to ensure DOM is ready
     const initObserver = () => {
-      const scrollElements = document.querySelectorAll('.scroll-reveal');
+      // Find all elements with scroll reveal classes
+      const scrollElements = document.querySelectorAll(
+        '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-fade'
+      );
       
       scrollElements.forEach((el) => {
         // Immediately show elements already in viewport on initial load
         const rect = el.getBoundingClientRect();
-        const isInViewport = rect.top < window.innerHeight && rect.bottom > 0;
+        const isInViewport = rect.top < window.innerHeight * 0.85 && rect.bottom > 0;
         
         if (isInViewport) {
-          el.classList.add('visible');
+          setTimeout(() => {
+            el.classList.add('visible');
+          }, 100);
+        } else {
+          observer.observe(el);
         }
-        
-        observer.observe(el);
       });
     };
 
-    // Use requestAnimationFrame to ensure DOM is painted
-    requestAnimationFrame(() => {
-      setTimeout(initObserver, 50);
-    });
+    // Ensure DOM is ready before observing
+    const timeoutId = setTimeout(initObserver, 100);
 
     return () => {
-      const scrollElements = document.querySelectorAll('.scroll-reveal');
+      clearTimeout(timeoutId);
+      const scrollElements = document.querySelectorAll(
+        '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-fade'
+      );
       scrollElements.forEach((el) => observer.unobserve(el));
     };
   }, []);

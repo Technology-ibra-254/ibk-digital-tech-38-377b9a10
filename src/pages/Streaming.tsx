@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import OpeningAnimation from "@/components/OpeningAnimation";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
 import { useNavigate } from "react-router-dom";
@@ -21,6 +22,7 @@ import {
 
 const Streaming = () => {
   const navigate = useNavigate();
+  useScrollReveal();
   
   const streamingServices = [
     {
@@ -138,7 +140,7 @@ const Streaming = () => {
         {/* Background Elements */}
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 scroll-reveal stagger-2">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
               <span className="dark:bg-gradient-to-r dark:from-white dark:via-white dark:to-white dark:bg-clip-text dark:text-transparent">Choose Your Streaming Package</span>
             </h2>
@@ -153,7 +155,7 @@ const Streaming = () => {
               return (
                   <div 
                   key={index}
-                  className="bg-card rounded-2xl border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20"
+                  className="bg-card rounded-2xl border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 scroll-reveal-scale stagger-3"
                 >
                   {/* Service Header */}
                   <div className="streaming-card-header bg-card text-foreground p-6 relative overflow-hidden border-b border-border">
@@ -216,7 +218,7 @@ const Streaming = () => {
           </div>
 
           {/* CTA Section */}
-          <div className="text-center mt-16 animate-slide-in">
+          <div className="text-center mt-16 scroll-reveal-fade stagger-4">
             <div className="bg-card rounded-2xl p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
             <h2 className="text-3xl font-bold mb-4 text-foreground">
               <span className="dark:bg-gradient-to-r dark:from-foreground dark:via-foreground dark:to-foreground dark:bg-clip-text dark:text-transparent">Ready to Get Started?</span>
