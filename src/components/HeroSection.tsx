@@ -38,17 +38,17 @@ const HeroSection = () => {
     <section id="home" className="min-h-screen pt-0 pb-20 relative overflow-hidden">
       {/* Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-top md:bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url(/lovable-uploads/hero-professional-photo.png)' }}
       >
-        {/* Overlay for readability - lighter on mobile to show face better */}
-        <div className="absolute inset-0 bg-black/30 md:bg-black/40"></div>
+        {/* Overlay for readability */}
+        <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
       <div className="container mx-auto px-3 md:px-4 relative z-10">
         <div className="flex flex-col min-h-screen pt-20">
           {/* Top Section - Heading near logo */}
-          <div className="pt-0 md:pt-8 pb-4 scroll-reveal-fade px-1 md:px-0">
+          <div className="pt-0 md:pt-8 pb-4 animate-fade-in px-1 md:px-0">
             <h1 className="text-2xl md:text-3xl font-bold text-white tracking-wide font-poppins">Hi, I'm K. IBRAHIM</h1>
             <h2 className="text-base md:text-lg font-normal text-tech-orange mt-2 font-nunito">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
           </div>
@@ -57,9 +57,9 @@ const HeroSection = () => {
           <div className="flex-grow"></div>
 
           {/* Bottom Section - Main Content */}
-          <div className="pb-8 md:pb-12 max-w-3xl w-full mx-auto space-y-6">
+          <div className="pb-8 md:pb-12 animate-fade-in-up max-w-3xl w-full mx-auto space-y-6">
             {/* About Text Section */}
-            <div className="p-4 md:p-6 bg-black/60 md:bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4 scroll-reveal-scale">
+            <div className="p-4 md:p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4">
               <p className="text-sm md:text-base leading-relaxed font-nunito">
                 Welcome to <span className="font-bold text-tech-orange">iBk Digital Tech</span>. I'm the founder and owner of this private digital enterprise, based in Kenya. I work on projects from around the world and offer a variety of services, including:
               </p>
@@ -75,7 +75,7 @@ const HeroSection = () => {
             </div>
             
             {/* CTA Buttons */}
-            <div className="space-y-3 max-w-md mx-auto scroll-reveal-fade stagger-2">
+            <div className="space-y-3 max-w-md mx-auto animate-scale-in">
               <Button 
                 onClick={() => setShowContactOptions(!showContactOptions)}
                 className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
