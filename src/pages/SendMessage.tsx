@@ -3,9 +3,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { ArrowLeft, Send, Mail, Phone, MessageCircle } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import OpeningAnimation from "@/components/OpeningAnimation";
@@ -22,6 +30,7 @@ const SendMessage = () => {
     message: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSubmitDialog, setShowSubmitDialog] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -35,17 +44,41 @@ const SendMessage = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    // Simulate form validation
+    await new Promise(resolve => setTimeout(resolve, 500));
     
-    // Construct WhatsApp message
+    setIsSubmitting(false);
+    setShowSubmitDialog(true);
+  };
+
+  const handleWhatsAppSubmit = () => {
     const whatsappMessage = `Hi! I'm ${formData.name}%0A%0ASubject: ${formData.subject}%0A%0AMessage: ${formData.message}%0A%0AContact Details:%0AEmail: ${formData.email}%0APhone: ${formData.phone}`;
     
-    // Open WhatsApp
     window.open(`https://wa.me/254757033657?text=${whatsappMessage}`, '_blank');
     
-    toast.success("Message prepared! WhatsApp opened for you to send.");
-    setIsSubmitting(false);
+    toast.success("WhatsApp opened! Send your message.");
+    setShowSubmitDialog(false);
+    
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: ""
+    });
+  };
+
+  const handleEmailSubmit = () => {
+    const emailSubject = encodeURIComponent(formData.subject);
+    const emailBody = encodeURIComponent(
+      `Hi,\n\nI'm ${formData.name}\n\nMessage:\n${formData.message}\n\nContact Details:\nEmail: ${formData.email}\nPhone: ${formData.phone}`
+    );
+    
+    window.open(`mailto:ibrahktech@gmail.com?subject=${emailSubject}&body=${emailBody}`, '_blank');
+    
+    toast.success("Email client opened! Send your message.");
+    setShowSubmitDialog(false);
     
     // Reset form
     setFormData({
@@ -181,17 +214,45 @@ const SendMessage = () => {
                   {isSubmitting ? (
                     <>
                       <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-background mr-2"></div>
-                      Preparing Message...
+                      Validating...
                     </>
                   ) : (
                     <>
                       <Send className="h-5 w-5 mr-2" />
-                      Send Message via WhatsApp
+                      Submit Message
                     </>
                   )}
                 </Button>
               </form>
             </div>
+
+            {/* Submission Method Dialog */}
+            <Dialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>
+              <DialogContent className="sm:max-w-md bg-tech-navy border-tech-navy">
+                <DialogHeader>
+                  <DialogTitle className="text-white text-xl">Choose Submission Method</DialogTitle>
+                  <DialogDescription className="text-white/70">
+                    How would you like to send your message?
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="flex flex-col gap-3 py-4">
+                  <Button
+                    onClick={handleWhatsAppSubmit}
+                    className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-6 text-lg"
+                  >
+                    <SiWhatsapp className="h-6 w-6 mr-2" />
+                    Send via WhatsApp
+                  </Button>
+                  <Button
+                    onClick={handleEmailSubmit}
+                    className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-semibold py-6 text-lg"
+                  >
+                    <Mail className="h-6 w-6 mr-2" />
+                    Send via Email
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
 
             {/* Contact Info */}
             <div className="mt-12 text-center scroll-reveal-fade stagger-3">
