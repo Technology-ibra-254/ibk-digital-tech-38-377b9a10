@@ -39,7 +39,7 @@ const HeroSection = () => {
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/lovable-uploads/hero-professional-photo.png)' }}
+        style={{ backgroundImage: 'url(/lovable-uploads/hero-ibk-professional.png)' }}
       >
         {/* Overlay for readability */}
         <div className="absolute inset-0 bg-black/40"></div>
