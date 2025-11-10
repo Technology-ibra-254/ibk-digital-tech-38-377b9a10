@@ -158,22 +158,22 @@ const Streaming = () => {
                   className={`bg-card border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 ${index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right'}`}
                 >
                   {/* Service Header */}
-                  <div className="streaming-card-header bg-card text-foreground p-6 relative overflow-hidden border-b border-border">
+                  <div className="streaming-card-header bg-card text-white p-6 relative overflow-hidden border-b border-border">
                     <div className="absolute top-0 right-0 w-32 h-32 opacity-5 transform rotate-12">
                       <IconComponent className="w-full h-full" />
                     </div>
                     <div className="relative z-10">
                       <div className="flex items-center space-x-3 mb-3">
-                        <div className="p-3 bg-foreground/10 rounded-lg">
-                          <IconComponent className="h-8 w-8 text-foreground" />
+                        <div className="p-3 bg-white/10 rounded-lg">
+                          <IconComponent className="h-8 w-8 text-white" />
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold text-foreground">{service.title}</h3>
-                          <p className="text-foreground/70 text-sm">{service.description}</p>
+                          <h3 className="text-xl font-bold text-white">{service.title}</h3>
+                          <p className="text-white/90 text-sm">{service.description}</p>
                         </div>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-2xl font-bold text-foreground">{service.price}</span>
+                        <span className="text-2xl font-bold text-white">{service.price}</span>
                       </div>
                     </div>
                   </div>
@@ -192,14 +192,14 @@ const Streaming = () => {
                     <div className="space-y-3 mb-6">
                       {service.features.map((feature, featureIndex) => (
                         <div key={featureIndex} className="flex items-center space-x-3">
-                          <div className="w-2 h-2 bg-foreground rounded-full"></div>
-                          <span className="text-foreground/80 text-sm">{feature}</span>
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-white/90 text-sm">{feature}</span>
                         </div>
                       ))}
                     </div>
 
                     <Button 
-                      className="w-full bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 cursor-pointer hover-scale border border-border"
+                      className="w-full bg-white text-black hover:bg-white/90 transition-all duration-300 cursor-pointer hover-scale border border-border"
                       asChild
                     >
                       <a 
