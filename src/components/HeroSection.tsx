@@ -55,14 +55,10 @@ const HeroSection = () => {
 
       <div className="container mx-auto px-3 md:px-4 relative z-10">
         <div className="flex flex-col min-h-screen pt-20">
-          {/* Top Section - Heading near logo (visible on desktop) */}
-          <div className="hidden md:block pt-0 md:pt-8 pb-4 animate-fade-in px-1 md:px-0">
-            <h1 className="text-2xl md:text-3xl font-bold text-white tracking-wide font-poppins animate-[fadeInScale_1s_ease-out]">
-              Hi, I'm <span className="text-tech-orange">K. IBRAHIM</span>
-            </h1>
-            <h2 className="text-base md:text-lg font-normal text-white mt-2 font-nunito animate-[fadeIn_1.5s_ease-out]">
-              A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.
-            </h2>
+          {/* Top Section - Heading near logo */}
+          <div className="pt-0 md:pt-8 pb-4 animate-fade-in px-1 md:px-0">
+            <h1 className="text-2xl md:text-3xl font-bold text-white tracking-wide font-poppins">Hi, I'm K. IBRAHIM</h1>
+            <h2 className="text-base md:text-lg font-normal text-tech-orange mt-2 font-nunito">A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.</h2>
           </div>
 
           {/* Spacer to push content to bottom */}
@@ -70,15 +66,6 @@ const HeroSection = () => {
 
           {/* Bottom Section - Main Content */}
           <div className="pb-8 md:pb-12 animate-fade-in-up max-w-3xl w-full mx-auto space-y-6">
-            {/* Mobile Heading - Shows at bottom on mobile */}
-            <div className="md:hidden px-1 mb-4">
-              <h1 className="text-xl font-bold text-white tracking-wide font-poppins animate-[fadeInScale_1s_ease-out]">
-                Hi, I'm <span className="text-tech-orange">K. IBRAHIM</span>
-              </h1>
-              <h2 className="text-sm font-normal text-white mt-2 font-nunito animate-[fadeIn_1.5s_ease-out]">
-                A Freelance Software Developer, Online Services Provider, and Graphics/Logo Designer.
-              </h2>
-            </div>
             {/* About Text Section */}
             <div className="p-4 md:p-6 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-left space-y-4">
               <p className="text-sm md:text-base leading-relaxed font-nunito">
@@ -97,6 +84,21 @@ const HeroSection = () => {
             
             {/* CTA Buttons */}
             <div className="space-y-3 max-w-md mx-auto animate-scale-in">
+              <Button 
+                onClick={handleHireMe}
+                disabled={loadingState === 'hire'}
+                className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
+              >
+                {loadingState === 'hire' ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  'Hire me'
+                )}
+              </Button>
+
               <Button
                 onClick={handleViewProjects}
                 disabled={loadingState === 'projects'}
@@ -124,21 +126,6 @@ const HeroSection = () => {
                   </>
                 ) : (
                   'Streaming Hub'
-                )}
-              </Button>
-
-              <Button 
-                onClick={handleHireMe}
-                disabled={loadingState === 'hire'}
-                className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-6 transition-all duration-300 hover:scale-105 text-lg font-poppins"
-              >
-                {loadingState === 'hire' ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Loading...
-                  </>
-                ) : (
-                  'Hire me'
                 )}
               </Button>
             </div>

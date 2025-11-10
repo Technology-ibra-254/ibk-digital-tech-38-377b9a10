@@ -1,15 +1,37 @@
 import { useState, useEffect } from "react";
-import ibkLogo from "@/assets/ibk-logo.jpg";
 
 const OpeningAnimation = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
+    // Detect network speed and adjust loading time
+    const getLoadingTime = () => {
+      if ('connection' in navigator) {
+        const connection = (navigator as any).connection;
+        const effectiveType = connection?.effectiveType;
+        
+        // Adjust time based on network speed
+        switch (effectiveType) {
+          case 'slow-2g':
+          case '2g':
+            return 3000; // Slower networks
+          case '3g':
+            return 2000;
+          case '4g':
+          default:
+            return 1000; // Fast networks
+        }
+      }
+      return 1200; // Default fallback
+    };
+
+    const loadingTime = getLoadingTime();
+    
     const timer = setTimeout(() => {
       setFadeOut(true);
-      setTimeout(() => setIsVisible(false), 500);
-    }, 2000);
+      setTimeout(() => setIsVisible(false), 300);
+    }, loadingTime);
 
     return () => clearTimeout(timer);
   }, []);
@@ -17,21 +39,29 @@ const OpeningAnimation = () => {
   if (!isVisible) return null;
 
   return (
-    <div className={`fixed inset-0 z-[200] flex items-center justify-center transition-all duration-500 ${
+    <div className={`fixed inset-0 z-[200] flex items-center justify-center transition-all duration-300 ${
       fadeOut 
-        ? 'bg-white opacity-0' 
-        : 'bg-white opacity-100'
+        ? 'bg-tech-navy/0 opacity-0' 
+        : 'bg-tech-navy opacity-100'
     }`}>
-      <div className={`transition-all duration-500 ${
-        fadeOut ? 'scale-150 opacity-0' : 'scale-100 opacity-100'
+      <div className={`transition-all duration-300 ${
+        fadeOut ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
       }`}>
-        {/* Logo Zoom Out Animation */}
-        <div className="flex flex-col items-center space-y-6">
-          <img 
-            src={ibkLogo} 
-            alt="IBK Digital Tech" 
-            className="w-48 h-48 object-contain animate-pulse"
-          />
+        {/* Small Circle and Cursor */}
+        <div className="flex flex-col items-center space-y-3">
+          {/* Small Spinning Circle */}
+          <div className="w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+          
+          {/* Cursor */}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="animate-pulse">
+            <path 
+              d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" 
+              fill="currentColor" 
+              stroke="currentColor" 
+              strokeWidth="1"
+              className="text-white"
+            />
+          </svg>
         </div>
       </div>
     </div>

@@ -41,6 +41,9 @@ const Index = () => {
             <div className="scroll-reveal stagger-25">
               <TestimonialsSection />
             </div>
+            <div id="booking" className="scroll-reveal stagger-3">
+              <BookingForm />
+            </div>
             <div id="faq" className="scroll-reveal stagger-4">
               <FAQSection />
             </div>
