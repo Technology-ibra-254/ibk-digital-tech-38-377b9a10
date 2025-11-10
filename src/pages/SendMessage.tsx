@@ -4,6 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -26,6 +33,7 @@ const SendMessage = () => {
     name: "",
     email: "",
     phone: "",
+    service: "",
     subject: "",
     message: ""
   });
@@ -52,7 +60,7 @@ const SendMessage = () => {
   };
 
   const handleWhatsAppSubmit = () => {
-    const whatsappMessage = `Hi! I'm ${formData.name}%0A%0ASubject: ${formData.subject}%0A%0AMessage: ${formData.message}%0A%0AContact Details:%0AEmail: ${formData.email}%0APhone: ${formData.phone}`;
+    const whatsappMessage = `Hi! I'm ${formData.name}%0A%0AService Interested In: ${formData.service}%0A%0ASubject: ${formData.subject}%0A%0AMessage: ${formData.message}%0A%0AContact Details:%0AEmail: ${formData.email}%0APhone: ${formData.phone}`;
     
     window.open(`https://wa.me/254757033657?text=${whatsappMessage}`, '_blank');
     
@@ -64,6 +72,7 @@ const SendMessage = () => {
       name: "",
       email: "",
       phone: "",
+      service: "",
       subject: "",
       message: ""
     });
@@ -72,7 +81,7 @@ const SendMessage = () => {
   const handleEmailSubmit = () => {
     const emailSubject = encodeURIComponent(formData.subject);
     const emailBody = encodeURIComponent(
-      `Hi,\n\nI'm ${formData.name}\n\nMessage:\n${formData.message}\n\nContact Details:\nEmail: ${formData.email}\nPhone: ${formData.phone}`
+      `Hi,\n\nI'm ${formData.name}\n\nService Interested In: ${formData.service}\n\nMessage:\n${formData.message}\n\nContact Details:\nEmail: ${formData.email}\nPhone: ${formData.phone}`
     );
     
     window.open(`mailto:ibrahktech@gmail.com?subject=${emailSubject}&body=${emailBody}`, '_blank');
@@ -85,6 +94,7 @@ const SendMessage = () => {
       name: "",
       email: "",
       phone: "",
+      service: "",
       subject: "",
       message: ""
     });
@@ -175,6 +185,32 @@ const SendMessage = () => {
                     className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
                     placeholder="+254 XXX XXX XXX"
                   />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="service" className="text-white font-medium">Service Interested In *</Label>
+                  <Select
+                    value={formData.service}
+                    onValueChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
+                    required
+                  >
+                    <SelectTrigger className="cursor-pointer bg-white/10 border-white/20 text-white">
+                      <SelectValue placeholder="Select a service" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-tech-navy border-white/20 z-50">
+                      <SelectItem value="Website Development" className="text-white cursor-pointer hover:bg-white/10">Website Development</SelectItem>
+                      <SelectItem value="Mobile App Development" className="text-white cursor-pointer hover:bg-white/10">Mobile App Development</SelectItem>
+                      <SelectItem value="Graphics Design" className="text-white cursor-pointer hover:bg-white/10">Graphics Design (Logo, Posters, Flyers)</SelectItem>
+                      <SelectItem value="SEO Optimization" className="text-white cursor-pointer hover:bg-white/10">SEO Optimization</SelectItem>
+                      <SelectItem value="Company Registration" className="text-white cursor-pointer hover:bg-white/10">Company Registration</SelectItem>
+                      <SelectItem value="KRA PIN Registration" className="text-white cursor-pointer hover:bg-white/10">KRA PIN Registration</SelectItem>
+                      <SelectItem value="SHA Registration" className="text-white cursor-pointer hover:bg-white/10">SHA Registration</SelectItem>
+                      <SelectItem value="Professional CV Creation" className="text-white cursor-pointer hover:bg-white/10">Professional CV Creation</SelectItem>
+                      <SelectItem value="Formal Letter Writing" className="text-white cursor-pointer hover:bg-white/10">Formal Letter Writing</SelectItem>
+                      <SelectItem value="Streaming Applications" className="text-white cursor-pointer hover:bg-white/10">Streaming Applications (Sports, TV, Movies)</SelectItem>
+                      <SelectItem value="Other" className="text-white cursor-pointer hover:bg-white/10">Other Service</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div className="space-y-2">
