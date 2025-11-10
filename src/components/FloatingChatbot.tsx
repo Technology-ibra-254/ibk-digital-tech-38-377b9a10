@@ -336,19 +336,19 @@ const FloatingChatbot = () => {
     <>
       {/* Chat Window */}
       {isOpen && (
-        <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white dark:bg-white border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
+        <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white dark:bg-white border-0 md:border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-white rounded-t-lg">
-            <div className="flex items-center space-x-3">
+          <div className="flex items-center justify-between p-3 md:p-4 border-b border-border bg-white md:rounded-t-lg">
+            <div className="flex items-center space-x-2 md:space-x-3">
               <div className="relative">
-                <Avatar className="h-8 w-8">
+                <Avatar className="h-7 w-7 md:h-8 md:w-8">
                   <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
                   <AvatarFallback>IB</AvatarFallback>
                 </Avatar>
-                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 md:w-3 md:h-3 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
               <div>
-                <span className="font-medium text-black">Ibrahim's Assistant</span>
+                <span className="font-medium text-black text-sm md:text-base">Ibrahim's Assistant</span>
                 <div className="text-xs text-gray-600">Online</div>
               </div>
             </div>
@@ -390,9 +390,9 @@ const FloatingChatbot = () => {
                   key={message.id}
                   className={`flex ${message.isBot ? 'justify-start' : 'justify-end'}`}
                 >
-                  <div className="space-y-2">
+                   <div className="space-y-2">
                     <div
-                      className={`max-w-[80%] rounded-lg px-4 py-3 text-sm font-semibold whitespace-pre-line transition-all duration-200 animate-fade-in shadow-md ${
+                      className={`max-w-[85%] md:max-w-[80%] rounded-2xl px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
                         message.isBot
                           ? 'bg-gray-100 text-gray-900'
                           : 'bg-primary text-primary-foreground'
@@ -404,14 +404,14 @@ const FloatingChatbot = () => {
                       {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
                     {message.options && message.isBot && (
-                      <div className="flex flex-wrap gap-2 max-w-[80%]">
+                      <div className="flex flex-wrap gap-1.5 md:gap-2 max-w-[85%] md:max-w-[80%]">
                         {message.options.map((option, index) => (
                           <Button
                             key={index}
                             variant="outline"
                             size="sm"
                             onClick={() => handleOptionClick(option)}
-                            className="text-xs py-1 px-2 h-auto"
+                            className="text-xs py-1 px-2 h-auto rounded-xl"
                           >
                             {option}
                           </Button>
@@ -423,7 +423,7 @@ const FloatingChatbot = () => {
               ))}
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="bg-gray-100 text-gray-800 rounded-lg px-3 py-2 text-sm">
+                  <div className="bg-gray-100 text-gray-800 rounded-2xl px-3 py-2 text-sm shadow-sm">
                     <div className="flex space-x-1">
                       <div className="w-2 h-2 bg-current rounded-full animate-bounce"></div>
                       <div className="w-2 h-2 bg-current rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
@@ -437,19 +437,20 @@ const FloatingChatbot = () => {
           </ScrollArea>
 
           {/* Input */}
-          <div className="p-4 border-t border-border bg-white">
+          <div className="p-3 md:p-4 border-t border-border bg-white">
             <div className="flex space-x-2">
               <Input
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ask me anything..."
-                className="flex-1"
+                className="flex-1 text-sm md:text-base rounded-xl"
                 disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
               />
               <Button 
                 onClick={handleSendMessage} 
                 size="sm"
+                className="rounded-xl"
                 disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
               >
                 <Send className="h-4 w-4" />
