@@ -127,7 +127,7 @@ const SendMessage = () => {
           style={{ backgroundImage: 'url(/lovable-uploads/send-message-hero.jpg)' }}
         >
           {/* Overlay */}
-          <div className="absolute inset-0 bg-black/30"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
