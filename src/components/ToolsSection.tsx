@@ -47,12 +47,69 @@ const TechCard = ({ title, description, techId, heroImage, index }: { title: str
 
 const ToolsSection = () => {
   const technologies = [
+    // Programming Languages
+    {
+      id: "javascript",
+      title: "JavaScript",
+      description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
+      heroImage: "/lovable-uploads/javascript-hero-new.png"
+    },
+    {
+      id: "java",
+      title: "Java",
+      description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
+      heroImage: "/lovable-uploads/java-hero-new.jpg"
+    },
+    {
+      id: "php",
+      title: "PHP",
+      description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
+      heroImage: "/lovable-uploads/php-hero.jpg"
+    },
+    {
+      id: "sql",
+      title: "SQL",
+      description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
+      heroImage: "/lovable-uploads/sql-hero.png"
+    },
+    // Frameworks
+    {
+      id: "react",
+      title: "React.js",
+      description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
+      heroImage: "/lovable-uploads/react-hero.jpg"
+    },
     {
       id: "vue",
       title: "Vue.js",
       description: "Progressive JavaScript framework for building user interfaces",
       heroImage: "/lovable-uploads/vue-hero.jpg"
     },
+    {
+      id: "nodejs",
+      title: "Node.js",
+      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
+      heroImage: "/lovable-uploads/nodejs-hero-new.png"
+    },
+    {
+      id: "jquery",
+      title: "jQuery",
+      description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
+      heroImage: "/lovable-uploads/jquery-hero.jpg"
+    },
+    {
+      id: "bootstrap",
+      title: "Bootstrap",
+      description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
+      heroImage: "/lovable-uploads/bootstrap-hero.png"
+    },
+    {
+      id: "tailwind",
+      title: "Tailwind CSS",
+      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
+      heroImage: "/lovable-uploads/tailwind-css-hero.jpeg"
+    },
+    // Editing Tools
     {
       id: "canva",
       title: "Canva",
@@ -71,6 +128,7 @@ const ToolsSection = () => {
       description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
       heroImage: "/lovable-uploads/photoshop-hero.jpeg"
     },
+    // Others
     {
       id: "html5",
       title: "HTML5",
@@ -84,70 +142,16 @@ const ToolsSection = () => {
       heroImage: "/lovable-uploads/css-hero.jpeg"
     },
     {
-      id: "javascript",
-      title: "JavaScript",
-      description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
-      heroImage: "/lovable-uploads/javascript-hero-new.png"
-    },
-    {
-      id: "jquery",
-      title: "jQuery",
-      description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
-      heroImage: "/lovable-uploads/jquery-hero.jpg"
-    },
-    {
-      id: "nodejs",
-      title: "Node.js",
-      description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
-      heroImage: "/lovable-uploads/nodejs-hero-new.png"
-    },
-    {
-      id: "bootstrap",
-      title: "Bootstrap",
-      description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
-      heroImage: "/lovable-uploads/bootstrap-hero.png"
-    },
-    {
-      id: "tailwind",
-      title: "Tailwind CSS",
-      description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
-      heroImage: "/lovable-uploads/tailwind-css-hero.jpeg"
-    },
-    {
       id: "sass",
       title: "SASS",
       description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets.",
       heroImage: "/lovable-uploads/sass-hero.png"
     },
     {
-      id: "react",
-      title: "React.js",
-      description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
-      heroImage: "/lovable-uploads/react-hero.jpg"
-    },
-    {
-      id: "java",
-      title: "Java",
-      description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
-      heroImage: "/lovable-uploads/java-hero-new.jpg"
-    },
-    {
       id: "api",
       title: "API",
       description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
       heroImage: "/lovable-uploads/api-hero.jpg"
-    },
-    {
-      id: "php",
-      title: "PHP",
-      description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
-      heroImage: "/lovable-uploads/php-hero.jpg"
-    },
-    {
-      id: "sql",
-      title: "SQL",
-      description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
-      heroImage: "/lovable-uploads/sql-hero.png"
     },
     {
       id: "github",

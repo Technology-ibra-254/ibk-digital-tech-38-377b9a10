@@ -35,10 +35,6 @@ const Footer = () => {
                 <Shield className="h-4 w-4 text-tech-orange" />
                 <span>Secure & Reliable</span>
               </div>
-              <div className="flex items-center space-x-2 text-sm text-white/70">
-                <Zap className="h-4 w-4 text-tech-orange" />
-                <span>24/7 Tech Support</span>
-              </div>
             </div>
           </div>
 
@@ -70,26 +66,6 @@ const Footer = () => {
           {/* Services */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-white mb-4">Our Services</h3>
-            <div className="space-y-2">
-              <a href="/#services" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Website Development
-              </a>
-              <a href="/#services" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Mobile App Development
-              </a>
-              <a href="/#services" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                E-Commerce Solutions
-              </a>
-              <a href="/#services" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Logo & Branding
-              </a>
-              <a href="/#services" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Marketing Materials
-              </a>
-              <a href="/streaming" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Streaming Services
-              </a>
-            </div>
           </div>
 
           {/* Contact Information */}
