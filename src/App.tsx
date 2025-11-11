@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Streaming from "./pages/Streaming";
@@ -24,12 +25,13 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
-      <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <Routes>
+      <ChatbotProvider>
+        <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <ScrollToTop />
+              <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/tools" element={<Tools />} />
               <Route path="/services" element={<Services />} />
@@ -43,10 +45,11 @@ const App = () => (
               <Route path="/send-message" element={<SendMessage />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
-            </Routes>
-          <FloatingChatbot />
-          </BrowserRouter>
-      </TooltipProvider>
+              </Routes>
+            <FloatingChatbot />
+            </BrowserRouter>
+        </TooltipProvider>
+      </ChatbotProvider>
     </AuthProvider>
   </QueryClientProvider>
 );

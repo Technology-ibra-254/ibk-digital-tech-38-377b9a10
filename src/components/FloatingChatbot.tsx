@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { useChatbot } from '@/contexts/ChatbotContext';
 
 interface Message {
   id: string;
@@ -14,6 +15,7 @@ interface Message {
 }
 
 const FloatingChatbot = () => {
+  const { setIsChatbotOpen } = useChatbot();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -47,6 +49,11 @@ const FloatingChatbot = () => {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Sync chatbot open state with context
+  useEffect(() => {
+    setIsChatbotOpen(isOpen);
+  }, [isOpen, setIsChatbotOpen]);
 
   const websiteInfo = {
     services: [
