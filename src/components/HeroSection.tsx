@@ -53,23 +53,24 @@ const HeroSection = () => {
       </div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col justify-center min-h-screen py-12 md:py-16">
+        <div className="flex flex-col min-h-screen py-8 md:py-12">
           
-          {/* Hero Content Container */}
-          <div className="max-w-6xl mx-auto w-full space-y-8 md:space-y-12">
-            
-            {/* Header Section */}
-            <div className="text-center md:text-left space-y-4 animate-fade-in">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins">
-                Hi, I'm <span className="text-tech-orange bg-clip-text">K. IBRAHIM</span>
-              </h1>
-              <p className="text-lg sm:text-xl md:text-2xl text-white/90 font-light font-nunito max-w-3xl md:max-w-none">
-                Freelance Software Developer | Online Services Provider | Graphics/Logo Designer
-              </p>
-            </div>
+          {/* Header Section - Top Left Aligned */}
+          <div className="text-left space-y-3 animate-fade-in pt-2 md:pt-4 max-w-6xl mx-auto w-full">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight font-poppins">
+              Hi, I'm <span className="text-tech-orange bg-clip-text">K. IBRAHIM</span>
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-white/90 font-light font-nunito">
+              Freelance Software Developer | Online Services Provider | Graphics/Logo Designer
+            </p>
+          </div>
 
-            {/* Main Content Grid */}
-            <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-start animate-fade-in-up">
+          {/* Spacer to push content to bottom */}
+          <div className="flex-grow"></div>
+
+          {/* Main Content Grid */}
+          <div className="max-w-6xl mx-auto w-full animate-fade-in-up pb-8 md:pb-12">
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-start">
               
               {/* About Section */}
               <div className="bg-black/60 backdrop-blur-md border border-white/20 rounded-xl p-6 md:p-8 space-y-5 shadow-2xl">
