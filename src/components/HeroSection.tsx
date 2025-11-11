@@ -130,21 +130,6 @@ const HeroSection = () => {
                     </Button>
 
                     <Button 
-                      onClick={handleStreamingHub}
-                      disabled={loadingState === 'streaming'}
-                      className="w-full bg-foreground text-background hover:bg-foreground/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
-                    >
-                      {loadingState === 'streaming' ? (
-                        <>
-                          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                          Loading...
-                        </>
-                      ) : (
-                        'Streaming Hub'
-                      )}
-                    </Button>
-
-                    <Button 
                       onClick={handleHireMe}
                       disabled={loadingState === 'hire'}
                       className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
@@ -159,13 +144,6 @@ const HeroSection = () => {
                       )}
                     </Button>
                   </div>
-                </div>
-                
-                {/* Quick Info Badge */}
-                <div className="bg-tech-orange/10 backdrop-blur-sm border border-tech-orange/30 rounded-xl p-4 text-center">
-                  <p className="text-white text-sm md:text-base font-nunito">
-                    🌍 <strong>Based in Kenya</strong> • Working Globally
-                  </p>
                 </div>
               </div>
               
