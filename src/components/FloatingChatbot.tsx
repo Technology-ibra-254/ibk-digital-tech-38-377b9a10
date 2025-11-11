@@ -334,49 +334,33 @@ const FloatingChatbot = () => {
 
   return (
     <>
-      {/* Chat Window */}
+      {/* Chat Window - WhatsApp Style */}
       {isOpen && (
         <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white dark:bg-white border-0 md:border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
-          {/* Header */}
-          <div className="flex items-center justify-between p-3 md:p-4 border-b border-border bg-white md:rounded-t-lg">
+          {/* Header - WhatsApp Style */}
+          <div className="flex items-center justify-between p-3 md:p-4 border-b border-border bg-[#008069] md:rounded-t-lg">
             <div className="flex items-center space-x-2 md:space-x-3">
               <div className="relative">
-                <Avatar className="h-7 w-7 md:h-8 md:w-8">
+                <Avatar className="h-9 w-9 md:h-10 md:w-10">
                   <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
                   <AvatarFallback>IB</AvatarFallback>
                 </Avatar>
-                <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 md:w-3 md:h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
               <div>
-                <span className="font-medium text-black text-sm md:text-base">Ibrahim's Assistant</span>
-                <div className="text-xs text-gray-600">Online</div>
+                <span className="font-medium text-white text-sm md:text-base">Ibrahim's Assistant</span>
+                <div className="text-xs text-white/90">Online</div>
               </div>
             </div>
             <div className="flex items-center space-x-2">
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="h-6 w-6 p-0 text-gray-600 hover:text-gray-800 hover:bg-gray-100"
-                title={isExpanded ? "Minimize" : "Expand"}
-              >
-                {isExpanded ? (
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
-                ) : (
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-                  </svg>
-                )}
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
                 onClick={() => setIsOpen(false)}
-                className="h-6 w-6 p-0 text-gray-600 hover:text-gray-800 hover:bg-gray-100"
+                className="h-7 w-7 p-0 text-white hover:text-white hover:bg-white/10"
+                title="Close chat"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </Button>
             </div>
           </div>
