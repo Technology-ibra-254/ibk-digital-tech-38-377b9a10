@@ -136,6 +136,36 @@ const techData: Record<string, TechInfo> = {
       "Brand photography and portrait retouching"
     ]
   },
+  ai: {
+    title: "Artificial Intelligence",
+    category: "Emerging Technology",
+    description: "Leveraging AI technologies and machine learning for intelligent automation, data analysis, and innovative solutions.",
+    heroImage: "/lovable-uploads/ai-hero.jpeg",
+    detailedDescription: "Artificial Intelligence represents the cutting edge of technology, enabling machines to learn, reason, and make decisions. From natural language processing to computer vision, AI is transforming how we build software solutions and solve complex problems.",
+    useCases: [
+      "Intelligent chatbots and virtual assistants",
+      "Predictive analytics and data insights",
+      "Image recognition and computer vision",
+      "Natural language processing applications",
+      "Automated content generation",
+      "Recommendation systems and personalization"
+    ],
+    advantages: [
+      "Automates complex decision-making processes",
+      "Provides data-driven insights",
+      "Scales intelligent operations efficiently",
+      "Improves user experience with personalization",
+      "Reduces operational costs through automation",
+      "Continuous learning and improvement"
+    ],
+    myExperience: "I integrate AI technologies into web applications to create intelligent, adaptive solutions. My work includes implementing chatbots, recommendation systems, and leveraging AI APIs for enhanced functionality.",
+    projects: [
+      "AI-powered chatbot for customer service",
+      "Intelligent content recommendation engine",
+      "Automated image tagging and classification",
+      "Natural language search functionality"
+    ]
+  },
   wix: {
     title: "WIX",
     category: "Website Builder",

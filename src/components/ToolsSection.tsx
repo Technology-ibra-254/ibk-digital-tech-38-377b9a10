@@ -128,6 +128,12 @@ const ToolsSection = () => {
       description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
       heroImage: "/lovable-uploads/photoshop-hero.jpeg"
     },
+    {
+      id: "ai",
+      title: "Artificial Intelligence",
+      description: "Leveraging AI technologies and machine learning for intelligent automation, data analysis, and innovative solutions.",
+      heroImage: "/lovable-uploads/ai-hero.jpeg"
+    },
     // Others
     {
       id: "html5",
@@ -172,7 +178,7 @@ const ToolsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-left mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-poppins">
-            Tech stack
+            Tech Stack & Skills
           </h2>
           <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-nunito">
             Mastering industry-leading tools and programming languages to deliver 
