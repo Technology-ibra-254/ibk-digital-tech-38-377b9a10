@@ -78,17 +78,19 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           </div>
 
           <div className="flex items-center justify-end mt-auto gap-1">
-            <Button 
-              variant="outline" 
-              size="sm" 
-              asChild
-              className="flex items-center gap-1 transition-colors text-xs px-2 h-7 bg-black border-black text-white hover:bg-black/90 hover:border-black font-nunito font-bold rounded-lg"
-            >
-              <Link to={`/service/${serviceId}`}>
-                Learn More
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            </Button>
+            {!isSpecial && (
+              <Button 
+                variant="outline" 
+                size="sm" 
+                asChild
+                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 bg-black border-black text-white hover:bg-black/90 hover:border-black font-nunito font-bold rounded-lg"
+              >
+                <Link to={`/service/${serviceId}`}>
+                  Learn More
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              </Button>
+            )}
 
             {isSpecial && (
               <Button 
