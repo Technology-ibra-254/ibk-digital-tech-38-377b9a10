@@ -19,15 +19,15 @@ const SocialFooter = () => {
   ];
 
   return (
-    <section className="py-12 bg-white/5 dark:bg-black/20 backdrop-blur-md border-t border-white/10 dark:border-white/5">
+    <section className="py-16 bg-gradient-to-b from-tech-navy/80 to-tech-navy backdrop-blur-md border-t-2 border-tech-orange/30">
       <div className="container mx-auto px-4">
         {/* Follow Me Section */}
-        <div className="text-center mb-8">
-          <h3 className="text-2xl font-bold mb-6 text-foreground">
-            Follow me, Lets connect
+        <div className="text-center mb-10">
+          <h3 className="text-3xl font-bold mb-8 text-white animate-fade-in">
+            Let's Connect & Collaborate
           </h3>
           
-          <div className="flex justify-center items-center space-x-4 mb-8">
+          <div className="flex justify-center items-center flex-wrap gap-4 mb-8">
             {socialLinks.map((social, index) => {
               const IconComponent = social.icon;
               return (
@@ -36,36 +36,41 @@ const SocialFooter = () => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-3 rounded-full bg-white/10 dark:bg-black/30 border border-white/20 dark:border-white/10 hover:bg-white/20 dark:hover:bg-black/50 transition-all duration-300 hover:scale-110 ${social.color} hover:shadow-lg`}
+                  className={`group p-4 rounded-xl bg-white/5 border-2 border-white/10 hover:border-tech-orange/50 hover:bg-white/10 transition-all duration-500 hover:scale-110 hover:-translate-y-1 ${social.color} hover:shadow-[0_0_20px_rgba(255,119,0,0.3)] animate-fade-in`}
                   title={social.label}
+                  style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <IconComponent className="h-6 w-6" />
+                  <IconComponent className="h-7 w-7 transition-transform duration-300 group-hover:rotate-6" />
                 </a>
               );
             })}
           </div>
+          
+          <p className="text-white/70 text-sm max-w-2xl mx-auto">
+            Follow me on social media for the latest updates on projects, tech insights, and digital innovations. Let's build something amazing together!
+          </p>
         </div>
 
         {/* Copyright and Legal */}
-        <div className="text-center space-y-4">
-          <div className="text-foreground/80">
-            <p className="font-semibold">© 2025 IBK DIGITAL TECH. All rights reserved.</p>
-            <p className="text-sm text-foreground/60">
-              Online services • Secure payments • Premium quality
+        <div className="text-center space-y-6 border-t border-white/10 pt-8">
+          <div className="text-white/90">
+            <p className="font-bold text-lg mb-2">© 2025 IBK DIGITAL TECH. All rights reserved.</p>
+            <p className="text-sm text-white/60">
+              Professional Online Services • Secure Payments • Premium Quality • 24/7 Support
             </p>
           </div>
           
-          <div className="flex justify-center items-center space-x-6 text-sm text-foreground/70">
-            <a href="/privacy-policy" className="hover:text-tech-accent transition-colors">
+          <div className="flex justify-center items-center flex-wrap gap-4 text-sm text-white/70">
+            <a href="/privacy-policy" className="hover:text-tech-orange transition-colors duration-300 hover:underline">
               Privacy Policy
             </a>
-            <span>•</span>
-            <a href="/terms-of-service" className="hover:text-tech-accent transition-colors">
+            <span className="text-white/30">•</span>
+            <a href="/terms-of-service" className="hover:text-tech-orange transition-colors duration-300 hover:underline">
               Terms of Service
             </a>
-            <span>•</span>
-            <a href="mailto:ibrahktech@gmail.com" className="hover:text-tech-accent transition-colors">
-              Support
+            <span className="text-white/30">•</span>
+            <a href="mailto:ibrahktech@gmail.com" className="hover:text-tech-orange transition-colors duration-300 hover:underline">
+              Support & Help
             </a>
           </div>
         </div>

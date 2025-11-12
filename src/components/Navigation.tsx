@@ -113,13 +113,13 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 overflow-hidden animate-slide-in shadow-2xl border border-tech-orange/20">
-            <div className="bg-white backdrop-blur-xl">
+          <div className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 overflow-hidden animate-slide-in-right shadow-2xl border-2 border-white/30">
+            <div className="bg-tech-navy backdrop-blur-xl">
               {/* Menu Items */}
               <div className="py-2">
                 <button
                   onClick={() => scrollToSection('home')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-black hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Home className="h-5 w-5" />
                   <span className="font-semibold">Home</span>
@@ -127,7 +127,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => scrollToSection('services')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-black hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Briefcase className="h-5 w-5" />
                   <span className="font-semibold">Services</span>
@@ -135,7 +135,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => scrollToSection('tools')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-black hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Wrench className="h-5 w-5" />
                   <span className="font-semibold">Tech Stack</span>
@@ -143,7 +143,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => handleNavigation('/streaming')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-black hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Video className="h-5 w-5" />
                   <span className="font-semibold">Streaming Hub</span>
@@ -151,7 +151,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => handleNavigation('/send-message')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-black hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Calendar className="h-5 w-5" />
                   <span className="font-semibold">Book Service</span>
@@ -159,20 +159,20 @@ const Navigation = () => {
               </div>
 
               {/* Contact Section */}
-              <div className="border-t border-tech-orange/30 bg-gray-50 px-5 py-4">
+              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4">
                 <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Get in Touch</p>
                 <a
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3 py-2 text-black/90 hover:text-tech-orange transition-colors duration-200"
+                  className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
                 >
                   <Phone className="h-4 w-4" />
                   <span className="text-sm">+254 757 033657</span>
                 </a>
                 <a
                   href="mailto:ibrahktech@gmail.com"
-                  className="flex items-center space-x-3 py-2 text-black/90 hover:text-tech-orange transition-colors duration-200"
+                  className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
                 >
                   <Mail className="h-4 w-4" />
                   <span className="text-sm">ibrahktech@gmail.com</span>

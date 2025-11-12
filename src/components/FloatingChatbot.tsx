@@ -96,21 +96,21 @@ const FloatingChatbot = () => {
     // Service-specific responses
     if (message === 'personal brand website') {
       return {
-        text: '🌐 Personal Brand Website\n\nCustom websites that showcase your personal brand including:\n• Modern responsive design\n• Professional layouts\n• Mobile-optimized experience\n• SEO optimization\n• Content management\n• Domain & hosting setup\n\nPrice: KES 20,000 – 35,000\n\nWould you like to know more about this service?',
+        text: '🌐 Personal Brand Website\n\nCreate a stunning online presence with our custom website development services:\n\n✨ Features:\n• Fully responsive design (mobile, tablet, desktop)\n• Modern UI/UX with smooth animations\n• SEO-optimized for Google rankings\n• Fast loading speeds (optimized performance)\n• Custom domain & professional hosting\n• Contact forms & social media integration\n• Content Management System (CMS)\n• SSL certificate for security\n• Email setup (yourname@yourdomain.com)\n• Ongoing maintenance & updates\n\n💼 Perfect for:\n• Freelancers & Entrepreneurs\n• Portfolio showcases\n• Personal branding\n• Service providers\n\n💰 Investment: KES 20,000 – 35,000\n⏱️ Delivery: 5-10 business days\n\nReady to establish your digital presence?',
         options: ['Request Quote', 'Contact Information', 'Back to Services', 'View Portfolio']
       };
     }
     
     if (message === 'mobile app development') {
       return {
-        text: '📱 Mobile App Development\n\nCustom mobile applications including:\n• iOS and Android apps\n• Cross-platform development\n• Modern UI/UX design\n• Backend integration\n• App store deployment\n• Ongoing support\n\nPrice: KES 35,000 – 50,000\n\nWhat type of app are you looking to build?',
+        text: '📱 Mobile App Development\n\nBuild powerful mobile applications that engage your users:\n\n✨ What We Deliver:\n• Native iOS & Android apps\n• Cross-platform development (React Native)\n• Beautiful, intuitive UI/UX design\n• Smooth animations & transitions\n• Secure backend integration (APIs, databases)\n• Push notifications\n• In-app payments integration\n• User authentication & profiles\n• Real-time features (chat, updates)\n• App Store & Google Play deployment\n• Post-launch support & updates\n\n📊 App Types:\n• Business & productivity apps\n• E-commerce & shopping\n• Social networking\n• Educational platforms\n• Booking & service apps\n• Entertainment & media\n\n💰 Investment: KES 35,000 – 50,000+\n⏱️ Delivery: 15-30 business days\n\nLet\'s bring your app idea to life!',
         options: ['Request Quote', 'App Examples', 'Contact Information', 'Back to Services']
       };
     }
     
     if (message === 'e-commerce solutions') {
       return {
-        text: '🛒 E-Commerce Solutions\n\nComplete online store development:\n• Product catalog management\n• Payment gateway integration\n• Inventory management\n• Order processing system\n• Customer management\n• Mobile-responsive design\n\nPrice: KES 25,000 – 45,000\n\nReady to start selling online?',
+        text: '🛒 E-Commerce Solutions\n\nLaunch your online store and start selling worldwide:\n\n✨ Complete E-Commerce Platform:\n• Professional storefront design\n• Product catalog with categories\n• Shopping cart & checkout system\n• Multiple payment gateways (M-Pesa, Card, PayPal)\n• Inventory & stock management\n• Order tracking & management\n• Customer accounts & profiles\n• Discount codes & promotions\n• Email notifications (order confirmations)\n• Admin dashboard for easy management\n• Mobile-responsive design\n• SEO optimized for product pages\n• SSL security for safe transactions\n• Shipping calculator integration\n\n💼 Ideal For:\n• Retail businesses\n• Fashion & accessories\n• Electronics & gadgets\n• Food & beverages\n• Handmade products\n\n💰 Investment: KES 25,000 – 45,000\n⏱️ Delivery: 7-14 business days\n\nStart your online business today!',
         options: ['Request Quote', 'Store Examples', 'Contact Information', 'Back to Services']
       };
     }
@@ -124,7 +124,7 @@ const FloatingChatbot = () => {
     
     if (message === 'business logo & branding') {
       return {
-        text: '🎨 Business Logo & Branding\n\nCreate a memorable brand identity:\n• Custom logo design\n• Brand color schemes\n• Typography selection\n• Brand guidelines\n• Business card design\n• Social media branding\n\nPrice: KES 1,000 – 1,500\n\nReady to build your brand?',
+        text: '🎨 Business Logo & Branding\n\nCreate a powerful brand identity that stands out:\n\n✨ Logo Design Includes:\n• Multiple unique logo concepts\n• Unlimited revisions until perfect\n• Professional design files (PNG, JPG, SVG, PDF)\n• High-resolution versions (print & web)\n• Transparent backgrounds\n• Black & white versions\n• Color variations\n• Source files included\n\n🎨 Brand Identity Package:\n• Brand color palette selection\n• Typography & font recommendations\n• Brand style guide\n• Business card design\n• Letterhead design\n• Email signature design\n• Social media profile images\n• Social media post templates\n• Favicon design\n\n💼 Perfect For:\n• Startups & new businesses\n• Rebranding projects\n• Professional services\n• E-commerce stores\n• Personal brands\n\n💰 Investment:\n• Logo Only: KES 1,000\n• Full Brand Package: KES 1,500 – 2,500\n⏱️ Delivery: 2-5 business days\n\nLet\'s create a memorable brand!',
         options: ['Request Quote', 'View Portfolio', 'Contact Information', 'Back to Services']
       };
     }
@@ -138,7 +138,7 @@ const FloatingChatbot = () => {
     
     if (message === 'online it services') {
       return {
-        text: '💻 Online IT Services\n\nGovernment digital services including:\n• KRA PIN certificates\n• eCitizen services\n• Company registration (24 hours)\n• AGPO registration\n• NCA contractor licenses\n• Tax compliance services\n• Cyber services documentation\n\nPrice: KES 500 – 1,000\n\nWhich service do you need help with?',
+        text: '💻 Online IT Services\n\nProfessional government digital services & documentation:\n\n🏢 Company Services:\n• Business Name Registration (24 hrs)\n• Company Registration (24 hrs)\n• Business Permits\n• Company Seal Design\n• Memorandum & Articles preparation\n\n📋 KRA & Tax Services:\n• KRA PIN Registration\n• KRA PIN Certificate Download\n• Tax Compliance Certificates (TCC)\n• iTax Account Activation\n• VAT Registration\n• PAYE & NHIF Registration\n\n🏗️ Professional Licenses:\n• NCA Contractor Licenses\n• AGPO Registration & Certification\n• Professional Body Registration\n• Trade Licenses\n\n📄 Personal Documents:\n• Professional CV/Resume Creation\n• Birth Certificate Application\n• Certificate Authentication\n• Document Notarization Support\n\n🔐 eCitizen Services:\n• Good Conduct Certificate\n• Passport Application Support\n• Huduma Namba Support\n• NTSA Services\n\n💰 Pricing: KES 500 – 1,500 per service\n⚡ Fast Processing: Most services completed within 24-48 hours\n\nWhich service do you need?',
         options: ['KRA Services', 'Company Registration', 'Contact Information', 'Back to Services']
       };
     }
@@ -460,7 +460,9 @@ const FloatingChatbot = () => {
         {isOpen ? (
           <X className="h-6 w-6 text-white" />
         ) : (
-          <MessageCircle className="h-6 w-6 text-white" />
+          <svg viewBox="0 0 24 24" className="h-7 w-7 text-white" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
         )}
       </Button>
     </>
