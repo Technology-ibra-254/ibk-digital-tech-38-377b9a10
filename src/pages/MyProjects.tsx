@@ -159,7 +159,7 @@ const MyProjects = () => {
                   <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
                     <div className="relative aspect-video md:aspect-square">
                       <img
-                        src="/lovable-uploads/715425bb-eeb5-42ec-89e0-f30b6f5293a8.png"
+                        src="/lovable-uploads/pokoloko-photography-project.jpg"
                         alt="Pokoloko Photography portfolio website"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
