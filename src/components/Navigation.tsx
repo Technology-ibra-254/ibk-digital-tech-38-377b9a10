@@ -182,7 +182,7 @@ const Navigation = () => {
                 </button>
 
                 <button
-                  onClick={() => handleNavigation('/booking')}
+                  onClick={() => handleNavigation('/send-message')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Calendar className="h-5 w-5" />

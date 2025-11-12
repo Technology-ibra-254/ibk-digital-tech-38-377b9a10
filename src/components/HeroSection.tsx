@@ -141,7 +141,7 @@ const HeroSection = () => {
                           Loading...
                         </>
                       ) : (
-                        'Hire Me'
+                        'Book a Service'
                       )}
                     </Button>
                   </div>
