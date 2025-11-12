@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Users, MessageSquare, HelpCircle, Calendar, Video, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, Facebook, Instagram, Linkedin } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -134,14 +134,6 @@ const Navigation = () => {
                 </button>
 
                 <button
-                  onClick={() => scrollToSection('about')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                >
-                  <Users className="h-5 w-5" />
-                  <span className="font-semibold">About</span>
-                </button>
-
-                <button
                   onClick={() => scrollToSection('services')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
@@ -158,27 +150,11 @@ const Navigation = () => {
                 </button>
 
                 <button
-                  onClick={() => scrollToSection('testimonials')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                >
-                  <MessageSquare className="h-5 w-5" />
-                  <span className="font-semibold">Testimonials</span>
-                </button>
-
-                <button
                   onClick={() => handleNavigation('/streaming')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
                 >
                   <Video className="h-5 w-5" />
                   <span className="font-semibold">Streaming Hub</span>
-                </button>
-
-                <button
-                  onClick={() => handleNavigation('/faq')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-tech-orange/20 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                >
-                  <HelpCircle className="h-5 w-5" />
-                  <span className="font-semibold">FAQ</span>
                 </button>
 
                 <Popover>
