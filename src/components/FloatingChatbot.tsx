@@ -373,8 +373,8 @@ const FloatingChatbot = () => {
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4 bg-cover bg-center bg-no-repeat relative">
-            <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)' }}></div>
+          <ScrollArea className="flex-1 p-4 bg-[#ECE5DD] dark:bg-[#0B141A] relative">
+            <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)' }}></div>
             <div className="relative z-10 space-y-4">
               {messages.map((message) => (
                 <div
@@ -383,10 +383,10 @@ const FloatingChatbot = () => {
                 >
                    <div className="space-y-2">
                     <div
-                      className={`max-w-[85%] md:max-w-[80%] rounded-2xl px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
+                      className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm whitespace-pre-line animate-fade-in shadow-sm ${
                         message.isBot
-                          ? 'bg-gray-100 text-gray-900'
-                          : 'bg-primary text-primary-foreground'
+                          ? 'bg-white text-gray-900 rounded-tl-none'
+                          : 'bg-[#D9FDD3] text-gray-900 rounded-tr-none'
                       }`}
                     >
                       {message.text}
@@ -402,7 +402,7 @@ const FloatingChatbot = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleOptionClick(option)}
-                            className="text-xs py-1 px-2 h-auto rounded-xl"
+                            className="text-xs py-1 px-2 h-auto rounded-full bg-white hover:bg-gray-100 border-gray-300 text-[#008069] font-medium"
                           >
                             {option}
                           </Button>
@@ -414,11 +414,11 @@ const FloatingChatbot = () => {
               ))}
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="bg-gray-100 text-gray-800 rounded-2xl px-3 py-2 text-sm shadow-sm">
+                  <div className="bg-white text-gray-800 rounded-lg rounded-tl-none px-3 py-2 text-sm shadow-sm">
                     <div className="flex space-x-1">
-                      <div className="w-2 h-2 bg-current rounded-full animate-bounce"></div>
-                      <div className="w-2 h-2 bg-current rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                      <div className="w-2 h-2 bg-current rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                      <div className="w-2 h-2 bg-[#008069] rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-[#008069] rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                      <div className="w-2 h-2 bg-[#008069] rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                     </div>
                   </div>
                 </div>
@@ -428,39 +428,39 @@ const FloatingChatbot = () => {
           </ScrollArea>
 
           {/* Input */}
-          <div className="p-3 md:p-4 border-t border-border bg-white">
+          <div className="p-3 md:p-4 border-t border-gray-200 bg-[#F0F2F5]">
             <div className="flex space-x-2">
               <Input
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ask me anything..."
-                className="flex-1 text-sm md:text-base rounded-xl"
+                placeholder="Type a message..."
+                className="flex-1 text-sm md:text-base rounded-full bg-white border-0"
                 disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
               />
               <Button 
                 onClick={handleSendMessage} 
                 size="sm"
-                className="rounded-xl"
+                className="rounded-full bg-[#25D366] hover:bg-[#20BA5A] h-10 w-10 p-0"
                 disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-4 w-4 text-white" />
               </Button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Floating Button */}
+      {/* Floating Button - WhatsApp Style */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-black dark:bg-white border-2 border-border hover:opacity-80 transition-all duration-300 hover:scale-105"
+        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-[#25D366] hover:bg-[#20BA5A] border-0 transition-all duration-300 hover:scale-105"
         size="sm"
       >
         {isOpen ? (
-          <X className="h-6 w-6 text-white dark:text-black" />
+          <X className="h-6 w-6 text-white" />
         ) : (
-          <MessageCircle className="h-6 w-6 text-white dark:text-black" />
+          <MessageCircle className="h-6 w-6 text-white" />
         )}
       </Button>
     </>
