@@ -269,38 +269,6 @@ const MyProjects = () => {
               <div className="grid sm:grid-cols-3 gap-6">
                 <button
                   type="button"
-                  onClick={() => setLightbox({ src: "/lovable-uploads/corporate-events-project.jpg", title: "Corporate Events Photography" })}
-                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
-                >
-                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
-                  <figure className="relative overflow-hidden">
-                    <img
-                      src="/lovable-uploads/corporate-events-project.jpg"
-                      alt="Corporate Events Photography - professional business event and team photography showcase"
-                      className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
-                    <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
-                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </figure>
-                  <div className="p-4 relative z-10 bg-tech-navy">
-                    <h3 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">
-                      Corporate Events Photography
-                    </h3>
-                    <p className="text-white/70 text-sm font-nunito">
-                      Professional photography portfolio for business events, team photos, and corporate gatherings
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/b4fffb16-e81a-4143-b348-76d412971244.png", title: "Psalms Chicken & Snacks Center" })}
                   className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
