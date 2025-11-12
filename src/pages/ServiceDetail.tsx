@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -195,6 +195,29 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?"
+  },
+  "online-stream-service": {
+    title: "Online Stream Service",
+    fullDescription: "Access premium sports channels and entertainment content with our comprehensive streaming platform. Enjoy high-quality streaming across multiple devices with 24/7 availability. Our service provides reliable access to live sports events, matches, and entertainment content, ensuring you never miss your favorite games and shows. We offer flexible subscription plans to match your viewing needs and budget.",
+    features: [
+      "Premium sports channels access",
+      "Live streaming of major sports events",
+      "High-quality video streaming",
+      "Multi-device support (phone, tablet, PC, smart TV)",
+      "24/7 availability and reliability",
+      "Multiple sports categories coverage",
+      "User-friendly streaming interface",
+      "Flexible subscription plans",
+      "Regular content updates",
+      "Technical support available"
+    ],
+    price: "Visit Streaming Hub for Pricing",
+    images: [
+      "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
+      "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png"
+    ],
+    heroImage: "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
+    whatsappMessage: "Hi! I'm interested in the Online Stream Service. Can you provide more details about subscription plans?"
   }
 };
 
@@ -304,20 +327,50 @@ const ServiceDetail = () => {
                 </ul>
 
                 <div className="bg-tech-navy p-6 border-2 border-tech-navy/50">
-                  <Button 
-                    size="lg"
-                    className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-bold font-poppins"
-                    asChild
-                  >
-                    <a 
-                      href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {serviceId === 'online-stream-service' ? (
+                    <div className="space-y-3">
+                      <Button 
+                        size="lg"
+                        className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-bold font-poppins"
+                        asChild
+                      >
+                        <Link to="/streaming">
+                          Visit Streaming Hub
+                          <ArrowRight className="h-5 w-5 ml-2" />
+                        </Link>
+                      </Button>
+                      <Button 
+                        size="lg"
+                        variant="outline"
+                        className="w-full border-white text-white hover:bg-white/10 font-bold font-poppins"
+                        asChild
+                      >
+                        <a 
+                          href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Contact on WhatsApp
+                          <ArrowRight className="h-5 w-5 ml-2" />
+                        </a>
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button 
+                      size="lg"
+                      className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-bold font-poppins"
+                      asChild
                     >
-                      Book This Service
-                      <ArrowRight className="h-5 w-5 ml-2" />
-                    </a>
-                  </Button>
+                      <a 
+                        href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Book This Service
+                        <ArrowRight className="h-5 w-5 ml-2" />
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
