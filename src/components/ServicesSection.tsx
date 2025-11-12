@@ -11,6 +11,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import ServiceCard from "@/components/ServiceCard";
+import { Link } from "react-router-dom";
 
 const ServicesSection = () => {
   const services = [
@@ -183,14 +184,14 @@ const ServicesSection = () => {
 
         <div className="text-center mt-12">
           <Button 
-            variant="tech" 
             size="lg"
+            className="bg-tech-navy text-white hover:bg-tech-navy/90 hover:scale-105 transition-all duration-300"
             asChild
           >
-            <a href="https://wa.me/254757033657" target="_blank" rel="noopener noreferrer">
-              Get Started Today
-              <ArrowRight className="h-5 w-5" />
-            </a>
+            <Link to="/send-message">
+              Book a Service
+              <ArrowRight className="h-5 w-5 ml-2" />
+            </Link>
           </Button>
         </div>
       </div>
