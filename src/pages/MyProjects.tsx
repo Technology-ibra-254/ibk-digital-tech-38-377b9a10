@@ -69,34 +69,33 @@ const MyProjects = () => {
             </div>
             <div className="space-y-6">
               {/* LECQAY VENTURES */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-left">
-                <div className="flex flex-col md:flex-row gap-6 p-6">
+              <div className="group relative bg-card border-2 border-tech-navy hover:border-tech-orange overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-reveal-left">
+                <div className="flex flex-col md:flex-row gap-0">
                   {/* Project Image */}
-                  <div className="md:w-72 flex-shrink-0">
-                    <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">
+                  <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
+                    <div className="relative aspect-video md:aspect-square">
                       <img
                         src={lecqayVenturesPreview}
                         alt="LECQAY VENTURES - Building & Construction company website"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                   </div>
                   
                   {/* Project Info */}
-                  <div className="flex-1 flex flex-col justify-between">
+                  <div className="flex-1 flex flex-col justify-between p-6 bg-tech-navy">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-foreground/10 border border-foreground/20 text-xs font-medium">
-                          <div className="w-1.5 h-1.5 bg-foreground rounded-full animate-pulse"></div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-tech-orange text-white text-xs font-bold uppercase tracking-wider">
                           Construction
                         </span>
                       </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-foreground/80 transition-colors">
+                      <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-tech-orange transition-colors font-poppins">
                         LECQAY VENTURES
                       </h3>
-                      <p className="text-foreground/70 text-base leading-relaxed mb-4">
+                      <p className="text-white/80 text-base leading-relaxed mb-6 font-nunito">
                         Professional construction and building services website showcasing project portfolio and expertise.
                       </p>
                     </div>
@@ -104,150 +103,147 @@ const MyProjects = () => {
                     {/* Action Button */}
                     <button 
                       onClick={() => handleProjectLink('https://lecqayventures.netlify.app/')}
-                      className="inline-flex items-center gap-2 text-foreground hover:text-foreground/70 font-medium transition-colors group/btn mt-2"
+                      className="inline-flex items-center gap-2 bg-tech-orange text-white px-6 py-3 font-bold transition-all hover:bg-tech-orange/90 group/btn w-fit"
                     >
                       <span>View Live Project</span>
-                      <ExternalLink className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
                     </button>
                   </div>
                 </div>
               </div>
 
               {/* YB PRINTING SOLUTIONS */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-right">
-                <div className="flex flex-col md:flex-row gap-6 p-6">
-                  <div className="md:w-72 flex-shrink-0">
-                    <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">
+              <div className="group relative bg-card border-2 border-tech-navy hover:border-tech-orange overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-reveal-right">
+                <div className="flex flex-col md:flex-row gap-0">
+                  <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
+                    <div className="relative aspect-video md:aspect-square">
                       <img
                         src="/lovable-uploads/e93a1515-3154-42dd-a04f-08153f61ebb1.png"
                         alt="YB Printing Solutions online store"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                   </div>
                   
-                  <div className="flex-1 flex flex-col justify-between">
+                  <div className="flex-1 flex flex-col justify-between p-6 bg-tech-navy">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-foreground/10 border border-foreground/20 text-xs font-medium">
-                          <div className="w-1.5 h-1.5 bg-foreground rounded-full animate-pulse"></div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-tech-orange text-white text-xs font-bold uppercase tracking-wider">
                           E-commerce
                         </span>
                       </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-foreground/80 transition-colors">
+                      <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-tech-orange transition-colors font-poppins">
                         YB Printing Solutions
                       </h3>
-                      <p className="text-foreground/70 text-base leading-relaxed mb-4">
+                      <p className="text-white/80 text-base leading-relaxed mb-6 font-nunito">
                         E-commerce site offering custom printing services with modern UI/UX design.
                       </p>
                     </div>
                     
                     <button 
                       onClick={() => handleProjectLink('https://ybprintingsolutions.netlify.app/')}
-                      className="inline-flex items-center gap-2 text-foreground hover:text-foreground/70 font-medium transition-colors group/btn mt-2"
+                      className="inline-flex items-center gap-2 bg-tech-orange text-white px-6 py-3 font-bold transition-all hover:bg-tech-orange/90 group/btn w-fit"
                     >
                       <span>View Live Project</span>
-                      <ExternalLink className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
                     </button>
                   </div>
                 </div>
               </div>
 
               {/* POKOLOKO PHOTOGRAPHY */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-left">
-                <div className="flex flex-col md:flex-row gap-6 p-6">
-                  <div className="md:w-72 flex-shrink-0">
-                    <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">
+              <div className="group relative bg-card border-2 border-tech-navy hover:border-tech-orange overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-reveal-left">
+                <div className="flex flex-col md:flex-row gap-0">
+                  <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
+                    <div className="relative aspect-video md:aspect-square">
                       <img
                         src="/lovable-uploads/715425bb-eeb5-42ec-89e0-f30b6f5293a8.png"
                         alt="Pokoloko Photography portfolio website"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                   </div>
                   
-                  <div className="flex-1 flex flex-col justify-between">
+                  <div className="flex-1 flex flex-col justify-between p-6 bg-tech-navy">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-foreground/10 border border-foreground/20 text-xs font-medium">
-                          <div className="w-1.5 h-1.5 bg-foreground rounded-full animate-pulse"></div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-tech-orange text-white text-xs font-bold uppercase tracking-wider">
                           Photography
                         </span>
                       </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-foreground/80 transition-colors">
+                      <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-tech-orange transition-colors font-poppins">
                         Pokoloko Photography
                       </h3>
-                      <p className="text-foreground/70 text-base leading-relaxed mb-4">
+                      <p className="text-white/80 text-base leading-relaxed mb-6 font-nunito">
                         Professional photography portfolio showcasing portraits, couples, weddings, and events.
                       </p>
                     </div>
                     
                     <button 
                       onClick={() => handleProjectLink('https://pokolokophotography.netlify.app/')}
-                      className="inline-flex items-center gap-2 text-foreground hover:text-foreground/70 font-medium transition-colors group/btn mt-2"
+                      className="inline-flex items-center gap-2 bg-tech-orange text-white px-6 py-3 font-bold transition-all hover:bg-tech-orange/90 group/btn w-fit"
                     >
                       <span>View Live Project</span>
-                      <ExternalLink className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
                     </button>
                   </div>
                 </div>
               </div>
 
               {/* KIREWE HYBRID SENIOR SCHOOL */}
-              <div className="group relative bg-card border-2 border-border hover:border-foreground/20 overflow-hidden transition-all duration-300 hover:shadow-xl scroll-reveal-right">
-                <div className="flex flex-col md:flex-row gap-6 p-6">
-                  <div className="md:w-72 flex-shrink-0">
-                    <div className="relative overflow-hidden rounded-lg aspect-video md:aspect-square">
+              <div className="group relative bg-card border-2 border-tech-navy hover:border-tech-orange overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-reveal-right">
+                <div className="flex flex-col md:flex-row gap-0">
+                  <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
+                    <div className="relative aspect-video md:aspect-square">
                       <img
                         src="/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png"
                         alt="Kirewe Hybrid Senior School website"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                   </div>
                   
-                  <div className="flex-1 flex flex-col justify-between">
+                  <div className="flex-1 flex flex-col justify-between p-6 bg-tech-navy">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-foreground/10 border border-foreground/20 text-xs font-medium">
-                          <div className="w-1.5 h-1.5 bg-foreground rounded-full animate-pulse"></div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-tech-orange text-white text-xs font-bold uppercase tracking-wider">
                           Education
                         </span>
                       </div>
-                      <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-foreground/80 transition-colors">
+                      <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-tech-orange transition-colors font-poppins">
                         Kirewe Hybrid Senior School
                       </h3>
-                      <p className="text-foreground/70 text-base leading-relaxed mb-4">
+                      <p className="text-white/80 text-base leading-relaxed mb-6 font-nunito">
                         Educational institution website showcasing academic programs, facilities, and student achievements.
                       </p>
                     </div>
                     
                     <button 
                       onClick={() => handleProjectLink('https://kirewesecondaryschool.netlify.app/')}
-                      className="inline-flex items-center gap-2 text-foreground hover:text-foreground/70 font-medium transition-colors group/btn mt-2"
+                      className="inline-flex items-center gap-2 bg-tech-orange text-white px-6 py-3 font-bold transition-all hover:bg-tech-orange/90 group/btn w-fit"
                     >
                       <span>View Live Project</span>
-                      <ExternalLink className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
                     </button>
                   </div>
                 </div>
               </div>
 
               {/* More Coming Soon */}
-              <div className="relative bg-gradient-to-br from-foreground/5 to-foreground/10 border-2 border-dashed border-foreground/20 rounded-xl p-8 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-foreground/10 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="relative bg-gradient-to-br from-tech-navy/50 to-tech-navy/30 border-2 border-dashed border-tech-orange/40 p-8 text-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-tech-orange/20 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-tech-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold mb-2 text-foreground">More Coming Soon</h3>
-                <p className="text-foreground/60">Exciting new projects in development</p>
+                <h3 className="text-xl font-bold mb-2 text-foreground font-poppins">More Coming Soon</h3>
+                <p className="text-foreground/60 font-nunito">Exciting new projects in development</p>
               </div>
             </div>
           </div>
@@ -274,9 +270,9 @@ const MyProjects = () => {
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/7b681cbc-301a-464d-b04d-9374d8b36f15.png", title: "Mimór Nail & Spa" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-primary/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-tech-accent/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/7b681cbc-301a-464d-b04d-9374d8b36f15.png"
@@ -284,20 +280,20 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <h3 className="text-lg font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <h3 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">
                       Mimór Nail & Spa
                     </h3>
-                    <p className="text-foreground/70 text-sm">
+                    <p className="text-white/70 text-sm font-nunito">
                       Elegant beauty and wellness promotional flyer showcasing nail and spa services
                     </p>
                   </div>
@@ -306,9 +302,9 @@ const MyProjects = () => {
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/b4fffb16-e81a-4143-b348-76d412971244.png", title: "Psalms Chicken & Snacks Center" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-primary/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-tech-accent/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/b4fffb16-e81a-4143-b348-76d412971244.png"
@@ -316,20 +312,20 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <h3 className="text-lg font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <h3 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">
                       Psalms Chicken & Snacks Center
                     </h3>
-                    <p className="text-foreground/70 text-sm">
+                    <p className="text-white/70 text-sm font-nunito">
                       Food business promotional menu design with vibrant colors and appetizing visuals
                     </p>
                   </div>
@@ -338,9 +334,9 @@ const MyProjects = () => {
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/ad7d009c-d5f7-4b48-955c-fe3a5a95b9ff.png", title: "Psalms Chicken Promotional Banner" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-tech-accent/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-tech-accent/5 to-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/ad7d009c-d5f7-4b48-955c-fe3a5a95b9ff.png"
@@ -348,20 +344,20 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-tech-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <h3 className="text-lg font-bold mb-2 text-foreground group-hover:text-tech-accent transition-colors">
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <h3 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">
                       Psalms Chicken Promotional Banner
                     </h3>
-                    <p className="text-foreground/70 text-sm">
+                    <p className="text-white/70 text-sm font-nunito">
                       "Fresh & Delicious" promotional banner with contact information and food imagery
                     </p>
                   </div>
@@ -370,9 +366,9 @@ const MyProjects = () => {
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/e9d5f836-a664-42af-a1be-0677c7aefd0e.png", title: "Makunga Commercial Agencies" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-tech-violet/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-tech-violet/5 to-tech-accent/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/e9d5f836-a664-42af-a1be-0677c7aefd0e.png"
@@ -380,31 +376,31 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-tech-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-tech-violet/10 border border-tech-violet/20 mb-2">
-                      <div className="w-1.5 h-1.5 bg-tech-violet rounded-full animate-pulse"></div>
-                      <span className="text-xs font-medium text-tech-violet">Pest Control</span>
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <div className="inline-flex items-center gap-2 px-2 py-1 bg-tech-orange/20 border border-tech-orange mb-2">
+                      <div className="w-1.5 h-1.5 bg-tech-orange rounded-full animate-pulse"></div>
+                      <span className="text-xs font-medium text-tech-orange">Pest Control</span>
                     </div>
-                    <h4 className="text-lg font-bold mb-2 text-foreground group-hover:text-tech-accent transition-colors">Makunga Commercial</h4>
-                    <p className="text-foreground/70 text-sm">Professional fumigation campaign poster with striking visual design.</p>
+                    <h4 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">Makunga Commercial</h4>
+                    <p className="text-white/70 text-sm font-nunito">Professional fumigation campaign poster with striking visual design.</p>
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/eff3a903-9511-4c6f-809d-9097a392dc8b.png", title: "AMOS Viatu Mix" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-tech-accent/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-tech-accent/5 to-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/eff3a903-9511-4c6f-809d-9097a392dc8b.png"
@@ -412,31 +408,31 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-tech-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-tech-accent/10 border border-tech-accent/20 mb-2">
-                      <div className="w-1.5 h-1.5 bg-tech-accent rounded-full animate-pulse"></div>
-                      <span className="text-xs font-medium text-tech-accent">Retail</span>
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <div className="inline-flex items-center gap-2 px-2 py-1 bg-tech-orange/20 border border-tech-orange mb-2">
+                      <div className="w-1.5 h-1.5 bg-tech-orange rounded-full animate-pulse"></div>
+                      <span className="text-xs font-medium text-tech-orange">Retail</span>
                     </div>
-                    <h4 className="text-lg font-bold mb-2 text-foreground group-hover:text-tech-accent transition-colors">AMOS Viatu Mix</h4>
-                    <p className="text-foreground/70 text-sm">Modern shopping centre promotional design with vibrant aesthetics.</p>
+                    <h4 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">AMOS Viatu Mix</h4>
+                    <p className="text-white/70 text-sm font-nunito">Modern shopping centre promotional design with vibrant aesthetics.</p>
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/4593acf3-d981-4fba-85fe-5ce88add0188.png", title: "Migo Migo Store" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-primary/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-tech-violet/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/4593acf3-d981-4fba-85fe-5ce88add0188.png"
@@ -444,31 +440,31 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-primary/10 border border-primary/20 mb-2">
-                      <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></div>
-                      <span className="text-xs font-medium text-primary">Food & Staples</span>
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <div className="inline-flex items-center gap-2 px-2 py-1 bg-tech-orange/20 border border-tech-orange mb-2">
+                      <div className="w-1.5 h-1.5 bg-tech-orange rounded-full animate-pulse"></div>
+                      <span className="text-xs font-medium text-tech-orange">Food & Staples</span>
                     </div>
-                    <h4 className="text-lg font-bold mb-2 text-foreground group-hover:text-primary transition-colors">Migo Migo Store</h4>
-                    <p className="text-foreground/70 text-sm">Eye-catching retail poster for essential cooking supplies and staples.</p>
+                    <h4 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">Migo Migo Store</h4>
+                    <p className="text-white/70 text-sm font-nunito">Eye-catching retail poster for essential cooking supplies and staples.</p>
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: "/lovable-uploads/693031cd-d905-405f-826c-ad4a168e2a3f.png", title: "SP Bei Kitonga" })}
-                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-sm border border-border/50 hover:border-tech-violet/50 transition-all duration-500 shadow-3d-card hover:shadow-3d-card-hover hover:scale-[1.02] cursor-pointer"
+                  className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-tech-violet/5 to-tech-accent/5 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                  <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
                       src="/lovable-uploads/693031cd-d905-405f-826c-ad4a168e2a3f.png"
@@ -476,35 +472,35 @@ const MyProjects = () => {
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-10 h-10 bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-border/50">
-                        <svg className="w-5 h-5 text-tech-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-10 h-10 bg-tech-orange flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                       </div>
                     </div>
                   </figure>
-                  <div className="p-4 relative z-10">
-                    <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-tech-violet/10 border border-tech-violet/20 mb-2">
-                      <div className="w-1.5 h-1.5 bg-tech-violet rounded-full animate-pulse"></div>
-                      <span className="text-xs font-medium text-tech-violet">Fashion</span>
+                  <div className="p-4 relative z-10 bg-tech-navy">
+                    <div className="inline-flex items-center gap-2 px-2 py-1 bg-tech-orange/20 border border-tech-orange mb-2">
+                      <div className="w-1.5 h-1.5 bg-tech-orange rounded-full animate-pulse"></div>
+                      <span className="text-xs font-medium text-tech-orange">Fashion</span>
                     </div>
-                    <h4 className="text-lg font-bold mb-2 text-foreground group-hover:text-tech-violet transition-colors">SP Bei Kitonga</h4>
-                    <p className="text-foreground/70 text-sm">Stylish fashion and accessories promotional design with bold typography.</p>
+                    <h4 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">SP Bei Kitonga</h4>
+                    <p className="text-white/70 text-sm font-nunito">Stylish fashion and accessories promotional design with bold typography.</p>
                   </div>
                 </button>
 
-                <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-background/60 to-background/30 backdrop-blur-sm border border-border/30 p-6 text-center group hover:border-tech-accent/30 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300">
-                  <div className="absolute inset-0 bg-gradient-to-br from-tech-accent/5 to-primary/5 opacity-50"></div>
+                <div className="relative overflow-hidden bg-gradient-to-br from-tech-navy/60 to-tech-navy/30 border-2 border-tech-orange/30 p-6 text-center group hover:border-tech-orange transition-all duration-300">
+                  <div className="absolute inset-0 bg-tech-navy/20 opacity-50"></div>
                   <div className="relative z-10">
-                    <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gradient-to-br from-tech-accent/20 to-primary/20 flex items-center justify-center">
-                      <svg className="w-6 h-6 text-tech-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-12 h-12 mx-auto mb-3 bg-tech-orange/20 flex items-center justify-center">
+                      <svg className="w-6 h-6 text-tech-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                       </svg>
                     </div>
-                    <h4 className="text-lg font-bold mb-2 text-foreground">More Designs</h4>
-                    <p className="text-foreground/60 text-sm">Creative portfolio expanding</p>
+                    <h4 className="text-lg font-bold mb-2 text-white font-poppins">More Designs</h4>
+                    <p className="text-white/60 text-sm font-nunito">Creative portfolio expanding</p>
                   </div>
                 </div>
               </div>
