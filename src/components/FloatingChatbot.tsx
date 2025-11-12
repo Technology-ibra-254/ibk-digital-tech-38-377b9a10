@@ -454,7 +454,7 @@ const FloatingChatbot = () => {
       {/* Floating Button - WhatsApp Style */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 bg-[#25D366] hover:bg-[#20BA5A] border-0 transition-all duration-300 hover:scale-105"
+        className="fixed bottom-32 right-4 h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover z-40 !bg-[#25D366] hover:!bg-[#20BA5A] border-0 transition-all duration-300 hover:scale-105"
         size="sm"
       >
         {isOpen ? (
