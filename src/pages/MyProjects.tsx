@@ -75,8 +75,8 @@ const MyProjects = () => {
                   <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
                     <div className="relative aspect-video md:aspect-square">
                       <img
-                        src={lecqayVenturesPreview}
-                        alt="LECQAY VENTURES - Building & Construction company website"
+                        src="/lovable-uploads/lecqay-ventures-project.jpg"
+                        alt="LECQAY VENTURES - Design & Power Engineering company website"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                       />
@@ -88,15 +88,15 @@ const MyProjects = () => {
                   <div className="flex-1 flex flex-col justify-between p-6 bg-tech-navy">
                     <div>
                       <div className="flex items-center gap-3 mb-4">
-                        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-tech-orange text-white text-xs font-bold uppercase tracking-wider">
-                          Construction
+                       <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-tech-orange text-white text-xs font-bold uppercase tracking-wider">
+                          Engineering
                         </span>
                       </div>
                       <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-tech-orange transition-colors font-poppins">
                         LECQAY VENTURES
                       </h3>
                       <p className="text-white/80 text-base leading-relaxed mb-6 font-nunito">
-                        Professional construction and building services website showcasing project portfolio and expertise.
+                        Professional design and power engineering company website with modern hero sections and innovative technical solutions presentation.
                       </p>
                     </div>
                     
@@ -118,8 +118,8 @@ const MyProjects = () => {
                   <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
                     <div className="relative aspect-video md:aspect-square">
                       <img
-                        src="/lovable-uploads/e93a1515-3154-42dd-a04f-08153f61ebb1.png"
-                        alt="YB Printing Solutions online store"
+                        src="/lovable-uploads/yb-printing-project.jpg"
+                        alt="YB Printing Solutions sports jersey e-commerce platform"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"
                       />
@@ -138,7 +138,7 @@ const MyProjects = () => {
                         YB Printing Solutions
                       </h3>
                       <p className="text-white/80 text-base leading-relaxed mb-6 font-nunito">
-                        E-commerce site offering custom printing services with modern UI/UX design.
+                        Professional sports jersey e-commerce platform with product cards, pricing displays, and clean shopping functionality.
                       </p>
                     </div>
                     
@@ -269,14 +269,14 @@ const MyProjects = () => {
               <div className="grid sm:grid-cols-3 gap-6">
                 <button
                   type="button"
-                  onClick={() => setLightbox({ src: "/lovable-uploads/7b681cbc-301a-464d-b04d-9374d8b36f15.png", title: "Mimór Nail & Spa" })}
+                  onClick={() => setLightbox({ src: "/lovable-uploads/corporate-events-project.jpg", title: "Corporate Events Photography" })}
                   className="group relative overflow-hidden bg-card border-2 border-tech-navy hover:border-tech-orange transition-all duration-500 hover:shadow-2xl cursor-pointer"
                 >
                   <div className="absolute inset-0 bg-tech-navy/10 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                   <figure className="relative overflow-hidden">
                     <img
-                      src="/lovable-uploads/7b681cbc-301a-464d-b04d-9374d8b36f15.png"
-                      alt="Advertising poster design for Mimór Nail & Spa - beauty and wellness promotional material"
+                      src="/lovable-uploads/corporate-events-project.jpg"
+                      alt="Corporate Events Photography - professional business event and team photography showcase"
                       className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
@@ -291,10 +291,10 @@ const MyProjects = () => {
                   </figure>
                   <div className="p-4 relative z-10 bg-tech-navy">
                     <h3 className="text-lg font-bold mb-2 text-white group-hover:text-tech-orange transition-colors font-poppins">
-                      Mimór Nail & Spa
+                      Corporate Events Photography
                     </h3>
                     <p className="text-white/70 text-sm font-nunito">
-                      Elegant beauty and wellness promotional flyer showcasing nail and spa services
+                      Professional photography portfolio for business events, team photos, and corporate gatherings
                     </p>
                   </div>
                 </button>
