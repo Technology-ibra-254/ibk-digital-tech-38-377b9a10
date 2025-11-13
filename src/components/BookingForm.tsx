@@ -47,7 +47,7 @@ ${formData.name}`;
     <section id="booking" className="py-20 bg-transparent">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">
             <span className="text-foreground dark:bg-gradient-to-r dark:from-primary dark:via-tech-accent dark:to-tech-violet dark:bg-clip-text dark:text-transparent">Send a Message</span>
           </h2>
           <p className="text-foreground/70 text-lg">
