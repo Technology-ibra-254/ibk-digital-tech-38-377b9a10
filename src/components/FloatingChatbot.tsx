@@ -386,7 +386,7 @@ const FloatingChatbot = () => {
                       className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
                         message.isBot
                           ? 'bg-white text-black rounded-tl-none'
-                          : 'bg-[#D9FDD3] text-black rounded-tr-none border-2 border-black'
+                          : 'bg-[#D9FDD3] text-black rounded-tr-none'
                       }`}
                     >
                       {message.text}
