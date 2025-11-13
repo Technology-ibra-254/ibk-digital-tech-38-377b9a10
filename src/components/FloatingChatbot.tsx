@@ -402,7 +402,7 @@ const FloatingChatbot = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleOptionClick(option)}
-                            className="text-xs py-1 px-2 h-auto rounded-full bg-[#D9FDD3] hover:bg-[#C3F2BD] border-gray-300 text-[#008069] font-medium"
+                            className="text-xs py-1 px-2 h-auto rounded-full bg-[#D9FDD3] hover:bg-[#C3F2BD] border-gray-300 text-black font-bold"
                           >
                             {option}
                           </Button>
