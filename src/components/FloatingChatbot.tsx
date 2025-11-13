@@ -164,8 +164,59 @@ const FloatingChatbot = () => {
       };
     }
     
+    // Resume samples specific handler
+    if (message === 'resume samples') {
+      return {
+        text: '📄 Resume Sample Examples\n\nHere are some professional resume samples from our portfolio:\n\n1️⃣ Executive Resume Sample\n   Modern design for senior professionals\n\n2️⃣ Creative Resume Sample\n   Perfect for designers and artists\n\n3️⃣ Technical Resume Sample\n   Ideal for IT and engineering roles\n\n4️⃣ Entry-Level Resume Sample\n   Great for fresh graduates\n\n5️⃣ ATS-Friendly Resume Sample\n   Optimized for applicant tracking systems\n\nTap a sample below to view it in detail:',
+        options: ['Executive Sample', 'Creative Sample', 'Technical Sample', 'Entry-Level Sample', 'ATS Sample', 'Order Now', 'Back to Services']
+      };
+    }
+    
+    // Individual resume sample responses
+    if (message === 'executive sample') {
+      return {
+        text: '👔 Executive Resume Sample\n\nThis professional executive resume features:\n• Clean, sophisticated layout\n• Executive summary section\n• Achievement-focused content\n• Professional color scheme\n• Perfect for C-level and management positions\n\n💼 This template is ideal for:\n• CEOs, Directors, VPs\n• Senior Managers\n• Business Leaders\n\nWant this design for your resume? Order now for just KES 500!',
+        options: ['Order Now', 'View More Samples', 'Back to Services']
+      };
+    }
+    
+    if (message === 'creative sample') {
+      return {
+        text: '🎨 Creative Resume Sample\n\nThis eye-catching creative resume includes:\n• Modern, colorful design\n• Portfolio highlights section\n• Visual elements and icons\n• Skills visualization\n• Perfect for creative professionals\n\n🎯 This template is ideal for:\n• Graphic Designers\n• UI/UX Designers\n• Marketing Professionals\n• Content Creators\n\nWant this design for your resume? Order now for just KES 500!',
+        options: ['Order Now', 'View More Samples', 'Back to Services']
+      };
+    }
+    
+    if (message === 'technical sample') {
+      return {
+        text: '💻 Technical Resume Sample\n\nThis technical resume showcases:\n• Clean, organized layout\n• Technical skills matrix\n• Project highlights section\n• Certifications display\n• Perfect for tech professionals\n\n⚙️ This template is ideal for:\n• Software Developers\n• IT Professionals\n• Engineers\n• Data Scientists\n\nWant this design for your resume? Order now for just KES 500!',
+        options: ['Order Now', 'View More Samples', 'Back to Services']
+      };
+    }
+    
+    if (message === 'entry-level sample') {
+      return {
+        text: '🎓 Entry-Level Resume Sample\n\nThis beginner-friendly resume features:\n• Clear, professional layout\n• Education focus\n• Skills and achievements section\n• Internship experience highlight\n• Perfect for fresh graduates\n\n📚 This template is ideal for:\n• Recent Graduates\n• Career Changers\n• First-time Job Seekers\n• Interns\n\nWant this design for your resume? Order now for just KES 500!',
+        options: ['Order Now', 'View More Samples', 'Back to Services']
+      };
+    }
+    
+    if (message === 'ats sample') {
+      return {
+        text: '🤖 ATS-Friendly Resume Sample\n\nThis applicant tracking system optimized resume includes:\n• Simple, clean formatting\n• Keyword-optimized content\n• Standard section headings\n• Easy-to-scan layout\n• Perfect for online applications\n\n✅ This template is ideal for:\n• Online job applications\n• Corporate positions\n• Large companies\n• Government jobs\n\nWant this design for your resume? Order now for just KES 500!',
+        options: ['Order Now', 'View More Samples', 'Back to Services']
+      };
+    }
+    
+    if (message === 'view more samples') {
+      return {
+        text: '📄 More Resume Samples\n\nExplore our complete collection of professional resume templates:\n\nTap a sample below to view it:',
+        options: ['Executive Sample', 'Creative Sample', 'Technical Sample', 'Entry-Level Sample', 'ATS Sample', 'Order Now', 'Back to Services']
+      };
+    }
+    
     // Additional service details
-    if (message === 'view portfolio' || message === 'app examples' || message === 'store examples' || message === 'resume samples' || message === 'view samples') {
+    if (message === 'view portfolio' || message === 'app examples' || message === 'store examples' || message === 'view samples') {
       return {
         text: '📁 Portfolio & Examples\n\nWe have successfully completed numerous projects across various industries. Our portfolio showcases:\n\n• Professional websites for individuals and businesses\n• Mobile applications with modern UI/UX\n• E-commerce platforms with payment integration\n• Stunning brand identities and logos\n• Professional resume designs that get results\n\nContact us directly to view specific examples relevant to your project needs!',
         options: ['Contact Information', 'Request Quote', 'Back to Services']
