@@ -35,7 +35,7 @@ const AboutSection = () => {
           {/* Content */}
           <div className="space-y-8 animate-slide-in">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
                 Meet the face behind
                 <br />
                 IBK DIGITAL TECH

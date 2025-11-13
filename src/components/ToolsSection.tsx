@@ -177,7 +177,7 @@ const ToolsSection = () => {
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-left mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-poppins">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 font-poppins">
             Tech Stack & Skills
           </h2>
           <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-nunito">
