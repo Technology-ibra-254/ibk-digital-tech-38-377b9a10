@@ -383,10 +383,10 @@ const FloatingChatbot = () => {
                 >
                    <div className="space-y-2">
                     <div
-                      className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm whitespace-pre-line animate-fade-in shadow-sm ${
+                      className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
                         message.isBot
-                          ? 'bg-white text-gray-900 rounded-tl-none'
-                          : 'bg-[#D9FDD3] text-gray-900 rounded-tr-none'
+                          ? 'bg-white text-black rounded-tl-none'
+                          : 'bg-[#D9FDD3] text-black rounded-tr-none'
                       }`}
                     >
                       {message.text}
