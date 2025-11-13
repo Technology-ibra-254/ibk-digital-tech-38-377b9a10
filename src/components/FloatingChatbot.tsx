@@ -139,7 +139,20 @@ const FloatingChatbot = () => {
     if (message === 'online it services') {
       return {
         text: '💻 Online IT Services\n\nProfessional government digital services & documentation:\n\n🏢 Company Services:\n• Business Name Registration (24 hrs)\n• Company Registration (24 hrs)\n• Business Permits\n• Company Seal Design\n• Memorandum & Articles preparation\n\n📋 KRA & Tax Services:\n• KRA PIN Registration\n• KRA PIN Certificate Download\n• Tax Compliance Certificates (TCC)\n• iTax Account Activation\n• VAT Registration\n• PAYE & NHIF Registration\n\n🏗️ Professional Licenses:\n• NCA Contractor Licenses\n• AGPO Registration & Certification\n• Professional Body Registration\n• Trade Licenses\n\n📄 Personal Documents:\n• Professional CV/Resume Creation\n• Birth Certificate Application\n• Certificate Authentication\n• Document Notarization Support\n\n🔐 eCitizen Services:\n• Good Conduct Certificate\n• Passport Application Support\n• Huduma Namba Support\n• NTSA Services\n\n💰 Pricing: KES 500 – 1,500 per service\n⚡ Fast Processing: Most services completed within 24-48 hours\n\nWhich service do you need?',
-        options: ['KRA Services', 'Company Registration', 'Contact Information', 'Back to Services']
+        options: [
+          'Business Name Registration',
+          'Company Registration',
+          'KRA PIN Registration',
+          'Tax Compliance Certificates',
+          'NCA Contractor Licenses',
+          'AGPO Registration',
+          'Professional CV/Resume',
+          'Birth Certificate Application',
+          'Good Conduct Certificate',
+          'Passport Application Support',
+          'Contact Information',
+          'Back to Services'
+        ]
       };
     }
     
@@ -394,7 +407,7 @@ const FloatingChatbot = () => {
     <>
       {/* Chat Window - WhatsApp Style */}
       {isOpen && (
-        <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white dark:bg-white border-0 md:border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in backdrop-blur-sm`}>
+        <div className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white/95 dark:bg-white/95 border-0 md:border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in`}>
           {/* Header - WhatsApp Style */}
           <div className="flex items-center justify-between p-3 md:p-4 border-b border-border bg-[#008069] md:rounded-t-lg">
             <div className="flex items-center space-x-2 md:space-x-3">

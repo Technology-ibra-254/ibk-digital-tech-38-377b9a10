@@ -73,7 +73,7 @@ const HeroSection = () => {
             <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-start">
               
               {/* About Section */}
-              <div className="bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-8 space-y-5 shadow-2xl animate-slide-in-left" style={{ animationDelay: '0.5s' }}>
+              <div className="bg-black/60 border border-white/20 p-6 md:p-8 space-y-5 shadow-2xl animate-slide-in-left" style={{ animationDelay: '0.5s' }}>
                 <div className="space-y-4 text-white">
                   <p className="text-base md:text-lg leading-relaxed font-nunito">
                     Welcome to <span className="font-bold text-tech-orange">iBk Digital Tech</span>. I'm the founder of this private digital enterprise based in Kenya, working on projects worldwide.
@@ -109,7 +109,7 @@ const HeroSection = () => {
 
               {/* CTA Section */}
               <div className="space-y-4 md:space-y-5">
-                <div className="bg-black/60 backdrop-blur-md border border-white/20 p-6 md:p-8 space-y-4 shadow-2xl animate-slide-in-right" style={{ animationDelay: '0.7s' }}>
+                <div className="bg-black/60 border border-white/20 p-6 md:p-8 space-y-4 shadow-2xl animate-slide-in-right" style={{ animationDelay: '0.7s' }}>
                   <h3 className="text-xl md:text-2xl font-bold text-white font-poppins text-center md:text-left">
                     Get Started
                   </h3>
