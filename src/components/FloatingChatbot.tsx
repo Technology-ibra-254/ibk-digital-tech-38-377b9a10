@@ -386,7 +386,7 @@ const FloatingChatbot = () => {
                       className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
                         message.isBot
                           ? 'bg-white text-black rounded-tl-none'
-                          : 'bg-[#D9FDD3] text-black rounded-tr-none'
+                          : 'bg-[#D9FDD3] text-black rounded-tr-none border-2 border-black'
                       }`}
                     >
                       {message.text}
@@ -402,7 +402,7 @@ const FloatingChatbot = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleOptionClick(option)}
-                            className="text-xs py-1 px-2 h-auto rounded-full bg-[#D9FDD3] hover:bg-[#C3F2BD] border-black text-black font-bold"
+                            className="text-xs py-1 px-2 h-auto rounded-full bg-[#D9FDD3] hover:bg-[#C3F2BD] border-gray-300 hover:border-black text-black font-bold"
                           >
                             {option}
                           </Button>
