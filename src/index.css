@@ -104,8 +104,8 @@ All colors MUST be HSL.
     --ring: 262 83% 58%;
 
     /* iBi Digital Tech brand colors - Complete palette */
-    --tech-red: 0 100% 50%;           /* Bright red */
-    --tech-yellow: 48 100% 50%;       /* Bright yellow */
+    --tech-red: 0 85% 40%;            /* Dark red */
+    --tech-yellow: 45 95% 40%;        /* Dark yellow/gold */
     --tech-blue: 217 91% 60%;         /* Bright blue */
     --tech-navy: 217 91% 25%;         /* Dark navy blue */
     --tech-black: 0 0% 0%;            /* Pure black */
@@ -114,8 +114,8 @@ All colors MUST be HSL.
     /* Legacy aliases for compatibility */
     --tech-violet: 262 83% 58%;
     --tech-accent: 217 91% 60%;
-    --tech-glow: 0 100% 50%;
-    --tech-orange: 48 100% 50%;
+    --tech-glow: 0 85% 40%;
+    --tech-orange: 45 95% 40%;
 
     /* Header and navigation colors for light mode */
     --header-bg: 0 0% 14%;
@@ -197,8 +197,8 @@ All colors MUST be HSL.
     --ring: 262 83% 70%;
 
     /* iBi Digital Tech brand colors - Complete palette (Dark mode optimized) */
-    --tech-red: 0 100% 60%;           /* Bright red (lighter for dark bg) */
-    --tech-yellow: 48 100% 55%;       /* Bright yellow (lighter for dark bg) */
+    --tech-red: 0 85% 55%;            /* Dark red (lighter for dark bg) */
+    --tech-yellow: 45 95% 50%;        /* Dark yellow/gold (lighter for dark bg) */
     --tech-blue: 217 91% 65%;         /* Bright blue (lighter for dark bg) */
     --tech-navy: 217 91% 30%;         /* Dark navy blue */
     --tech-black: 0 0% 0%;            /* Pure black */
@@ -207,8 +207,8 @@ All colors MUST be HSL.
     /* Legacy aliases for compatibility */
     --tech-violet: 262 83% 70%;
     --tech-accent: 217 91% 65%;
-    --tech-glow: 0 100% 60%;
-    --tech-orange: 48 100% 55%;
+    --tech-glow: 0 85% 55%;
+    --tech-orange: 45 95% 50%;
 
     /* Header and navigation colors */
     --header-bg: 220 13% 20%;
