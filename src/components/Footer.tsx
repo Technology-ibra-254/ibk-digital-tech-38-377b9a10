@@ -15,68 +15,10 @@ const Footer = () => {
         {/* Main Footer Content */}
         <div className="max-w-4xl mx-auto">
           
-          {/* Contact Information Section */}
+          {/* Social Media Links */}
           <div className="mb-8">
-            <h3 className="text-2xl font-bold text-white mb-6 font-poppins text-center">Get In Touch</h3>
-            
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              {/* Contact Details */}
-              <div className="space-y-4">
-                <a 
-                  href="tel:+254757033657" 
-                  className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-105 group"
-                >
-                  <div className="p-3 bg-tech-red group-hover:bg-tech-red/80 transition-colors">
-                    <Phone className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/60 font-nunito">Phone</p>
-                    <p className="text-base font-semibold text-white font-nunito">+254 757 033 657</p>
-                  </div>
-                </a>
-                
-                <a 
-                  href="mailto:ibrahktech@gmail.com" 
-                  className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-105 group"
-                >
-                  <div className="p-3 bg-tech-blue group-hover:bg-tech-blue/80 transition-colors">
-                    <Mail className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/60 font-nunito">Email</p>
-                    <p className="text-base font-semibold text-white font-nunito">ibrahktech@gmail.com</p>
-                  </div>
-                </a>
-              </div>
-              
-              {/* Location & Support */}
-              <div className="space-y-4">
-                <div className="flex items-center space-x-4 p-4 bg-white/5">
-                  <div className="p-3 bg-tech-yellow">
-                    <MapPin className="h-4 w-4 text-black" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/60 font-nunito">Location</p>
-                    <p className="text-base font-semibold text-white font-nunito">Nairobi, Kenya</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center space-x-4 p-4 bg-white/5">
-                  <div className="p-3 bg-tech-navy">
-                    <Clock className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/60 font-nunito">Support</p>
-                    <p className="text-base font-semibold text-white font-nunito">24/7 Available</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Social Media Links */}
-            <div className="border-t border-white/10 pt-6">
-              <h4 className="text-base font-bold text-white mb-4 text-center font-poppins">Connect With Me</h4>
-              <div className="flex justify-center space-x-3">
+            <h4 className="text-base font-bold text-white mb-4 text-center font-poppins">Connect With Me</h4>
+            <div className="flex justify-center space-x-3">
                 <a
                   href="https://wa.me/254757033657"
                   target="_blank"
@@ -124,7 +66,6 @@ const Footer = () => {
                 </a>
               </div>
             </div>
-          </div>
 
         {/* Copyright Section */}
         <div className="border-t border-white/10 pt-8">
