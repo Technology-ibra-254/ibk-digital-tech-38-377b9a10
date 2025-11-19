@@ -19,6 +19,7 @@ const ServicesSection = () => {
       icon: Globe,
       title: "Personal Brand Website",
       description: "Custom websites that showcase your personal brand with modern design and responsive layouts.",
+      buttonText: "View Details",
       images: [
         "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
         "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png",
@@ -30,6 +31,7 @@ const ServicesSection = () => {
       icon: Server,
       title: "Mobile App Development",
       description: "Custom mobile applications and web apps with modern UI/UX design and seamless functionality.",
+      buttonText: "Explore More",
       images: [
         "/lovable-uploads/ebb5475c-7257-46a8-8e21-02ebf8843664.png",
         "/lovable-uploads/2a6a51f5-c09f-4ea2-83db-bd4f6e151b77.png",
@@ -42,6 +44,7 @@ const ServicesSection = () => {
       icon: ShoppingCart,
       title: "E-Commerce Solutions",
       description: "Complete online store development with payment integration and inventory management.",
+      buttonText: "See Details",
       images: [
         "/lovable-uploads/630fb8b0-f132-4b6c-8709-2eb3de957b62.png",
         "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
@@ -60,6 +63,7 @@ const ServicesSection = () => {
       icon: FileText,
       title: "Professional Resume Design",
       description: "Stand out with professionally designed resumes that highlight your skills and experience.",
+      buttonText: "Discover More",
       images: [
         "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
         "/lovable-uploads/604c1831-5f7c-4ae1-ba49-9079deb00b55.png",
@@ -71,6 +75,7 @@ const ServicesSection = () => {
       icon: Palette,
       title: "Business Logo & Branding",
       description: "Create a memorable brand identity with custom logos and comprehensive branding packages.",
+      buttonText: "Check It Out",
       images: [
         "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
         "/lovable-uploads/ebd6cf4c-ad01-468a-abd0-eee2743f305c.png",
@@ -90,6 +95,7 @@ const ServicesSection = () => {
       icon: Layout,
       title: "Marketing Materials",
       description: "Business cards, posters, flyers, catalogues, and brochures designed to promote your business.",
+      buttonText: "View Samples",
       images: [
         "/lovable-uploads/70f64047-2774-4825-9ebc-eb89358aed3c.png",
         "/lovable-uploads/327bc82f-c8b5-4a46-a7ee-5eb64fe161a3.png",
@@ -117,6 +123,7 @@ const ServicesSection = () => {
       icon: Shield,
       title: "Online IT Services",
       description: "Government digital services including KRA PIN certificates, eCitizen services, company registration (24 hours), AGPO registration, NCA contractor licenses, tax compliance, and comprehensive cyber services for business documentation.",
+      buttonText: "Get Started",
       images: [
         "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
         "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
@@ -179,6 +186,7 @@ const ServicesSection = () => {
                 price={price}
                 index={index}
                 buttonColor={colors[index % colors.length]}
+                buttonText={service.buttonText}
               />
             );
           })}

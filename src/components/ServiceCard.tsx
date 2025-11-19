@@ -12,9 +12,10 @@ interface ServiceCardProps {
   price?: string;
   index: number;
   buttonColor?: string;
+  buttonText?: string;
 }
 
-const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index, buttonColor = 'red' }: ServiceCardProps) => {
+const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index, buttonColor = 'red', buttonText = 'Learn More' }: ServiceCardProps) => {
   // Create URL-friendly service ID
   const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 
@@ -92,8 +93,8 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                   'bg-black border-black text-white hover:bg-black/90'
                 }`}
               >
-                <Link to={`/service/${serviceId}`}>
-                  Learn More
+                <Link to={`/services/${serviceId}`} className="flex items-center gap-1">
+                  {buttonText}
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </Button>
