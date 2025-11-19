@@ -3,20 +3,29 @@ import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SubpageFooter from "@/components/SubpageFooter";
 import lecqayVenturesPreview from "/lovable-uploads/add86777-1930-4013-858d-ab12157067d5.png";
-import { Code, Palette, Zap, Layers, ShoppingCart, Camera, Globe, ExternalLink, ArrowLeft } from "lucide-react";
+import { Code, Palette, Zap, Layers, ShoppingCart, Camera, Globe, ExternalLink, ArrowLeft, Filter, Grid3x3, List } from "lucide-react";
 import OpeningAnimation from "@/components/OpeningAnimation";
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Card } from "@/components/ui/card";
 
 
 const MyProjects = () => {
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'web' | 'graphics'>('all');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const navigate = useNavigate();
   useScrollReveal();
 
   const handleProjectLink = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+
+  const categories = [
+    { id: 'all', label: 'All Projects', icon: Grid3x3 },
+    { id: 'web', label: 'Web Development', icon: Code },
+    { id: 'graphics', label: 'Graphics Design', icon: Palette },
+  ];
   
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
@@ -25,61 +34,112 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-32 pb-16 relative overflow-hidden">
+      <section className="pt-32 pb-20 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
         >
-          <div className="absolute inset-0 bg-tech-navy/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-tech-navy/90 via-tech-blue/80 to-tech-navy/90"></div>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-white hover:text-tech-orange transition-colors mb-8 font-poppins"
+            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-8 font-poppins group"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
           </button>
           
           <div className="text-center max-w-4xl mx-auto scroll-reveal stagger-1">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
-              My Projects Portfolio
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-6 backdrop-blur-sm">
+              <div className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-tech-yellow">Portfolio Showcase</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white font-poppins">
+              My <span className="text-tech-yellow">Projects</span>
             </h1>
-            <p className="text-xl text-tech-orange mb-8 leading-relaxed font-nunito">
-              Showcasing innovative solutions and creative implementations across various domains
+            <p className="text-xl text-white/80 mb-8 leading-relaxed font-nunito max-w-2xl mx-auto">
+              Explore a collection of innovative solutions, creative implementations, and impactful digital experiences
             </p>
+          </div>
+
+          {/* Category Filter & View Toggle */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 mt-12 max-w-6xl mx-auto">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {categories.map((cat) => {
+                const Icon = cat.icon;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => setSelectedCategory(cat.id as any)}
+                    className={`inline-flex items-center gap-2 px-6 py-3 font-semibold transition-all duration-300 ${
+                      selectedCategory === cat.id
+                        ? 'bg-tech-yellow text-tech-navy shadow-lg scale-105'
+                        : 'bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-3 transition-all ${
+                  viewMode === 'grid' ? 'bg-tech-yellow text-tech-navy' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                <Grid3x3 className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => setViewMode('list')}
+                className={`p-3 transition-all ${
+                  viewMode === 'list' ? 'bg-tech-yellow text-tech-navy' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                <List className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <main className="pt-12 pb-20 relative z-10">
+      <main className="py-20 relative z-10 bg-gradient-to-b from-background to-tech-navy/5">
         <div className="container mx-auto px-4">
-          {/* Website Development Projects */}
-          <div className="space-y-6 scroll-reveal stagger-2 mb-16">
-            <div className="mb-12">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gray-400/10 to-gray-300/10 border border-gray-400/20 mb-4">
-                <div className="w-2 h-2 bg-gradient-to-r from-gray-400 to-gray-300 rounded-full animate-pulse"></div>
-                <span className="text-sm font-medium text-foreground">Web Development</span>
+          {/* Web Development Projects */}
+          {(selectedCategory === 'all' || selectedCategory === 'web') && (
+            <div className="mb-20">
+              <div className="mb-12 text-center scroll-reveal">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-blue/10 border border-tech-blue/30 mb-4">
+                  <Code className="w-4 h-4 text-tech-blue" />
+                  <span className="text-sm font-medium text-tech-blue">Web Development</span>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-poppins">
+                  Digital <span className="text-tech-blue">Solutions</span>
+                </h2>
+                <p className="text-foreground/60 text-lg max-w-2xl mx-auto">Crafting immersive digital experiences that drive business growth</p>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-                Website Development
-              </h2>
-              <p className="text-foreground/60 text-lg">Crafting digital experiences that drive business growth</p>
-            </div>
-            <div className="space-y-6">
-              {/* LECQAY VENTURES */}
-              <div className="group relative bg-card border-2 border-tech-navy hover:border-tech-orange overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-reveal-left">
-                <div className="flex flex-col md:flex-row gap-0">
-                  {/* Project Image */}
-                  <div className="md:w-80 flex-shrink-0 relative overflow-hidden">
-                    <div className="relative aspect-video md:aspect-square">
-                      <img
-                        src="/lovable-uploads/lecqay-ventures-project.jpg"
-                        alt="LECQAY VENTURES - Design & Power Engineering company website"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        loading="lazy"
-                      />
+              
+              <div className={viewMode === 'grid' ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : 'space-y-8'}>
+                {/* LECQAY VENTURES */}
+                <Card className="group relative overflow-hidden border-2 border-tech-blue/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left">
+                  <div className="relative h-80 overflow-hidden">
+                    <img
+                      src="/lovable-uploads/lecqay-construction-new.jpg"
+                      alt="LECQAY VENTURES - Construction & Engineering company website"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/60 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div className="absolute top-4 left-4">
+                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider shadow-lg">
+                        <Globe className="w-4 h-4" />
+                        Construction
+                      </span>
+                    </div>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                   </div>
