@@ -23,7 +23,7 @@ const Footer = () => {
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-whatsapp))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group hover:scale-110 transition-all duration-300"
                   aria-label="WhatsApp"
                 >
                   <SiWhatsapp className="h-5 w-5 text-[hsl(var(--brand-whatsapp))] group-hover:text-white transition-colors" />
@@ -32,7 +32,7 @@ const Footer = () => {
                   href="https://www.facebook.com/ibrahim.khazri.12"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-facebook))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group hover:scale-110 transition-all duration-300"
                   aria-label="Facebook"
                 >
                   <Facebook className="h-5 w-5 text-[hsl(var(--brand-facebook))] group-hover:text-white transition-colors" />
@@ -41,7 +41,7 @@ const Footer = () => {
                   href="https://www.instagram.com/officialahim11.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-instagram))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group hover:scale-110 transition-all duration-300"
                   aria-label="Instagram"
                 >
                   <Instagram className="h-5 w-5 text-[hsl(var(--brand-instagram))] group-hover:text-white transition-colors" />
@@ -50,16 +50,16 @@ const Footer = () => {
                   href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white/10 hover:bg-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group hover:scale-110 transition-all duration-300"
                   aria-label="X (Twitter)"
                 >
-                  <SiX className="h-5 w-5 text-white group-hover:text-black transition-colors" />
+                  <SiX className="h-5 w-5 text-white group-hover:text-gray-300 transition-colors" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-linkedin))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group hover:scale-110 transition-all duration-300"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-5 w-5 text-[hsl(var(--brand-linkedin))] group-hover:text-white transition-colors" />
