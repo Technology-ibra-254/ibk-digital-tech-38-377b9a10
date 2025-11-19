@@ -763,8 +763,8 @@ const TechDetail = () => {
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Common Use Cases</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {tech.useCases.map((useCase, index) => (
-                  <div key={index} className="flex items-start bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-4 hover:border-tech-orange/50 transition-all duration-300">
-                    <div className="w-2 h-2 rounded-full bg-tech-orange mt-2 mr-3 flex-shrink-0"></div>
+                  <div key={index} className="flex items-start bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-4 hover:border-tech-navy/50 transition-all duration-300">
+                    <div className="w-2 h-2 rounded-full bg-tech-navy mt-2 mr-3 flex-shrink-0"></div>
                     <span className="text-foreground/80 font-nunito">{useCase}</span>
                   </div>
                 ))}
@@ -776,7 +776,7 @@ const TechDetail = () => {
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Key Advantages</h2>
               <div className="space-y-3">
                 {tech.advantages.map((advantage, index) => (
-                  <div key={index} className="flex items-start bg-gradient-to-r from-tech-orange/10 to-transparent border-l-4 border-tech-orange rounded-r-lg p-4">
+                  <div key={index} className="flex items-start bg-gradient-to-r from-tech-navy/10 to-transparent border-l-4 border-tech-navy rounded-r-lg p-4">
                     <span className="text-foreground/80 font-nunito">{advantage}</span>
                   </div>
                 ))}
@@ -786,7 +786,7 @@ const TechDetail = () => {
             {/* My Experience */}
             <div className="scroll-reveal stagger-5">
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">My Experience</h2>
-              <div className="bg-tech-navy/5 dark:bg-tech-navy/20 border border-tech-orange/20 rounded-xl p-6">
+              <div className="bg-tech-navy/5 dark:bg-tech-navy/20 border border-tech-navy/20 rounded-xl p-6">
                 <p className="text-lg text-foreground/80 leading-relaxed font-nunito">
                   {tech.myExperience}
                 </p>
@@ -798,10 +798,10 @@ const TechDetail = () => {
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Projects Using {tech.title}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {tech.projects.map((project, index) => (
-                  <div key={index} className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-5 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg">
+                  <div key={index} className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-5 hover:border-tech-navy/50 transition-all duration-300 hover:shadow-lg">
                     <div className="flex items-start">
-                      <div className="w-8 h-8 rounded-full bg-tech-orange/20 flex items-center justify-center mr-3 flex-shrink-0">
-                        <span className="text-tech-orange font-bold font-poppins">{index + 1}</span>
+                      <div className="w-8 h-8 rounded-full bg-tech-navy/20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <span className="text-tech-navy font-bold font-poppins">{index + 1}</span>
                       </div>
                       <span className="text-foreground/80 font-nunito">{project}</span>
                     </div>
@@ -812,12 +812,12 @@ const TechDetail = () => {
 
             {/* CTA */}
             <div className="scroll-reveal stagger-7 text-center pt-8">
-              <div className="bg-gradient-to-r from-tech-navy/10 via-tech-orange/10 to-tech-navy/10 border border-tech-orange/20 rounded-2xl p-8">
+              <div className="bg-gradient-to-r from-tech-navy/10 via-tech-navy/10 to-tech-navy/10 border border-tech-navy/20 rounded-2xl p-8">
                 <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">Interested in working together?</h3>
                 <p className="text-foreground/70 mb-6 font-nunito">Let's discuss how I can leverage {tech.title} for your next project.</p>
                 <Button 
                   size="lg"
-                  className="bg-tech-orange hover:bg-tech-orange/90 text-tech-navy font-bold font-poppins"
+                  className="bg-tech-navy hover:bg-tech-navy/90 text-white font-bold font-poppins"
                   asChild
                 >
                   <Link to="/send-message">
