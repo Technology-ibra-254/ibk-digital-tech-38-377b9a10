@@ -47,8 +47,8 @@ const Navigation = () => {
           <div className="flex items-center space-x-3 relative">
             <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
               <img 
-                src="/lovable-uploads/ibk-logo-dark.png" 
-                alt="IBK Digital Tech" 
+                src="/lovable-uploads/ibi-logo-new.jpg" 
+                alt="iBi Digital Tech" 
                 className="w-18 h-14 object-contain"
               />
             </div>
