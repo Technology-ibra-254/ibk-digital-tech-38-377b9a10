@@ -16,7 +16,7 @@ const Footer = () => {
         <div className="max-w-4xl mx-auto">
           
           {/* Contact Information Section */}
-          <div className="bg-black backdrop-blur-sm border border-white/20 p-8 mb-8">
+          <div className="mb-8">
             <h3 className="text-2xl font-bold text-white mb-6 font-poppins text-center">Get In Touch</h3>
             
             <div className="grid md:grid-cols-2 gap-6 mb-8">
