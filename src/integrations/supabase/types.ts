@@ -47,6 +47,54 @@ export type Database = {
         }
         Relationships: []
       }
+      boost_transactions: {
+        Row: {
+          amount: number
+          boost_duration_hours: number
+          created_at: string
+          id: string
+          payment_id: string | null
+          post_id: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          boost_duration_hours?: number
+          created_at?: string
+          id?: string
+          payment_id?: string | null
+          post_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          boost_duration_hours?: number
+          created_at?: string
+          id?: string
+          payment_id?: string | null
+          post_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "boost_transactions_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "boost_transactions_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       challenge_participants: {
         Row: {
           challenge_id: string
@@ -130,6 +178,111 @@ export type Database = {
         }
         Relationships: []
       }
+      channels: {
+        Row: {
+          avatar_url: string | null
+          banner_url: string | null
+          channel_name: string
+          created_at: string | null
+          description: string | null
+          id: string
+          owner_id: string
+          subscriber_count: number | null
+          updated_at: string | null
+          video_count: number | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          banner_url?: string | null
+          channel_name: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          owner_id: string
+          subscriber_count?: number | null
+          updated_at?: string | null
+          video_count?: number | null
+        }
+        Update: {
+          avatar_url?: string | null
+          banner_url?: string | null
+          channel_name?: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          owner_id?: string
+          subscriber_count?: number | null
+          updated_at?: string | null
+          video_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channels_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      comments: {
+        Row: {
+          content: string
+          created_at: string | null
+          edited_at: string | null
+          id: string
+          is_pinned: boolean | null
+          like_count: number | null
+          parent_comment_id: string | null
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          edited_at?: string | null
+          id?: string
+          is_pinned?: boolean | null
+          like_count?: number | null
+          parent_comment_id?: string | null
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          edited_at?: string | null
+          id?: string
+          is_pinned?: boolean | null
+          like_count?: number | null
+          parent_comment_id?: string | null
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_parent_comment_id_fkey"
+            columns: ["parent_comment_id"]
+            isOneToOne: false
+            referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "comments_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       communities: {
         Row: {
           category: string | null
@@ -202,6 +355,7 @@ export type Database = {
         Row: {
           billing_email: string | null
           created_at: string
+          credits_remaining: number | null
           description: string | null
           email: string
           id: string
@@ -211,6 +365,10 @@ export type Database = {
           name: string
           phone: string | null
           size_range: string | null
+          subscription_end_date: string | null
+          subscription_plan_id: string | null
+          subscription_start_date: string | null
+          subscription_status: string | null
           subscription_tier: string | null
           updated_at: string
           website: string | null
@@ -218,6 +376,7 @@ export type Database = {
         Insert: {
           billing_email?: string | null
           created_at?: string
+          credits_remaining?: number | null
           description?: string | null
           email: string
           id?: string
@@ -227,6 +386,10 @@ export type Database = {
           name: string
           phone?: string | null
           size_range?: string | null
+          subscription_end_date?: string | null
+          subscription_plan_id?: string | null
+          subscription_start_date?: string | null
+          subscription_status?: string | null
           subscription_tier?: string | null
           updated_at?: string
           website?: string | null
@@ -234,6 +397,7 @@ export type Database = {
         Update: {
           billing_email?: string | null
           created_at?: string
+          credits_remaining?: number | null
           description?: string | null
           email?: string
           id?: string
@@ -243,11 +407,23 @@ export type Database = {
           name?: string
           phone?: string | null
           size_range?: string | null
+          subscription_end_date?: string | null
+          subscription_plan_id?: string | null
+          subscription_start_date?: string | null
+          subscription_status?: string | null
           subscription_tier?: string | null
           updated_at?: string
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "companies_subscription_plan_id_fkey"
+            columns: ["subscription_plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       conversations: {
         Row: {
@@ -312,6 +488,51 @@ export type Database = {
         }
         Relationships: []
       }
+      downloads: {
+        Row: {
+          created_at: string
+          file_path: string | null
+          file_size: number | null
+          id: string
+          platform: string
+          quality: string | null
+          status: string
+          thumbnail_url: string | null
+          title: string | null
+          updated_at: string
+          user_id: string | null
+          video_url: string
+        }
+        Insert: {
+          created_at?: string
+          file_path?: string | null
+          file_size?: number | null
+          id?: string
+          platform: string
+          quality?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string | null
+          video_url: string
+        }
+        Update: {
+          created_at?: string
+          file_path?: string | null
+          file_size?: number | null
+          id?: string
+          platform?: string
+          quality?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string | null
+          video_url?: string
+        }
+        Relationships: []
+      }
       endorsements: {
         Row: {
           created_at: string
@@ -350,12 +571,130 @@ export type Database = {
           },
         ]
       }
+      generated_images: {
+        Row: {
+          conversation_id: string | null
+          created_at: string | null
+          id: string
+          image_url: string
+          prompt: string
+          user_id: string
+        }
+        Insert: {
+          conversation_id?: string | null
+          created_at?: string | null
+          id?: string
+          image_url: string
+          prompt: string
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string
+          prompt?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "generated_images_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_applications: {
+        Row: {
+          applicant_email: string
+          applicant_id: string
+          applicant_name: string
+          cover_letter: string | null
+          created_at: string
+          id: string
+          job_id: string
+          resume_url: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          applicant_email: string
+          applicant_id: string
+          applicant_name: string
+          cover_letter?: string | null
+          created_at?: string
+          id?: string
+          job_id: string
+          resume_url?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          applicant_email?: string
+          applicant_id?: string
+          applicant_name?: string
+          cover_letter?: string | null
+          created_at?: string
+          id?: string
+          job_id?: string
+          resume_url?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_matches: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          match_score: number
+          matching_criteria: Json | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          match_score?: number
+          matching_criteria?: Json | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          match_score?: number
+          matching_criteria?: Json | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_matches_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       job_posts: {
         Row: {
           application_count: number | null
           boost_expiry: string | null
-          company_id: string
+          company_id: string | null
           created_at: string
+          creator_id: string | null
           description: string
           employment_type: string | null
           id: string
@@ -370,8 +709,9 @@ export type Database = {
         Insert: {
           application_count?: number | null
           boost_expiry?: string | null
-          company_id: string
+          company_id?: string | null
           created_at?: string
+          creator_id?: string | null
           description: string
           employment_type?: string | null
           id?: string
@@ -386,8 +726,9 @@ export type Database = {
         Update: {
           application_count?: number | null
           boost_expiry?: string | null
-          company_id?: string
+          company_id?: string | null
           created_at?: string
+          creator_id?: string | null
           description?: string
           employment_type?: string | null
           id?: string
@@ -483,13 +824,96 @@ export type Database = {
         }
         Relationships: []
       }
+      playlist_videos: {
+        Row: {
+          added_at: string | null
+          id: string
+          playlist_id: string
+          position: number
+          video_id: string
+        }
+        Insert: {
+          added_at?: string | null
+          id?: string
+          playlist_id: string
+          position: number
+          video_id: string
+        }
+        Update: {
+          added_at?: string | null
+          id?: string
+          playlist_id?: string
+          position?: number
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "playlist_videos_playlist_id_fkey"
+            columns: ["playlist_id"]
+            isOneToOne: false
+            referencedRelation: "playlists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "playlist_videos_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      playlists: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          is_public: boolean | null
+          title: string
+          updated_at: string | null
+          user_id: string
+          video_count: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean | null
+          title: string
+          updated_at?: string | null
+          user_id: string
+          video_count?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean | null
+          title?: string
+          updated_at?: string | null
+          user_id?: string
+          video_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "playlists_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       post_interactions: {
         Row: {
           content: string | null
           created_at: string
           id: string
           interaction_type: string
+          like_count: number | null
+          parent_id: string | null
           post_id: string
+          target_comment_id: string | null
           user_id: string
         }
         Insert: {
@@ -497,7 +921,10 @@ export type Database = {
           created_at?: string
           id?: string
           interaction_type: string
+          like_count?: number | null
+          parent_id?: string | null
           post_id: string
+          target_comment_id?: string | null
           user_id: string
         }
         Update: {
@@ -505,15 +932,32 @@ export type Database = {
           created_at?: string
           id?: string
           interaction_type?: string
+          like_count?: number | null
+          parent_id?: string | null
           post_id?: string
+          target_comment_id?: string | null
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "post_interactions_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "post_interactions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "post_interactions_post_id_fkey"
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_interactions_target_comment_id_fkey"
+            columns: ["target_comment_id"]
+            isOneToOne: false
+            referencedRelation: "post_interactions"
             referencedColumns: ["id"]
           },
         ]
@@ -588,8 +1032,11 @@ export type Database = {
           phone: string | null
           preferences: Json | null
           skills: Json | null
+          talent_score: number | null
           updated_at: string
           user_id: string
+          verification_documents: Json | null
+          verification_status: string | null
           verified: boolean | null
         }
         Insert: {
@@ -604,8 +1051,11 @@ export type Database = {
           phone?: string | null
           preferences?: Json | null
           skills?: Json | null
+          talent_score?: number | null
           updated_at?: string
           user_id: string
+          verification_documents?: Json | null
+          verification_status?: string | null
           verified?: boolean | null
         }
         Update: {
@@ -620,11 +1070,69 @@ export type Database = {
           phone?: string | null
           preferences?: Json | null
           skills?: Json | null
+          talent_score?: number | null
           updated_at?: string
           user_id?: string
+          verification_documents?: Json | null
+          verification_status?: string | null
           verified?: boolean | null
         }
         Relationships: []
+      }
+      reports: {
+        Row: {
+          category: string
+          comment_id: string | null
+          created_at: string | null
+          description: string | null
+          id: string
+          reporter_id: string
+          status: string | null
+          video_id: string | null
+        }
+        Insert: {
+          category: string
+          comment_id?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          reporter_id: string
+          status?: string | null
+          video_id?: string | null
+        }
+        Update: {
+          category?: string
+          comment_id?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          reporter_id?: string
+          status?: string | null
+          video_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "reports_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       saved_notes: {
         Row: {
@@ -661,6 +1169,56 @@ export type Database = {
           },
         ]
       }
+      saved_posts: {
+        Row: {
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_posts_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_profiles: {
+        Row: {
+          created_at: string
+          id: string
+          saved_user_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          saved_user_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          saved_user_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       skills: {
         Row: {
           category: string
@@ -687,6 +1245,87 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      subscription_plans: {
+        Row: {
+          created_at: string
+          description: string | null
+          features: Json
+          id: string
+          is_active: boolean | null
+          max_boosted_posts: number | null
+          max_job_posts: number | null
+          name: string
+          price_monthly: number
+          priority_matching: boolean | null
+          talent_pool_access: boolean | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          features?: Json
+          id?: string
+          is_active?: boolean | null
+          max_boosted_posts?: number | null
+          max_job_posts?: number | null
+          name: string
+          price_monthly: number
+          priority_matching?: boolean | null
+          talent_pool_access?: boolean | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          features?: Json
+          id?: string
+          is_active?: boolean | null
+          max_boosted_posts?: number | null
+          max_job_posts?: number | null
+          name?: string
+          price_monthly?: number
+          priority_matching?: boolean | null
+          talent_pool_access?: boolean | null
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          channel_id: string
+          id: string
+          notifications_enabled: boolean | null
+          subscribed_at: string | null
+          user_id: string
+        }
+        Insert: {
+          channel_id: string
+          id?: string
+          notifications_enabled?: boolean | null
+          subscribed_at?: string | null
+          user_id: string
+        }
+        Update: {
+          channel_id?: string
+          id?: string
+          notifications_enabled?: boolean | null
+          subscribed_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "channels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
       }
       templates: {
         Row: {
@@ -777,6 +1416,24 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_skills: {
         Row: {
           created_at: string
@@ -818,15 +1475,185 @@ export type Database = {
           },
         ]
       }
+      video_likes: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_like: boolean
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_like: boolean
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_like?: boolean
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "video_likes_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      videos: {
+        Row: {
+          category: string | null
+          comment_count: number | null
+          created_at: string | null
+          creator_id: string
+          description: string | null
+          dislike_count: number | null
+          duration: number | null
+          id: string
+          is_comments_enabled: boolean | null
+          like_count: number | null
+          status: string | null
+          tags: string[] | null
+          thumbnail_url: string | null
+          title: string
+          updated_at: string | null
+          upload_date: string | null
+          video_url: string | null
+          view_count: number | null
+          visibility: string | null
+        }
+        Insert: {
+          category?: string | null
+          comment_count?: number | null
+          created_at?: string | null
+          creator_id: string
+          description?: string | null
+          dislike_count?: number | null
+          duration?: number | null
+          id?: string
+          is_comments_enabled?: boolean | null
+          like_count?: number | null
+          status?: string | null
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string | null
+          upload_date?: string | null
+          video_url?: string | null
+          view_count?: number | null
+          visibility?: string | null
+        }
+        Update: {
+          category?: string | null
+          comment_count?: number | null
+          created_at?: string | null
+          creator_id?: string
+          description?: string | null
+          dislike_count?: number | null
+          duration?: number | null
+          id?: string
+          is_comments_enabled?: boolean | null
+          like_count?: number | null
+          status?: string | null
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string | null
+          upload_date?: string | null
+          video_url?: string | null
+          view_count?: number | null
+          visibility?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "videos_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      watch_history: {
+        Row: {
+          completed: boolean | null
+          id: string
+          user_id: string
+          video_id: string
+          watch_duration: number | null
+          watched_at: string | null
+        }
+        Insert: {
+          completed?: boolean | null
+          id?: string
+          user_id: string
+          video_id: string
+          watch_duration?: number | null
+          watched_at?: string | null
+        }
+        Update: {
+          completed?: boolean | null
+          id?: string
+          user_id?: string
+          video_id?: string
+          watch_duration?: number | null
+          watched_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watch_history_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "watch_history_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      calculate_talent_match_score: {
+        Args: {
+          job_experience_required: number
+          job_skills: string[]
+          user_experience_years: number
+          user_skills: Json
+        }
+        Returns: number
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "creator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -953,6 +1780,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "creator", "user"],
+    },
   },
 } as const
