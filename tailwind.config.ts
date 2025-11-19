@@ -68,12 +68,17 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				tech: {
-					violet: 'hsl(var(--tech-violet))',
+					red: 'hsl(var(--tech-red))',
+					yellow: 'hsl(var(--tech-yellow))',
+					blue: 'hsl(var(--tech-blue))',
 					navy: 'hsl(var(--tech-navy))',
+					black: 'hsl(var(--tech-black))',
+					white: 'hsl(var(--tech-white))',
+					/* Legacy aliases */
+					violet: 'hsl(var(--tech-violet))',
 					accent: 'hsl(var(--tech-accent))',
 					glow: 'hsl(var(--tech-glow))',
-					orange: 'hsl(var(--tech-orange))',
-					red: 'hsl(var(--tech-red))'
+					orange: 'hsl(var(--tech-orange))'
 				},
 				'hero-background': 'hsl(var(--hero-background))'
 			},
