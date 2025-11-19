@@ -3,7 +3,7 @@ import React from "react";
 const SubpageFooter: React.FC = () => {
   const year = new Date().getFullYear();
   return (
-    <footer aria-label="Subpage footer" className="bg-black border-t border-white/20">
+    <footer aria-label="Subpage footer" className="bg-tech-navy/90 border-t border-white/20" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
       <div className="container mx-auto px-4 py-8 text-center space-y-3">
         <p className="text-sm md:text-base font-semibold text-white">
           © {year} IBK DIGITAL TECH. All rights reserved.
