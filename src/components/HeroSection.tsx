@@ -81,9 +81,6 @@ const HeroSection = () => {
               {/* CTA Section */}
               <div className="space-y-4 md:space-y-5">
                 <div className="bg-black/60 border border-white/20 p-6 md:p-8 space-y-4 shadow-2xl animate-slide-in-right" style={{ animationDelay: '0.7s' }}>
-                  <h3 className="text-xl md:text-2xl font-bold text-white font-poppins text-center md:text-left">
-                    Get Started
-                  </h3>
                   
                   <div className="space-y-3">
                     <Button
