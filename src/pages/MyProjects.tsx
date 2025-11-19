@@ -122,14 +122,14 @@ const MyProjects = () => {
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : 'space-y-8'}>
                 {/* LECQAY VENTURES */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
-                  <div className="relative h-96 overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden">
                     <img
                       src="/lovable-uploads/lecqay-construction-new.jpg"
                       alt="LECQAY VENTURES - Construction & Engineering company website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/60 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider shadow-lg">
                         <Globe className="w-4 h-4" />
@@ -161,14 +161,14 @@ const MyProjects = () => {
 
                 {/* YB PRINTING SOLUTIONS */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
-                  <div className="relative h-96 overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden">
                     <img
                       src="/lovable-uploads/yb-printing-project.jpg"
                       alt="YB PRINTING SOLUTIONS - Commercial printing and branding website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/60 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-red text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                         <ShoppingCart className="w-4 h-4" />
@@ -200,14 +200,14 @@ const MyProjects = () => {
 
                 {/* POKOLOKO PHOTOGRAPHY */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
-                  <div className="relative h-96 overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden">
                     <img
                       src="/lovable-uploads/pokoloko-photography-project.jpg"
                       alt="Pokoloko Photography portfolio website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/60 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                         <Camera className="w-4 h-4" />
@@ -239,14 +239,14 @@ const MyProjects = () => {
 
                 {/* KIREWE HYBRID SENIOR SCHOOL */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
-                  <div className="relative h-96 overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden">
                     <img
                       src="/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png"
                       alt="Kirewe Hybrid Senior School website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/60 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                         <GraduationCap className="w-4 h-4" />
