@@ -720,14 +720,14 @@ const TechDetail = () => {
               backgroundRepeat: 'no-repeat'
             }}
           >
-            {/* Dark overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-br from-tech-navy/95 via-tech-navy/90 to-tech-orange/40"></div>
+            {/* Black and blue gradient overlay for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-br from-black/50 via-tech-navy/40 to-black/50"></div>
           </div>
         )}
         
         {/* Fallback gradient if no hero image */}
         {!tech.heroImage && (
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-tech-navy via-tech-navy/90 to-tech-orange/20"></div>
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-black via-tech-navy to-black"></div>
         )}
         
         <div className="container mx-auto px-4 relative z-10">
