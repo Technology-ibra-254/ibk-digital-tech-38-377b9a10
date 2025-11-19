@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const TechCard = ({ title, description, techId, heroImage, index }: { title: string; description: string; techId: string; heroImage?: string; index: number }) => {
+const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string }) => {
   const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
   
   return (
@@ -36,7 +36,7 @@ const TechCard = ({ title, description, techId, heroImage, index }: { title: str
           <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-navy transition-colors">{title}</h3>
           <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
           <div className="mt-4 text-tech-navy text-base font-bold flex items-center gap-2 font-nunito">
-            Learn more
+            {buttonText}
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
@@ -52,124 +52,144 @@ const ToolsSection = () => {
       id: "javascript",
       title: "JavaScript",
       description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
-      heroImage: "/lovable-uploads/javascript-hero-new.png"
+      heroImage: "/lovable-uploads/javascript-hero-new.png",
+      buttonText: "Explore JS"
     },
     {
       id: "java",
       title: "Java",
       description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
-      heroImage: "/lovable-uploads/java-hero-new.jpg"
+      heroImage: "/lovable-uploads/java-hero-new.jpg",
+      buttonText: "Discover Java"
     },
     {
       id: "php",
       title: "PHP",
       description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
-      heroImage: "/lovable-uploads/php-hero.jpg"
+      heroImage: "/lovable-uploads/php-hero.jpg",
+      buttonText: "View Details"
     },
     {
       id: "sql",
       title: "SQL",
       description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
-      heroImage: "/lovable-uploads/sql-hero.png"
+      heroImage: "/lovable-uploads/sql-hero.png",
+      buttonText: "Learn SQL"
     },
     // Frameworks
     {
       id: "react",
       title: "React.js",
       description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
-      heroImage: "/lovable-uploads/react-hero.jpg"
+      heroImage: "/lovable-uploads/react-hero.jpg",
+      buttonText: "See React"
     },
     {
       id: "vue",
       title: "Vue.js",
       description: "Progressive JavaScript framework for building user interfaces",
-      heroImage: "/lovable-uploads/vue-hero.jpg"
+      heroImage: "/lovable-uploads/vue-hero.jpg",
+      buttonText: "Explore Vue"
     },
     {
       id: "nodejs",
       title: "Node.js",
       description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
-      heroImage: "/lovable-uploads/nodejs-hero-new.png"
+      heroImage: "/lovable-uploads/nodejs-hero-new.png",
+      buttonText: "Check Node"
     },
     {
       id: "jquery",
       title: "jQuery",
       description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
-      heroImage: "/lovable-uploads/jquery-hero.jpg"
+      heroImage: "/lovable-uploads/jquery-hero.jpg",
+      buttonText: "Read More"
     },
     {
       id: "bootstrap",
       title: "Bootstrap",
       description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
-      heroImage: "/lovable-uploads/bootstrap-hero.png"
+      heroImage: "/lovable-uploads/bootstrap-hero.png",
+      buttonText: "Explore Bootstrap"
     },
     {
       id: "tailwind",
       title: "Tailwind CSS",
       description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
-      heroImage: "/lovable-uploads/tailwind-css-hero.jpeg"
+      heroImage: "/lovable-uploads/tailwind-css-hero.jpeg",
+      buttonText: "View Tailwind"
     },
     // Editing Tools
     {
       id: "canva",
       title: "Canva",
       description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
-      heroImage: "/lovable-uploads/canva-hero-new.webp"
+      heroImage: "/lovable-uploads/canva-hero-new.webp",
+      buttonText: "Try Canva"
     },
     {
       id: "figma",
       title: "Figma",
       description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration.",
-      heroImage: "/lovable-uploads/figma-hero.jpg"
+      heroImage: "/lovable-uploads/figma-hero.jpg",
+      buttonText: "See Figma"
     },
     {
       id: "photoshop",
       title: "Photoshop",
       description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
-      heroImage: "/lovable-uploads/photoshop-hero.jpeg"
+      heroImage: "/lovable-uploads/photoshop-hero.jpeg",
+      buttonText: "Learn Photoshop"
     },
     {
       id: "ai",
       title: "Artificial Intelligence",
       description: "Leveraging AI technologies and machine learning for intelligent automation, data analysis, and innovative solutions.",
-      heroImage: "/lovable-uploads/ai-hero.jpeg"
+      heroImage: "/lovable-uploads/ai-hero.jpeg",
+      buttonText: "Discover AI"
     },
     // Others
     {
       id: "html5",
       title: "HTML5",
       description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
-      heroImage: "/lovable-uploads/html5-hero-new.jpg"
+      heroImage: "/lovable-uploads/html5-hero-new.jpg",
+      buttonText: "Master HTML5"
     },
     {
       id: "css",
       title: "CSS",
       description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
-      heroImage: "/lovable-uploads/css-hero.jpeg"
+      heroImage: "/lovable-uploads/css-hero.jpeg",
+      buttonText: "Learn CSS"
     },
     {
       id: "sass",
       title: "SASS",
       description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets.",
-      heroImage: "/lovable-uploads/sass-hero.png"
+      heroImage: "/lovable-uploads/sass-hero.png",
+      buttonText: "Try SASS"
     },
     {
       id: "api",
       title: "API",
       description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
-      heroImage: "/lovable-uploads/api-hero.jpg"
+      heroImage: "/lovable-uploads/api-hero.jpg",
+      buttonText: "Explore APIs"
     },
     {
       id: "github",
       title: "Github",
       description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows.",
-      heroImage: "/lovable-uploads/github-hero.jpeg"
+      heroImage: "/lovable-uploads/github-hero.jpeg",
+      buttonText: "See Github"
     },
     {
       id: "gitlab",
       title: "Gitlab",
       description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system.",
-      heroImage: "/lovable-uploads/gitlab-hero.jpg"
+      heroImage: "/lovable-uploads/gitlab-hero.jpg",
+      buttonText: "View Gitlab"
     }
   ];
 
@@ -197,6 +217,7 @@ const ToolsSection = () => {
                 techId={tech.id} 
                 heroImage={tech.heroImage}
                 index={index}
+                buttonText={tech.buttonText}
               />
             ))}
           </div>
