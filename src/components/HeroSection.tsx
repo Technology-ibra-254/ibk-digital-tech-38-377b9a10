@@ -57,10 +57,10 @@ const HeroSection = () => {
           
           {/* Header Section - Top Left Aligned */}
           <div className="text-left space-y-3 pt-2 md:pt-4 max-w-6xl mx-auto w-full">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight font-poppins animate-fade-in-scale" style={{ animationDelay: '0.1s' }}>
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight font-poppins animate-fade-in-scale" style={{ animationDelay: '0.1s' }}>
               Hi, I'm <span className="text-tech-orange bg-clip-text">K. IBRAHIM</span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-white/90 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.3s' }}>
+            <p className="text-sm sm:text-lg md:text-xl text-white/90 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.3s' }}>
               Freelance Software Developer | Online Services Provider | Graphics/Logo Designer
             </p>
           </div>
