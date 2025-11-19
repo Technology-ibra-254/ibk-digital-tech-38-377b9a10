@@ -1,45 +1,16 @@
 import { Button } from "@/components/ui/button";
-import { Phone, Facebook, Instagram, Mail, Linkedin, Loader2 } from "lucide-react";
-import { SiWhatsapp, SiX } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  const [loadingState, setLoadingState] = useState<string | null>(null);
-  const [showContactOptions, setShowContactOptions] = useState(false);
 
   const handleViewProjects = () => {
-    setLoadingState('projects');
-    setTimeout(() => {
-      navigate('/my-projects');
-      setLoadingState(null);
-    }, 300);
-  };
-
-  const handleStreamingHub = () => {
-    setLoadingState('streaming');
-    setTimeout(() => {
-      navigate('/streaming');
-      setLoadingState(null);
-    }, 300);
-  };
-
-  const handleServices = () => {
-    setLoadingState('services');
-    setTimeout(() => {
-      navigate('/services');
-      setLoadingState(null);
-    }, 300);
+    navigate('/my-projects');
   };
 
   const handleHireMe = () => {
-    setLoadingState('hire');
-    setTimeout(() => {
-      navigate('/send-message');
-      setLoadingState(null);
-    }, 300);
+    navigate('/send-message');
   };
 
   return (
@@ -117,32 +88,16 @@ const HeroSection = () => {
                   <div className="space-y-3">
                     <Button
                       onClick={handleViewProjects}
-                      disabled={loadingState === 'projects'}
-                      className="w-full bg-tech-orange text-tech-navy hover:bg-tech-orange/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
+                      className="w-full bg-tech-navy text-white hover:bg-tech-navy/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
                     >
-                      {loadingState === 'projects' ? (
-                        <>
-                          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                          Loading...
-                        </>
-                      ) : (
-                        'View My Projects'
-                      )}
+                      View My Projects
                     </Button>
 
                     <Button 
                       onClick={handleHireMe}
-                      disabled={loadingState === 'hire'}
                       className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
                     >
-                      {loadingState === 'hire' ? (
-                        <>
-                          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                          Loading...
-                        </>
-                      ) : (
-                        'Book a Service'
-                      )}
+                      Book a Service
                     </Button>
                   </div>
                 </div>
