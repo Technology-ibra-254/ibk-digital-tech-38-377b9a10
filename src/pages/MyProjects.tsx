@@ -30,40 +30,38 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-32 pb-12 relative overflow-hidden">
-        <div className="container mx-auto px-4">
+      <section className="pt-20 pb-12 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
+        >
+          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 31, 63, 0.4)' }}></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-foreground hover:text-tech-yellow transition-colors mb-8 font-poppins group relative z-10"
+            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-8 font-poppins group"
           >
             <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
           </button>
           
-          <div className="relative w-full max-w-4xl mx-auto aspect-square overflow-hidden mb-8">
-            <div 
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
-            >
-              <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 31, 63, 0.4)' }}></div>
+          <div className="text-center max-w-4xl mx-auto py-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-6 backdrop-blur-sm">
+              <div className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-tech-yellow">Portfolio Showcase</span>
             </div>
-            
-            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-6 backdrop-blur-sm">
-                <div className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse"></div>
-                <span className="text-sm font-medium text-tech-yellow">Portfolio Showcase</span>
-              </div>
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white font-poppins">
-                My <span className="text-tech-yellow">Projects</span>
-              </h1>
-              <p className="text-xl text-white/80 mb-8 leading-relaxed font-nunito max-w-2xl">
-                Explore a collection of innovative solutions, creative implementations, and impactful digital experiences
-              </p>
-            </div>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white font-poppins">
+              My <span className="text-tech-yellow">Projects</span>
+            </h1>
+            <p className="text-xl text-white/80 mb-8 leading-relaxed font-nunito max-w-2xl mx-auto">
+              Explore a collection of innovative solutions, creative implementations, and impactful digital experiences
+            </p>
           </div>
 
           {/* Category Filter & View Toggle */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-6xl mx-auto pb-8">
             <div className="flex flex-wrap items-center justify-center gap-3">
               {categories.map((cat) => {
                 const Icon = cat.icon;
@@ -74,7 +72,7 @@ const MyProjects = () => {
                     className={`inline-flex items-center gap-2 px-6 py-3 font-semibold transition-all duration-300 ${
                       selectedCategory === cat.id
                         ? 'bg-tech-yellow text-tech-navy shadow-lg scale-105'
-                        : 'bg-tech-navy/10 text-foreground hover:bg-tech-navy/20 backdrop-blur-sm'
+                        : 'bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -87,7 +85,7 @@ const MyProjects = () => {
               <button
                 onClick={() => setViewMode('grid')}
                 className={`p-3 transition-all ${
-                  viewMode === 'grid' ? 'bg-tech-yellow text-tech-navy' : 'bg-tech-navy/10 text-foreground hover:bg-tech-navy/20'
+                  viewMode === 'grid' ? 'bg-tech-yellow text-tech-navy' : 'bg-white/10 text-white hover:bg-white/20'
                 }`}
               >
                 <Grid3x3 className="w-5 h-5" />
@@ -95,7 +93,7 @@ const MyProjects = () => {
               <button
                 onClick={() => setViewMode('list')}
                 className={`p-3 transition-all ${
-                  viewMode === 'list' ? 'bg-tech-yellow text-tech-navy' : 'bg-tech-navy/10 text-foreground hover:bg-tech-navy/20'
+                  viewMode === 'list' ? 'bg-tech-yellow text-tech-navy' : 'bg-white/10 text-white hover:bg-white/20'
                 }`}
               >
                 <List className="w-5 h-5" />
@@ -124,14 +122,13 @@ const MyProjects = () => {
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : 'space-y-8'}>
                 {/* LECQAY VENTURES */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
-                  <div className="relative aspect-square overflow-hidden">
+                  <div className="relative h-80 overflow-hidden">
                     <img
                       src="/lovable-uploads/lecqay-construction-new.jpg"
                       alt="LECQAY VENTURES - Construction & Engineering company website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider shadow-lg">
                         <Globe className="w-4 h-4" />
@@ -163,14 +160,13 @@ const MyProjects = () => {
 
                 {/* YB PRINTING SOLUTIONS */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
-                  <div className="relative aspect-square overflow-hidden">
+                  <div className="relative h-80 overflow-hidden">
                     <img
                       src="/lovable-uploads/yb-printing-project.jpg"
                       alt="YB PRINTING SOLUTIONS - Commercial printing and branding website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-red text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                         <ShoppingCart className="w-4 h-4" />
@@ -202,14 +198,13 @@ const MyProjects = () => {
 
                 {/* POKOLOKO PHOTOGRAPHY */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
-                  <div className="relative aspect-square overflow-hidden">
+                  <div className="relative h-80 overflow-hidden">
                     <img
                       src="/lovable-uploads/pokoloko-photography-project.jpg"
                       alt="Pokoloko Photography portfolio website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                         <Camera className="w-4 h-4" />
@@ -241,14 +236,13 @@ const MyProjects = () => {
 
                 {/* KIREWE HYBRID SENIOR SCHOOL */}
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
-                  <div className="relative aspect-square overflow-hidden">
+                  <div className="relative h-80 overflow-hidden">
                     <img
                       src="/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png"
                       alt="Kirewe Hybrid Senior School website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/50 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" style={{ backgroundColor: 'rgba(0, 31, 63, 0.3)' }}></div>
                     <div className="absolute top-4 left-4">
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                         <GraduationCap className="w-4 h-4" />
