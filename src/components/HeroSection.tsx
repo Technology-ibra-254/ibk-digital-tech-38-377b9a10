@@ -85,7 +85,8 @@ const HeroSection = () => {
                   <div className="space-y-3">
                     <Button
                       onClick={handleViewProjects}
-                      className="w-full bg-tech-navy text-white hover:bg-tech-navy/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
+                      className="w-full text-white hover:opacity-90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
+                      style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}
                     >
                       View My Projects
                     </Button>
