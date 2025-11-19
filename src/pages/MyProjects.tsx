@@ -200,7 +200,7 @@ const MyProjects = () => {
                 <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
                   <div className="relative h-80 overflow-hidden">
                     <img
-                      src="/lovable-uploads/pokoloko-photography-project.jpg"
+                      src="/lovable-uploads/pokoloko-photography-new.jpg"
                       alt="Pokoloko Photography portfolio website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
