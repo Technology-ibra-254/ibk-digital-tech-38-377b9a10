@@ -48,8 +48,8 @@ const Navigation = () => {
             <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
               <img 
                 src="/lovable-uploads/ibi-logo-new.jpg" 
-                alt="iBi Digital Tech" 
-                className="w-18 h-14 object-contain"
+                alt="IBK Digital Tech" 
+                className="w-18 h-14 object-contain rounded-lg"
               />
             </div>
           </div>

@@ -18,10 +18,10 @@ const Footer = () => {
             <div className="flex items-center space-x-3">
               <img 
                 src="/lovable-uploads/ibi-logo-new.jpg" 
-                alt="iBi Digital Tech" 
-                className="w-10 h-10 object-contain"
+                alt="IBK Digital Tech" 
+                className="w-10 h-10 object-contain rounded-lg"
               />
-              <h3 className="text-xl font-bold text-white">iBi DIGITAL TECH</h3>
+              <h3 className="text-xl font-bold text-white">IBK DIGITAL TECH</h3>
             </div>
             <p className="text-tech-red font-medium">Innovation & Technology</p>
             
