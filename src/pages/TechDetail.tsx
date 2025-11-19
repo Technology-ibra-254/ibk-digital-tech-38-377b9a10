@@ -4,7 +4,6 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 interface TechInfo {
@@ -682,8 +681,7 @@ const TechDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <OpeningAnimation />
+    <div className="min-h-screen bg-background animate-slide-in-right">
       <Navigation />
       
       {/* Back Button */}

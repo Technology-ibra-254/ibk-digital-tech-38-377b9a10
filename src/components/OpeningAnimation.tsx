@@ -2,17 +2,25 @@ import { useState, useEffect } from "react";
 import ibkLogo from "@/assets/ibk-logo.jpg";
 
 const OpeningAnimation = () => {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(() => {
+    // Only show if this is the first load (no session flag exists)
+    return !sessionStorage.getItem('hasShownOpeningAnimation');
+  });
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
+    if (!isVisible) return;
+
+    // Mark that we've shown the animation
+    sessionStorage.setItem('hasShownOpeningAnimation', 'true');
+
     const timer = setTimeout(() => {
       setFadeOut(true);
       setTimeout(() => setIsVisible(false), 500);
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isVisible]);
 
   if (!isVisible) return null;
 

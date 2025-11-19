@@ -23,7 +23,6 @@ import { ArrowLeft, Send, Mail, Phone, MessageCircle } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const SendMessage = () => {
@@ -101,8 +100,7 @@ const SendMessage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <OpeningAnimation />
+    <div className="min-h-screen bg-background animate-slide-in-right">
       <Navigation />
       
       {/* Back Button */}

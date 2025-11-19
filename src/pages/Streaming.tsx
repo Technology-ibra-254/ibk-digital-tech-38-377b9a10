@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
@@ -75,8 +74,7 @@ const Streaming = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent dark:bg-[hsl(var(--background))]">
-      <OpeningAnimation />
+    <div className="min-h-screen bg-transparent dark:bg-[hsl(var(--background))] animate-slide-in-right">
       <Navigation />
       
       {/* Back Button */}
