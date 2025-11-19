@@ -24,9 +24,9 @@ const Footer = () => {
               <div className="space-y-4">
                 <a 
                   href="tel:+254757033657" 
-                  className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 rounded-xl transition-all duration-300 hover:scale-105 group"
+                  className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-105 group"
                 >
-                  <div className="p-3 bg-tech-red rounded-lg group-hover:bg-tech-red/80 transition-colors">
+                  <div className="p-3 bg-tech-red group-hover:bg-tech-red/80 transition-colors">
                     <Phone className="h-5 w-5 text-white" />
                   </div>
                   <div>
@@ -37,9 +37,9 @@ const Footer = () => {
                 
                 <a 
                   href="mailto:ibrahktech@gmail.com" 
-                  className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 rounded-xl transition-all duration-300 hover:scale-105 group"
+                  className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-105 group"
                 >
-                  <div className="p-3 bg-tech-blue rounded-lg group-hover:bg-tech-blue/80 transition-colors">
+                  <div className="p-3 bg-tech-blue group-hover:bg-tech-blue/80 transition-colors">
                     <Mail className="h-5 w-5 text-white" />
                   </div>
                   <div>
@@ -51,8 +51,8 @@ const Footer = () => {
               
               {/* Location & Support */}
               <div className="space-y-4">
-                <div className="flex items-center space-x-4 p-4 bg-white/5 rounded-xl">
-                  <div className="p-3 bg-tech-yellow rounded-lg">
+                <div className="flex items-center space-x-4 p-4 bg-white/5">
+                  <div className="p-3 bg-tech-yellow">
                     <MapPin className="h-5 w-5 text-black" />
                   </div>
                   <div>
@@ -61,8 +61,8 @@ const Footer = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-4 p-4 bg-white/5 rounded-xl">
-                  <div className="p-3 bg-tech-navy rounded-lg">
+                <div className="flex items-center space-x-4 p-4 bg-white/5">
+                  <div className="p-3 bg-tech-navy">
                     <Clock className="h-5 w-5 text-white" />
                   </div>
                   <div>
@@ -81,7 +81,7 @@ const Footer = () => {
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-whatsapp))] rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-whatsapp))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="WhatsApp"
                 >
                   <SiWhatsapp className="h-6 w-6 text-[hsl(var(--brand-whatsapp))] group-hover:text-white transition-colors" />
@@ -90,7 +90,7 @@ const Footer = () => {
                   href="https://www.facebook.com/ibrahim.khazri.12"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-facebook))] rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-facebook))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="Facebook"
                 >
                   <Facebook className="h-6 w-6 text-[hsl(var(--brand-facebook))] group-hover:text-white transition-colors" />
@@ -99,7 +99,7 @@ const Footer = () => {
                   href="https://www.instagram.com/officialahim11.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-instagram))] rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-instagram))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="Instagram"
                 >
                   <Instagram className="h-6 w-6 text-[hsl(var(--brand-instagram))] group-hover:text-white transition-colors" />
@@ -108,7 +108,7 @@ const Footer = () => {
                   href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-white rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-4 bg-white/10 hover:bg-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="X (Twitter)"
                 >
                   <SiX className="h-6 w-6 text-white group-hover:text-black transition-colors" />
@@ -117,7 +117,7 @@ const Footer = () => {
                   href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-linkedin))] rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-linkedin))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-6 w-6 text-[hsl(var(--brand-linkedin))] group-hover:text-white transition-colors" />
