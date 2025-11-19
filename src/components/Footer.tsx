@@ -9,7 +9,7 @@ const TikTokIcon = () => (
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white border-t border-white/20 py-16 scroll-reveal">
+    <footer className="bg-tech-navy/90 text-white border-t border-white/20 py-16 scroll-reveal" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
       <div className="container mx-auto px-4">
         
         {/* Main Footer Content */}
@@ -27,7 +27,7 @@ const Footer = () => {
                   className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-105 group"
                 >
                   <div className="p-3 bg-tech-red group-hover:bg-tech-red/80 transition-colors">
-                    <Phone className="h-5 w-5 text-white" />
+                    <Phone className="h-4 w-4 text-white" />
                   </div>
                   <div>
                     <p className="text-xs text-white/60 font-nunito">Phone</p>
@@ -40,7 +40,7 @@ const Footer = () => {
                   className="flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-105 group"
                 >
                   <div className="p-3 bg-tech-blue group-hover:bg-tech-blue/80 transition-colors">
-                    <Mail className="h-5 w-5 text-white" />
+                    <Mail className="h-4 w-4 text-white" />
                   </div>
                   <div>
                     <p className="text-xs text-white/60 font-nunito">Email</p>
@@ -53,7 +53,7 @@ const Footer = () => {
               <div className="space-y-4">
                 <div className="flex items-center space-x-4 p-4 bg-white/5">
                   <div className="p-3 bg-tech-yellow">
-                    <MapPin className="h-5 w-5 text-black" />
+                    <MapPin className="h-4 w-4 text-black" />
                   </div>
                   <div>
                     <p className="text-xs text-white/60 font-nunito">Location</p>
@@ -63,7 +63,7 @@ const Footer = () => {
                 
                 <div className="flex items-center space-x-4 p-4 bg-white/5">
                   <div className="p-3 bg-tech-navy">
-                    <Clock className="h-5 w-5 text-white" />
+                    <Clock className="h-4 w-4 text-white" />
                   </div>
                   <div>
                     <p className="text-xs text-white/60 font-nunito">Support</p>
@@ -81,46 +81,46 @@ const Footer = () => {
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-whatsapp))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-whatsapp))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="WhatsApp"
                 >
-                  <SiWhatsapp className="h-6 w-6 text-[hsl(var(--brand-whatsapp))] group-hover:text-white transition-colors" />
+                  <SiWhatsapp className="h-5 w-5 text-[hsl(var(--brand-whatsapp))] group-hover:text-white transition-colors" />
                 </a>
                 <a
                   href="https://www.facebook.com/ibrahim.khazri.12"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-facebook))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-facebook))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="Facebook"
                 >
-                  <Facebook className="h-6 w-6 text-[hsl(var(--brand-facebook))] group-hover:text-white transition-colors" />
+                  <Facebook className="h-5 w-5 text-[hsl(var(--brand-facebook))] group-hover:text-white transition-colors" />
                 </a>
                 <a
                   href="https://www.instagram.com/officialahim11.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-instagram))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-instagram))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="Instagram"
                 >
-                  <Instagram className="h-6 w-6 text-[hsl(var(--brand-instagram))] group-hover:text-white transition-colors" />
+                  <Instagram className="h-5 w-5 text-[hsl(var(--brand-instagram))] group-hover:text-white transition-colors" />
                 </a>
                 <a
                   href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-3 bg-white/10 hover:bg-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="X (Twitter)"
                 >
-                  <SiX className="h-6 w-6 text-white group-hover:text-black transition-colors" />
+                  <SiX className="h-5 w-5 text-white group-hover:text-black transition-colors" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-4 bg-white/10 hover:bg-[hsl(var(--brand-linkedin))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                  className="group p-3 bg-white/10 hover:bg-[hsl(var(--brand-linkedin))] transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="h-6 w-6 text-[hsl(var(--brand-linkedin))] group-hover:text-white transition-colors" />
+                  <Linkedin className="h-5 w-5 text-[hsl(var(--brand-linkedin))] group-hover:text-white transition-colors" />
                 </a>
               </div>
             </div>
