@@ -1,4 +1,4 @@
-import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Shield, Zap, Linkedin } from "lucide-react";
+import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 
 const TikTokIcon = () => (
@@ -12,80 +12,25 @@ const Footer = () => {
     <footer className="bg-black text-white border-t border-white/10 py-12 scroll-reveal">
       <div className="container mx-auto px-4">
         <div className="bg-black backdrop-blur-sm p-8">
-        <div className="grid md:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <img 
-                src="/lovable-uploads/ibi-logo-new.jpg" 
-                alt="IBK Digital Tech" 
-                className="w-10 h-10 object-contain rounded-lg"
-              />
-              <h3 className="text-xl font-bold text-white">IBK DIGITAL TECH</h3>
-            </div>
-            <p className="text-tech-red font-medium">Innovation & Technology</p>
-            
-            <p className="text-sm text-white/70 leading-relaxed">
-              Transforming businesses through innovative web development, premium streaming solutions, and comprehensive digital services tailored for modern enterprises.
-            </p>
-            
-            {/* Key Features */}
-            <div className="space-y-2 pt-2">
-              <div className="flex items-center space-x-2 text-sm text-white/70">
-                <Shield className="h-4 w-4 text-tech-orange" />
-                <span>Secure & Reliable</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-white mb-4">Quick Links</h3>
-            <div className="space-y-2">
-              <a href="/#home" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Home
-              </a>
-              <a href="/#services" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Services
-              </a>
-              <a href="/#tools" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Tech Stack
-              </a>
-              <a href="/my-projects" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                My Projects
-              </a>
-              <a href="/streaming" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                Streaming Hub
-              </a>
-              <a href="/#faq" className="block text-white/70 hover:text-tech-orange transition-colors text-sm">
-                FAQs
-              </a>
-            </div>
-          </div>
-
-          {/* Services */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-white mb-4">Our Services</h3>
-          </div>
-
+        
           {/* Contact Information */}
-          <div className="space-y-4">
+          <div className="max-w-md mx-auto space-y-4">
             <h3 className="text-lg font-semibold text-white mb-4">Contact Info</h3>
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-white/80">
-                <Phone className="h-4 w-4 text-tech-orange" />
-                <a href="tel:+254757033657" className="text-sm hover:text-tech-orange transition-colors">+254 757 033 657</a>
+                <Phone className="h-4 w-4 text-tech-red" />
+                <a href="tel:+254757033657" className="text-sm hover:text-tech-red transition-colors">+254 757 033 657</a>
               </div>
               <div className="flex items-center space-x-3 text-white/80">
-                <Mail className="h-4 w-4 text-tech-orange" />
-                <a href="mailto:ibrahktech@gmail.com" className="text-sm hover:text-tech-orange transition-colors">ibrahktech@gmail.com</a>
+                <Mail className="h-4 w-4 text-tech-red" />
+                <a href="mailto:ibrahktech@gmail.com" className="text-sm hover:text-tech-red transition-colors">ibrahktech@gmail.com</a>
               </div>
               <div className="flex items-center space-x-3 text-white/80">
-                <MapPin className="h-4 w-4 text-tech-orange" />
+                <MapPin className="h-4 w-4 text-tech-red" />
                 <span className="text-sm">Kenya, Nairobi</span>
               </div>
               <div className="flex items-center space-x-3 text-white/80">
-                <Clock className="h-4 w-4 text-tech-orange" />
+                <Clock className="h-4 w-4 text-tech-red" />
                 <span className="text-sm">24/7 Support</span>
               </div>
             </div>
@@ -137,7 +82,6 @@ const Footer = () => {
               </div>
             </div>
           </div>
-        </div>
 
         {/* Copyright & Additional Info */}
         <div className="border-t border-white/20 mt-12 pt-8">
@@ -152,11 +96,11 @@ const Footer = () => {
             </div>
             <div className="text-center md:text-right">
               <div className="flex justify-center md:justify-end space-x-4 text-xs text-white/60">
-                <a href="/privacy-policy" className="hover:text-tech-orange transition-colors">Privacy Policy</a>
+                <a href="/privacy-policy" className="hover:text-tech-red transition-colors">Privacy Policy</a>
                 <span>•</span>
-                <a href="/terms-of-service" className="hover:text-tech-orange transition-colors">Terms of Service</a>
+                <a href="/terms-of-service" className="hover:text-tech-red transition-colors">Terms of Service</a>
                 <span>•</span>
-                <a href="mailto:ibrahktech@gmail.com" className="hover:text-tech-orange transition-colors">Support</a>
+                <a href="mailto:ibrahktech@gmail.com" className="hover:text-tech-red transition-colors">Support</a>
               </div>
             </div>
           </div>
