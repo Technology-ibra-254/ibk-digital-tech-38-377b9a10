@@ -17,13 +17,13 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <img 
-                src="/lovable-uploads/ibk-logo-dark.png" 
-                alt="IBK Digital Tech" 
+                src="/lovable-uploads/ibi-logo-new.jpg" 
+                alt="iBi Digital Tech" 
                 className="w-10 h-10 object-contain"
               />
-              <h3 className="text-xl font-bold text-white">IBK DIGITAL TECH</h3>
+              <h3 className="text-xl font-bold text-white">iBi DIGITAL TECH</h3>
             </div>
-            <p className="text-tech-orange font-medium">Innovation & Technology</p>
+            <p className="text-tech-red font-medium">Innovation & Technology</p>
             
             <p className="text-sm text-white/70 leading-relaxed">
               Transforming businesses through innovative web development, premium streaming solutions, and comprehensive digital services tailored for modern enterprises.

@@ -103,13 +103,13 @@ All colors MUST be HSL.
     --input: 220 18% 92%;
     --ring: 262 83% 58%;
 
-    /* Vibrant tech colors for light mode - Elvis W inspired */
+    /* iBi Digital Tech brand colors */
     --tech-violet: 262 83% 58%;
-    --tech-navy: 193 100% 13%;
-    --tech-accent: 36 100% 50%;
-    --tech-glow: 1 77% 55%;
-    --tech-orange: 36 100% 50%;
-    --tech-red: 1 77% 55%;
+    --tech-navy: 217 100% 50%;
+    --tech-accent: 217 100% 50%;
+    --tech-glow: 0 100% 50%;
+    --tech-orange: 217 100% 50%;
+    --tech-red: 0 100% 50%;
 
     /* Header and navigation colors for light mode */
     --header-bg: 0 0% 14%;
@@ -190,13 +190,13 @@ All colors MUST be HSL.
     --input: 240 8% 14%;
     --ring: 262 83% 70%;
 
-    /* Vibrant tech colors for dark mode - Elvis W inspired */
+    /* iBi Digital Tech brand colors for dark mode */
     --tech-violet: 262 83% 70%;
-    --tech-navy: 193 100% 13%;
-    --tech-accent: 36 100% 50%;
-    --tech-glow: 1 77% 55%;
-    --tech-orange: 36 100% 50%;
-    --tech-red: 1 77% 55%;
+    --tech-navy: 217 100% 50%;
+    --tech-accent: 217 100% 50%;
+    --tech-glow: 0 100% 50%;
+    --tech-orange: 217 100% 50%;
+    --tech-red: 0 100% 50%;
 
     /* Header and navigation colors */
     --header-bg: 220 13% 20%;
