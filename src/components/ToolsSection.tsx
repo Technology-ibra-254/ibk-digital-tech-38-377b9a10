@@ -53,28 +53,28 @@ const ToolsSection = () => {
       title: "JavaScript",
       description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
       heroImage: "/lovable-uploads/javascript-hero-new.png",
-      buttonText: "Explore JS"
+      buttonText: "My JS Work"
     },
     {
       id: "java",
       title: "Java",
       description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
       heroImage: "/lovable-uploads/java-hero-new.jpg",
-      buttonText: "Discover Java"
+      buttonText: "How I Use Java"
     },
     {
       id: "php",
       title: "PHP",
       description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
       heroImage: "/lovable-uploads/php-hero.jpg",
-      buttonText: "View Details"
+      buttonText: "My PHP Projects"
     },
     {
       id: "sql",
       title: "SQL",
       description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
       heroImage: "/lovable-uploads/sql-hero.png",
-      buttonText: "Learn SQL"
+      buttonText: "Database Work"
     },
     // Frameworks
     {
@@ -82,42 +82,42 @@ const ToolsSection = () => {
       title: "React.js",
       description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
       heroImage: "/lovable-uploads/react-hero.jpg",
-      buttonText: "See React"
+      buttonText: "My React Apps"
     },
     {
       id: "vue",
       title: "Vue.js",
       description: "Progressive JavaScript framework for building user interfaces",
       heroImage: "/lovable-uploads/vue-hero.jpg",
-      buttonText: "Explore Vue"
+      buttonText: "Vue Projects"
     },
     {
       id: "nodejs",
       title: "Node.js",
       description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
       heroImage: "/lovable-uploads/nodejs-hero-new.png",
-      buttonText: "Check Node"
+      buttonText: "Backend Solutions"
     },
     {
       id: "jquery",
       title: "jQuery",
       description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
       heroImage: "/lovable-uploads/jquery-hero.jpg",
-      buttonText: "Read More"
+      buttonText: "jQuery in Action"
     },
     {
       id: "bootstrap",
       title: "Bootstrap",
       description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
       heroImage: "/lovable-uploads/bootstrap-hero.png",
-      buttonText: "Explore Bootstrap"
+      buttonText: "My Approach"
     },
     {
       id: "tailwind",
       title: "Tailwind CSS",
       description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
       heroImage: "/lovable-uploads/tailwind-css-hero.jpeg",
-      buttonText: "View Tailwind"
+      buttonText: "Design System"
     },
     // Editing Tools
     {
@@ -125,28 +125,28 @@ const ToolsSection = () => {
       title: "Canva",
       description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
       heroImage: "/lovable-uploads/canva-hero-new.webp",
-      buttonText: "Try Canva"
+      buttonText: "My Designs"
     },
     {
       id: "figma",
       title: "Figma",
       description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration.",
       heroImage: "/lovable-uploads/figma-hero.jpg",
-      buttonText: "See Figma"
+      buttonText: "UI/UX Work"
     },
     {
       id: "photoshop",
       title: "Photoshop",
       description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
       heroImage: "/lovable-uploads/photoshop-hero.jpeg",
-      buttonText: "Learn Photoshop"
+      buttonText: "My Graphics"
     },
     {
       id: "ai",
       title: "Artificial Intelligence",
       description: "Leveraging AI technologies and machine learning for intelligent automation, data analysis, and innovative solutions.",
       heroImage: "/lovable-uploads/ai-hero.jpeg",
-      buttonText: "Discover AI"
+      buttonText: "AI Integration"
     },
     // Others
     {
@@ -154,42 +154,42 @@ const ToolsSection = () => {
       title: "HTML5",
       description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
       heroImage: "/lovable-uploads/html5-hero-new.jpg",
-      buttonText: "Master HTML5"
+      buttonText: "Markup Skills"
     },
     {
       id: "css",
       title: "CSS",
       description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
       heroImage: "/lovable-uploads/css-hero.jpeg",
-      buttonText: "Learn CSS"
+      buttonText: "Styling Expertise"
     },
     {
       id: "sass",
       title: "SASS",
       description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets.",
       heroImage: "/lovable-uploads/sass-hero.png",
-      buttonText: "Try SASS"
+      buttonText: "Advanced CSS"
     },
     {
       id: "api",
       title: "API",
       description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
       heroImage: "/lovable-uploads/api-hero.jpg",
-      buttonText: "Explore APIs"
+      buttonText: "Integration Work"
     },
     {
       id: "github",
       title: "Github",
       description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows.",
       heroImage: "/lovable-uploads/github-hero.jpeg",
-      buttonText: "See Github"
+      buttonText: "My Repositories"
     },
     {
       id: "gitlab",
       title: "Gitlab",
       description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system.",
       heroImage: "/lovable-uploads/gitlab-hero.jpg",
-      buttonText: "View Gitlab"
+      buttonText: "DevOps Projects"
     }
   ];
 
