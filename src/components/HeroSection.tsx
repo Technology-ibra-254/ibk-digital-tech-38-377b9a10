@@ -47,7 +47,7 @@ const HeroSection = () => {
       {/* Background Image with Gradient Overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/lovable-uploads/hero-ibk-professional.png)' }}
+        style={{ backgroundImage: 'url(/lovable-uploads/hero-professional-new.jpg)' }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
       </div>
