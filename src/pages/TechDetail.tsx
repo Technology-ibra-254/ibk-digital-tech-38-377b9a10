@@ -732,8 +732,8 @@ const TechDetail = () => {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center scroll-reveal stagger-1">
-            <div className="inline-block px-4 py-2 bg-tech-yellow/20 backdrop-blur-sm rounded-full mb-6">
-              <span className="text-tech-yellow font-semibold font-nunito">{tech.category}</span>
+            <div className="inline-block px-4 py-2 bg-tech-navy/20 backdrop-blur-sm rounded-full mb-6">
+              <span className="text-tech-navy font-semibold font-nunito">{tech.category}</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins drop-shadow-lg">
               {tech.title}
