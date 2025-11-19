@@ -11,9 +11,10 @@ interface ServiceCardProps {
   isSpecial?: boolean;
   price?: string;
   index: number;
+  buttonColor?: string;
 }
 
-const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index }: ServiceCardProps) => {
+const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index, buttonColor = 'red' }: ServiceCardProps) => {
   // Create URL-friendly service ID
   const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 
@@ -83,7 +84,13 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className="flex items-center gap-1 transition-colors text-xs px-2 h-7 bg-black border-black text-white hover:bg-black/90 hover:border-black font-nunito font-bold rounded-lg"
+                className={`flex items-center gap-1 transition-colors text-xs px-2 h-7 border font-nunito font-bold rounded-lg ${
+                  buttonColor === 'red' ? 'bg-tech-red border-tech-red text-white hover:bg-tech-red/90' :
+                  buttonColor === 'yellow' ? 'bg-tech-yellow border-tech-yellow text-black hover:bg-tech-yellow/90' :
+                  buttonColor === 'blue' ? 'bg-tech-blue border-tech-blue text-white hover:bg-tech-blue/90' :
+                  buttonColor === 'navy' ? 'bg-tech-navy border-tech-navy text-white hover:bg-tech-navy/90' :
+                  'bg-black border-black text-white hover:bg-black/90'
+                }`}
               >
                 <Link to={`/service/${serviceId}`}>
                   Learn More
@@ -95,7 +102,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
             {isSpecial && (
               <Button 
                 size="sm" 
-                className="text-xs px-2 h-7 bg-yellow-500 text-black hover:bg-yellow-400 font-nunito font-bold rounded-lg"
+                className="text-xs px-2 h-7 bg-tech-yellow text-black hover:bg-tech-yellow/90 font-nunito font-bold rounded-lg"
                 asChild
               >
                 <Link to="/streaming">

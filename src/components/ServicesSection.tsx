@@ -167,6 +167,7 @@ const ServicesSection = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => {
             const price = priceByTitle[service.title as keyof typeof priceByTitle];
+            const colors = ['red', 'yellow', 'blue', 'navy', 'red', 'blue', 'yellow'];
             return (
               <ServiceCard
                 key={index}
@@ -177,6 +178,7 @@ const ServicesSection = () => {
                 isSpecial={service.isSpecial}
                 price={price}
                 index={index}
+                buttonColor={colors[index % colors.length]}
               />
             );
           })}
