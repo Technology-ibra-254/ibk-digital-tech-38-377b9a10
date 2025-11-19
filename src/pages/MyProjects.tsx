@@ -1,8 +1,7 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Code, Palette, Globe, ExternalLink, ArrowLeft, Grid3x3, List, Camera, ShoppingCart, GraduationCap } from "lucide-react";
+import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, List, Camera, ShoppingCart, GraduationCap } from "lucide-react";
 import OpeningAnimation from "@/components/OpeningAnimation";
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -10,8 +9,7 @@ import { Card } from "@/components/ui/card";
 
 
 const MyProjects = () => {
-  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'web' | 'graphics'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'web'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const navigate = useNavigate();
   useScrollReveal();
@@ -23,7 +21,6 @@ const MyProjects = () => {
   const categories = [
     { id: 'all', label: 'All Projects', icon: Grid3x3 },
     { id: 'web', label: 'Web Development', icon: Code },
-    { id: 'graphics', label: 'Graphics Design', icon: Palette },
   ];
   
   return (
@@ -38,7 +35,7 @@ const MyProjects = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-tech-navy/90 via-tech-blue/80 to-tech-navy/90"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-tech-navy/40 via-tech-navy/30 to-tech-navy/40"></div>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
@@ -112,19 +109,19 @@ const MyProjects = () => {
           {(selectedCategory === 'all' || selectedCategory === 'web') && (
             <div className="mb-20">
               <div className="mb-12 text-center scroll-reveal">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-blue/10 border border-tech-blue/30 mb-4">
-                  <Code className="w-4 h-4 text-tech-blue" />
-                  <span className="text-sm font-medium text-tech-blue">Web Development</span>
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy/10 border border-tech-navy/30 mb-4">
+                  <Code className="w-4 h-4 text-tech-navy" />
+                  <span className="text-sm font-medium text-tech-navy">Web Development</span>
                 </div>
                 <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-poppins">
-                  Digital <span className="text-tech-blue">Solutions</span>
+                  Digital <span className="text-tech-navy">Solutions</span>
                 </h2>
                 <p className="text-foreground/60 text-lg max-w-2xl mx-auto">Crafting immersive digital experiences that drive business growth</p>
               </div>
               
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : 'space-y-8'}>
                 {/* LECQAY VENTURES */}
-                <Card className="group relative overflow-hidden border-2 border-tech-blue/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left">
+                <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
                   <div className="relative h-96 overflow-hidden">
                     <img
                       src="/lovable-uploads/lecqay-construction-new.jpg"
@@ -163,7 +160,7 @@ const MyProjects = () => {
                 </Card>
 
                 {/* YB PRINTING SOLUTIONS */}
-                <Card className="group relative overflow-hidden border-2 border-tech-blue/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right">
+                <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
                   <div className="relative h-96 overflow-hidden">
                     <img
                       src="/lovable-uploads/yb-printing-project.jpg"
@@ -202,7 +199,7 @@ const MyProjects = () => {
                 </Card>
 
                 {/* POKOLOKO PHOTOGRAPHY */}
-                <Card className="group relative overflow-hidden border-2 border-tech-blue/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left">
+                <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
                   <div className="relative h-96 overflow-hidden">
                     <img
                       src="/lovable-uploads/pokoloko-photography-project.jpg"
@@ -241,7 +238,7 @@ const MyProjects = () => {
                 </Card>
 
                 {/* KIREWE HYBRID SENIOR SCHOOL */}
-                <Card className="group relative overflow-hidden border-2 border-tech-blue/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right">
+                <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
                   <div className="relative h-96 overflow-hidden">
                     <img
                       src="/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png"
@@ -282,71 +279,9 @@ const MyProjects = () => {
             </div>
           )}
 
-          {/* Graphics Design Projects */}
-          {(selectedCategory === 'all' || selectedCategory === 'graphics') && (
-            <div className="mb-20">
-              <div className="mb-12 text-center scroll-reveal">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-red/10 border border-tech-red/30 mb-4">
-                  <Palette className="w-4 h-4 text-tech-red" />
-                  <span className="text-sm font-medium text-tech-red">Graphics Design</span>
-                </div>
-                <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-poppins">
-                  Creative <span className="text-tech-red">Designs</span>
-                </h2>
-                <p className="text-foreground/60 text-lg max-w-2xl mx-auto">Professional graphics and visual branding solutions</p>
-              </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {[
-                  { src: '/lovable-uploads/9f37e290-5178-4a65-9799-e9c9ab333071.png', title: 'Marketing Poster Design' },
-                  { src: '/lovable-uploads/33d975a4-97bf-40dd-8e30-fc1fe897ba49.png', title: 'Brand Identity Design' },
-                  { src: '/lovable-uploads/16c3ad7a-d219-42cf-aa2c-663666dc709b.png', title: 'Product Advertisement' },
-                  { src: '/lovable-uploads/51ddad2d-6488-4c76-b88a-8f351a211a8a.png', title: 'Event Promotion Banner' },
-                  { src: '/lovable-uploads/721bab05-c6ae-46f3-aed4-b89160a83a06.png', title: 'Social Media Graphics' },
-                  { src: '/lovable-uploads/630fb8b0-f132-4b6c-8709-2eb3de957b62.png', title: 'Digital Poster Design' },
-                  { src: '/lovable-uploads/0d052f69-cf64-46a1-8838-91c542b0362f.png', title: 'Corporate Branding' },
-                  { src: '/lovable-uploads/3d63f8a8-a27b-4afd-80de-42d6c4271943.png', title: 'Advertising Campaign' }
-                ].map((item, index) => (
-                  <Card
-                    key={index}
-                    className="group relative overflow-hidden cursor-pointer border-2 border-tech-red/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-scale"
-                    onClick={() => setLightbox(item)}
-                  >
-                    <div className="relative aspect-square overflow-hidden">
-                      <img
-                        src={item.src}
-                        alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500"></div>
-                      <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                        <p className="text-white text-sm font-semibold">{item.title}</p>
-                      </div>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </main>
 
-      {/* Lightbox Dialog */}
-      <Dialog open={!!lightbox} onOpenChange={() => setLightbox(null)}>
-        <DialogContent className="max-w-4xl p-2 bg-tech-navy border-tech-yellow">
-          {lightbox && (
-            <div className="relative">
-              <img
-                src={lightbox.src}
-                alt={lightbox.title}
-                className="w-full h-auto"
-              />
-              <p className="text-center text-white mt-4 text-lg font-semibold">{lightbox.title}</p>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
 
       <SubpageFooter />
     </div>
