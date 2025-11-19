@@ -5,7 +5,7 @@ const TechCard = ({ title, description, techId, heroImage, index }: { title: str
   
   return (
     <Link to={`/tech/${techId}`} className={scrollClass} style={{ transitionDelay: `${index * 0.08}s` }}>
-      <div className="relative bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-orange/50 transition-all duration-300 hover:shadow-lg cursor-pointer group overflow-hidden">
+      <div className="relative bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-navy/50 transition-all duration-300 hover:shadow-lg cursor-pointer group overflow-hidden">
         {/* Background Image */}
         {heroImage && (
           <div 
@@ -33,9 +33,9 @@ const TechCard = ({ title, description, techId, heroImage, index }: { title: str
               />
             </div>
           )}
-          <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-orange transition-colors">{title}</h3>
+          <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-navy transition-colors">{title}</h3>
           <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
-          <div className="mt-4 text-tech-orange text-sm font-semibold flex items-center gap-2 font-nunito">
+          <div className="mt-4 text-tech-navy text-sm font-semibold flex items-center gap-2 font-nunito">
             Learn more
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </div>
