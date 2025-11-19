@@ -35,7 +35,7 @@ const TechCard = ({ title, description, techId, heroImage, index }: { title: str
           )}
           <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-navy transition-colors">{title}</h3>
           <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
-          <div className="mt-4 text-tech-navy text-sm font-semibold flex items-center gap-2 font-nunito">
+          <div className="mt-4 text-tech-navy text-base font-bold flex items-center gap-2 font-nunito">
             Learn more
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </div>
