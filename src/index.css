@@ -105,10 +105,10 @@ All colors MUST be HSL.
 
     /* iBi Digital Tech brand colors */
     --tech-violet: 262 83% 58%;
-    --tech-navy: 217 100% 50%;
-    --tech-accent: 217 100% 50%;
+    --tech-navy: 217 91% 35%;
+    --tech-accent: 217 91% 35%;
     --tech-glow: 0 100% 50%;
-    --tech-orange: 217 100% 50%;
+    --tech-orange: 217 91% 35%;
     --tech-red: 0 100% 50%;
 
     /* Header and navigation colors for light mode */
@@ -192,10 +192,10 @@ All colors MUST be HSL.
 
     /* iBi Digital Tech brand colors for dark mode */
     --tech-violet: 262 83% 70%;
-    --tech-navy: 217 100% 50%;
-    --tech-accent: 217 100% 50%;
+    --tech-navy: 217 91% 35%;
+    --tech-accent: 217 91% 35%;
     --tech-glow: 0 100% 50%;
-    --tech-orange: 217 100% 50%;
+    --tech-orange: 217 91% 35%;
     --tech-red: 0 100% 50%;
 
     /* Header and navigation colors */
