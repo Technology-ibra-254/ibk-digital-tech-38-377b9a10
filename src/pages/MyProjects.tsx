@@ -34,7 +34,7 @@ const MyProjects = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
         >
-          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 31, 63, 0.4)' }}></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-tech-navy/30 to-tech-navy"></div>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
