@@ -29,7 +29,7 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-20 pb-12 relative overflow-hidden">
+      <section className="pt-20 pb-8 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
@@ -40,13 +40,13 @@ const MyProjects = () => {
         <div className="container mx-auto px-4 relative z-10">
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-8 font-poppins group"
+            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-6 font-poppins group"
           >
             <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
           </button>
           
-          <div className="text-center max-w-4xl mx-auto py-16">
+          <div className="text-center max-w-4xl mx-auto py-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-6 backdrop-blur-sm">
               <div className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse"></div>
               <span className="text-sm font-medium text-tech-yellow">Portfolio Showcase</span>
