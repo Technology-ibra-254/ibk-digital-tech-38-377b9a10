@@ -95,7 +95,7 @@ const Streaming = () => {
       <section className="pt-20 pb-16 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
+          style={{ backgroundImage: 'url(/lovable-uploads/streaming-hero-bg.jpg)' }}
         >
           <div className="absolute inset-0 bg-tech-navy/70"></div>
         </div>
