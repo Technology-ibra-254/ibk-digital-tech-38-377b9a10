@@ -243,7 +243,7 @@ const Streaming = () => {
                   variant="outline" 
                   size="lg"
                   asChild
-                  className="border-white/30 text-white hover:bg-white/10 cursor-pointer hover-scale"
+                  className="border-white/30 bg-white text-black hover:bg-white/90 cursor-pointer hover-scale"
                 >
                   <a href="mailto:ibrahktech@gmail.com">
                     Email for Inquiries
