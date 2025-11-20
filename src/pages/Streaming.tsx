@@ -150,13 +150,15 @@ const Streaming = () => {
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {streamingServices.map((service, index) => {
               const IconComponent = service.icon;
+              const cardColors = ['bg-tech-navy', 'bg-tech-red', 'bg-black'];
+              const cardColor = cardColors[index % cardColors.length];
               return (
                   <div 
                   key={index}
-                  className={`bg-tech-navy border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 ${index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right'}`}
+                  className={`${cardColor} border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 ${index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right'}`}
                 >
                   {/* Service Header */}
-                  <div className="streaming-card-header bg-tech-navy text-white p-6 relative overflow-hidden border-b border-white/10">
+                  <div className={`streaming-card-header ${cardColor} text-white p-6 relative overflow-hidden border-b border-white/10`}>
                     <div className="absolute top-0 right-0 w-32 h-32 opacity-5 transform rotate-12">
                       <IconComponent className="w-full h-full" />
                     </div>
