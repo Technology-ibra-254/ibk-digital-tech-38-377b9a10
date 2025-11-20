@@ -40,153 +40,155 @@ const Navigation = () => {
 
 
   return (
-    <nav className="fixed top-0 w-full z-[300] bg-tech-navy/90 backdrop-blur-md shadow-lg header-3d" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
-      <div className="container mx-auto px-4 relative">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="flex items-center space-x-3 relative">
-            <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
-              <img 
-                src="/lovable-uploads/ibk-logo-header.png" 
-                alt="IBK Digital Tech" 
-                className="w-18 h-14 object-contain rounded-lg"
-              />
-            </div>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection('home')}
-              className="text-white hover:text-tech-orange transition-colors font-medium"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection('services')}
-              className="text-white hover:text-tech-orange transition-colors font-medium"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => window.location.href = '/streaming'}
-              className="text-white hover:text-tech-orange transition-colors font-medium"
-            >
-              Streaming Hub
-            </button>
-          </div>
-
-          {/* Contact Bar */}
-          <div className="hidden lg:flex items-center space-x-4 text-sm">
-            <a
-              href="https://wa.me/254757033657"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-1 text-white hover:text-tech-orange transition-colors"
-            >
-              <Phone className="h-4 w-4" />
-              <span>+254757033657</span>
-            </a>
-            <a
-              href="mailto:ibrahktech@gmail.com"
-              className="flex items-center space-x-1 text-white hover:text-tech-orange transition-colors"
-            >
-              <Mail className="h-4 w-4" />
-              <span>ibrahktech@gmail.com</span>
-            </a>
-          </div>
-
-          <div className="flex items-center space-x-2 md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-white"
-            >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu Overlay */}
-        {isMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <div 
-              className="md:hidden fixed inset-0 bg-black/50 z-[300] animate-fade-in"
-              onClick={() => setIsMenuOpen(false)}
-            />
-            
-            {/* Menu Drawer */}
-            <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[350] overflow-y-auto bg-tech-navy shadow-2xl animate-slide-in-right">
-              <div className="min-h-full">
-                {/* Menu Items */}
-                <div className="py-2 pt-20">
-                  <button
-                    onClick={() => scrollToSection('home')}
-                    className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                  >
-                    <Home className="h-5 w-5" />
-                    <span className="font-semibold">Home</span>
-                  </button>
-
-                  <button
-                    onClick={() => scrollToSection('services')}
-                    className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                  >
-                    <Briefcase className="h-5 w-5" />
-                    <span className="font-semibold">Services</span>
-                  </button>
-
-                  <button
-                    onClick={() => scrollToSection('tools')}
-                    className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                  >
-                    <Wrench className="h-5 w-5" />
-                    <span className="font-semibold">Tech Stack</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigation('/streaming')}
-                    className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                  >
-                    <Video className="h-5 w-5" />
-                    <span className="font-semibold">Streaming Hub</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigation('/send-message')}
-                    className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
-                  >
-                    <Calendar className="h-5 w-5" />
-                    <span className="font-semibold">Book Service</span>
-                  </button>
-                </div>
-
-                {/* Contact Section */}
-                <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4">
-                  <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Get in Touch</p>
-                  <a
-                    href="https://wa.me/254757033657"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
-                  >
-                    <Phone className="h-4 w-4" />
-                    <span className="text-sm">+254 757 033657</span>
-                  </a>
-                  <a
-                    href="mailto:ibrahktech@gmail.com"
-                    className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
-                  >
-                    <Mail className="h-4 w-4" />
-                    <span className="text-sm">ibrahktech@gmail.com</span>
-                  </a>
-                </div>
+    <>
+      <nav className="fixed top-0 w-full z-[300] bg-tech-navy/90 backdrop-blur-md shadow-lg header-3d" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
+        <div className="container mx-auto px-4 relative">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <div className="flex items-center space-x-3 relative">
+              <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
+                <img 
+                  src="/lovable-uploads/ibk-logo-header.png" 
+                  alt="IBK Digital Tech" 
+                  className="w-18 h-14 object-contain rounded-lg"
+                />
               </div>
             </div>
-          </>
-        )}
-      </div>
-    </nav>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              <button
+                onClick={() => scrollToSection('home')}
+                className="text-white hover:text-tech-orange transition-colors font-medium"
+              >
+                Home
+              </button>
+              <button
+                onClick={() => scrollToSection('services')}
+                className="text-white hover:text-tech-orange transition-colors font-medium"
+              >
+                Services
+              </button>
+              <button
+                onClick={() => window.location.href = '/streaming'}
+                className="text-white hover:text-tech-orange transition-colors font-medium"
+              >
+                Streaming Hub
+              </button>
+            </div>
+
+            {/* Contact Bar */}
+            <div className="hidden lg:flex items-center space-x-4 text-sm">
+              <a
+                href="https://wa.me/254757033657"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-1 text-white hover:text-tech-orange transition-colors"
+              >
+                <Phone className="h-4 w-4" />
+                <span>+254757033657</span>
+              </a>
+              <a
+                href="mailto:ibrahktech@gmail.com"
+                className="flex items-center space-x-1 text-white hover:text-tech-orange transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+                <span>ibrahktech@gmail.com</span>
+              </a>
+            </div>
+
+            <div className="flex items-center space-x-2 md:hidden">
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-white"
+              >
+                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Overlay - Outside nav */}
+      {isMenuOpen && (
+        <>
+          {/* Backdrop */}
+          <div 
+            className="md:hidden fixed inset-0 bg-black/50 z-[400] animate-fade-in"
+            onClick={() => setIsMenuOpen(false)}
+          />
+          
+          {/* Menu Drawer */}
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto bg-tech-navy shadow-2xl animate-slide-in-right">
+            <div className="min-h-full">
+              {/* Menu Items */}
+              <div className="py-2 pt-20">
+                <button
+                  onClick={() => scrollToSection('home')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                >
+                  <Home className="h-5 w-5" />
+                  <span className="font-semibold">Home</span>
+                </button>
+
+                <button
+                  onClick={() => scrollToSection('services')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                >
+                  <Briefcase className="h-5 w-5" />
+                  <span className="font-semibold">Services</span>
+                </button>
+
+                <button
+                  onClick={() => scrollToSection('tools')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                >
+                  <Wrench className="h-5 w-5" />
+                  <span className="font-semibold">Tech Stack</span>
+                </button>
+
+                <button
+                  onClick={() => handleNavigation('/streaming')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                >
+                  <Video className="h-5 w-5" />
+                  <span className="font-semibold">Streaming Hub</span>
+                </button>
+
+                <button
+                  onClick={() => handleNavigation('/send-message')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                >
+                  <Calendar className="h-5 w-5" />
+                  <span className="font-semibold">Book Service</span>
+                </button>
+              </div>
+
+              {/* Contact Section */}
+              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4">
+                <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Get in Touch</p>
+                <a
+                  href="https://wa.me/254757033657"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span className="text-sm">+254 757 033657</span>
+                </a>
+                <a
+                  href="mailto:ibrahktech@gmail.com"
+                  className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span className="text-sm">ibrahktech@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </>
   );
 };
 
