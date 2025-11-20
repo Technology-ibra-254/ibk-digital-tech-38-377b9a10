@@ -119,7 +119,7 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer */}
-          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto bg-tech-navy shadow-2xl animate-slide-in-right">
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
             <div className="min-h-full">
               {/* Menu Items */}
               <div className="py-2 pt-20">
