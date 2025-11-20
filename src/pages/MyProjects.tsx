@@ -117,10 +117,10 @@ const MyProjects = () => {
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : 'space-y-8'}>
                 {/* LECQAY VENTURES */}
                 <Card 
-                  className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none cursor-pointer"
+                  className={`group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none cursor-pointer ${viewMode === 'list' ? 'flex flex-col md:flex-row' : ''}`}
                   onClick={() => setActiveCard(activeCard === 'lecqay' ? null : 'lecqay')}
                 >
-                  <div className="relative h-80 overflow-hidden">
+                  <div className={`relative overflow-hidden ${viewMode === 'list' ? 'md:w-1/3 h-64 md:h-auto' : 'h-80'}`}>
                     <img
                       src="/lovable-uploads/lecqay-construction-new.jpg"
                       alt="LECQAY VENTURES - Construction & Engineering company website"
@@ -130,44 +130,54 @@ const MyProjects = () => {
                     {activeCard === 'lecqay' && (
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60 animate-fade-in"></div>
                     )}
-                    <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider shadow-lg">
-                        <Globe className="w-4 h-4" />
-                        Construction
-                      </span>
-                    </div>
-                    <div className={`absolute bottom-0 left-0 right-0 p-6 transform transition-all duration-500 ${activeCard === 'lecqay' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
-                      <h3 className="text-3xl font-bold text-white mb-3 font-poppins">
-                        LECQAY VENTURES
-                      </h3>
-                      <p className={`text-white/90 text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${activeCard === 'lecqay' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        Professional construction & engineering company website showcasing services, projects, and expertise in design and power engineering.
-                      </p>
-                      <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'lecqay' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">React</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Responsive</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">SEO</span>
+                    {viewMode === 'grid' && (
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <Globe className="w-4 h-4" />
+                          Construction
+                        </span>
                       </div>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleProjectLink('https://lecqayventures.netlify.app/');
-                        }}
-                        className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'lecqay' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-                      >
-                        <span>View Live Project</span>
-                        <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
-                      </button>
+                    )}
+                  </div>
+                  <div className={`${viewMode === 'list' ? 'md:w-2/3 p-6 flex flex-col justify-between' : 'absolute bottom-0 left-0 right-0 p-6'} transform transition-all duration-500 ${activeCard === 'lecqay' || viewMode === 'list' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
+                    {viewMode === 'list' && (
+                      <div className="mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <Globe className="w-4 h-4" />
+                          Construction
+                        </span>
+                      </div>
+                    )}
+                    <h3 className={`text-3xl font-bold mb-3 font-poppins ${viewMode === 'list' ? 'text-foreground' : 'text-white'}`}>
+                      LECQAY VENTURES
+                    </h3>
+                    <p className={`text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${viewMode === 'list' ? 'text-foreground/80 opacity-100' : 'text-white/90'} ${activeCard === 'lecqay' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      Professional construction & engineering company website showcasing services, projects, and expertise in design and power engineering.
+                    </p>
+                    <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'lecqay' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>React</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>Responsive</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>SEO</span>
                     </div>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleProjectLink('https://lecqayventures.netlify.app/');
+                      }}
+                      className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'lecqay' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                    >
+                      <span>View Live Project</span>
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
+                    </button>
                   </div>
                 </Card>
 
                 {/* YB PRINTING SOLUTIONS */}
                 <Card 
-                  className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none cursor-pointer"
+                  className={`group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none cursor-pointer ${viewMode === 'list' ? 'flex flex-col md:flex-row' : ''}`}
                   onClick={() => setActiveCard(activeCard === 'yb' ? null : 'yb')}
                 >
-                  <div className="relative h-80 overflow-hidden">
+                  <div className={`relative overflow-hidden ${viewMode === 'list' ? 'md:w-1/3 h-64 md:h-auto' : 'h-80'}`}>
                     <img
                       src="/lovable-uploads/yb-printing-latest.jpg"
                       alt="YB PRINTING SOLUTIONS - Commercial printing and branding website"
@@ -177,44 +187,54 @@ const MyProjects = () => {
                     {activeCard === 'yb' && (
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60 animate-fade-in"></div>
                     )}
-                    <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-red text-white text-xs font-bold uppercase tracking-wider shadow-lg">
-                        <ShoppingCart className="w-4 h-4" />
-                        E-Commerce
-                      </span>
-                    </div>
-                    <div className={`absolute bottom-0 left-0 right-0 p-6 transform transition-all duration-500 ${activeCard === 'yb' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
-                      <h3 className="text-3xl font-bold text-white mb-3 font-poppins">
-                        YB PRINTING SOLUTIONS
-                      </h3>
-                      <p className={`text-white/90 text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${activeCard === 'yb' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        Dynamic printing and branding platform featuring product catalogs, custom orders, and integrated payment systems.
-                      </p>
-                      <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'yb' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">TypeScript</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">E-commerce</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Modern UI</span>
+                    {viewMode === 'grid' && (
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-red text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <ShoppingCart className="w-4 h-4" />
+                          E-Commerce
+                        </span>
                       </div>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleProjectLink('https://yb-printingsolutions.netlify.app/');
-                        }}
-                        className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'yb' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-                      >
-                        <span>View Live Project</span>
-                        <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
-                      </button>
+                    )}
+                  </div>
+                  <div className={`${viewMode === 'list' ? 'md:w-2/3 p-6 flex flex-col justify-between' : 'absolute bottom-0 left-0 right-0 p-6'} transform transition-all duration-500 ${activeCard === 'yb' || viewMode === 'list' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
+                    {viewMode === 'list' && (
+                      <div className="mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-red text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <ShoppingCart className="w-4 h-4" />
+                          E-Commerce
+                        </span>
+                      </div>
+                    )}
+                    <h3 className={`text-3xl font-bold mb-3 font-poppins ${viewMode === 'list' ? 'text-foreground' : 'text-white'}`}>
+                      YB PRINTING SOLUTIONS
+                    </h3>
+                    <p className={`text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${viewMode === 'list' ? 'text-foreground/80 opacity-100' : 'text-white/90'} ${activeCard === 'yb' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      Dynamic printing and branding platform featuring product catalogs, custom orders, and integrated payment systems.
+                    </p>
+                    <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'yb' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>TypeScript</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>E-commerce</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>Modern UI</span>
                     </div>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleProjectLink('https://yb-printingsolutions.netlify.app/');
+                      }}
+                      className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'yb' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                    >
+                      <span>View Live Project</span>
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
+                    </button>
                   </div>
                 </Card>
 
                 {/* POKOLOKO PHOTOGRAPHY */}
                 <Card 
-                  className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none cursor-pointer"
+                  className={`group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none cursor-pointer ${viewMode === 'list' ? 'flex flex-col md:flex-row' : ''}`}
                   onClick={() => setActiveCard(activeCard === 'pokoloko' ? null : 'pokoloko')}
                 >
-                  <div className="relative h-80 overflow-hidden">
+                  <div className={`relative overflow-hidden ${viewMode === 'list' ? 'md:w-1/3 h-64 md:h-auto' : 'h-80'}`}>
                     <img
                       src="/lovable-uploads/pokoloko-photography-new.jpg"
                       alt="Pokoloko Photography portfolio website"
@@ -224,44 +244,54 @@ const MyProjects = () => {
                     {activeCard === 'pokoloko' && (
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60 animate-fade-in"></div>
                     )}
-                    <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
-                        <Camera className="w-4 h-4" />
-                        Photography
-                      </span>
-                    </div>
-                    <div className={`absolute bottom-0 left-0 right-0 p-6 transform transition-all duration-500 ${activeCard === 'pokoloko' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
-                      <h3 className="text-3xl font-bold text-white mb-3 font-poppins">
-                        Pokoloko Photography
-                      </h3>
-                      <p className={`text-white/90 text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${activeCard === 'pokoloko' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        Professional photography portfolio showcasing portraits, couples, weddings, and events with elegant gallery layouts.
-                      </p>
-                      <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'pokoloko' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">React</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Gallery</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Portfolio</span>
+                    {viewMode === 'grid' && (
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <Camera className="w-4 h-4" />
+                          Photography
+                        </span>
                       </div>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleProjectLink('https://pokolokophotography.netlify.app/');
-                        }}
-                        className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'pokoloko' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-                      >
-                        <span>View Live Project</span>
-                        <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
-                      </button>
+                    )}
+                  </div>
+                  <div className={`${viewMode === 'list' ? 'md:w-2/3 p-6 flex flex-col justify-between' : 'absolute bottom-0 left-0 right-0 p-6'} transform transition-all duration-500 ${activeCard === 'pokoloko' || viewMode === 'list' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
+                    {viewMode === 'list' && (
+                      <div className="mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <Camera className="w-4 h-4" />
+                          Photography
+                        </span>
+                      </div>
+                    )}
+                    <h3 className={`text-3xl font-bold mb-3 font-poppins ${viewMode === 'list' ? 'text-foreground' : 'text-white'}`}>
+                      Pokoloko Photography
+                    </h3>
+                    <p className={`text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${viewMode === 'list' ? 'text-foreground/80 opacity-100' : 'text-white/90'} ${activeCard === 'pokoloko' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      Professional photography portfolio showcasing portraits, couples, weddings, and events with elegant gallery layouts.
+                    </p>
+                    <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'pokoloko' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>React</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>Gallery</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>Portfolio</span>
                     </div>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleProjectLink('https://pokolokophotography.netlify.app/');
+                      }}
+                      className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'pokoloko' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                    >
+                      <span>View Live Project</span>
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
+                    </button>
                   </div>
                 </Card>
 
                 {/* KIREWE HYBRID SENIOR SCHOOL */}
                 <Card 
-                  className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none cursor-pointer"
+                  className={`group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none cursor-pointer ${viewMode === 'list' ? 'flex flex-col md:flex-row' : ''}`}
                   onClick={() => setActiveCard(activeCard === 'kirewe' ? null : 'kirewe')}
                 >
-                  <div className="relative h-80 overflow-hidden">
+                  <div className={`relative overflow-hidden ${viewMode === 'list' ? 'md:w-1/3 h-64 md:h-auto' : 'h-80'}`}>
                     <img
                       src="/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png"
                       alt="Kirewe Hybrid Senior School website"
@@ -271,35 +301,45 @@ const MyProjects = () => {
                     {activeCard === 'kirewe' && (
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60 animate-fade-in"></div>
                     )}
-                    <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
-                        <GraduationCap className="w-4 h-4" />
-                        Education
-                      </span>
-                    </div>
-                    <div className={`absolute bottom-0 left-0 right-0 p-6 transform transition-all duration-500 ${activeCard === 'kirewe' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
-                      <h3 className="text-3xl font-bold text-white mb-3 font-poppins">
-                        Kirewe Hybrid Senior School
-                      </h3>
-                      <p className={`text-white/90 text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${activeCard === 'kirewe' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        Comprehensive school management platform with student portals, academic resources, and parent communication tools.
-                      </p>
-                      <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'kirewe' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">React</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Education</span>
-                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">CMS</span>
+                    {viewMode === 'grid' && (
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <GraduationCap className="w-4 h-4" />
+                          Education
+                        </span>
                       </div>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleProjectLink('https://kirewehybridseniorschool.netlify.app/');
-                        }}
-                        className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'kirewe' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-                      >
-                        <span>View Live Project</span>
-                        <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
-                      </button>
+                    )}
+                  </div>
+                  <div className={`${viewMode === 'list' ? 'md:w-2/3 p-6 flex flex-col justify-between' : 'absolute bottom-0 left-0 right-0 p-6'} transform transition-all duration-500 ${activeCard === 'kirewe' || viewMode === 'list' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
+                    {viewMode === 'list' && (
+                      <div className="mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          <GraduationCap className="w-4 h-4" />
+                          Education
+                        </span>
+                      </div>
+                    )}
+                    <h3 className={`text-3xl font-bold mb-3 font-poppins ${viewMode === 'list' ? 'text-foreground' : 'text-white'}`}>
+                      Kirewe Hybrid Senior School
+                    </h3>
+                    <p className={`text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${viewMode === 'list' ? 'text-foreground/80 opacity-100' : 'text-white/90'} ${activeCard === 'kirewe' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      Comprehensive school management platform with student portals, academic resources, and parent communication tools.
+                    </p>
+                    <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'kirewe' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>React</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>Education</span>
+                      <span className={`px-3 py-1.5 text-xs font-semibold ${viewMode === 'list' ? 'bg-tech-navy/20 text-tech-navy' : 'bg-white/20 backdrop-blur-sm text-white'}`}>CMS</span>
                     </div>
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleProjectLink('https://kirewehybridseniorschool.netlify.app/');
+                      }}
+                      className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'kirewe' || viewMode === 'list' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                    >
+                      <span>View Live Project</span>
+                      <ExternalLink className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
+                    </button>
                   </div>
                 </Card>
               </div>
