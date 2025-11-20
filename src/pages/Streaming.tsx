@@ -219,17 +219,17 @@ const Streaming = () => {
 
           {/* CTA Section */}
           <div className="text-center mt-16 scroll-reveal-fade stagger-4">
-            <div className="bg-card p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
-            <h2 className="text-3xl font-bold mb-4 text-foreground">
-              <span className="dark:bg-gradient-to-r dark:from-foreground dark:via-foreground dark:to-foreground dark:bg-clip-text dark:text-transparent">Ready to Get Started?</span>
+            <div className="bg-tech-navy p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
+            <h2 className="text-3xl font-bold mb-4 text-white">
+              <span className="text-white">Ready to Get Started?</span>
             </h2>
-              <p className="text-foreground/70 mb-6 text-lg">
+              <p className="text-white/80 mb-6 text-lg">
                 Subscribe now and enjoy unlimited access to all my premium streaming content.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
-                  className="bg-foreground text-background hover:bg-foreground/90 cursor-pointer hover-scale border border-border"
+                  className="bg-white text-tech-navy hover:bg-white/90 cursor-pointer hover-scale border border-border"
                   size="lg"
                   asChild
                 >
@@ -243,7 +243,7 @@ const Streaming = () => {
                   variant="outline" 
                   size="lg"
                   asChild
-                  className="border-border text-foreground hover:bg-foreground/10 cursor-pointer hover-scale"
+                  className="border-white/30 text-white hover:bg-white/10 cursor-pointer hover-scale"
                 >
                   <a href="mailto:ibrahktech@gmail.com">
                     Email for Inquiries
