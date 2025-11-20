@@ -47,10 +47,6 @@ const MyProjects = () => {
           </button>
           
           <div className="text-center max-w-4xl mx-auto py-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-4 backdrop-blur-sm">
-              <div className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-tech-yellow">Portfolio Showcase</span>
-            </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white font-poppins">
               My <span className="text-tech-yellow">Projects</span>
             </h1>
