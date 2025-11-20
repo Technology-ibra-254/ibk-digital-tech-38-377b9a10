@@ -219,11 +219,11 @@ const Streaming = () => {
 
           {/* CTA Section */}
           <div className="text-center mt-16 scroll-reveal-fade stagger-4">
-            <div className="bg-tech-navy p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
+            <div className="p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
             <h2 className="text-3xl font-bold mb-4 text-white">
               <span className="text-white">Ready to Get Started?</span>
             </h2>
-              <p className="text-white/80 mb-6 text-lg">
+              <p className="text-white mb-6 text-lg">
                 Subscribe now and enjoy unlimited access to all my premium streaming content.
               </p>
               
