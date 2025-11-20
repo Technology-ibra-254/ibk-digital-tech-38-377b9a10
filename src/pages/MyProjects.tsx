@@ -32,7 +32,7 @@ const MyProjects = () => {
       <section className="pt-20 pb-12 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/lovable-uploads/professional-workspace.jpg)' }}
+          style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
         >
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 31, 63, 0.4)' }}></div>
         </div>
