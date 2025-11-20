@@ -34,7 +34,7 @@ const CrossfadeSlideshow = ({ images, title, autoplayDelay = 3000 }: CrossfadeSl
           <LazyImage 
             src={image} 
             alt={`${title} preview ${index + 1}`}
-            className="w-full h-full"
+            className="w-full h-full rounded-lg"
           />
         </div>
       ))}
