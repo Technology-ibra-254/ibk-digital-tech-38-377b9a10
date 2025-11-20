@@ -437,7 +437,9 @@ const FloatingChatbot = () => {
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4 relative" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+          <div className="flex-1 relative">
+            <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
+            <ScrollArea className="flex-1 p-4 relative h-full">
             <div className="space-y-4">
               {messages.map((message) => (
                 <div
@@ -489,6 +491,7 @@ const FloatingChatbot = () => {
               <div ref={messagesEndRef} />
             </div>
           </ScrollArea>
+          </div>
 
           {/* Input */}
           <div className="p-3 md:p-4 border-t border-gray-200 bg-[#F0F2F5]">
