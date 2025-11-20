@@ -29,9 +29,9 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-20 pb-8 relative overflow-hidden">
+      <section className="pt-20 pb-4 relative overflow-hidden">
         <div 
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center aspect-square max-h-[500px]"
           style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
         >
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-tech-navy/30 to-tech-navy"></div>
@@ -40,21 +40,21 @@ const MyProjects = () => {
         <div className="container mx-auto px-4 relative z-10">
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-6 font-poppins group"
+            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-4 font-poppins group"
           >
             <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
           </button>
           
-          <div className="text-center max-w-4xl mx-auto py-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-6 backdrop-blur-sm">
+          <div className="text-center max-w-4xl mx-auto py-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tech-yellow/10 border border-tech-yellow/30 mb-4 backdrop-blur-sm">
               <div className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse"></div>
               <span className="text-sm font-medium text-tech-yellow">Portfolio Showcase</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white font-poppins">
+            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white font-poppins">
               My <span className="text-tech-yellow">Projects</span>
             </h1>
-            <p className="text-xl text-white/80 mb-8 leading-relaxed font-nunito max-w-2xl mx-auto">
+            <p className="text-lg text-white/80 mb-6 leading-relaxed font-nunito max-w-2xl mx-auto">
               Explore a collection of innovative solutions, creative implementations, and impactful digital experiences
             </p>
           </div>
