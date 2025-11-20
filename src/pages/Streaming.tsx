@@ -219,7 +219,7 @@ const Streaming = () => {
 
           {/* CTA Section */}
           <div className="text-center mt-16 scroll-reveal-fade stagger-4">
-            <div className="bg-card rounded-2xl p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
+            <div className="bg-card p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300">
             <h2 className="text-3xl font-bold mb-4 text-foreground">
               <span className="dark:bg-gradient-to-r dark:from-foreground dark:via-foreground dark:to-foreground dark:bg-clip-text dark:text-transparent">Ready to Get Started?</span>
             </h2>
