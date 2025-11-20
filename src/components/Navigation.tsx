@@ -108,8 +108,8 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 overflow-hidden animate-slide-in-right shadow-2xl border-2 border-white/30">
-            <div className="bg-tech-navy backdrop-blur-xl">
+          <div className="md:hidden fixed top-16 left-0 right-0 bottom-0 overflow-y-auto animate-slide-in-right shadow-2xl">
+            <div className="bg-tech-navy backdrop-blur-xl min-h-full">
               {/* Menu Items */}
               <div className="py-2">
                 <button
