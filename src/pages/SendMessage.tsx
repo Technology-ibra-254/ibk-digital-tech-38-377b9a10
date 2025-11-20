@@ -151,11 +151,11 @@ const SendMessage = () => {
       <section className="py-16 bg-transparent">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
-            <div className="bg-tech-navy border-2 border-tech-navy/50 p-8 shadow-lg">
+            <div className="bg-white border-2 border-tech-navy/50 p-8 shadow-lg">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="name" className="text-white font-medium">Full Name *</Label>
+                    <Label htmlFor="name" className="text-black font-medium">Full Name *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -163,12 +163,12 @@ const SendMessage = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                      className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
                       placeholder="Enter your full name"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-white font-medium">Email Address *</Label>
+                    <Label htmlFor="email" className="text-black font-medium">Email Address *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -176,53 +176,53 @@ const SendMessage = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                      className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
                       placeholder="your.email@example.com"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-white font-medium">Phone Number</Label>
+                  <Label htmlFor="phone" className="text-black font-medium">Phone Number</Label>
                   <Input
                     id="phone"
                     name="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
                     placeholder="+254 XXX XXX XXX"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="service" className="text-white font-medium">Service Interested In *</Label>
+                  <Label htmlFor="service" className="text-black font-medium">Service Interested In *</Label>
                   <Select
                     value={formData.service}
                     onValueChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
                     required
                   >
-                    <SelectTrigger className="cursor-pointer bg-white/10 border-white/20 text-white">
+                    <SelectTrigger className="cursor-pointer bg-white border-gray-300 text-black">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
-                    <SelectContent className="bg-tech-navy border-white/20 z-50">
-                      <SelectItem value="Website Development" className="text-white cursor-pointer hover:bg-white/10">Website Development</SelectItem>
-                      <SelectItem value="Mobile App Development" className="text-white cursor-pointer hover:bg-white/10">Mobile App Development</SelectItem>
-                      <SelectItem value="Graphics Design" className="text-white cursor-pointer hover:bg-white/10">Graphics Design (Logo, Posters, Flyers)</SelectItem>
-                      <SelectItem value="SEO Optimization" className="text-white cursor-pointer hover:bg-white/10">SEO Optimization</SelectItem>
-                      <SelectItem value="Company Registration" className="text-white cursor-pointer hover:bg-white/10">Company Registration</SelectItem>
-                      <SelectItem value="KRA PIN Registration" className="text-white cursor-pointer hover:bg-white/10">KRA PIN Registration</SelectItem>
-                      <SelectItem value="SHA Registration" className="text-white cursor-pointer hover:bg-white/10">SHA Registration</SelectItem>
-                      <SelectItem value="Professional CV Creation" className="text-white cursor-pointer hover:bg-white/10">Professional CV Creation</SelectItem>
-                      <SelectItem value="Formal Letter Writing" className="text-white cursor-pointer hover:bg-white/10">Formal Letter Writing</SelectItem>
-                      <SelectItem value="Streaming Applications" className="text-white cursor-pointer hover:bg-white/10">Streaming Applications (Sports, TV, Movies)</SelectItem>
-                      <SelectItem value="Other" className="text-white cursor-pointer hover:bg-white/10">Other Service</SelectItem>
+                    <SelectContent className="bg-white border-gray-300 z-50">
+                      <SelectItem value="Website Development" className="text-black cursor-pointer hover:bg-gray-100">Website Development</SelectItem>
+                      <SelectItem value="Mobile App Development" className="text-black cursor-pointer hover:bg-gray-100">Mobile App Development</SelectItem>
+                      <SelectItem value="Graphics Design" className="text-black cursor-pointer hover:bg-gray-100">Graphics Design (Logo, Posters, Flyers)</SelectItem>
+                      <SelectItem value="SEO Optimization" className="text-black cursor-pointer hover:bg-gray-100">SEO Optimization</SelectItem>
+                      <SelectItem value="Company Registration" className="text-black cursor-pointer hover:bg-gray-100">Company Registration</SelectItem>
+                      <SelectItem value="KRA PIN Registration" className="text-black cursor-pointer hover:bg-gray-100">KRA PIN Registration</SelectItem>
+                      <SelectItem value="SHA Registration" className="text-black cursor-pointer hover:bg-gray-100">SHA Registration</SelectItem>
+                      <SelectItem value="Professional CV Creation" className="text-black cursor-pointer hover:bg-gray-100">Professional CV Creation</SelectItem>
+                      <SelectItem value="Formal Letter Writing" className="text-black cursor-pointer hover:bg-gray-100">Formal Letter Writing</SelectItem>
+                      <SelectItem value="Streaming Applications" className="text-black cursor-pointer hover:bg-gray-100">Streaming Applications (Sports, TV, Movies)</SelectItem>
+                      <SelectItem value="Other" className="text-black cursor-pointer hover:bg-gray-100">Other Service</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-white font-medium">Subject *</Label>
+                  <Label htmlFor="subject" className="text-black font-medium">Subject *</Label>
                   <Input
                     id="subject"
                     name="subject"
@@ -230,13 +230,13 @@ const SendMessage = () => {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    className="cursor-pointer bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
                     placeholder="Brief description of your project"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-white font-medium">Message *</Label>
+                  <Label htmlFor="message" className="text-black font-medium">Message *</Label>
                   <Textarea
                     id="message"
                     name="message"
@@ -244,7 +244,7 @@ const SendMessage = () => {
                     onChange={handleInputChange}
                     required
                     rows={6}
-                    className="cursor-pointer resize-none bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    className="cursor-pointer resize-none bg-white border-gray-300 text-black placeholder:text-gray-500"
                     placeholder="Tell me more about your project, requirements, timeline, and any specific details..."
                   />
                 </div>
@@ -252,7 +252,7 @@ const SendMessage = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-foreground text-background hover:bg-foreground/90 cursor-pointer hover-scale transition-all duration-300"
+                  className="w-full bg-tech-navy text-white hover:bg-tech-navy/90 cursor-pointer hover-scale transition-all duration-300"
                   size="lg"
                 >
                   {isSubmitting ? (
