@@ -169,7 +169,7 @@ const MyProjects = () => {
                 >
                   <div className="relative h-80 overflow-hidden">
                     <img
-                      src="/lovable-uploads/yb-printing-new.jpg"
+                      src="/lovable-uploads/yb-printing-latest.jpg"
                       alt="YB PRINTING SOLUTIONS - Commercial printing and branding website"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
