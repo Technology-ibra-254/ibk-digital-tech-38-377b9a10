@@ -6,6 +6,7 @@ import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 
@@ -14,7 +15,10 @@ const Index = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen bg-white dark:bg-background overflow-hidden animate-slide-in-right">
+    <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
+        {/* Opening Animation */}
+        <OpeningAnimation />
+        
         {/* Main scrollable content */}
         <div>
           {/* Fixed header */}

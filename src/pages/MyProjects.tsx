@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import { useState } from "react";
 import SubpageFooter from "@/components/SubpageFooter";
 import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, List, Camera, ShoppingCart, GraduationCap } from "lucide-react";
+import OpeningAnimation from "@/components/OpeningAnimation";
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Card } from "@/components/ui/card";
@@ -24,7 +25,9 @@ const MyProjects = () => {
   ];
   
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden animate-slide-in-right">
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      <OpeningAnimation />
+
       <Navigation />
       
       {/* Hero Section with Background Image */}

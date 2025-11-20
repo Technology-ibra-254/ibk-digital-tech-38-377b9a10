@@ -2,13 +2,15 @@ import Navigation from "@/components/Navigation";
 import CategoryTabs from "@/components/CategoryTabs";
 import BookingForm from "@/components/BookingForm";
 import SubpageFooter from "@/components/SubpageFooter";
+import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const Booking = () => {
   useScrollReveal();
   
   return (
-    <div className="min-h-screen bg-background animate-slide-in-right">
+    <div className="min-h-screen bg-background">
+      <OpeningAnimation />
       <Navigation />
       <div className="py-16 scroll-reveal stagger-1">
         <CategoryTabs />

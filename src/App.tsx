@@ -6,7 +6,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
-import OpeningAnimation from "@/components/OpeningAnimation";
 import Index from "./pages/Index";
 import Streaming from "./pages/Streaming";
 import SendMessage from "./pages/SendMessage";
@@ -30,7 +29,6 @@ const App = () => (
         <TooltipProvider>
             <Toaster />
             <Sonner />
-            <OpeningAnimation />
             <BrowserRouter>
               <ScrollToTop />
               <Routes>
