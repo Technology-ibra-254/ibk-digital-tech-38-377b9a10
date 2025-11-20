@@ -102,7 +102,6 @@ const SendMessage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <OpeningAnimation />
       <Navigation />
       
       {/* Back Button */}

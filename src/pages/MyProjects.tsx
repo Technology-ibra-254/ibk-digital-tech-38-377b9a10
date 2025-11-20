@@ -26,8 +26,6 @@ const MyProjects = () => {
   
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
-      <OpeningAnimation />
-
       <Navigation />
       
       {/* Hero Section with Background Image */}
