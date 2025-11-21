@@ -220,7 +220,7 @@ const ToolsSection = () => {
         <div className="max-w-6xl mx-auto space-y-16">
           {techCategories.map((category, categoryIndex) => (
             <div key={categoryIndex}>
-              <h3 className="text-2xl md:text-3xl font-bold text-tech-navy mb-8 text-center font-poppins">
+              <h3 className="text-2xl md:text-3xl font-bold text-tech-navy mb-8 text-left font-poppins">
                 {category.category}
               </h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
