@@ -271,7 +271,7 @@ const MyProjects = () => {
                       <button 
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleProjectLink('https://kirewehybridseniorschool.netlify.app/');
+                          handleProjectLink('https://kirewesecondaryschool.netlify.app/');
                         }}
                         className={`inline-flex items-center gap-2 bg-tech-yellow text-tech-navy px-6 py-3 font-bold hover:bg-tech-yellow/90 transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'kirewe' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
                       >
