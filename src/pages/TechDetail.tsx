@@ -17,6 +17,8 @@ interface TechInfo {
   myExperience: string;
   projects: string[];
   heroImage?: string;
+  ctaTitle: string;
+  ctaDescription: string;
 }
 
 // Color mapping for each technology
@@ -68,7 +70,9 @@ const techData: Record<string, TechInfo> = {
       "Built a real-time analytics dashboard using Vue.js with reactive data visualization",
       "Developed a full-featured e-commerce SPA with Vue Router and Vuex state management"
     ],
-    heroImage: "/lovable-uploads/vue-hero.jpg"
+    heroImage: "/lovable-uploads/vue-hero.jpg",
+    ctaTitle: "Ready to build reactive interfaces?",
+    ctaDescription: "Let's create a dynamic, component-based application with Vue.js that delivers exceptional user experiences."
   },
   canva: {
     title: "Canva",
@@ -98,7 +102,9 @@ const techData: Record<string, TechInfo> = {
       "Marketing materials for product launches",
       "Presentation decks for business pitches",
       "Brand identity packages for small businesses"
-    ]
+    ],
+    ctaTitle: "Need eye-catching designs fast?",
+    ctaDescription: "Let's create stunning marketing materials and social media content with Canva that captures attention and drives engagement."
   },
   figma: {
     title: "Figma",
@@ -128,7 +134,9 @@ const techData: Record<string, TechInfo> = {
       "Mobile app UI/UX for iOS and Android",
       "Design systems for enterprise applications",
       "Dashboard and admin panel interfaces"
-    ]
+    ],
+    ctaTitle: "Want professional UI/UX design?",
+    ctaDescription: "Let's collaborate in Figma to create beautiful, user-friendly interfaces with interactive prototypes that bring your vision to life."
   },
   photoshop: {
     title: "Photoshop",
@@ -158,7 +166,9 @@ const techData: Record<string, TechInfo> = {
       "Marketing campaign visuals and hero images",
       "Website graphics and custom illustrations",
       "Brand photography and portrait retouching"
-    ]
+    ],
+    ctaTitle: "Need stunning visual content?",
+    ctaDescription: "Let's use Photoshop to create professional-grade images, custom graphics, and eye-catching marketing visuals for your brand."
   },
   ai: {
     title: "Artificial Intelligence",
@@ -188,7 +198,9 @@ const techData: Record<string, TechInfo> = {
       "Intelligent content recommendation engine",
       "Automated image tagging and classification",
       "Natural language search functionality"
-    ]
+    ],
+    ctaTitle: "Ready to integrate AI solutions?",
+    ctaDescription: "Let's leverage artificial intelligence to create smart, automated systems that enhance user experience and drive business efficiency."
   },
   wix: {
     title: "WIX",
@@ -218,7 +230,9 @@ const techData: Record<string, TechInfo> = {
       "Portfolio sites for creative professionals",
       "E-commerce stores for small retailers",
       "Event and booking websites"
-    ]
+    ],
+    ctaTitle: "Need a website quickly?",
+    ctaDescription: "Let's use WIX to create a professional, easy-to-manage website that gets your business online fast."
   },
   html5: {
     title: "HTML5",
@@ -248,7 +262,9 @@ const techData: Record<string, TechInfo> = {
       "Responsive websites with semantic markup",
       "Interactive web experiences with Canvas",
       "Accessible websites for diverse users"
-    ]
+    ],
+    ctaTitle: "Building a modern website?",
+    ctaDescription: "Let's use HTML5 to create a well-structured, accessible, and SEO-optimized foundation for your web presence."
   },
   css: {
     title: "CSS",
@@ -278,7 +294,9 @@ const techData: Record<string, TechInfo> = {
       "Animated UI components and interactions",
       "Custom design systems and themes",
       "Mobile-first web applications"
-    ]
+    ],
+    ctaTitle: "Want beautiful, responsive styling?",
+    ctaDescription: "Let's use modern CSS to create visually stunning, mobile-first designs with smooth animations that captivate users."
   },
   javascript: {
     title: "JavaScript",
@@ -308,7 +326,9 @@ const techData: Record<string, TechInfo> = {
       "Real-time data visualization dashboards",
       "Single-page applications with complex state",
       "API integrations and data processing"
-    ]
+    ],
+    ctaTitle: "Need interactive web features?",
+    ctaDescription: "Let's harness JavaScript to build dynamic, responsive applications that deliver exceptional user experiences."
   },
   jquery: {
     title: "jQuery",
@@ -338,7 +358,9 @@ const techData: Record<string, TechInfo> = {
       "Quick prototypes and proof-of-concepts",
       "WordPress theme development",
       "Interactive landing pages"
-    ]
+    ],
+    ctaTitle: "Maintaining legacy code?",
+    ctaDescription: "Let's use jQuery to update and maintain your existing projects with efficient DOM manipulation and cross-browser compatibility."
   },
   nodejs: {
     title: "Node.js",
@@ -368,7 +390,9 @@ const techData: Record<string, TechInfo> = {
       "Real-time chat and notification systems",
       "Authentication and user management systems",
       "Data processing and automation tools"
-    ]
+    ],
+    ctaTitle: "Need powerful backend solutions?",
+    ctaDescription: "Let's build scalable, high-performance server-side applications with Node.js that handle complex data and real-time operations."
   },
   bootstrap: {
     title: "Bootstrap",
@@ -398,7 +422,9 @@ const techData: Record<string, TechInfo> = {
       "Business websites and portfolios",
       "Rapid prototypes and MVPs",
       "Internal business applications"
-    ]
+    ],
+    ctaTitle: "Want rapid development?",
+    ctaDescription: "Let's use Bootstrap to create responsive, professional websites and dashboards quickly with pre-built components."
   },
   tailwind: {
     title: "Tailwind CSS",
@@ -428,7 +454,9 @@ const techData: Record<string, TechInfo> = {
       "Custom design systems",
       "E-commerce platforms",
       "This portfolio website"
-    ]
+    ],
+    ctaTitle: "Need custom designs fast?",
+    ctaDescription: "Let's build beautiful, unique interfaces with Tailwind CSS that perfectly match your brand while maintaining excellent performance."
   },
   sass: {
     title: "SASS",
@@ -458,7 +486,9 @@ const techData: Record<string, TechInfo> = {
       "Large-scale web applications",
       "Component libraries",
       "Enterprise websites"
-    ]
+    ],
+    ctaTitle: "Want better CSS organization?",
+    ctaDescription: "Let's use SASS to create maintainable, scalable stylesheets with variables, mixins, and modular architecture for your project."
   },
   react: {
     title: "React.js",
@@ -488,7 +518,9 @@ const techData: Record<string, TechInfo> = {
       "E-commerce platforms",
       "Real-time dashboards",
       "This portfolio website"
-    ]
+    ],
+    ctaTitle: "Building modern React apps?",
+    ctaDescription: "Let's create powerful, component-based applications with React that deliver smooth user experiences and optimal performance."
   },
   java: {
     title: "Java",
@@ -518,7 +550,9 @@ const techData: Record<string, TechInfo> = {
       "RESTful API services",
       "Microservices architectures",
       "Data processing applications"
-    ]
+    ],
+    ctaTitle: "Need enterprise-grade solutions?",
+    ctaDescription: "Let's build robust, scalable backend systems with Java that handle complex business logic and high-performance requirements."
   },
   api: {
     title: "API Integration",
@@ -548,7 +582,9 @@ const techData: Record<string, TechInfo> = {
       "Payment gateway integrations",
       "Social media API integrations",
       "Cloud service implementations"
-    ]
+    ],
+    ctaTitle: "Need seamless integrations?",
+    ctaDescription: "Let's connect your systems with powerful API integrations that enable smooth data flow and third-party service connections."
   },
   php: {
     title: "PHP",
@@ -578,7 +614,9 @@ const techData: Record<string, TechInfo> = {
       "E-commerce websites",
       "Custom content management systems",
       "Dynamic web applications"
-    ]
+    ],
+    ctaTitle: "Building dynamic PHP applications?",
+    ctaDescription: "Let's create powerful, database-driven websites and custom CMSs with PHP that handle your content management needs efficiently."
   },
   sql: {
     title: "SQL",
@@ -608,7 +646,9 @@ const techData: Record<string, TechInfo> = {
       "Complex query development",
       "Data migration and transformation",
       "Reporting and analytics systems"
-    ]
+    ],
+    ctaTitle: "Managing complex databases?",
+    ctaDescription: "Let's design and optimize SQL databases that efficiently store, retrieve, and manage your data with optimal performance."
   },
   github: {
     title: "Github",
@@ -638,7 +678,9 @@ const techData: Record<string, TechInfo> = {
       "Open source contributions",
       "Team collaboration and code reviews",
       "Automated deployments with GitHub Actions"
-    ]
+    ],
+    ctaTitle: "Need version control & collaboration?",
+    ctaDescription: "Let's set up efficient Git workflows and collaboration systems with GitHub to manage your codebase and team projects effectively."
   },
   gitlab: {
     title: "Gitlab",
@@ -668,7 +710,9 @@ const techData: Record<string, TechInfo> = {
       "Automated CI/CD pipelines",
       "Team collaboration and code reviews",
       "DevOps automation"
-    ]
+    ],
+    ctaTitle: "Need complete DevOps solutions?",
+    ctaDescription: "Let's implement GitLab for your enterprise workflows with integrated CI/CD, security scanning, and comprehensive project management."
   }
 };
 
@@ -846,8 +890,8 @@ const TechDetail = () => {
                 backgroundImage: `linear-gradient(to right, ${accentColor}1A, ${accentColor}1A)`,
                 borderColor: `${accentColor}33`
               }}>
-                <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">Interested in working together?</h3>
-                <p className="text-foreground/70 mb-6 font-nunito">Let's discuss how I can leverage {tech.title} for your next project.</p>
+                <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">{tech.ctaTitle}</h3>
+                <p className="text-foreground/70 mb-6 font-nunito">{tech.ctaDescription}</p>
                 <Button 
                   size="lg"
                   className="text-white font-bold font-poppins"
