@@ -1,7 +1,15 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, Mail } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
@@ -223,6 +231,7 @@ const serviceData: Record<string, ServiceInfo> = {
 const ServiceDetail = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const navigate = useNavigate();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   useScrollReveal();
 
   // Service color mapping based on the arrow colors in ServicesSection
@@ -238,6 +247,17 @@ const ServiceDetail = () => {
   };
 
   const accentColor = serviceId ? serviceColors[serviceId] || "#8B0000" : "#8B0000";
+
+  const handleWhatsAppContact = () => {
+    const message = encodeURIComponent(`Hi, I'm interested in the ${service?.title} service. Can we discuss the details?`);
+    window.open(`https://wa.me/254708655982?text=${message}`, '_blank');
+    setIsDialogOpen(false);
+  };
+
+  const handleEmailContact = () => {
+    navigate('/send-message');
+    setIsDialogOpen(false);
+  };
 
   // Scroll to top when page loads or serviceId changes
   useEffect(() => {
@@ -381,24 +401,45 @@ const ServiceDetail = () => {
                       </Button>
                     </div>
                   ) : (
-                    <Button 
-                      size="lg"
-                      className="w-full text-white font-bold font-poppins"
-                      style={{ 
-                        backgroundColor: accentColor,
-                        filter: 'brightness(1.1)'
-                      }}
-                      asChild
-                    >
-                      <a 
-                        href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Book This Service
-                        <ArrowRight className="h-5 w-5 ml-2" />
-                      </a>
-                    </Button>
+                    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                      <DialogTrigger asChild>
+                        <Button 
+                          size="lg"
+                          className="w-full text-white font-bold font-poppins"
+                          style={{ 
+                            backgroundColor: accentColor,
+                            filter: 'brightness(1.1)'
+                          }}
+                        >
+                          Book This Service
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-md">
+                        <DialogHeader>
+                          <DialogTitle>Choose Contact Method</DialogTitle>
+                          <DialogDescription>
+                            How would you like to book this service?
+                          </DialogDescription>
+                        </DialogHeader>
+                        <div className="flex flex-col gap-3">
+                          <Button
+                            onClick={handleWhatsAppContact}
+                            className="w-full bg-green-600 hover:bg-green-700 text-white"
+                          >
+                            <MessageCircle className="mr-2 h-5 w-5" />
+                            Contact via WhatsApp
+                          </Button>
+                          <Button
+                            onClick={handleEmailContact}
+                            className="w-full text-white"
+                            style={{ backgroundColor: accentColor }}
+                          >
+                            <Mail className="mr-2 h-5 w-5" />
+                            Send Email
+                          </Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
                   )}
                 </div>
               </div>
