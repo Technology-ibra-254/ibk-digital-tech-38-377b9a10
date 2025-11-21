@@ -225,6 +225,20 @@ const ServiceDetail = () => {
   const navigate = useNavigate();
   useScrollReveal();
 
+  // Service color mapping based on the arrow colors in ServicesSection
+  const serviceColors: Record<string, string> = {
+    "personal-brand-website": "#8B0000", // tech-red
+    "mobile-app-development": "#B8860B", // tech-yellow
+    "e-commerce-solutions": "#1E3A8A", // tech-blue
+    "professional-resume-design": "rgba(0, 31, 63, 0.95)", // tech-navy
+    "business-logo-branding": "#8B0000", // tech-red
+    "marketing-materials": "#1E3A8A", // tech-blue
+    "online-it-services": "#B8860B", // tech-yellow
+    "online-stream-service": "#8B0000", // tech-red (special)
+  };
+
+  const accentColor = serviceId ? serviceColors[serviceId] || "#8B0000" : "#8B0000";
+
   // Scroll to top when page loads or serviceId changes
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -282,7 +296,7 @@ const ServiceDetail = () => {
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
               {service.title}
             </h1>
-            <p className="text-xl md:text-2xl text-tech-orange mb-8 font-nunito">
+            <p className="text-xl md:text-2xl mb-8 font-nunito" style={{ color: accentColor }}>
               {service.price}
             </p>
           </div>
@@ -318,18 +332,31 @@ const ServiceDetail = () => {
                 <ul className="space-y-3 mb-8">
                   {service.features.map((feature, index) => (
                     <li key={index} className="flex items-start">
-                      <div className="w-2 h-2 rounded-full bg-tech-orange mt-2 mr-3 flex-shrink-0"></div>
+                      <div 
+                        className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0"
+                        style={{ backgroundColor: accentColor }}
+                      ></div>
                       <span className="text-foreground/80 font-nunito">{feature}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="bg-tech-navy p-6 border-2 border-tech-navy/50">
+                <div 
+                  className="p-6 border-2"
+                  style={{ 
+                    backgroundColor: accentColor,
+                    borderColor: `${accentColor}80`
+                  }}
+                >
                   {serviceId === 'online-stream-service' ? (
                     <div className="space-y-3">
                       <Button 
                         size="lg"
-                        className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-bold font-poppins"
+                        className="w-full text-white font-bold font-poppins"
+                        style={{ 
+                          backgroundColor: accentColor,
+                          filter: 'brightness(1.2)'
+                        }}
                         asChild
                       >
                         <Link to="/streaming">
@@ -356,7 +383,11 @@ const ServiceDetail = () => {
                   ) : (
                     <Button 
                       size="lg"
-                      className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-bold font-poppins"
+                      className="w-full text-white font-bold font-poppins"
+                      style={{ 
+                        backgroundColor: accentColor,
+                        filter: 'brightness(1.1)'
+                      }}
                       asChild
                     >
                       <a 
