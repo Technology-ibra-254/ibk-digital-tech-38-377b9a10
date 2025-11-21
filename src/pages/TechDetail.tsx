@@ -906,7 +906,7 @@ const TechDetail = () => {
 
             {/* CTA */}
             <div className="scroll-reveal stagger-7 text-center pt-8">
-              <div className="border rounded-2xl p-8" style={{ 
+              <div className="border p-8" style={{
                 backgroundImage: `linear-gradient(to right, ${accentColor}1A, ${accentColor}1A)`,
                 borderColor: `${accentColor}33`
               }}>
