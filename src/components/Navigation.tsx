@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban } from "lucide-react";
+import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban, Facebook, Instagram, Linkedin } from "lucide-react";
+import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link, useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 
@@ -191,6 +192,58 @@ const Navigation = () => {
                   <Mail className="h-4 w-4" />
                   <span className="text-sm">ibrahktech@gmail.com</span>
                 </a>
+              </div>
+
+              {/* Social Media Section */}
+              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4 animate-in fade-in slide-in-from-bottom-3 duration-300 delay-600">
+                <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Connect With Me</p>
+                <div className="flex items-center space-x-4">
+                  <a
+                    href="https://wa.me/254757033657"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:scale-110 transition-all duration-300"
+                    aria-label="WhatsApp"
+                  >
+                    <SiWhatsapp className="h-5 w-5 text-[#25D366] group-hover:text-white transition-colors" />
+                  </a>
+                  <a
+                    href="https://www.facebook.com/ibrahim.khazri.12"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:scale-110 transition-all duration-300"
+                    aria-label="Facebook"
+                  >
+                    <Facebook className="h-5 w-5 text-[#1877F2] group-hover:text-white transition-colors" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/officialahim11.ke"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:scale-110 transition-all duration-300"
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="h-5 w-5 text-[#E4405F] group-hover:text-white transition-colors" />
+                  </a>
+                  <a
+                    href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:scale-110 transition-all duration-300"
+                    aria-label="X (Twitter)"
+                  >
+                    <SiX className="h-5 w-5 text-white group-hover:text-gray-300 transition-colors" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:scale-110 transition-all duration-300"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="h-5 w-5 text-[#0A66C2] group-hover:text-white transition-colors" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
