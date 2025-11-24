@@ -52,6 +52,22 @@ const ToolsSection = () => {
       categoryColor: "text-tech-navy",
       technologies: [
         {
+          id: "html5",
+          title: "HTML5",
+          description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
+          heroImage: "/lovable-uploads/html5-hero-new.jpg",
+          buttonText: "Markup Skills",
+          accentColor: "text-orange-500"
+        },
+        {
+          id: "css",
+          title: "CSS",
+          description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
+          heroImage: "/lovable-uploads/css-hero.jpeg",
+          buttonText: "Styling Expertise",
+          accentColor: "text-blue-500"
+        },
+        {
           id: "javascript",
           title: "JavaScript",
           description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
@@ -122,22 +138,6 @@ const ToolsSection = () => {
           heroImage: "/lovable-uploads/tailwind-css-hero.jpeg",
           buttonText: "Design System",
           accentColor: "text-cyan-600"
-        },
-        {
-          id: "html5",
-          title: "HTML5",
-          description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
-          heroImage: "/lovable-uploads/html5-hero-new.jpg",
-          buttonText: "Markup Skills",
-          accentColor: "text-orange-500"
-        },
-        {
-          id: "css",
-          title: "CSS",
-          description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
-          heroImage: "/lovable-uploads/css-hero.jpeg",
-          buttonText: "Styling Expertise",
-          accentColor: "text-blue-500"
         },
         {
           id: "sass",
