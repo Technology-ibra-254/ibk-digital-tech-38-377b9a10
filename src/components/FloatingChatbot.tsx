@@ -360,15 +360,21 @@ const FloatingChatbot = () => {
 
         setMessages(prev => [...prev, botResponse]);
         setIsTyping(false);
-      } catch (error) {
-        console.error('AI chat error:', error);
-        toast({
-          title: "Error",
-          description: "Failed to get AI response. Please try again.",
-          variant: "destructive"
-        });
-        setIsTyping(false);
-      }
+    } catch (error: any) {
+      console.error('AI chat error:', error);
+      
+      // Check if error has a specific message from the API
+      const errorMessage = error?.message || 
+                          error?.error || 
+                          "Failed to get AI response. Please try again.";
+      
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive"
+      });
+      setIsTyping(false);
+    }
     } else {
       // Original menu-based logic
       setTimeout(() => {
