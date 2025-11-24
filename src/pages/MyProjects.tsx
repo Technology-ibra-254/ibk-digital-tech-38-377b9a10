@@ -332,6 +332,61 @@ const MyProjects = () => {
             </div>
           )}
 
+          {/* Projects Under Development Section */}
+          <div className="mt-20 scroll-reveal">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-yellow/10 border border-tech-yellow/30 mb-4 animate-pulse">
+                <Code className="w-4 h-4 text-tech-yellow" />
+                <span className="text-sm font-medium text-tech-yellow">In Development</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-poppins">
+                More <span className="text-tech-yellow">Coming Soon</span>
+              </h2>
+              <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
+                Exciting new projects are currently under development and will be launched soon
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map((index) => (
+                <Card 
+                  key={index}
+                  className="group relative overflow-hidden border-2 border-dashed border-tech-yellow/30 hover:border-tech-yellow/50 transition-all duration-500 rounded-none bg-gradient-to-br from-tech-navy/5 to-transparent"
+                >
+                  <div className="relative h-64 overflow-hidden bg-tech-navy/10 flex items-center justify-center">
+                    <div className="text-center p-6 space-y-4">
+                      <div className="w-16 h-16 mx-auto rounded-full bg-tech-yellow/20 flex items-center justify-center animate-pulse">
+                        <Code className="w-8 h-8 text-tech-yellow" />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="h-4 bg-tech-navy/20 rounded mx-auto w-3/4 animate-pulse"></div>
+                        <div className="h-3 bg-tech-navy/10 rounded mx-auto w-full animate-pulse delay-100"></div>
+                        <div className="h-3 bg-tech-navy/10 rounded mx-auto w-5/6 animate-pulse delay-200"></div>
+                      </div>
+                      <div className="flex justify-center gap-2 pt-2">
+                        <div className="h-6 w-16 bg-tech-navy/20 rounded animate-pulse"></div>
+                        <div className="h-6 w-20 bg-tech-navy/20 rounded animate-pulse delay-100"></div>
+                        <div className="h-6 w-14 bg-tech-navy/20 rounded animate-pulse delay-200"></div>
+                      </div>
+                    </div>
+                    <div className="absolute inset-0 border-2 border-tech-yellow/20 m-4 pointer-events-none"></div>
+                  </div>
+                  <div className="p-6 text-center">
+                    <p className="text-tech-navy/60 text-sm font-medium">
+                      Project #{index} - Under Development
+                    </p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            <div className="text-center mt-12">
+              <p className="text-foreground/50 text-sm">
+                Stay tuned for more innovative solutions and digital experiences
+              </p>
+            </div>
+          </div>
+
         </div>
       </main>
 
