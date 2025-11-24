@@ -396,11 +396,11 @@ const FloatingChatbot = () => {
 
   const handleOptionClick = (option: string) => {
     // Handle AI chat mode activation
-    if (option === 'Chat with AI Assistant') {
+    if (option === 'Chat with Assistant') {
       setIsAiChatMode(true);
       const welcomeMessage: Message = {
         id: Date.now().toString(),
-        text: '🤖 AI Chat Mode Activated!\n\nYou can now ask me anything about IBK Digital Tech services. I\'ll provide personalized answers to your questions.\n\nType your question below!',
+        text: 'Great! You can now ask me anything about IBK Digital Tech services. I\'ll provide personalized answers to your questions.\n\nType your question below to get started!',
         isBot: true,
         timestamp: new Date()
       };
@@ -485,7 +485,7 @@ const FloatingChatbot = () => {
                         'Online Stream Service',
                         'Get Contact Information',
                         'Request a Quote',
-                        'Chat with AI Assistant'
+                        'Chat with Assistant'
                       ]
                     };
                     setMessages(prev => [...prev, backMessage]);
