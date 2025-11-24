@@ -122,7 +122,7 @@ const Navigation = () => {
           <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
             <div className="min-h-full">
               {/* Menu Items */}
-              <div className="py-2 pt-20 animate-in fade-in slide-in-from-left-5 duration-500 delay-75">
+              <div className="py-2 pt-20">
                 <button
                   onClick={() => scrollToSection('home')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-100"
