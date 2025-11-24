@@ -505,7 +505,7 @@ const FloatingChatbot = () => {
               </div>
               <div>
                 <span className="font-medium text-white text-sm md:text-base">
-                  {isAiChatMode ? '🤖 AI Assistant' : "Ibrahim's Assistant"}
+                  Ibrahim's Assistant
                 </span>
                 <div className="text-xs text-white/90">Online</div>
               </div>
