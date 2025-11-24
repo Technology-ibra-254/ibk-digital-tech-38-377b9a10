@@ -455,8 +455,14 @@ const FloatingChatbot = () => {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex ${message.isBot ? 'justify-start' : 'justify-end'}`}
+                  className={`flex ${message.isBot ? 'justify-start items-end' : 'justify-end'} gap-2`}
                 >
+                  {message.isBot && (
+                    <Avatar className="h-8 w-8 flex-shrink-0">
+                      <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
+                      <AvatarFallback className="bg-[#008069] text-white text-xs">IB</AvatarFallback>
+                    </Avatar>
+                  )}
                    <div className="space-y-2">
                     <div
                       className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
