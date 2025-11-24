@@ -46,7 +46,7 @@ const ServicesSection = () => {
       description: "Complete online store development with payment integration and inventory management.",
       buttonText: "See Details",
       images: [
-        "/lovable-uploads/630fb8b0-f132-4b6c-8709-2eb3de957b62.png",
+        "/lovable-uploads/shein-ecommerce.jpg",
         "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
         "/lovable-uploads/d8e09b11-25a4-4584-b585-d778a1c8bf9e.png",
         "/lovable-uploads/638b1116-4fd1-471a-b9dd-dce5ef49ac33.png",
