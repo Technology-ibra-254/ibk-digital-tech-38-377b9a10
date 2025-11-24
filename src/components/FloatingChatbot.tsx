@@ -408,9 +408,9 @@ const FloatingChatbot = () => {
       {/* Chat Window - WhatsApp Style */}
       {isOpen && (
         <div 
-          className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white/95 dark:bg-white/95 border-0 md:border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in`}
-          onWheel={(e) => e.stopPropagation()}
-          onTouchMove={(e) => e.stopPropagation()}
+          className={`fixed md:bottom-24 md:right-4 md:w-80 md:h-96 ${isExpanded ? 'md:w-96 md:h-[500px]' : ''} inset-0 md:inset-auto w-full h-full md:rounded-lg bg-white/95 dark:bg-white/95 border-0 md:border border-border shadow-elevated z-50 flex flex-col transition-all duration-300 animate-scale-in overscroll-contain`}
+          onWheel={(e) => { e.stopPropagation(); e.preventDefault(); }}
+          onTouchMove={(e) => { e.stopPropagation(); e.preventDefault(); }}
         >
           {/* Header - WhatsApp Style */}
           <div className="flex items-center justify-between p-3 md:p-4 border-b border-border bg-[#008069] md:rounded-t-lg">
@@ -441,10 +441,17 @@ const FloatingChatbot = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 relative">
-            <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
-            <ScrollArea className="flex-1 p-4 relative h-full">
-            <div className="space-y-4">
+          <div className="flex-1 relative overflow-hidden">
+            <div
+              className="absolute inset-0 opacity-40 pointer-events-none"
+              style={{
+                backgroundImage: 'url(/lovable-uploads/chat-wallpaper.jpg)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            ></div>
+            <ScrollArea className="flex-1 p-4 relative h-full overscroll-contain">
+              <div className="space-y-4 relative z-10">
               {messages.map((message) => (
                 <div
                   key={message.id}
