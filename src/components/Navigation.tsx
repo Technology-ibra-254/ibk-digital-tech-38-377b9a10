@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video } from "lucide-react";
+import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 
@@ -153,6 +153,14 @@ const Navigation = () => {
                 >
                   <Video className="h-5 w-5" />
                   <span className="font-semibold">Streaming Hub</span>
+                </button>
+
+                <button
+                  onClick={() => handleNavigation('/my-projects')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[350ms]"
+                >
+                  <FolderKanban className="h-5 w-5" />
+                  <span className="font-semibold">My Live Projects</span>
                 </button>
 
                 <button
