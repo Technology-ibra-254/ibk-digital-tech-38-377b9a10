@@ -39,7 +39,7 @@ const FloatingChatbot = () => {
         'Online Stream Service',
         'Get Contact Information',
         'Request a Quote',
-        'Chat with AI Assistant'
+        'Chat with Assistant'
       ]
     }
   ]);
