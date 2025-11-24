@@ -119,13 +119,13 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer */}
-          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
             <div className="min-h-full">
               {/* Menu Items */}
-              <div className="py-2 pt-20">
+              <div className="py-2 pt-20 animate-in fade-in slide-in-from-left-5 duration-500 delay-75">
                 <button
                   onClick={() => scrollToSection('home')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-100"
                 >
                   <Home className="h-5 w-5" />
                   <span className="font-semibold">Home</span>
@@ -133,7 +133,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => scrollToSection('services')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-150"
                 >
                   <Briefcase className="h-5 w-5" />
                   <span className="font-semibold">Services</span>
@@ -141,7 +141,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => scrollToSection('tools')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-200"
                 >
                   <Wrench className="h-5 w-5" />
                   <span className="font-semibold">Tech Stack</span>
@@ -149,7 +149,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => handleNavigation('/streaming')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-300"
                 >
                   <Video className="h-5 w-5" />
                   <span className="font-semibold">Streaming Hub</span>
@@ -157,7 +157,7 @@ const Navigation = () => {
 
                 <button
                   onClick={() => handleNavigation('/send-message')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange"
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[400ms]"
                 >
                   <Calendar className="h-5 w-5" />
                   <span className="font-semibold">Book Service</span>
@@ -165,7 +165,7 @@ const Navigation = () => {
               </div>
 
               {/* Contact Section */}
-              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4">
+              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4 animate-in fade-in slide-in-from-bottom-3 duration-300 delay-500">
                 <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Get in Touch</p>
                 <a
                   href="https://wa.me/254757033657"
