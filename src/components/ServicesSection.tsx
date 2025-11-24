@@ -46,8 +46,8 @@ const ServicesSection = () => {
       description: "Complete online store development with payment integration and inventory management.",
       buttonText: "See Details",
       images: [
-        "/lovable-uploads/ecommerce-card-display.png",
         "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
+        "/lovable-uploads/ecommerce-card-display.png",
         "/lovable-uploads/d8e09b11-25a4-4584-b585-d778a1c8bf9e.png",
         "/lovable-uploads/638b1116-4fd1-471a-b9dd-dce5ef49ac33.png",
         "/lovable-uploads/cf6e3bcf-02db-42cd-b747-c04e70ee669d.png",
