@@ -155,7 +155,7 @@ const SendMessage = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="name" className="text-black font-medium">Full Name *</Label>
+                    <Label htmlFor="name" className="text-[#1E3A8A] font-bold">Full Name *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -168,7 +168,7 @@ const SendMessage = () => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-black font-medium">Email Address *</Label>
+                    <Label htmlFor="email" className="text-[#1E3A8A] font-bold">Email Address *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -183,7 +183,7 @@ const SendMessage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-black font-medium">Phone Number</Label>
+                  <Label htmlFor="phone" className="text-[#1E3A8A] font-bold">Phone Number</Label>
                   <Input
                     id="phone"
                     name="phone"
@@ -196,7 +196,7 @@ const SendMessage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="service" className="text-black font-medium">Service Interested In *</Label>
+                  <Label htmlFor="service" className="text-[#1E3A8A] font-bold">Service Interested In *</Label>
                   <Select
                     value={formData.service}
                     onValueChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
@@ -222,7 +222,7 @@ const SendMessage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-black font-medium">Subject *</Label>
+                  <Label htmlFor="subject" className="text-[#1E3A8A] font-bold">Subject *</Label>
                   <Input
                     id="subject"
                     name="subject"
@@ -236,7 +236,7 @@ const SendMessage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-black font-medium">Message *</Label>
+                  <Label htmlFor="message" className="text-[#1E3A8A] font-bold">Message *</Label>
                   <Textarea
                     id="message"
                     name="message"
