@@ -1,10 +1,12 @@
 import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import { MessageCircle, X, Send } from 'lucide-react';
+import { MessageCircle, X, Send, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useChatbot } from '@/contexts/ChatbotContext';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Message {
   id: string;
@@ -16,8 +18,10 @@ interface Message {
 
 const FloatingChatbot = () => {
   const { setIsChatbotOpen } = useChatbot();
+  const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isAiChatMode, setIsAiChatMode] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -34,7 +38,8 @@ const FloatingChatbot = () => {
         'Online IT Services',
         'Online Stream Service',
         'Get Contact Information',
-        'Request a Quote'
+        'Request a Quote',
+        'Chat with AI Assistant'
       ]
     }
   ]);
@@ -333,23 +338,53 @@ const FloatingChatbot = () => {
     };
 
     setMessages(prev => [...prev, userMessage]);
+    const messageText = inputValue;
     setInputValue('');
     setIsTyping(true);
 
-    // Simulate thinking time
-    setTimeout(() => {
-      const response = generateBotResponse(inputValue);
-      const botResponse: Message = {
-        id: (Date.now() + 1).toString(),
-        text: response.text,
-        isBot: true,
-        timestamp: new Date(),
-        options: response.options
-      };
+    // If in AI chat mode, call the AI
+    if (isAiChatMode) {
+      try {
+        const { data, error } = await supabase.functions.invoke('chatbot-ai', {
+          body: { message: messageText }
+        });
 
-      setMessages(prev => [...prev, botResponse]);
-      setIsTyping(false);
-    }, 1000 + Math.random() * 1000);
+        if (error) throw error;
+
+        const botResponse: Message = {
+          id: (Date.now() + 1).toString(),
+          text: data.message || 'Sorry, I could not process your request.',
+          isBot: true,
+          timestamp: new Date()
+        };
+
+        setMessages(prev => [...prev, botResponse]);
+        setIsTyping(false);
+      } catch (error) {
+        console.error('AI chat error:', error);
+        toast({
+          title: "Error",
+          description: "Failed to get AI response. Please try again.",
+          variant: "destructive"
+        });
+        setIsTyping(false);
+      }
+    } else {
+      // Original menu-based logic
+      setTimeout(() => {
+        const response = generateBotResponse(messageText);
+        const botResponse: Message = {
+          id: (Date.now() + 1).toString(),
+          text: response.text,
+          isBot: true,
+          timestamp: new Date(),
+          options: response.options
+        };
+
+        setMessages(prev => [...prev, botResponse]);
+        setIsTyping(false);
+      }, 1000 + Math.random() * 1000);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -360,6 +395,19 @@ const FloatingChatbot = () => {
   };
 
   const handleOptionClick = (option: string) => {
+    // Handle AI chat mode activation
+    if (option === 'Chat with AI Assistant') {
+      setIsAiChatMode(true);
+      const welcomeMessage: Message = {
+        id: Date.now().toString(),
+        text: '🤖 AI Chat Mode Activated!\n\nYou can now ask me anything about IBK Digital Tech services. I\'ll provide personalized answers to your questions.\n\nType your question below!',
+        isBot: true,
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, welcomeMessage]);
+      return;
+    }
+
     // Handle WhatsApp redirection for specific options
     const whatsappOptions = [
       'Order Now',
@@ -415,6 +463,39 @@ const FloatingChatbot = () => {
           {/* Header - WhatsApp Style */}
           <div className="flex items-center justify-between p-3 md:p-4 border-b border-border bg-[#008069] md:rounded-t-lg">
             <div className="flex items-center space-x-2 md:space-x-3">
+              {isAiChatMode && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setIsAiChatMode(false);
+                    const backMessage: Message = {
+                      id: Date.now().toString(),
+                      text: 'Back to menu mode. Please select one of our services below:',
+                      isBot: true,
+                      timestamp: new Date(),
+                      options: [
+                        'Personal Brand Website',
+                        'Mobile App Development', 
+                        'E-Commerce Solutions',
+                        'Professional Resume Design',
+                        'Business Logo & Branding',
+                        'Marketing Materials',
+                        'Online IT Services',
+                        'Online Stream Service',
+                        'Get Contact Information',
+                        'Request a Quote',
+                        'Chat with AI Assistant'
+                      ]
+                    };
+                    setMessages(prev => [...prev, backMessage]);
+                  }}
+                  className="h-7 w-7 p-0 text-white hover:text-white hover:bg-white/10"
+                  title="Back to menu"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </Button>
+              )}
               <div className="relative">
                 <Avatar className="h-9 w-9 md:h-10 md:w-10">
                   <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
@@ -423,7 +504,9 @@ const FloatingChatbot = () => {
                 <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
               <div>
-                <span className="font-medium text-white text-sm md:text-base">Ibrahim's Assistant</span>
+                <span className="font-medium text-white text-sm md:text-base">
+                  {isAiChatMode ? '🤖 AI Assistant' : "Ibrahim's Assistant"}
+                </span>
                 <div className="text-xs text-white/90">Online</div>
               </div>
             </div>
@@ -520,15 +603,15 @@ const FloatingChatbot = () => {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Type a message..."
+                placeholder={isAiChatMode ? "Ask me anything about our services..." : "Type a message..."}
                 className="flex-1 text-sm md:text-base rounded-full bg-white border-0"
-                disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
+                disabled={!isAiChatMode && messages.length > 0 && messages[messages.length - 1].options !== undefined}
               />
               <Button 
                 onClick={handleSendMessage} 
                 size="sm"
                 className="rounded-full bg-[#25D366] hover:bg-[#20BA5A] h-10 w-10 p-0"
-                disabled={messages.length > 0 && messages[messages.length - 1].options !== undefined}
+                disabled={!isAiChatMode && messages.length > 0 && messages[messages.length - 1].options !== undefined}
               >
                 <Send className="h-4 w-4 text-white" />
               </Button>
