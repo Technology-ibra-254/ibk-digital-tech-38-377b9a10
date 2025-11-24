@@ -455,14 +455,8 @@ const FloatingChatbot = () => {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex ${message.isBot ? 'justify-start items-end' : 'justify-end'} gap-2`}
+                  className={`flex ${message.isBot ? 'justify-start' : 'justify-end'}`}
                 >
-                  {message.isBot && (
-                    <Avatar className="h-8 w-8 flex-shrink-0">
-                      <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
-                      <AvatarFallback className="bg-[#008069] text-white text-xs">IB</AvatarFallback>
-                    </Avatar>
-                  )}
                    <div className="space-y-2">
                     <div
                       className={`max-w-[85%] md:max-w-[80%] rounded-lg px-3 py-2 md:px-4 md:py-3 text-xs md:text-sm font-semibold whitespace-pre-line animate-fade-in shadow-sm ${
@@ -471,6 +465,15 @@ const FloatingChatbot = () => {
                           : 'bg-[#D9FDD3] text-black rounded-tr-none'
                       }`}
                     >
+                      {message.isBot && (
+                        <div className="flex items-start gap-2 mb-2">
+                          <Avatar className="h-8 w-8 flex-shrink-0">
+                            <AvatarImage src="/lovable-uploads/ibrahim-profile.jpg" alt="Ibrahim's profile" />
+                            <AvatarFallback className="bg-[#008069] text-white text-xs">IB</AvatarFallback>
+                          </Avatar>
+                          <span className="text-xs font-bold text-[#008069]">Ibrahim's Assistant</span>
+                        </div>
+                      )}
                       {message.text}
                     </div>
                     <div className="text-xs text-gray-500">
