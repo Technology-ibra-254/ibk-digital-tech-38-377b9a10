@@ -33,7 +33,7 @@ const ServicesSection = () => {
       description: "Custom mobile applications and web apps with modern UI/UX design and seamless functionality.",
       buttonText: "Explore More",
       images: [
-        "/lovable-uploads/ebb5475c-7257-46a8-8e21-02ebf8843664.png",
+        "/lovable-uploads/mobile-app-food-ui-new.png",
         "/lovable-uploads/2a6a51f5-c09f-4ea2-83db-bd4f6e151b77.png",
         "/lovable-uploads/f7e40f50-1c5d-4c76-9144-4884e1d92ff3.png",
         "/lovable-uploads/186db623-5bbc-4bd2-ba71-d5d972a3f379.png",
