@@ -60,13 +60,13 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     price: "KES 35,000 – 50,000",
     images: [
-      "/lovable-uploads/ebb5475c-7257-46a8-8e21-02ebf8843664.png",
+      "/lovable-uploads/mobile-app-food-ui-new.png",
       "/lovable-uploads/2a6a51f5-c09f-4ea2-83db-bd4f6e151b77.png",
       "/lovable-uploads/f7e40f50-1c5d-4c76-9144-4884e1d92ff3.png",
       "/lovable-uploads/186db623-5bbc-4bd2-ba71-d5d972a3f379.png",
       "/lovable-uploads/2b147351-496c-4dcf-b302-f4025f81a4a7.png"
     ],
-    heroImage: "/lovable-uploads/ebb5475c-7257-46a8-8e21-02ebf8843664.png",
+    heroImage: "/lovable-uploads/mobile-app-food-ui-new.png",
     whatsappMessage: "Hi! I'm interested in Mobile App Development services. Can you provide more details and a custom quote?"
   },
   "e-commerce-solutions": {
