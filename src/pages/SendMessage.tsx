@@ -119,14 +119,14 @@ const SendMessage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="pt-20 pb-16 relative overflow-hidden">
+      <section className="pt-20 pb-16 relative overflow-hidden min-h-[400px]">
         {/* Background Image */}
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-contain bg-center bg-no-repeat"
           style={{ backgroundImage: 'url(/lovable-uploads/send-message-hero.jpg)' }}
         >
           {/* Overlay */}
-          <div className="absolute inset-0 bg-black/60"></div>
+          <div className="absolute inset-0 bg-black/40"></div>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
