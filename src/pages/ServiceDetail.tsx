@@ -92,7 +92,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/638b1116-4fd1-471a-b9dd-dce5ef49ac33.png",
       "/lovable-uploads/cf6e3bcf-02db-42cd-b747-c04e70ee669d.png"
     ],
-    heroImage: "/lovable-uploads/630fb8b0-f132-4b6c-8709-2eb3de957b62.png",
+    heroImage: "/lovable-uploads/ecommerce-hero.jpg",
     whatsappMessage: "Hi! I'm interested in E-Commerce Solutions. Can you provide more details and a custom quote?"
   },
   "professional-resume-design": {
