@@ -637,8 +637,8 @@ const FloatingChatbot = () => {
       {/* Floating Button with Text - WhatsApp Style */}
       <div className="fixed bottom-32 right-4 z-40 flex items-center gap-3">
         {!isOpen && (
-          <div className="bg-white px-4 py-2 rounded-2xl shadow-lg animate-fade-in relative before:content-[''] before:absolute before:right-[-8px] before:top-1/2 before:-translate-y-1/2 before:border-8 before:border-transparent before:border-l-white">
-            <p className="text-sm font-semibold text-gray-800 whitespace-nowrap">Let's Chat</p>
+          <div className="bg-[#1E3A8A] px-4 py-2 rounded-2xl shadow-lg animate-fade-in relative before:content-[''] before:absolute before:right-[-12px] before:top-1/2 before:-translate-y-1/2 before:border-[10px] before:border-transparent before:border-l-[#1E3A8A]">
+            <p className="text-sm font-semibold text-white whitespace-nowrap">Let's Chat</p>
           </div>
         )}
         <Button
