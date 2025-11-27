@@ -79,14 +79,13 @@ ${formData.name}`;
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-900 mb-2">
-                      Location *
+                      Location
                     </label>
                     <Input
                       type="text"
-                      required
                       value={formData.location}
                       onChange={(e) => setFormData({...formData, location: e.target.value})}
-                      placeholder="Your location"
+                      placeholder="Your location (optional)"
                       className="bg-white border-gray-300"
                     />
                   </div>
@@ -94,15 +93,14 @@ ${formData.name}`;
 
                 <div>
                   <label className="block text-sm font-medium text-gray-900 mb-2">
-                    Service Needed *
+                    Service Needed
                   </label>
                   <Select 
                     value={formData.service} 
                     onValueChange={(value) => setFormData({...formData, service: value})}
-                    required
                   >
                     <SelectTrigger className="bg-white border-gray-300">
-                      <SelectValue placeholder="Select a service" />
+                      <SelectValue placeholder="Select a service (optional)" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="website-development">Website Development</SelectItem>
@@ -126,27 +124,25 @@ ${formData.name}`;
 
                 <div>
                   <label className="block text-sm font-medium text-gray-900 mb-2">
-                    Subject *
+                    Subject
                   </label>
                   <Input
                     type="text"
-                    required
                     value={formData.subject}
                     onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                    placeholder="Subject of your inquiry"
+                    placeholder="Subject of your inquiry (optional)"
                     className="bg-white border-gray-300"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-900 mb-2">
-                    Message *
+                    Message
                   </label>
                   <Textarea
-                    required
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    placeholder="Describe your project requirements..."
+                    placeholder="Describe your project requirements (optional)..."
                     className="bg-white border-gray-300 min-h-24"
                   />
                 </div>
