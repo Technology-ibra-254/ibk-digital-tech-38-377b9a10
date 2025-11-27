@@ -45,6 +45,7 @@ const techColors: Record<string, string> = {
   sass: "#DB2777", // pink-600
   canva: "#22D3EE", // cyan-400
   figma: "#A855F7", // purple-500
+  "adobe-xd": "#EC4899", // pink-500
   photoshop: "#2563EB", // blue-600
   ai: "#C084FC", // purple-400
   sql: "#3B82F6", // blue-500
@@ -145,6 +146,38 @@ const techData: Record<string, TechInfo> = {
     ],
     ctaTitle: "Want professional UI/UX design?",
     ctaDescription: "Let's collaborate in Figma to create beautiful, user-friendly interfaces with interactive prototypes that bring your vision to life."
+  },
+  "adobe-xd": {
+    title: "Adobe XD",
+    category: "UI/UX Design Tool",
+    description: "All-in-one UX/UI design platform for designing websites and mobile apps, creating interactive prototypes, and sharing designs with teams.",
+    heroImage: "/lovable-uploads/adobe-xd-hero.jpg",
+    detailedDescription: "Adobe XD is a comprehensive design and prototyping tool for creating user experiences across web and mobile platforms. Part of the Adobe Creative Cloud suite, it offers powerful features for wireframing, visual design, interaction design, and collaboration.",
+    useCases: [
+      "Website and mobile app design",
+      "Interactive prototypes with transitions",
+      "Design systems and shared libraries",
+      "Wireframing and user flows",
+      "Voice prototyping and interactions",
+      "Design specs and developer handoff"
+    ],
+    advantages: [
+      "Seamless Adobe Creative Cloud integration",
+      "Fast performance and responsive interface",
+      "Advanced prototyping with auto-animate",
+      "Repeat grid for efficient layouts",
+      "Voice prototyping capabilities",
+      "Co-editing and shared cloud documents"
+    ],
+    myExperience: "I use Adobe XD for creating interactive prototypes and design systems that integrate seamlessly with other Adobe tools. Its auto-animate feature is excellent for demonstrating complex interactions and micro-animations.",
+    projects: [
+      "Mobile app prototypes with advanced interactions",
+      "Responsive web design systems",
+      "Interactive product demos and presentations",
+      "Voice UI prototypes for smart devices"
+    ],
+    ctaTitle: "Need professional design and prototyping?",
+    ctaDescription: "Let's use Adobe XD to create stunning designs and interactive prototypes that showcase your product's full potential."
   },
   photoshop: {
     title: "Photoshop",
