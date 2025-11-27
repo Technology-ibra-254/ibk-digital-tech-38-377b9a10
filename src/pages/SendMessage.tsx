@@ -31,8 +31,6 @@ const SendMessage = () => {
   useScrollReveal();
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
-    phone: "",
     service: "",
     subject: "",
     message: ""
@@ -60,7 +58,7 @@ const SendMessage = () => {
   };
 
   const handleWhatsAppSubmit = () => {
-    const whatsappMessage = `Hi! I'm ${formData.name}%0A%0AService Interested In: ${formData.service}%0A%0ASubject: ${formData.subject}%0A%0AMessage: ${formData.message}%0A%0AContact Details:%0AEmail: ${formData.email}%0APhone: ${formData.phone}`;
+    const whatsappMessage = `Hi! I'm ${formData.name}%0A%0AService Interested In: ${formData.service}%0A%0ASubject: ${formData.subject}%0A%0AMessage: ${formData.message}`;
     
     window.open(`https://wa.me/254757033657?text=${whatsappMessage}`, '_blank');
     
@@ -70,8 +68,6 @@ const SendMessage = () => {
     // Reset form
     setFormData({
       name: "",
-      email: "",
-      phone: "",
       service: "",
       subject: "",
       message: ""
@@ -81,7 +77,7 @@ const SendMessage = () => {
   const handleEmailSubmit = () => {
     const emailSubject = encodeURIComponent(formData.subject);
     const emailBody = encodeURIComponent(
-      `Hi,\n\nI'm ${formData.name}\n\nService Interested In: ${formData.service}\n\nMessage:\n${formData.message}\n\nContact Details:\nEmail: ${formData.email}\nPhone: ${formData.phone}`
+      `Hi,\n\nI'm ${formData.name}\n\nService Interested In: ${formData.service}\n\nMessage:\n${formData.message}`
     );
     
     window.open(`mailto:ibrahktech@gmail.com?subject=${emailSubject}&body=${emailBody}`, '_blank');
@@ -92,8 +88,6 @@ const SendMessage = () => {
     // Reset form
     setFormData({
       name: "",
-      email: "",
-      phone: "",
       service: "",
       subject: "",
       message: ""
@@ -153,45 +147,17 @@ const SendMessage = () => {
           <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
             <div className="bg-white border-2 border-tech-navy/50 p-8 shadow-lg">
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="text-[#1E3A8A] font-bold">Full Name *</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                      className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
-                      placeholder="Enter your full name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="text-[#1E3A8A] font-bold">Email Address *</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                      className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
-                </div>
-
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-[#1E3A8A] font-bold">Phone Number</Label>
+                  <Label htmlFor="name" className="text-[#1E3A8A] font-bold">Full Name *</Label>
                   <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
+                    id="name"
+                    name="name"
+                    type="text"
+                    value={formData.name}
                     onChange={handleInputChange}
+                    required
                     className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
-                    placeholder="+254 XXX XXX XXX"
+                    placeholder="Enter your full name"
                   />
                 </div>
 
