@@ -102,42 +102,42 @@ const FloatingChatbot = () => {
     if (message === 'personal brand website') {
       return {
         text: '🌐 Personal Brand Website\n\nCreate a stunning online presence with our custom website development services:\n\n✨ Features:\n• Fully responsive design (mobile, tablet, desktop)\n• Modern UI/UX with smooth animations\n• SEO-optimized for Google rankings\n• Fast loading speeds (optimized performance)\n• Custom domain & professional hosting\n• Contact forms & social media integration\n• Content Management System (CMS)\n• SSL certificate for security\n• Email setup (yourname@yourdomain.com)\n• Ongoing maintenance & updates\n\n💼 Perfect for:\n• Freelancers & Entrepreneurs\n• Portfolio showcases\n• Personal branding\n• Service providers\n\n💰 Investment: KES 20,000 – 35,000\n⏱️ Delivery: 5-10 business days\n\nReady to establish your digital presence?',
-        options: ['Request Quote', 'Contact Information', 'Back to Services', 'View Portfolio']
+        options: ['Request Quote', 'Contact Information', 'Back to Services', 'View Portfolio', 'Chat with Assistant']
       };
     }
     
     if (message === 'mobile app development') {
       return {
         text: '📱 Mobile App Development\n\nBuild powerful mobile applications that engage your users:\n\n✨ What We Deliver:\n• Native iOS & Android apps\n• Cross-platform development (React Native)\n• Beautiful, intuitive UI/UX design\n• Smooth animations & transitions\n• Secure backend integration (APIs, databases)\n• Push notifications\n• In-app payments integration\n• User authentication & profiles\n• Real-time features (chat, updates)\n• App Store & Google Play deployment\n• Post-launch support & updates\n\n📊 App Types:\n• Business & productivity apps\n• E-commerce & shopping\n• Social networking\n• Educational platforms\n• Booking & service apps\n• Entertainment & media\n\n💰 Investment: KES 35,000 – 50,000+\n⏱️ Delivery: 15-30 business days\n\nLet\'s bring your app idea to life!',
-        options: ['Request Quote', 'App Examples', 'Contact Information', 'Back to Services']
+        options: ['Request Quote', 'App Examples', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'e-commerce solutions') {
       return {
         text: '🛒 E-Commerce Solutions\n\nLaunch your online store and start selling worldwide:\n\n✨ Complete E-Commerce Platform:\n• Professional storefront design\n• Product catalog with categories\n• Shopping cart & checkout system\n• Multiple payment gateways (M-Pesa, Card, PayPal)\n• Inventory & stock management\n• Order tracking & management\n• Customer accounts & profiles\n• Discount codes & promotions\n• Email notifications (order confirmations)\n• Admin dashboard for easy management\n• Mobile-responsive design\n• SEO optimized for product pages\n• SSL security for safe transactions\n• Shipping calculator integration\n\n💼 Ideal For:\n• Retail businesses\n• Fashion & accessories\n• Electronics & gadgets\n• Food & beverages\n• Handmade products\n\n💰 Investment: KES 25,000 – 45,000\n⏱️ Delivery: 7-14 business days\n\nStart your online business today!',
-        options: ['Request Quote', 'Store Examples', 'Contact Information', 'Back to Services']
+        options: ['Request Quote', 'Store Examples', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'professional resume design') {
       return {
         text: '📄 Professional Resume Design\n\nStand out with professionally designed resumes:\n• Modern templates\n• ATS-friendly formats\n• Professional layouts\n• Industry-specific designs\n• Quick turnaround\n• Unlimited revisions\n\nPrice: KES 500\n\nLet me help you create an impressive resume!',
-        options: ['Order Now', 'Resume Samples', 'Contact Information', 'Back to Services']
+        options: ['Order Now', 'Resume Samples', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'business logo & branding') {
       return {
         text: '🎨 Business Logo & Branding\n\nCreate a powerful brand identity that stands out:\n\n✨ Logo Design Includes:\n• Multiple unique logo concepts\n• Unlimited revisions until perfect\n• Professional design files (PNG, JPG, SVG, PDF)\n• High-resolution versions (print & web)\n• Transparent backgrounds\n• Black & white versions\n• Color variations\n• Source files included\n\n🎨 Brand Identity Package:\n• Brand color palette selection\n• Typography & font recommendations\n• Brand style guide\n• Business card design\n• Letterhead design\n• Email signature design\n• Social media profile images\n• Social media post templates\n• Favicon design\n\n💼 Perfect For:\n• Startups & new businesses\n• Rebranding projects\n• Professional services\n• E-commerce stores\n• Personal brands\n\n💰 Investment:\n• Logo Only: KES 1,000\n• Full Brand Package: KES 1,500 – 2,500\n⏱️ Delivery: 2-5 business days\n\nLet\'s create a memorable brand!',
-        options: ['Request Quote', 'View Portfolio', 'Contact Information', 'Back to Services']
+        options: ['Request Quote', 'View Portfolio', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'marketing materials') {
       return {
         text: '📊 Marketing Materials\n\nProfessional marketing collateral:\n• Business cards\n• Posters and flyers\n• Brochures and catalogues\n• Social media graphics\n• Banner designs\n• Print-ready formats\n\nPrice: KES 1,000\n\nLet\'s create materials that promote your business!',
-        options: ['Request Quote', 'View Samples', 'Contact Information', 'Back to Services']
+        options: ['Request Quote', 'View Samples', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
@@ -156,7 +156,8 @@ const FloatingChatbot = () => {
           'Good Conduct Certificate',
           'Passport Application Support',
           'Contact Information',
-          'Back to Services'
+          'Back to Services',
+          'Chat with Assistant'
         ]
       };
     }
@@ -164,21 +165,21 @@ const FloatingChatbot = () => {
     if (message === 'online stream service') {
       return {
         text: '📺 Online Stream Service\n\nAccess premium entertainment:\n• Sports channels\n• Live streaming\n• High-quality video\n• Multiple device support\n• 24/7 availability\n• Comprehensive entertainment platform\n\nExplore our streaming hub for more details!',
-        options: ['Visit Streaming Hub', 'Contact Information', 'Back to Services', 'Learn More']
+        options: ['Visit Streaming Hub', 'Contact Information', 'Back to Services', 'Learn More', 'Chat with Assistant']
       };
     }
     
     if (message === 'get contact information' || message === 'contact information') {
       return {
         text: '📞 Contact IBK Digital Tech\n\n📧 Email: ibrahktech@gmail.com\n📞 WhatsApp: +254757033657\n📍 Service Area: Kenya & Worldwide\n🕒 Hours: Mon-Fri 8AM-8PM\n\nWe typically respond within 2 hours!\n\nWould you like to take any other action?',
-        options: ['Request Quote', 'WhatsApp Now', 'Back to Services', 'Close Chat']
+        options: ['Request Quote', 'WhatsApp Now', 'Back to Services', 'Close Chat', 'Chat with Assistant']
       };
     }
     
     if (message === 'request a quote' || message === 'request quote') {
       return {
         text: '💰 Request a Quote\n\nTo provide you with an accurate quote, I need to understand your project better. Our quotes include:\n• Detailed cost breakdown\n• Timeline estimates\n• Project specifications\n• Deliverables outline\n\nPlease contact us directly via WhatsApp or email to discuss your specific needs and get a personalized quote.',
-        options: ['WhatsApp Quote', 'Email Quote', 'Back to Services', 'View Pricing']
+        options: ['WhatsApp Quote', 'Email Quote', 'Back to Services', 'View Pricing', 'Chat with Assistant']
       };
     }
     
@@ -186,7 +187,7 @@ const FloatingChatbot = () => {
     if (message === 'resume samples') {
       return {
         text: '📄 Resume Sample Examples\n\nHere are some professional resume samples from our portfolio:\n\n1️⃣ Executive Resume Sample\n   Modern design for senior professionals\n\n2️⃣ Creative Resume Sample\n   Perfect for designers and artists\n\n3️⃣ Technical Resume Sample\n   Ideal for IT and engineering roles\n\n4️⃣ Entry-Level Resume Sample\n   Great for fresh graduates\n\n5️⃣ ATS-Friendly Resume Sample\n   Optimized for applicant tracking systems\n\nTap a sample below to view it in detail:',
-        options: ['Executive Sample', 'Creative Sample', 'Technical Sample', 'Entry-Level Sample', 'ATS Sample', 'Order Now', 'Back to Services']
+        options: ['Executive Sample', 'Creative Sample', 'Technical Sample', 'Entry-Level Sample', 'ATS Sample', 'Order Now', 'Back to Services', 'Chat with Assistant']
       };
     }
     
@@ -194,42 +195,42 @@ const FloatingChatbot = () => {
     if (message === 'executive sample') {
       return {
         text: '👔 Executive Resume Sample\n\nThis professional executive resume features:\n• Clean, sophisticated layout\n• Executive summary section\n• Achievement-focused content\n• Professional color scheme\n• Perfect for C-level and management positions\n\n💼 This template is ideal for:\n• CEOs, Directors, VPs\n• Senior Managers\n• Business Leaders\n\nWant this design for your resume? Order now for just KES 500!',
-        options: ['Order Now', 'View More Samples', 'Back to Services']
+        options: ['Order Now', 'View More Samples', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'creative sample') {
       return {
         text: '🎨 Creative Resume Sample\n\nThis eye-catching creative resume includes:\n• Modern, colorful design\n• Portfolio highlights section\n• Visual elements and icons\n• Skills visualization\n• Perfect for creative professionals\n\n🎯 This template is ideal for:\n• Graphic Designers\n• UI/UX Designers\n• Marketing Professionals\n• Content Creators\n\nWant this design for your resume? Order now for just KES 500!',
-        options: ['Order Now', 'View More Samples', 'Back to Services']
+        options: ['Order Now', 'View More Samples', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'technical sample') {
       return {
         text: '💻 Technical Resume Sample\n\nThis technical resume showcases:\n• Clean, organized layout\n• Technical skills matrix\n• Project highlights section\n• Certifications display\n• Perfect for tech professionals\n\n⚙️ This template is ideal for:\n• Software Developers\n• IT Professionals\n• Engineers\n• Data Scientists\n\nWant this design for your resume? Order now for just KES 500!',
-        options: ['Order Now', 'View More Samples', 'Back to Services']
+        options: ['Order Now', 'View More Samples', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'entry-level sample') {
       return {
         text: '🎓 Entry-Level Resume Sample\n\nThis beginner-friendly resume features:\n• Clear, professional layout\n• Education focus\n• Skills and achievements section\n• Internship experience highlight\n• Perfect for fresh graduates\n\n📚 This template is ideal for:\n• Recent Graduates\n• Career Changers\n• First-time Job Seekers\n• Interns\n\nWant this design for your resume? Order now for just KES 500!',
-        options: ['Order Now', 'View More Samples', 'Back to Services']
+        options: ['Order Now', 'View More Samples', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'ats sample') {
       return {
         text: '🤖 ATS-Friendly Resume Sample\n\nThis applicant tracking system optimized resume includes:\n• Simple, clean formatting\n• Keyword-optimized content\n• Standard section headings\n• Easy-to-scan layout\n• Perfect for online applications\n\n✅ This template is ideal for:\n• Online job applications\n• Corporate positions\n• Large companies\n• Government jobs\n\nWant this design for your resume? Order now for just KES 500!',
-        options: ['Order Now', 'View More Samples', 'Back to Services']
+        options: ['Order Now', 'View More Samples', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'view more samples') {
       return {
         text: '📄 More Resume Samples\n\nExplore our complete collection of professional resume templates:\n\nTap a sample below to view it:',
-        options: ['Executive Sample', 'Creative Sample', 'Technical Sample', 'Entry-Level Sample', 'ATS Sample', 'Order Now', 'Back to Services']
+        options: ['Executive Sample', 'Creative Sample', 'Technical Sample', 'Entry-Level Sample', 'ATS Sample', 'Order Now', 'Back to Services', 'Chat with Assistant']
       };
     }
     
@@ -237,28 +238,28 @@ const FloatingChatbot = () => {
     if (message === 'view portfolio' || message === 'app examples' || message === 'store examples' || message === 'view samples') {
       return {
         text: '📁 Portfolio & Examples\n\nWe have successfully completed numerous projects across various industries. Our portfolio showcases:\n\n• Professional websites for individuals and businesses\n• Mobile applications with modern UI/UX\n• E-commerce platforms with payment integration\n• Stunning brand identities and logos\n• Professional resume designs that get results\n\nContact us directly to view specific examples relevant to your project needs!',
-        options: ['Contact Information', 'Request Quote', 'Back to Services']
+        options: ['Contact Information', 'Request Quote', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'kra services' || message === 'company registration') {
       return {
         text: '🏢 Government Digital Services\n\nWe handle all your government documentation needs:\n\n• KRA PIN Registration & Certificates\n• Company Registration (24-hour turnaround)\n• Business Name Registration\n• Tax Compliance Certificates\n• AGPO Registration\n• NCA Contractor Licenses\n• eCitizen Services\n\nAll services are processed quickly and professionally!',
-        options: ['Contact Information', 'Request Quote', 'Back to Services']
+        options: ['Contact Information', 'Request Quote', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'visit streaming hub' || message === 'learn more') {
       return {
         text: '🎬 Streaming Entertainment Hub\n\nExplore our comprehensive streaming platform featuring:\n\n• Live Sports Channels (Football, Basketball, etc.)\n• International TV Networks\n• Movies & Series\n• HD Quality Streaming\n• Multi-device Support\n• 24/7 Availability\n\nVisit our Streaming Hub page to discover all available channels and packages!',
-        options: ['Contact Information', 'Back to Services']
+        options: ['Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
     if (message === 'email quote' || message === 'view pricing') {
       return {
         text: '💰 Pricing & Quotes\n\nOur transparent pricing includes:\n\n📱 Personal Website: KES 20,000-35,000\n📱 Mobile Apps: KES 35,000-50,000\n🛒 E-Commerce: KES 25,000-45,000\n📄 Resume Design: KES 500\n🎨 Logo & Branding: KES 1,000-1,500\n📊 Marketing Materials: KES 1,000\n💻 IT Services: KES 500-1,000\n\nPrices vary based on project scope and requirements. Contact us for a detailed quote!',
-        options: ['Email Quote', 'WhatsApp Quote', 'Contact Information', 'Back to Services']
+        options: ['Email Quote', 'WhatsApp Quote', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
     
@@ -276,7 +277,8 @@ const FloatingChatbot = () => {
           'Online IT Services',
           'Online Stream Service',
           'Get Contact Information',
-          'Request a Quote'
+          'Request a Quote',
+          'Chat with Assistant'
         ]
       };
     }
@@ -288,7 +290,8 @@ const FloatingChatbot = () => {
         options: [
           'View Our Services',
           'Get Contact Information',
-          'Request a Quote'
+          'Request a Quote',
+          'Chat with Assistant'
         ]
       };
     }
@@ -304,7 +307,8 @@ const FloatingChatbot = () => {
           'Business Logo & Branding',
           'Marketing Materials',
           'Online IT Services',
-          'Online Stream Service'
+          'Online Stream Service',
+          'Chat with Assistant'
         ]
       };
     }
@@ -312,7 +316,7 @@ const FloatingChatbot = () => {
     if (message.includes('thank') || message.includes('thanks')) {
       return {
         text: 'You\'re very welcome! 😊 Is there anything else I can help you with today?',
-        options: ['Back to Services', 'Contact Information', 'Request Quote', 'Close Chat']
+        options: ['Back to Services', 'Contact Information', 'Request Quote', 'Close Chat', 'Chat with Assistant']
       };
     }
     
