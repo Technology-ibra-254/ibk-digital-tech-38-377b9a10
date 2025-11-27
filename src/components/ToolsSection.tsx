@@ -170,6 +170,14 @@ const ToolsSection = () => {
           accentColor: "text-purple-500"
         },
         {
+          id: "adobe-xd",
+          title: "Adobe XD",
+          description: "All-in-one UX/UI design platform for designing websites and mobile apps, creating interactive prototypes, and sharing designs with teams.",
+          heroImage: "/lovable-uploads/adobe-xd-hero.jpg",
+          buttonText: "Design Work",
+          accentColor: "text-pink-500"
+        },
+        {
           id: "photoshop",
           title: "Photoshop",
           description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
