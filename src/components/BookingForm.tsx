@@ -9,7 +9,6 @@ import { MessageCircle, Mail, Send } from "lucide-react";
 const BookingForm = () => {
   const [formData, setFormData] = useState({
     name: "",
-    location: "",
     service: "",
     subject: "",
     message: "",
@@ -22,10 +21,9 @@ const BookingForm = () => {
     const message = `Hi IBK Digital Tech!
 
 Name: ${formData.name}
-Location: ${formData.location}
-Service: ${formData.service}
-Subject: ${formData.subject}
-Message: ${formData.message}
+Service: ${formData.service || 'Not specified'}
+Subject: ${formData.subject || 'Not specified'}
+Message: ${formData.message || 'Not specified'}
 
 Please contact me to discuss my project.`;
 
@@ -63,32 +61,18 @@ ${formData.name}`;
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-900 mb-2">
-                      Full Name *
-                    </label>
-                    <Input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      placeholder="Your full name"
-                      className="bg-white border-gray-300"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-900 mb-2">
-                      Location
-                    </label>
-                    <Input
-                      type="text"
-                      value={formData.location}
-                      onChange={(e) => setFormData({...formData, location: e.target.value})}
-                      placeholder="Your location (optional)"
-                      className="bg-white border-gray-300"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-900 mb-2">
+                    Full Name *
+                  </label>
+                  <Input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    placeholder="Your full name"
+                    className="bg-white border-gray-300"
+                  />
                 </div>
 
                 <div>
