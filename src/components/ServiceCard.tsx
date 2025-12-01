@@ -52,7 +52,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         
         <CardContent className="p-6 relative z-10 flex flex-col h-full">
           {/* Professional Icon Badge */}
-          <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 transition-all duration-500 rounded-none ${
+          <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 transition-all duration-500 rounded-lg ${
             isSpecial 
               ? 'bg-gradient-to-br from-tech-yellow/30 to-tech-yellow/10 border-2 border-tech-yellow/40' 
               : 'bg-gradient-to-br from-tech-navy/10 to-tech-blue/5 border-2 border-tech-navy/20 group-hover:scale-110 group-hover:border-tech-navy/40'
@@ -69,7 +69,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           
           {/* Premium Preview Image */}
           {images.length > 1 && (
-            <div className={`mb-4 border-2 overflow-hidden flex-shrink-0 rounded-none transition-all duration-500 ${
+            <div className={`mb-4 border-2 overflow-hidden flex-shrink-0 rounded-xl transition-all duration-500 ${
               isSpecial ? 'border-tech-yellow/30' : 'border-border/50 group-hover:border-tech-navy/30'
             }`}>
               <img 
@@ -82,7 +82,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
 
           {/* Description with Enhanced Styling */}
           <div className="relative mb-4 flex-grow">
-            <p className={`text-sm leading-relaxed p-4 border-2 relative z-10 font-nunito transition-all duration-300 rounded-none ${
+            <p className={`text-sm leading-relaxed p-4 border-2 relative z-10 font-nunito transition-all duration-300 rounded-lg ${
               isSpecial 
                 ? 'text-white/90 bg-white/5 border-white/20 backdrop-blur-sm' 
                 : 'text-foreground/80 bg-gradient-to-br from-foreground/5 to-transparent border-border/30 group-hover:bg-foreground/10 group-hover:border-tech-navy/20'
