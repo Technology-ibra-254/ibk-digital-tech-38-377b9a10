@@ -24,10 +24,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div className={`${isSpecial ? 'w-full md:w-3/4 lg:w-2/3 mx-auto' : 'w-full'} aspect-square ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
       <Card
-        className={`group relative border-2 h-full flex flex-col transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl overflow-hidden backdrop-blur-sm ${
+        className={`group relative border-2 h-full flex flex-col transition-all duration-500 hover:scale-[1.02] overflow-hidden backdrop-blur-sm rounded-none ${
           isSpecial 
-            ? 'border-tech-yellow/30 bg-gradient-to-br from-tech-navy/95 to-black/95 hover:border-tech-yellow/50 hover:shadow-tech-yellow/20' 
-            : 'border-border/50 bg-card/95 hover:border-tech-navy/30 hover:shadow-tech-navy/10 rounded-2xl'
+            ? 'border-tech-yellow/30 bg-gradient-to-br from-tech-navy/95 to-black/95 hover:border-tech-yellow/50' 
+            : 'border-border/50 bg-card/95 hover:border-tech-navy/30'
         }`}
       >
         {/* Enhanced Background Image with Professional Overlay */}
@@ -52,10 +52,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         
         <CardContent className="p-6 relative z-10 flex flex-col h-full">
           {/* Professional Icon Badge */}
-          <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 transition-all duration-500 ${
+          <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 transition-all duration-500 rounded-none ${
             isSpecial 
-              ? 'bg-gradient-to-br from-tech-yellow/30 to-tech-yellow/10 border-2 border-tech-yellow/40 rounded-2xl shadow-lg shadow-tech-yellow/20' 
-              : 'bg-gradient-to-br from-tech-navy/10 to-tech-blue/5 border-2 border-tech-navy/20 rounded-xl group-hover:scale-110 group-hover:border-tech-navy/40'
+              ? 'bg-gradient-to-br from-tech-yellow/30 to-tech-yellow/10 border-2 border-tech-yellow/40' 
+              : 'bg-gradient-to-br from-tech-navy/10 to-tech-blue/5 border-2 border-tech-navy/20 group-hover:scale-110 group-hover:border-tech-navy/40'
           }`}>
             <IconComponent className={`h-6 w-6 ${isSpecial ? 'text-tech-yellow' : 'text-tech-navy'}`} />
           </div>
@@ -69,9 +69,9 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           
           {/* Premium Preview Image */}
           {images.length > 1 && (
-            <div className="mb-4 border-2 overflow-hidden flex-shrink-0 rounded-2xl shadow-lg transition-all duration-500 group-hover:shadow-xl ${
+            <div className={`mb-4 border-2 overflow-hidden flex-shrink-0 rounded-none transition-all duration-500 ${
               isSpecial ? 'border-tech-yellow/30' : 'border-border/50 group-hover:border-tech-navy/30'
-            }">
+            }`}>
               <img 
                 src={images[1] || images[0]} 
                 alt={`${title} preview`}
@@ -82,10 +82,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
 
           {/* Description with Enhanced Styling */}
           <div className="relative mb-4 flex-grow">
-            <p className={`text-sm leading-relaxed p-4 border-2 relative z-10 font-nunito transition-all duration-300 ${
+            <p className={`text-sm leading-relaxed p-4 border-2 relative z-10 font-nunito transition-all duration-300 rounded-none ${
               isSpecial 
-                ? 'text-white/90 bg-white/5 border-white/20 backdrop-blur-sm rounded-2xl' 
-                : 'text-foreground/80 bg-gradient-to-br from-foreground/5 to-transparent border-border/30 rounded-xl group-hover:bg-foreground/10 group-hover:border-tech-navy/20'
+                ? 'text-white/90 bg-white/5 border-white/20 backdrop-blur-sm' 
+                : 'text-foreground/80 bg-gradient-to-br from-foreground/5 to-transparent border-border/30 group-hover:bg-foreground/10 group-hover:border-tech-navy/20'
             }`}>
               {description}
             </p>
@@ -98,12 +98,12 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
                 variant="outline" 
                 size="sm" 
                 asChild
-                className={`flex items-center gap-2 transition-all duration-300 text-sm px-4 h-9 border-2 font-nunito font-bold rounded-full shadow-lg hover:scale-105 ${
-                  buttonColor === 'red' ? 'bg-tech-red border-tech-red text-white hover:bg-tech-red/90 hover:shadow-tech-red/20' :
-                  buttonColor === 'yellow' ? 'bg-tech-yellow border-tech-yellow text-black hover:bg-tech-yellow/90 hover:shadow-tech-yellow/30' :
-                  buttonColor === 'blue' ? 'bg-tech-blue border-tech-blue text-white hover:bg-tech-blue/90 hover:shadow-tech-blue/20' :
-                  buttonColor === 'navy' ? 'bg-tech-navy border-tech-navy text-white hover:bg-tech-navy/90 hover:shadow-tech-navy/20' :
-                  'bg-black border-black text-white hover:bg-black/90 hover:shadow-black/20'
+                className={`flex items-center gap-2 transition-all duration-300 text-sm px-4 h-9 border-2 font-nunito font-bold rounded-none hover:scale-105 ${
+                  buttonColor === 'red' ? 'bg-tech-red border-tech-red text-white hover:bg-tech-red/90' :
+                  buttonColor === 'yellow' ? 'bg-tech-yellow border-tech-yellow text-black hover:bg-tech-yellow/90' :
+                  buttonColor === 'blue' ? 'bg-tech-blue border-tech-blue text-white hover:bg-tech-blue/90' :
+                  buttonColor === 'navy' ? 'bg-tech-navy border-tech-navy text-white hover:bg-tech-navy/90' :
+                  'bg-black border-black text-white hover:bg-black/90'
                 }`}
               >
                 <Link to={`/services/${serviceId}`} className="flex items-center gap-2">
@@ -116,7 +116,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
             {isSpecial && (
               <Button 
                 size="sm" 
-                className="text-sm px-4 h-9 bg-tech-yellow text-black hover:bg-tech-yellow/90 font-nunito font-bold rounded-full shadow-lg shadow-tech-yellow/30 hover:scale-105 transition-all duration-300"
+                className="text-sm px-4 h-9 bg-tech-yellow text-black hover:bg-tech-yellow/90 font-nunito font-bold rounded-none hover:scale-105 transition-all duration-300"
                 asChild
               >
                 <Link to="/streaming" className="flex items-center gap-2">
