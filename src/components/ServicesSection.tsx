@@ -205,7 +205,7 @@ const ServicesSection = () => {
         <div className="text-center mt-16 pt-12 border-t border-border/30">
           <Button 
             size="lg"
-            className="bg-tech-navy text-white hover:bg-tech-navy/90 hover:scale-105 transition-all duration-300 shadow-xl shadow-tech-navy/20 px-8 py-6 text-base rounded-full"
+            className="bg-tech-navy text-white hover:bg-tech-navy/90 hover:scale-105 transition-all duration-300 px-8 py-6 text-base rounded-none"
             asChild
           >
             <Link to="/send-message">
