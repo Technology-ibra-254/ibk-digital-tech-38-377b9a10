@@ -1,6 +1,6 @@
 import React from 'react';
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+// import { Toaster } from "@/components/ui/toaster";
+// import { Toaster as Sonner } from "@/components/ui/sonner";
 // TooltipProvider removed to avoid runtime hook error
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route } from "react-router-dom";
@@ -28,8 +28,9 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <ChatbotProvider>
-        <Toaster />
-        <Sonner />
+        {/* Toast providers temporarily disabled */}
+        {/* <Toaster />
+        <Sonner /> */}
         <ScrollToTop />
         <RouteProgress />
         <Routes>
