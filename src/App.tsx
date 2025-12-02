@@ -3,12 +3,9 @@ import React from 'react';
 // import { Toaster as Sonner } from "@/components/ui/sonner";
 // TooltipProvider removed to avoid runtime hook error
 import { Routes, Route } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { AuthProvider } from "@/contexts/AuthContext";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
-
-const queryClient = new QueryClient();
 import ScrollToTop from "@/components/ScrollToTop";
+
 import RouteProgress from "@/components/RouteProgress";
 import Index from "./pages/Index";
 import Streaming from "./pages/Streaming";
@@ -25,34 +22,30 @@ import ServiceDetail from "./pages/ServiceDetail";
 import TechDetail from "./pages/TechDetail";
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <AuthProvider>
-      <ChatbotProvider>
-        {/* Toast providers temporarily disabled */}
-        {/* <Toaster />
-        <Sonner /> */}
-        <ScrollToTop />
-        <RouteProgress />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/tools" element={<Tools />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/service/:serviceId" element={<ServiceDetail />} />
-          <Route path="/services/:serviceId" element={<ServiceDetail />} />
-          <Route path="/tech/:techId" element={<TechDetail />} />
-          <Route path="/booking" element={<Booking />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/my-projects" element={<MyProjects />} />
-          <Route path="/streaming" element={<Streaming />} />
-          <Route path="/send-message" element={<SendMessage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <FloatingChatbot />
-      </ChatbotProvider>
-    </AuthProvider>
-  </QueryClientProvider>
+  <ChatbotProvider>
+    {/* Toast providers temporarily disabled */}
+    {/* <Toaster />
+    <Sonner /> */}
+    <ScrollToTop />
+    <RouteProgress />
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/tools" element={<Tools />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/service/:serviceId" element={<ServiceDetail />} />
+      <Route path="/services/:serviceId" element={<ServiceDetail />} />
+      <Route path="/tech/:techId" element={<TechDetail />} />
+      <Route path="/booking" element={<Booking />} />
+      <Route path="/faq" element={<FAQ />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/my-projects" element={<MyProjects />} />
+      <Route path="/streaming" element={<Streaming />} />
+      <Route path="/send-message" element={<SendMessage />} />
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    <FloatingChatbot />
+  </ChatbotProvider>
 );
 
 export default App;
