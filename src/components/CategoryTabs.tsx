@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import React from "react";
 import { Home, Wrench, Server, Calendar, HelpCircle, Folder, MessageCircle } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const CategoryTabs = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeTab, setActiveTab] = useState('home');
+  const [activeTab, setActiveTab] = React.useState('home');
 
 
   const routeMap: Record<string, string> = {
@@ -18,7 +18,7 @@ const CategoryTabs = () => {
     message: "/send-message",
   };
 
-  useEffect(() => {
+  React.useEffect(() => {
     const entry = Object.entries(routeMap).find(([, path]) => path === location.pathname);
     const currentTab = entry ? entry[0] : "home";
     setActiveTab(currentTab);

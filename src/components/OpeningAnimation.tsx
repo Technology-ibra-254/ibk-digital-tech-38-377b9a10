@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
+import React from "react";
 import ibkLogo from "@/assets/ibk-logo.jpg";
 
 const OpeningAnimation = () => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [fadeOut, setFadeOut] = useState(false);
+  const [isVisible, setIsVisible] = React.useState(true);
+  const [fadeOut, setFadeOut] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     // Check if animation has already been shown in this session
     const hasSeenAnimation = sessionStorage.getItem('hasSeenOpeningAnimation');
     

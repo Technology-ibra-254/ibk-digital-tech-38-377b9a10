@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React from "react";
 import LazyImage from "./LazyImage";
 
 interface CrossfadeSlideshowProps {
@@ -8,9 +8,9 @@ interface CrossfadeSlideshowProps {
 }
 
 const CrossfadeSlideshow = ({ images, title, autoplayDelay = 3000 }: CrossfadeSlideshowProps) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = React.useState(0);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (images.length <= 1) return;
 
     const interval = setInterval(() => {
