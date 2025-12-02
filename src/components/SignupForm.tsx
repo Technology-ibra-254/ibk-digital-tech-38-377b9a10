@@ -21,11 +21,11 @@ const SERVICES = [
 ];
 
 const SignupForm = ({ isVisible, onClose }: SignupFormProps) => {
-  const [fullName, setFullName] = useState('');
-  const [selectedService, setSelectedService] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
+  const [fullName, setFullName] = React.useState('');
+  const [selectedService, setSelectedService] = React.useState('');
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [error, setError] = React.useState('');
+  const [success, setSuccess] = React.useState(false);
 
   const validateForm = () => {
     if (!fullName.trim() || fullName.trim().length < 2) {
