@@ -169,14 +169,14 @@ const ServicesSection = () => {
       }}></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-20 animate-slide-in max-w-4xl mx-auto">
+        <div className="text-left mb-20 animate-slide-in max-w-4xl">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy/10 border border-tech-navy/20 rounded-full mb-6">
             <span className="text-sm font-semibold text-tech-navy uppercase tracking-wider">Professional Services</span>
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 font-poppins">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 font-poppins">
             What I <span className="text-tech-navy">Offer</span>
           </h2>
-          <p className="text-lg md:text-xl text-foreground/70 leading-relaxed font-nunito">
+          <p className="text-base text-foreground/70 leading-relaxed font-nunito">
             Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
           </p>
         </div>
