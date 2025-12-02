@@ -6,7 +6,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useChatbot } from '@/contexts/ChatbotContext';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/components/ui/use-toast';
 
 interface Message {
   id: string;
@@ -18,7 +17,7 @@ interface Message {
 
 const FloatingChatbot = () => {
   const { setIsChatbotOpen } = useChatbot();
-  const { toast } = useToast();
+  const toast = React.useCallback((..._args: any[]) => {}, []);
   const [isOpen, setIsOpen] = React.useState(false);
   const [isExpanded, setIsExpanded] = React.useState(false);
   const [isAiChatMode, setIsAiChatMode] = React.useState(false);
