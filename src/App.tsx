@@ -3,8 +3,8 @@ import React from 'react';
 // import { Toaster as Sonner } from "@/components/ui/sonner";
 // TooltipProvider removed to avoid runtime hook error
 import { Routes, Route } from "react-router-dom";
-import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
+
 
 import RouteProgress from "@/components/RouteProgress";
 import Index from "./pages/Index";
@@ -17,12 +17,12 @@ import Booking from "./pages/Booking";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import MyProjects from "./pages/MyProjects";
-import FloatingChatbot from "./components/FloatingChatbot";
 import ServiceDetail from "./pages/ServiceDetail";
 import TechDetail from "./pages/TechDetail";
 
+
 const App = () => (
-  <ChatbotProvider>
+  <>
     {/* Toast providers temporarily disabled */}
     {/* <Toaster />
     <Sonner /> */}
@@ -44,8 +44,7 @@ const App = () => (
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>
-    <FloatingChatbot />
-  </ChatbotProvider>
+  </>
 );
 
 export default App;
