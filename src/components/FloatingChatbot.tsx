@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import React from 'react';
 import { MessageCircle, X, Send, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,10 +19,10 @@ interface Message {
 const FloatingChatbot = () => {
   const { setIsChatbotOpen } = useChatbot();
   const { toast } = useToast();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isAiChatMode, setIsAiChatMode] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [isExpanded, setIsExpanded] = React.useState(false);
+  const [isAiChatMode, setIsAiChatMode] = React.useState(false);
+  const [messages, setMessages] = React.useState<Message[]>([
     {
       id: '1',
       text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. I\'m here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
@@ -43,20 +43,20 @@ const FloatingChatbot = () => {
       ]
     }
   ]);
-  const [inputValue, setInputValue] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [inputValue, setInputValue] = React.useState('');
+  const [isTyping, setIsTyping] = React.useState(false);
+  const messagesEndRef = React.useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  useEffect(() => {
+  React.useEffect(() => {
     scrollToBottom();
   }, [messages]);
 
   // Sync chatbot open state with context
-  useEffect(() => {
+  React.useEffect(() => {
     setIsChatbotOpen(isOpen);
   }, [isOpen, setIsChatbotOpen]);
 

@@ -1,5 +1,5 @@
 import Navigation from "@/components/Navigation";
-import { useState } from "react";
+import React from "react";
 import SubpageFooter from "@/components/SubpageFooter";
 import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, Camera, ShoppingCart, GraduationCap, Search } from "lucide-react";
 import OpeningAnimation from "@/components/OpeningAnimation";
@@ -9,8 +9,8 @@ import { Card } from "@/components/ui/card";
 
 
 const MyProjects = () => {
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'web'>('all');
-  const [activeCard, setActiveCard] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = React.useState<'all' | 'web'>('all');
+  const [activeCard, setActiveCard] = React.useState<string | null>(null);
   const navigate = useNavigate();
   useScrollReveal();
 

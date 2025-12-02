@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import React from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from './ui/button'
@@ -12,23 +12,23 @@ interface ImageCarouselProps {
 
 export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 3000 }: ImageCarouselProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
-  const [prevBtnDisabled, setPrevBtnDisabled] = useState(false)
-  const [nextBtnDisabled, setNextBtnDisabled] = useState(false)
+  const [prevBtnDisabled, setPrevBtnDisabled] = React.useState(false)
+  const [nextBtnDisabled, setNextBtnDisabled] = React.useState(false)
 
-  const scrollPrev = useCallback(() => {
+  const scrollPrev = React.useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev()
   }, [emblaApi])
 
-  const scrollNext = useCallback(() => {
+  const scrollNext = React.useCallback(() => {
     if (emblaApi) emblaApi.scrollNext()
   }, [emblaApi])
 
-  const onSelect = useCallback((emblaApi: any) => {
+  const onSelect = React.useCallback((emblaApi: any) => {
     setPrevBtnDisabled(!emblaApi.canScrollPrev())
     setNextBtnDisabled(!emblaApi.canScrollNext())
   }, [])
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!emblaApi) return
 
     onSelect(emblaApi)
@@ -36,7 +36,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
     emblaApi.on('select', onSelect)
   }, [emblaApi, onSelect])
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!emblaApi || !autoplay) return
 
     const autoplayInterval = setInterval(() => {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,14 +29,14 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 const SendMessage = () => {
   const navigate = useNavigate();
   useScrollReveal();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = React.useState({
     name: "",
     service: "",
     subject: "",
     message: ""
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showSubmitDialog, setShowSubmitDialog] = useState(false);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [showSubmitDialog, setShowSubmitDialog] = React.useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
