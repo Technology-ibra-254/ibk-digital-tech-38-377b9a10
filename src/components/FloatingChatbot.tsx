@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { MessageCircle, X, Send, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,6 +6,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useChatbot } from '@/contexts/ChatbotContext';
 import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Message {
   id: string;
@@ -17,11 +18,11 @@ interface Message {
 
 const FloatingChatbot = () => {
   const { setIsChatbotOpen } = useChatbot();
-  const toast = React.useCallback((..._args: any[]) => {}, []);
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [isExpanded, setIsExpanded] = React.useState(false);
-  const [isAiChatMode, setIsAiChatMode] = React.useState(false);
-  const [messages, setMessages] = React.useState<Message[]>([
+  const { toast } = useToast();
+  const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isAiChatMode, setIsAiChatMode] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
       text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. I\'m here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
@@ -42,20 +43,20 @@ const FloatingChatbot = () => {
       ]
     }
   ]);
-  const [inputValue, setInputValue] = React.useState('');
-  const [isTyping, setIsTyping] = React.useState(false);
-  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const [inputValue, setInputValue] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     scrollToBottom();
   }, [messages]);
 
   // Sync chatbot open state with context
-  React.useEffect(() => {
+  useEffect(() => {
     setIsChatbotOpen(isOpen);
   }, [isOpen, setIsChatbotOpen]);
 

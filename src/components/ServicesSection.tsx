@@ -154,29 +154,19 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-24 bg-gradient-to-b from-background via-background/95 to-tech-navy/5 relative overflow-hidden">
-      {/* Enhanced Professional Background Elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-tech-navy/30 via-tech-blue/20 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-[700px] h-[700px] bg-gradient-to-tl from-tech-yellow/20 via-tech-navy/20 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-radial from-tech-blue/10 to-transparent rounded-full blur-2xl"></div>
+    <section id="services" className="py-20 bg-transparent relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-10 left-10 w-72 h-72 bg-gray-300/10 dark:bg-gray-600/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-gray-400/10 dark:bg-gray-500/10 rounded-full blur-3xl"></div>
       </div>
 
-      {/* Subtle Grid Pattern */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `linear-gradient(rgba(0, 31, 63, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 31, 63, 0.5) 1px, transparent 1px)`,
-        backgroundSize: '50px 50px'
-      }}></div>
-
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-left mb-20 animate-slide-in max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy/10 border border-tech-navy/20 rounded-full mb-6">
-            <span className="text-sm font-semibold text-tech-navy uppercase tracking-wider">Professional Services</span>
-          </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 font-poppins">
-            What I <span className="text-tech-navy">Offer</span>
+        <div className="text-left mb-16 animate-slide-in">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+            What I offer
           </h2>
-          <p className="text-base text-foreground/70 leading-relaxed font-nunito">
+          <p className="text-xl text-foreground/70 max-w-2xl">
             Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
           </p>
         </div>
@@ -202,10 +192,10 @@ const ServicesSection = () => {
           })}
         </div>
 
-        <div className="text-center mt-16 pt-12 border-t border-border/30">
+        <div className="text-center mt-12">
           <Button 
             size="lg"
-            className="bg-tech-navy text-white hover:bg-tech-navy/90 hover:scale-105 transition-all duration-300 px-8 py-6 text-base rounded-none"
+            className="bg-tech-navy text-white hover:bg-tech-navy/90 hover:scale-105 transition-all duration-300"
             asChild
           >
             <Link to="/send-message">
@@ -213,9 +203,6 @@ const ServicesSection = () => {
               <ArrowRight className="h-5 w-5 ml-2" />
             </Link>
           </Button>
-          <p className="text-sm text-foreground/50 mt-4 font-nunito">
-            Let's bring your vision to life with professional solutions
-          </p>
         </div>
       </div>
     </section>

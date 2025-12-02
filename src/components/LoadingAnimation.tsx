@@ -1,4 +1,4 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 
 const MouseCursor = () => (
@@ -8,12 +8,12 @@ const MouseCursor = () => (
 );
 
 const LoadingAnimation = () => {
-  const [isVisible, setIsVisible] = React.useState(true);
-  const [clickCount, setClickCount] = React.useState(0);
-  const [fadeOut, setFadeOut] = React.useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [clickCount, setClickCount] = useState(0);
+  const [fadeOut, setFadeOut] = useState(false);
   const { theme } = useTheme();
 
-  React.useEffect(() => {
+  useEffect(() => {
     // Simulate progressive loading stages
     const timer1 = setTimeout(() => setClickCount(1), 600);
     const timer2 = setTimeout(() => setClickCount(2), 1200);

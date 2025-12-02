@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -54,9 +54,9 @@ const testimonials: Testimonial[] = [
 ];
 
 const TestimonialsSection = () => {
-  const [api, setApi] = React.useState<CarouselApi>();
+  const [api, setApi] = useState<CarouselApi>();
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!api) return;
 
     // Auto-play functionality - slide every 8 seconds

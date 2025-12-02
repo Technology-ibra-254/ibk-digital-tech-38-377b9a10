@@ -1,4 +1,4 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -25,9 +25,9 @@ const ServiceSlideShow = ({
   autoplay = true, 
   autoplayDelay = 5000 
 }: ServiceSlideShowProps) => {
-  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!autoplay || services.length <= 1) return;
 
     const interval = setInterval(() => {

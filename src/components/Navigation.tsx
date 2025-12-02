@@ -1,12 +1,19 @@
-import React from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban, Facebook, Instagram, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link, useNavigate } from "react-router-dom";
+import { useChatbot } from "@/contexts/ChatbotContext";
 
 const Navigation = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isChatbotOpen } = useChatbot();
   const navigate = useNavigate();
+
+  // Hide navigation when chatbot is open
+  if (isChatbotOpen) {
+    return null;
+  }
 
   const scrollToSection = (id: string) => {
     // Check if we're on the home page

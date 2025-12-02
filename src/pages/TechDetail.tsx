@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
-import React from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -760,11 +760,11 @@ const techData: Record<string, TechInfo> = {
 const TechDetail = () => {
   const { techId } = useParams<{ techId: string }>();
   const navigate = useNavigate();
-  const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   useScrollReveal();
 
   // Scroll to top when page loads or techId changes
-  React.useEffect(() => {
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [techId]);
 
