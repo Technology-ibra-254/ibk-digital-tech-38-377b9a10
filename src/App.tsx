@@ -3,7 +3,6 @@ import React from 'react';
 // import { Toaster as Sonner } from "@/components/ui/sonner";
 // TooltipProvider removed to avoid runtime hook error
 import { Routes, Route } from "react-router-dom";
-import { AuthProvider } from "@/contexts/AuthContext";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import RouteProgress from "@/components/RouteProgress";
@@ -22,32 +21,30 @@ import ServiceDetail from "./pages/ServiceDetail";
 import TechDetail from "./pages/TechDetail";
 
 const App = () => (
-  <AuthProvider>
-    <ChatbotProvider>
-      {/* Toast providers temporarily disabled */}
-      {/* <Toaster />
-      <Sonner /> */}
-      <ScrollToTop />
-      <RouteProgress />
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/tools" element={<Tools />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/service/:serviceId" element={<ServiceDetail />} />
-        <Route path="/services/:serviceId" element={<ServiceDetail />} />
-        <Route path="/tech/:techId" element={<TechDetail />} />
-        <Route path="/booking" element={<Booking />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/my-projects" element={<MyProjects />} />
-        <Route path="/streaming" element={<Streaming />} />
-        <Route path="/send-message" element={<SendMessage />} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <FloatingChatbot />
-    </ChatbotProvider>
-  </AuthProvider>
+  <ChatbotProvider>
+    {/* Toast providers temporarily disabled */}
+    {/* <Toaster />
+    <Sonner /> */}
+    <ScrollToTop />
+    <RouteProgress />
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/tools" element={<Tools />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/service/:serviceId" element={<ServiceDetail />} />
+      <Route path="/services/:serviceId" element={<ServiceDetail />} />
+      <Route path="/tech/:techId" element={<TechDetail />} />
+      <Route path="/booking" element={<Booking />} />
+      <Route path="/faq" element={<FAQ />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/my-projects" element={<MyProjects />} />
+      <Route path="/streaming" element={<Streaming />} />
+      <Route path="/send-message" element={<SendMessage />} />
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    <FloatingChatbot />
+  </ChatbotProvider>
 );
 
 export default App;
