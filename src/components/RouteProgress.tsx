@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React from 'react';
 import { useLocation } from 'react-router-dom';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
@@ -14,7 +14,7 @@ NProgress.configure({
 const RouteProgress = () => {
   const location = useLocation();
 
-  useEffect(() => {
+  React.useEffect(() => {
     NProgress.start();
     
     const timer = setTimeout(() => {
