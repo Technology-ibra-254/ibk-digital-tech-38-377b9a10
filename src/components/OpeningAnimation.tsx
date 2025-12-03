@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import ibkLogo from "@/assets/ibk-logo.jpg";
 
 const OpeningAnimation = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -18,7 +17,7 @@ const OpeningAnimation = () => {
       setFadeOut(true);
       sessionStorage.setItem('hasSeenOpeningAnimation', 'true');
       setTimeout(() => setIsVisible(false), 500);
-    }, 2500);
+    }, 5000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -26,18 +25,20 @@ const OpeningAnimation = () => {
   if (!isVisible) return null;
 
   return (
-    <div className={`fixed inset-0 z-[200] flex items-center justify-center transition-all duration-500 ${
-      fadeOut 
-        ? 'bg-white opacity-0' 
-        : 'bg-white opacity-100'
-    }`}>
-      <div className={`transition-all duration-700 ${
-        fadeOut ? 'scale-150 opacity-0' : 'scale-100 opacity-100'
-      }`}>
-        <img 
-          src={ibkLogo} 
-          alt="IBK Digital Tech" 
-          className="w-48 h-48 object-contain rounded-lg animate-pulse"
+    <div 
+      className={`fixed inset-0 z-[200] flex items-center justify-center cursor-pointer transition-opacity duration-500 ${
+        fadeOut ? 'opacity-0' : 'opacity-100'
+      }`}
+      style={{ backgroundColor: 'rgba(0, 31, 63, 1)' }}
+    >
+      <div className="relative">
+        {/* Spinning circle */}
+        <div 
+          className="w-10 h-10 border-3 border-white/30 border-t-white rounded-full animate-spin"
+          style={{ 
+            borderWidth: '3px',
+            animationDuration: '1s'
+          }}
         />
       </div>
     </div>
