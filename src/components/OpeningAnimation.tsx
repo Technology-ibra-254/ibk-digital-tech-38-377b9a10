@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ibkLogo from "@/assets/ibk-logo.jpg";
 
 const OpeningAnimation = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -32,6 +33,12 @@ const OpeningAnimation = () => {
       style={{ backgroundColor: 'rgba(0, 31, 63, 1)' }}
     >
       <div className="flex flex-col items-center space-y-4">
+        {/* Logo */}
+        <img 
+          src={ibkLogo} 
+          alt="IBK Digital Tech" 
+          className="w-16 h-16 object-contain rounded-lg"
+        />
         {/* Spinning circle */}
         <div 
           className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"
