@@ -4,6 +4,7 @@ import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderK
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link, useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
+import ThemeToggle from "./ThemeToggle";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -96,9 +97,11 @@ const Navigation = () => {
                 <Mail className="h-4 w-4" />
                 <span>ibrahktech@gmail.com</span>
               </a>
+              <ThemeToggle />
             </div>
 
             <div className="flex items-center space-x-2 md:hidden">
+              <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-white"
