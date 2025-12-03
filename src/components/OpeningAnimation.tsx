@@ -31,15 +31,22 @@ const OpeningAnimation = () => {
       }`}
       style={{ backgroundColor: 'rgba(0, 31, 63, 1)' }}
     >
-      <div className="relative">
+      <div className="flex flex-col items-center space-y-4">
         {/* Spinning circle */}
         <div 
-          className="w-10 h-10 border-3 border-white/30 border-t-white rounded-full animate-spin"
-          style={{ 
-            borderWidth: '3px',
-            animationDuration: '1s'
-          }}
+          className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"
+          style={{ animationDuration: '1s' }}
         />
+        {/* Cursor pointer */}
+        <svg 
+          width="20" 
+          height="20" 
+          viewBox="0 0 24 24" 
+          fill="white" 
+          className="opacity-80"
+        >
+          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+        </svg>
       </div>
     </div>
   );
