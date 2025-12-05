@@ -1,7 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Code, Lightbulb, Users, ArrowRight } from "lucide-react";
-import ibrahimPhoto from "@/assets/ibrahim-professional.jpg";
 
 const AboutSection = () => {
   const highlights = [
@@ -99,8 +98,8 @@ const AboutSection = () => {
               <Card className="relative bg-card/40 border-border/30 shadow-card overflow-hidden">
                 <CardContent className="p-0">
                   <img
-                    src={ibrahimPhoto}
-                    alt="K. Ibrahim - IBK Digital Tech Founder"
+                    src="/lovable-uploads/051699b6-abfd-4bab-9db9-29644e06a8af.png"
+                    alt="IBK Digital Tech Founder"
                     className="w-full h-auto"
                   />
                 </CardContent>
