@@ -37,7 +37,7 @@ const OpeningAnimation = () => {
         <img 
           src={ibkLogoWhite} 
           alt="IBK Digital Tech" 
-          className="w-24 h-24 object-contain"
+          className="w-24 h-24 object-contain animate-fade-in"
         />
         {/* Spinning circle */}
         <div 
