@@ -113,31 +113,27 @@ const SendMessage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="pt-20 pb-16 relative overflow-hidden">
-        {/* Background Image */}
-        <div className="w-full">
+      <section className="pt-16 relative overflow-hidden">
+        {/* Background Image Container */}
+        <div className="relative w-full">
           <img 
             src="/lovable-uploads/send-message-hero-new.jpg" 
             alt="Book a Service Hero"
-            className="w-full h-auto object-contain"
+            className="w-full h-auto object-cover"
           />
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in">
-            <div className="inline-flex items-center space-x-2 text-white mb-6">
-              <MessageCircle className="h-6 w-6 animate-glow" />
-              <span className="text-sm font-medium tracking-wide uppercase">Get In Touch</span>
+          {/* Bottom Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy/95 via-tech-navy/30 to-transparent"></div>
+          {/* Text Content Inside Hero */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center">
+            <div className="inline-flex items-center space-x-2 text-white mb-3">
+              <MessageCircle className="h-5 w-5" />
+              <span className="text-xs font-medium tracking-wide uppercase">Get In Touch</span>
             </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              <span className="text-tech-orange">Send a Message</span>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2">
+              Book a Service
             </h1>
-            
-            <p className="font-playfair text-lg md:text-xl text-white/80 mb-6 leading-relaxed">
-              Let's discuss your project and bring your ideas to life
+            <p className="text-white/80 text-sm md:text-base max-w-md mx-auto">
+              Let's bring your ideas to life together
             </p>
           </div>
         </div>
