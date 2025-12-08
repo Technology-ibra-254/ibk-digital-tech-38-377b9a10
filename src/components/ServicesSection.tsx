@@ -155,7 +155,7 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-20 bg-transparent relative overflow-hidden">
+    <section id="services" className="pt-8 pb-20 bg-transparent relative overflow-hidden -mt-16">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-30">
         <div className="absolute top-10 left-10 w-72 h-72 bg-gray-300/10 dark:bg-gray-600/10 rounded-full blur-3xl"></div>
