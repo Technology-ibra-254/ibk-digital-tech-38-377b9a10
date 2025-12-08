@@ -139,7 +139,8 @@ const ServicesSection = () => {
       title: "Online Stream Service",
       description: "Access premium Sports channels with my comprehensive entertainment platform.",
       isSpecial: true,
-      images: []
+      images: [],
+      backgroundImage: "/lovable-uploads/online-stream-bg.jpg"
     }
 ];
 
@@ -187,6 +188,7 @@ const ServicesSection = () => {
                 index={index}
                 buttonColor={colors[index % colors.length]}
                 buttonText={service.buttonText}
+                backgroundImage={service.backgroundImage}
               />
             );
           })}
