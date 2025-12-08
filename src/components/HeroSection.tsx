@@ -21,8 +21,8 @@ const HeroSection = () => {
         style={{ backgroundImage: 'url(/lovable-uploads/hero-professional-final.jpg)' }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
-        {/* Light mode white overlay at bottom */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent dark:from-transparent dark:via-transparent"></div>
+        {/* Light mode white overlay at bottom edge only */}
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent dark:from-transparent"></div>
       </div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
