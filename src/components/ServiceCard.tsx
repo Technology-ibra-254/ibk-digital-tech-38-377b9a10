@@ -13,9 +13,10 @@ interface ServiceCardProps {
   index: number;
   buttonColor?: string;
   buttonText?: string;
+  backgroundImage?: string;
 }
 
-const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index, buttonColor = 'red', buttonText = 'Learn More' }: ServiceCardProps) => {
+const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index, buttonColor = 'red', buttonText = 'Learn More', backgroundImage }: ServiceCardProps) => {
   // Create URL-friendly service ID
   const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 
@@ -31,10 +32,10 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         }`}
       >
         {/* Background Image */}
-        {images.length > 0 && (
+        {(images.length > 0 || backgroundImage) && (
           <div className="absolute inset-0 z-0">
             <img 
-              src={images[0]} 
+              src={backgroundImage || images[0]} 
               alt={`${title} background`}
               className="w-full h-full object-cover opacity-40"
             />
@@ -42,8 +43,15 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
           </div>
         )}
         
-        {isSpecial && (
-          <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/10 opacity-20 z-[1]"></div>
+        {isSpecial && backgroundImage && (
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={backgroundImage} 
+              alt={`${title} background`}
+              className="w-full h-full object-cover opacity-60"
+            />
+            <div className="absolute inset-0 bg-black/60"></div>
+          </div>
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
