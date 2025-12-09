@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, Camera, ShoppingCart, GraduationCap, Search } from "lucide-react";
+import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, Camera, ShoppingCart, GraduationCap, Search, Palette, FileText, CreditCard, Megaphone } from "lucide-react";
 import OpeningAnimation from "@/components/OpeningAnimation";
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 
 
 const MyProjects = () => {
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'web'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'web' | 'graphics'>('all');
   const [activeCard, setActiveCard] = useState<string | null>(null);
   const navigate = useNavigate();
   useScrollReveal();
@@ -21,6 +21,7 @@ const MyProjects = () => {
   const categories = [
     { id: 'all', label: 'All Projects', icon: Grid3x3 },
     { id: 'web', label: 'Web Development', icon: Code },
+    { id: 'graphics', label: 'Graphics Design', icon: Palette },
   ];
   
   return (
@@ -375,6 +376,262 @@ const MyProjects = () => {
                     </div>
                   </div>
                 </Card>
+              </div>
+            </div>
+          )}
+
+          {/* Graphics Design Projects */}
+          {(selectedCategory === 'all' || selectedCategory === 'graphics') && (
+            <div className="mb-20">
+              <div className="mb-12 text-center scroll-reveal">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600/10 border border-purple-600/30 mb-4">
+                  <Palette className="w-4 h-4 text-purple-600" />
+                  <span className="text-sm font-medium text-purple-600">Graphics Design</span>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-poppins">
+                  Creative <span className="text-purple-600">Designs</span>
+                </h2>
+                <p className="text-foreground/60 text-lg max-w-2xl mx-auto">Eye-catching visual designs for businesses, brands, and personal use</p>
+              </div>
+
+              {/* Business Posters & Flyers */}
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-6 scroll-reveal">
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-tech-navy/30 to-transparent"></div>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy/5 border border-tech-navy/20">
+                    <Megaphone className="w-4 h-4 text-tech-navy" />
+                    <span className="text-sm font-medium text-tech-navy">Business Posters & Flyers</span>
+                  </div>
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-tech-navy/30 to-transparent"></div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {/* SP Bei Kitonga */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/sp-bei-kitonga-poster.jpg"
+                        alt="SP Bei Kitonga - Retail Store Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Retail
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">SP Bei Kitonga</h3>
+                      <p className="text-foreground/60 text-sm">Promotional poster for clothing, shoes & accessories retail store</p>
+                    </div>
+                  </Card>
+
+                  {/* Migo Migo Store */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/migo-migo-store-poster.jpg"
+                        alt="Migo Migo Store - Food Store Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Food Store
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Migo Migo Store</h3>
+                      <p className="text-foreground/60 text-sm">Business poster for wholesale & retail food products store</p>
+                    </div>
+                  </Card>
+
+                  {/* Amos Viatu Mix */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/amos-viatu-mix-poster.jpg"
+                        alt="Amos Viatu Mix Shopping Centre Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-700 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Shopping
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Amos Viatu Mix</h3>
+                      <p className="text-foreground/60 text-sm">Promotional flyer for shopping centre with shoes, bags & clothing</p>
+                    </div>
+                  </Card>
+
+                  {/* Nail Glam */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/nail-glam-poster.png"
+                        alt="Nail Glam - Chiza Beauty Palace Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Beauty
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Nail Glam - Chiza Beauty Palace</h3>
+                      <p className="text-foreground/60 text-sm">Beauty salon promotional poster for nails and glam services</p>
+                    </div>
+                  </Card>
+
+                  {/* IBK Digital Tech Promo */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/ibk-web-promo-poster.jpg"
+                        alt="IBK Digital Tech Web Development Promo"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tech-navy text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Tech
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">IBK Digital Tech</h3>
+                      <p className="text-foreground/60 text-sm">Promotional poster for web development services</p>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+
+              {/* Resume/CV Designs */}
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-6 scroll-reveal">
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-tech-navy/30 to-transparent"></div>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy/5 border border-tech-navy/20">
+                    <FileText className="w-4 h-4 text-tech-navy" />
+                    <span className="text-sm font-medium text-tech-navy">Resume / CV Designs</span>
+                  </div>
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-tech-navy/30 to-transparent"></div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {/* CV Template Malau */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
+                    <div className="relative aspect-[3/4] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/cv-template-malau.png"
+                        alt="CV Template - Malau N Malau"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tech-navy text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Professional
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Professional CV Template</h3>
+                      <p className="text-foreground/60 text-sm">Clean, professional curriculum vitae design for job seekers</p>
+                    </div>
+                  </Card>
+
+                  {/* CV Malau Interior Designer */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal rounded-none">
+                    <div className="relative aspect-[3/4] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/cv-malau-interior-designer.png"
+                        alt="CV - Malau Malau Interior Designer"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Creative
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Interior Designer Resume</h3>
+                      <p className="text-foreground/60 text-sm">Modern creative resume design for interior design professionals</p>
+                    </div>
+                  </Card>
+
+                  {/* K.Ibrahim Resume */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
+                    <div className="relative aspect-[3/4] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/cv-kibrahim-designer.png"
+                        alt="K.Ibrahim - Website Developer & Graphic Designer Resume"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tech-red text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Designer
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Developer Resume Design</h3>
+                      <p className="text-foreground/60 text-sm">Modern resume for web developers and graphic designers</p>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+
+              {/* Business Cards */}
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-6 scroll-reveal">
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-tech-navy/30 to-transparent"></div>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy/5 border border-tech-navy/20">
+                    <CreditCard className="w-4 h-4 text-tech-navy" />
+                    <span className="text-sm font-medium text-tech-navy">Business Cards</span>
+                  </div>
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-tech-navy/30 to-transparent"></div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {/* Jupiter Technologies */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/jupiter-technologies-card.jpg"
+                        alt="Jupiter Technologies Business Card"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Tech
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Jupiter Technologies</h3>
+                      <p className="text-foreground/60 text-sm">Professional business card for IT services and computer repair company</p>
+                    </div>
+                  </Card>
+                </div>
               </div>
             </div>
           )}
