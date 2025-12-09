@@ -515,6 +515,72 @@ const MyProjects = () => {
                       <p className="text-foreground/60 text-sm">Promotional poster for web development services</p>
                     </div>
                   </Card>
+
+                  {/* Mimmor Nail & Spa */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/mimmor-nail-spa-poster.jpg"
+                        alt="Mimmor Nail & Spa Services Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Beauty
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Mimmor Nail & Spa</h3>
+                      <p className="text-foreground/60 text-sm">Beauty salon poster showcasing nail services and spa treatments</p>
+                    </div>
+                  </Card>
+
+                  {/* Psalms Chicken Menu */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/psalms-chicken-menu-poster.jpg"
+                        alt="Psalms Chicken & Snacks Center Menu Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Restaurant
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Psalms Chicken & Snacks</h3>
+                      <p className="text-foreground/60 text-sm">Menu poster featuring chicken, chips, bhajia and snacks</p>
+                    </div>
+                  </Card>
+
+                  {/* Psalms Chicken Promo */}
+                  <Card className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-purple-600 hover:shadow-2xl transition-all duration-500 scroll-reveal rounded-none">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/lovable-uploads/psalms-chicken-promo-poster.jpg"
+                        alt="Psalms Chicken & Snacks Center Promotional Poster"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                          Restaurant
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-background">
+                      <h3 className="text-lg font-bold text-foreground mb-2 font-poppins">Psalms Chicken Promo</h3>
+                      <p className="text-foreground/60 text-sm">Promotional poster for fresh & delicious food offerings</p>
+                    </div>
+                  </Card>
                 </div>
               </div>
 
