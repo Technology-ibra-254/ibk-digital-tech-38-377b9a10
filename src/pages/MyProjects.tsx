@@ -29,47 +29,53 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-20 pb-4 relative overflow-hidden">
+      <section className="pt-16 pb-8 relative overflow-hidden min-h-[420px] md:min-h-[480px]">
         <div 
-          className="absolute inset-0 bg-cover bg-center aspect-square max-h-[500px]"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-tech-navy/30 to-tech-navy"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-tech-navy/70 via-tech-navy/50 to-tech-navy/95"></div>
         </div>
         
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-10 flex flex-col h-full justify-between">
+          {/* Back Button */}
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-white hover:text-tech-yellow transition-colors mb-4 font-poppins group"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-tech-yellow transition-colors mb-6 font-poppins group w-fit"
           >
-            <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-            <span>Back to Home</span>
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span className="text-sm">Back to Home</span>
           </button>
           
-          <div className="text-center max-w-4xl mx-auto py-6">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white font-poppins">
-              My <span className="text-tech-yellow">Projects</span>
+          {/* Hero Content */}
+          <div className="text-center max-w-3xl mx-auto py-8">
+            <span className="inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm">
+              Portfolio Showcase
+            </span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white font-poppins leading-tight">
+              My Creative <span className="text-tech-yellow">Works</span>
             </h1>
-            <p className="text-lg text-white/80 mb-6 leading-relaxed font-nunito max-w-2xl mx-auto">
-              Explore a collection of innovative solutions, creative implementations, and impactful digital experiences
+            <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito max-w-xl mx-auto">
+              A curated collection of web solutions and creative designs crafted with passion and precision
             </p>
           </div>
 
-          {/* Category Filter */}
-          <div className="flex flex-wrap items-center justify-center gap-3 max-w-6xl mx-auto pb-8">
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 max-w-2xl mx-auto pb-4">
             {categories.map((cat) => {
               const Icon = cat.icon;
+              const isActive = selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id as any)}
-                  className={`inline-flex items-center gap-2 px-6 py-3 font-semibold transition-all duration-300 ${
-                    selectedCategory === cat.id
-                      ? 'bg-tech-yellow text-tech-navy shadow-lg scale-105'
-                      : 'bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm'
+                  className={`inline-flex items-center gap-2 px-4 md:px-6 py-2.5 md:py-3 text-sm md:text-base font-semibold transition-all duration-300 rounded-full ${
+                    isActive
+                      ? 'bg-tech-yellow text-tech-navy shadow-lg shadow-tech-yellow/30'
+                      : 'bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm border border-white/20'
                   }`}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className={`w-4 h-4 md:w-5 md:h-5 ${isActive ? '' : 'opacity-70'}`} />
                   <span>{cat.label}</span>
                 </button>
               );
