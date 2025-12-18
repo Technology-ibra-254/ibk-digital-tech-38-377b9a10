@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { Lightbulb } from "lucide-react";
 
 
 const HeroSection = () => {
@@ -11,6 +12,10 @@ const HeroSection = () => {
 
   const handleHireMe = () => {
     navigate('/send-message');
+  };
+
+  const handleTechTips = () => {
+    navigate('/tech-tips');
   };
 
   return (
@@ -98,6 +103,14 @@ const HeroSection = () => {
                       className="w-full bg-tech-red text-white hover:bg-tech-red/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg"
                     >
                       Book a Service
+                    </Button>
+
+                    <Button 
+                      onClick={handleTechTips}
+                      className="w-full bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-5 md:py-6 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-lg shadow-lg flex items-center justify-center gap-2"
+                    >
+                      <Lightbulb className="h-5 w-5" />
+                      Learn Tech Tips
                     </Button>
                   </div>
                 </div>
