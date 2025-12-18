@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, Lightbulb, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
@@ -30,6 +30,13 @@ const techTips = [
 
 const TechTips = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    // Trigger text animations after mount
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   const openLightbox = (index: number) => setSelectedIndex(index);
   const closeLightbox = () => setSelectedIndex(null);
@@ -50,37 +57,64 @@ const TechTips = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      {/* Hero Section with Background Image */}
-      <section className="pt-16 relative overflow-hidden min-h-[400px] md:min-h-[450px]">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: 'url(/lovable-uploads/tech-tips-hero.jpg)' }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-tech-navy/90 via-tech-navy/70 to-tech-navy/50"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10 flex flex-col justify-center min-h-[400px] md:min-h-[450px]">
-          <Link 
-            to="/" 
-            className="inline-flex items-center text-white/80 hover:text-white transition-colors mb-6 w-fit"
-          >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            <span className="text-sm">Back to Home</span>
-          </Link>
+      {/* Hero Section with Full Visible Background Image */}
+      <section className="pt-16 relative overflow-hidden">
+        {/* Full visible background image */}
+        <div className="relative w-full">
+          <img 
+            src="/lovable-uploads/tech-tips-hero.jpg" 
+            alt="Tech Tips Hero"
+            className="w-full h-auto object-cover"
+          />
+          {/* Bottom-only gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/40 to-transparent"></div>
           
-          <div className="max-w-xl">
-            <span className="inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm rounded-full">
-              Learn & Grow
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-              Tech <span className="text-tech-yellow">Tips</span>
-            </h1>
-            <p className="text-white/80 text-lg md:text-xl max-w-lg">
-              Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.
-            </p>
-            <p className="text-white/60 text-sm mt-3">
-              {techTips.length} tips available
-            </p>
+          {/* Back button positioned at top */}
+          <div className="absolute top-4 left-4 z-10">
+            <Link 
+              to="/" 
+              className="inline-flex items-center text-white/90 hover:text-white transition-colors bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full"
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              <span className="text-sm font-medium">Back to Home</span>
+            </Link>
+          </div>
+          
+          {/* Text content positioned at bottom with animations */}
+          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+            <div className="container mx-auto">
+              <div className="max-w-2xl">
+                <span 
+                  className={`inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm rounded-full transition-all duration-700 ease-out ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  }`}
+                >
+                  Learn & Grow
+                </span>
+                <h1 
+                  className={`text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 transition-all duration-700 ease-out delay-100 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  }`}
+                >
+                  Tech <span className="text-tech-yellow">Tips</span>
+                </h1>
+                <p 
+                  className={`text-white/90 text-lg md:text-xl max-w-lg transition-all duration-700 ease-out delay-200 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  }`}
+                >
+                  Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.
+                </p>
+                <p 
+                  className={`text-white/70 text-sm mt-3 flex items-center gap-2 transition-all duration-700 ease-out delay-300 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  }`}
+                >
+                  <Lightbulb className="h-4 w-4 text-tech-yellow" />
+                  {techTips.length} tips available
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import ibkLogoWhite from "@/assets/ibk-logo-white.png";
 const OpeningAnimation = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
+  const [showWhiteOverlay, setShowWhiteOverlay] = useState(false);
 
   useEffect(() => {
     // Check if animation has already been shown in this session
@@ -14,25 +15,68 @@ const OpeningAnimation = () => {
       return;
     }
 
+    // After 2.5 seconds, start the white overlay transition
+    const whiteOverlayTimer = setTimeout(() => {
+      setShowWhiteOverlay(true);
+    }, 2500);
+
+    // After 3 seconds total, fade out completely
     const timer = setTimeout(() => {
       setFadeOut(true);
       sessionStorage.setItem('hasSeenOpeningAnimation', 'true');
       setTimeout(() => setIsVisible(false), 500);
-    }, 5000);
+    }, 3000);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(whiteOverlayTimer);
+    };
   }, []);
 
   if (!isVisible) return null;
 
   return (
     <div 
-      className={`fixed inset-0 z-[200] flex items-center justify-center cursor-pointer transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[200] flex items-center justify-center transition-opacity duration-500 ${
         fadeOut ? 'opacity-0' : 'opacity-100'
       }`}
-      style={{ backgroundColor: 'rgba(0, 31, 63, 1)' }}
     >
-      <div className="flex flex-col items-center space-y-4">
+      {/* Dark blue base background */}
+      <div 
+        className={`absolute inset-0 transition-opacity duration-500 ${
+          showWhiteOverlay ? 'opacity-0' : 'opacity-100'
+        }`}
+        style={{ backgroundColor: 'rgba(0, 31, 63, 1)' }}
+      />
+      
+      {/* White overlay that fades in */}
+      <div 
+        className={`absolute inset-0 bg-white transition-opacity duration-500 ${
+          showWhiteOverlay ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+      
+      {/* Black stripe animation overlay */}
+      <div 
+        className={`absolute inset-0 flex transition-transform duration-500 ease-in-out ${
+          showWhiteOverlay ? 'translate-y-0' : 'translate-y-full'
+        }`}
+      >
+        <div className="w-1/3 h-full bg-black transition-transform duration-300 delay-0" 
+          style={{ transform: showWhiteOverlay ? 'scaleY(1)' : 'scaleY(0)', transformOrigin: 'bottom' }} 
+        />
+        <div className="w-1/3 h-full bg-white transition-transform duration-300 delay-75" 
+          style={{ transform: showWhiteOverlay ? 'scaleY(1)' : 'scaleY(0)', transformOrigin: 'bottom' }} 
+        />
+        <div className="w-1/3 h-full bg-black transition-transform duration-300 delay-150" 
+          style={{ transform: showWhiteOverlay ? 'scaleY(1)' : 'scaleY(0)', transformOrigin: 'bottom' }} 
+        />
+      </div>
+
+      {/* Content */}
+      <div className={`flex flex-col items-center space-y-4 z-10 transition-all duration-500 ${
+        showWhiteOverlay ? 'opacity-0 scale-90' : 'opacity-100 scale-100'
+      }`}>
         {/* Logo */}
         <img 
           src={ibkLogoWhite} 
