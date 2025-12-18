@@ -50,49 +50,67 @@ const TechTips = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      {/* Hero Section */}
-      <section className="pt-20 pb-8 bg-tech-navy">
-        <div className="container mx-auto px-4">
+      {/* Hero Section with Background Image */}
+      <section className="pt-16 relative overflow-hidden min-h-[400px] md:min-h-[450px]">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url(/lovable-uploads/tech-tips-hero.jpg)' }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-tech-navy/90 via-tech-navy/70 to-tech-navy/50"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10 flex flex-col justify-center min-h-[400px] md:min-h-[450px]">
           <Link 
             to="/" 
-            className="inline-flex items-center text-white/80 hover:text-white transition-colors mb-6"
+            className="inline-flex items-center text-white/80 hover:text-white transition-colors mb-6 w-fit"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             <span className="text-sm">Back to Home</span>
           </Link>
           
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-3 bg-tech-yellow/20 rounded-full">
-              <Lightbulb className="h-8 w-8 text-tech-yellow" />
-            </div>
-            <div>
-              <span className="text-tech-yellow text-sm font-medium uppercase tracking-wider">Learn & Grow</span>
-              <h1 className="text-3xl md:text-4xl font-bold text-white">Tech Tips</h1>
-            </div>
+          <div className="max-w-xl">
+            <span className="inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm rounded-full">
+              Learn & Grow
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+              Tech <span className="text-tech-yellow">Tips</span>
+            </h1>
+            <p className="text-white/80 text-lg md:text-xl max-w-lg">
+              Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.
+            </p>
+            <p className="text-white/60 text-sm mt-3">
+              {techTips.length} tips available
+            </p>
           </div>
-          <p className="text-white/70 max-w-2xl">
-            Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.
-          </p>
         </div>
       </section>
 
-      {/* Tips Grid */}
-      <section className="py-12">
+      {/* Tips Grid - Redesigned */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {techTips.map((tip, index) => (
               <div 
                 key={tip.id}
                 onClick={() => openLightbox(index)}
-                className="group overflow-hidden rounded-xl bg-card border border-border shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"
-                style={{ animationDelay: `${index * 100}ms` }}
+                className="break-inside-avoid group overflow-hidden rounded-2xl bg-card border-2 border-border/50 shadow-lg hover:shadow-2xl hover:border-tech-yellow/50 transition-all duration-300 cursor-pointer relative"
               >
                 <div className="overflow-hidden">
                   <img 
                     src={tip.image} 
                     alt={`Tech Tip ${tip.id}`}
-                    className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
                   />
+                </div>
+                {/* Hover overlay */}
+                <div className="absolute inset-0 bg-tech-navy/0 group-hover:bg-tech-navy/20 transition-all duration-300 flex items-center justify-center">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 px-4 py-2 rounded-full shadow-lg">
+                    <span className="text-tech-navy font-semibold text-sm">Click to view</span>
+                  </div>
+                </div>
+                {/* Tip number badge */}
+                <div className="absolute top-3 left-3 bg-tech-navy/80 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                  #{tip.id}
                 </div>
               </div>
             ))}
