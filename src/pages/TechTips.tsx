@@ -14,7 +14,17 @@ const techTips = [
   { id: 7, image: "/lovable-uploads/tech-tip-7.png" },
   { id: 8, image: "/lovable-uploads/tech-tip-8.png" },
   { id: 9, image: "/lovable-uploads/tech-tip-9.png" },
-  { id: 10, image: "/lovable-uploads/tech-tip-10.png" }
+  { id: 10, image: "/lovable-uploads/tech-tip-10.png" },
+  { id: 11, image: "/lovable-uploads/tech-tip-11.png" },
+  { id: 12, image: "/lovable-uploads/tech-tip-12.png" },
+  { id: 13, image: "/lovable-uploads/tech-tip-13.png" },
+  { id: 14, image: "/lovable-uploads/tech-tip-14.png" },
+  { id: 15, image: "/lovable-uploads/tech-tip-15.png" },
+  { id: 16, image: "/lovable-uploads/tech-tip-16.png" },
+  { id: 17, image: "/lovable-uploads/tech-tip-17.png" },
+  { id: 18, image: "/lovable-uploads/tech-tip-18.png" },
+  { id: 19, image: "/lovable-uploads/tech-tip-19.png" },
+  { id: 20, image: "/lovable-uploads/tech-tip-20.png" }
 ];
 
 const TechTips = () => {
@@ -76,11 +86,11 @@ const TechTips = () => {
                 className="group overflow-hidden rounded-xl bg-card border border-border shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="aspect-[3/4] overflow-hidden">
+                <div className="overflow-hidden">
                   <img 
                     src={tip.image} 
                     alt={`Tech Tip ${tip.id}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
               </div>
