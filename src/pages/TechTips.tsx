@@ -1,4 +1,5 @@
-import { ArrowLeft, Lightbulb } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Lightbulb, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -17,6 +18,23 @@ const techTips = [
 ];
 
 const TechTips = () => {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const openLightbox = (index: number) => setSelectedIndex(index);
+  const closeLightbox = () => setSelectedIndex(null);
+  
+  const goToPrevious = () => {
+    if (selectedIndex !== null) {
+      setSelectedIndex(selectedIndex === 0 ? techTips.length - 1 : selectedIndex - 1);
+    }
+  };
+  
+  const goToNext = () => {
+    if (selectedIndex !== null) {
+      setSelectedIndex(selectedIndex === techTips.length - 1 ? 0 : selectedIndex + 1);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -54,7 +72,8 @@ const TechTips = () => {
             {techTips.map((tip, index) => (
               <div 
                 key={tip.id}
-                className="group overflow-hidden rounded-xl bg-card border border-border shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+                onClick={() => openLightbox(index)}
+                className="group overflow-hidden rounded-xl bg-card border border-border shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="aspect-[3/4] overflow-hidden">
@@ -69,6 +88,55 @@ const TechTips = () => {
           </div>
         </div>
       </section>
+
+      {/* Lightbox Modal */}
+      {selectedIndex !== null && (
+        <div 
+          className="fixed inset-0 z-[500] bg-black/95 flex items-center justify-center"
+          onClick={closeLightbox}
+        >
+          {/* Close Button */}
+          <button 
+            onClick={closeLightbox}
+            className="absolute top-4 right-4 p-2 text-white/80 hover:text-white bg-white/10 rounded-full transition-colors z-10"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          {/* Counter */}
+          <div className="absolute top-4 left-4 text-white/80 text-sm font-medium bg-white/10 px-3 py-1 rounded-full">
+            {selectedIndex + 1} / {techTips.length}
+          </div>
+
+          {/* Previous Button */}
+          <button 
+            onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
+            className="absolute left-2 md:left-4 p-2 md:p-3 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+          >
+            <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" />
+          </button>
+
+          {/* Image */}
+          <div 
+            className="max-w-[90vw] max-h-[85vh] flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img 
+              src={techTips[selectedIndex].image} 
+              alt={`Tech Tip ${selectedIndex + 1}`}
+              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
+            />
+          </div>
+
+          {/* Next Button */}
+          <button 
+            onClick={(e) => { e.stopPropagation(); goToNext(); }}
+            className="absolute right-2 md:right-4 p-2 md:p-3 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+          >
+            <ChevronRight className="h-6 w-6 md:h-8 md:w-8" />
+          </button>
+        </div>
+      )}
 
       <SubpageFooter />
     </div>
