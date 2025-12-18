@@ -24,7 +24,8 @@ const techTips = [
   { id: 17, image: "/lovable-uploads/tech-tip-17.png" },
   { id: 18, image: "/lovable-uploads/tech-tip-18.png" },
   { id: 19, image: "/lovable-uploads/tech-tip-19.png" },
-  { id: 20, image: "/lovable-uploads/tech-tip-20.png" }
+  { id: 20, image: "/lovable-uploads/tech-tip-20.png" },
+  { id: 21, image: "/lovable-uploads/tech-tip-21.png" }
 ];
 
 const TechTips = () => {
