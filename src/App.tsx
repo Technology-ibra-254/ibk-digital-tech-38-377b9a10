@@ -21,6 +21,7 @@ import MyProjects from "./pages/MyProjects";
 import FloatingChatbot from "./components/FloatingChatbot";
 import ServiceDetail from "./pages/ServiceDetail";
 import TechDetail from "./pages/TechDetail";
+import TechTips from "./pages/TechTips";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/faq" element={<FAQ />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/my-projects" element={<MyProjects />} />
+            <Route path="/tech-tips" element={<TechTips />} />
             <Route path="/streaming" element={<Streaming />} />
             <Route path="/send-message" element={<SendMessage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban, Facebook, Instagram, Linkedin, Lightbulb } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link, useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
@@ -165,6 +165,14 @@ const Navigation = () => {
                 >
                   <FolderKanban className="h-5 w-5" />
                   <span className="font-semibold">My Live Projects</span>
+                </button>
+
+                <button
+                  onClick={() => handleNavigation('/tech-tips')}
+                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[375ms]"
+                >
+                  <Lightbulb className="h-5 w-5" />
+                  <span className="font-semibold">Tech Tips</span>
                 </button>
 
                 <button
