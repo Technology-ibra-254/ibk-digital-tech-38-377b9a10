@@ -19,13 +19,10 @@ const techTips = [
   { id: 12, image: "/lovable-uploads/tech-tip-12.png" },
   { id: 13, image: "/lovable-uploads/tech-tip-13.png" },
   { id: 14, image: "/lovable-uploads/tech-tip-14.png" },
-  { id: 15, image: "/lovable-uploads/tech-tip-15.png" },
   { id: 16, image: "/lovable-uploads/tech-tip-16.png" },
   { id: 17, image: "/lovable-uploads/tech-tip-17.png" },
   { id: 18, image: "/lovable-uploads/tech-tip-18.png" },
-  { id: 19, image: "/lovable-uploads/tech-tip-19.png" },
-  { id: 20, image: "/lovable-uploads/tech-tip-20.png" },
-  { id: 21, image: "/lovable-uploads/tech-tip-21.png" }
+  { id: 19, image: "/lovable-uploads/tech-tip-19.png" }
 ];
 
 const TechTips = () => {
