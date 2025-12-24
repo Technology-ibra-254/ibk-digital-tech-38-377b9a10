@@ -237,8 +237,15 @@ const ToolsSection = () => {
 
   return (
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
+      {/* Header above image */}
+      <div className="container mx-auto px-4 mb-6">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground font-poppins text-left">
+          Tech Stack & Skills
+        </h2>
+      </div>
+
       {/* Full-width Hero Image */}
-      <div className="w-full mb-12">
+      <div className="w-full mb-8">
         <img 
           src="/lovable-uploads/tech-stack-hero-new.png" 
           alt="Tech Stack Hero"
@@ -248,10 +255,8 @@ const ToolsSection = () => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
+        {/* Description below image */}
         <div className="text-left mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 font-poppins">
-            Tech Stack & Skills
-          </h2>
           <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-nunito">
             Mastering industry-leading tools and programming languages to deliver 
             exceptional digital solutions tailored to your needs.
