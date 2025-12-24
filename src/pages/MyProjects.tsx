@@ -382,6 +382,53 @@ const MyProjects = () => {
                     </div>
                   </div>
                 </Card>
+
+                {/* COAST CONNECT */}
+                <Card 
+                  className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-left rounded-none cursor-pointer"
+                  onClick={() => setActiveCard(activeCard === 'coastconnect' ? null : 'coastconnect')}
+                >
+                  <div className="relative h-80 overflow-hidden">
+                    <img
+                      src="/lovable-uploads/coast-connect-project.jpg"
+                      alt="Coast Connect - Business connectivity platform"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                    {activeCard === 'coastconnect' && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60 animate-fade-in"></div>
+                    )}
+                    <div className="absolute top-4 left-4">
+                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-tech-navy text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                        <Globe className="w-4 h-4" />
+                        Business
+                      </span>
+                    </div>
+                    <div className={`absolute bottom-0 left-0 right-0 p-6 transform transition-all duration-500 ${activeCard === 'coastconnect' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
+                      <h3 className="text-3xl font-bold text-white mb-3 font-poppins">
+                        Coast Connect
+                      </h3>
+                      <p className={`text-white/90 text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${activeCard === 'coastconnect' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                        Professional business connectivity platform designed to streamline communication and collaboration.
+                      </p>
+                      <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'coastconnect' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">React</span>
+                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">TypeScript</span>
+                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Business</span>
+                      </div>
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          // Link to be added later
+                        }}
+                        className={`inline-flex items-center gap-2 bg-tech-yellow/50 text-tech-navy px-6 py-3 font-bold cursor-not-allowed transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'coastconnect' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                      >
+                        <span>Coming Soon</span>
+                        <ExternalLink className="w-5 h-5" />
+                      </button>
+                    </div>
+                  </div>
+                </Card>
               </div>
             </div>
           )}
