@@ -340,17 +340,17 @@ const MyProjects = () => {
                           </span>
                         </div>
 
-                        {/* Content */}
+                        {/* Content - Always Visible */}
                         <div className="absolute bottom-0 left-0 right-0 p-4">
                           <h3 className="text-lg font-bold text-white mb-1 font-poppins leading-tight">
                             {project.title}
                           </h3>
-                          <p className={`text-white/80 text-xs mb-3 transition-all duration-300 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+                          <p className="text-white/80 text-xs mb-2">
                             {project.description}
                           </p>
                           
                           {/* Tags */}
-                          <div className={`flex flex-wrap gap-1 mb-3 transition-all duration-300 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+                          <div className="flex flex-wrap gap-1 mb-2">
                             {project.tags.map((tag) => (
                               <span key={tag} className="px-2 py-0.5 bg-white/20 backdrop-blur-sm text-white text-[10px] font-medium">
                                 {tag}
@@ -359,7 +359,7 @@ const MyProjects = () => {
                           </div>
 
                           {/* Link Button */}
-                          <div className={`transition-all duration-300 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                          <div>
                             {project.link ? (
                               <span className="inline-flex items-center gap-1.5 text-tech-yellow text-xs font-semibold">
                                 View Project <ExternalLink className="w-3 h-3" />
@@ -405,8 +405,8 @@ const MyProjects = () => {
                         loading="lazy"
                       />
                       
-                      {/* Hover Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                      {/* Always Visible Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-3">
                         <span className={`inline-flex self-start items-center px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider mb-1 ${project.categoryColor}`}>
                           {project.category}
                         </span>
