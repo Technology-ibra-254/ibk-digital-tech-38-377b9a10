@@ -131,9 +131,9 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-20 bg-transparent relative overflow-hidden">
-      {/* Full-width Hero Header with Image and Overlay Text */}
-      <div className="relative mb-16 animate-slide-in overflow-hidden shadow-xl w-full">
+    <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
+      {/* Full-bleed Hero Header with Image and Overlay Text */}
+      <div className="relative mb-16 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)]">
         <img 
           src="/lovable-uploads/services-section-bg.jpg" 
           alt="Professional at work"
