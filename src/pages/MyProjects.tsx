@@ -240,12 +240,12 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Full Background Image */}
-      <section className="pt-20 pb-12 relative overflow-hidden min-h-[380px] md:min-h-[450px] flex items-end">
+      <section className="pt-20 pb-12 relative overflow-hidden min-h-[450px] md:min-h-[520px] flex items-end">
         <div 
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center bg-top"
           style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         
         <div className="container mx-auto px-4 relative z-10">
           {/* Back Button */}
@@ -260,9 +260,6 @@ const MyProjects = () => {
           {/* Hero Content */}
           <div className="flex flex-col gap-6 pb-2">
             <div className="text-center md:text-left">
-              <span className="inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm">
-                Portfolio Showcase
-              </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white font-poppins leading-tight mb-4">
                 My Creative <span className="text-tech-yellow">Projects</span>
               </h1>
@@ -333,7 +330,7 @@ const MyProjects = () => {
                         />
                         
                         {/* Overlay */}
-                        <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-60'}`}></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                         
                         {/* Category Badge */}
                         <div className="absolute top-3 left-3">
