@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, ReactNode, FC } from 'react';
 
 interface ChatbotContextType {
   isChatbotOpen: boolean;
@@ -7,7 +7,7 @@ interface ChatbotContextType {
 
 const ChatbotContext = createContext<ChatbotContextType | undefined>(undefined);
 
-export const ChatbotProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ChatbotProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
   return (
