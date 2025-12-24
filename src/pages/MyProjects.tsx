@@ -239,10 +239,13 @@ const MyProjects = () => {
     <div className="min-h-screen bg-background relative overflow-hidden">
       <Navigation />
       
-      {/* Compact Hero Section */}
-      <section className="pt-20 pb-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-tech-navy via-tech-navy/95 to-tech-navy/90"></div>
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)', backgroundSize: 'cover' }}></div>
+      {/* Hero Section with Full Background Image */}
+      <section className="pt-16 pb-8 relative overflow-hidden min-h-[280px] md:min-h-[320px]">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
         
         <div className="container mx-auto px-4 relative z-10">
           {/* Back Button */}
