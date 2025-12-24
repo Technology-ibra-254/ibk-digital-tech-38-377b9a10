@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowLeft, Lightbulb, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
@@ -38,11 +38,32 @@ const techTips = [
 const TechTips = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    // Trigger text animations after mount
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = Number(entry.target.getAttribute('data-index'));
+          if (entry.isIntersecting) {
+            setVisibleCards((prev) => new Set([...prev, index]));
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+
+    cardRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const openLightbox = (index: number) => setSelectedIndex(index);
@@ -126,31 +147,39 @@ const TechTips = () => {
         </div>
       </section>
 
-      {/* Tips Grid - Redesigned */}
+      {/* Tips Grid - Redesigned with scroll animations */}
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-4">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {techTips.map((tip, index) => (
               <div 
                 key={tip.id}
+                ref={(el) => (cardRefs.current[index] = el)}
+                data-index={index}
                 onClick={() => openLightbox(index)}
-                className="break-inside-avoid group overflow-hidden rounded-2xl bg-card border-2 border-border/50 shadow-lg hover:shadow-2xl hover:border-tech-yellow/50 transition-all duration-300 cursor-pointer relative"
+                className={`break-inside-avoid group overflow-hidden bg-card border border-border/30 transition-all duration-700 cursor-pointer relative
+                  ${visibleCards.has(index) 
+                    ? 'opacity-100 translate-y-0' 
+                    : 'opacity-0 translate-y-8'}
+                  ${index % 3 === 0 ? 'delay-0' : index % 3 === 1 ? 'delay-100' : 'delay-200'}
+                  hover:border-tech-yellow/50 hover:scale-[1.02]`}
+                style={{ transitionDelay: `${(index % 6) * 50}ms` }}
               >
                 <div className="overflow-hidden">
                   <img 
                     src={tip.image} 
                     alt={`Tech Tip ${tip.id}`}
-                    className="w-full h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                    className="w-full h-auto object-contain group-hover:scale-[1.05] transition-transform duration-500"
                   />
                 </div>
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-tech-navy/0 group-hover:bg-tech-navy/20 transition-all duration-300 flex items-center justify-center">
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 px-4 py-2 rounded-full shadow-lg">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 px-4 py-2">
                     <span className="text-tech-navy font-semibold text-sm">Click to view</span>
                   </div>
                 </div>
                 {/* Tip number badge */}
-                <div className="absolute top-3 left-3 bg-tech-navy/80 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                <div className="absolute top-3 left-3 bg-tech-navy/90 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1">
                   #{tip.id}
                 </div>
               </div>
