@@ -429,6 +429,53 @@ const MyProjects = () => {
                     </div>
                   </div>
                 </Card>
+
+                {/* iCUBE GAME */}
+                <Card 
+                  className="group relative overflow-hidden border-2 border-tech-navy/20 hover:border-tech-yellow hover:shadow-2xl transition-all duration-500 scroll-reveal-right rounded-none cursor-pointer"
+                  onClick={() => setActiveCard(activeCard === 'icube' ? null : 'icube')}
+                >
+                  <div className="relative h-80 overflow-hidden">
+                    <img
+                      src="/lovable-uploads/icube-game-project.jpg"
+                      alt="iCUBE - Interactive puzzle game"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                    {activeCard === 'icube' && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60 animate-fade-in"></div>
+                    )}
+                    <div className="absolute top-4 left-4">
+                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-cyan-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                        <Code className="w-4 h-4" />
+                        Game
+                      </span>
+                    </div>
+                    <div className={`absolute bottom-0 left-0 right-0 p-6 transform transition-all duration-500 ${activeCard === 'icube' ? 'translate-y-0' : 'translate-y-4 group-hover:translate-y-0'}`}>
+                      <h3 className="text-3xl font-bold text-white mb-3 font-poppins">
+                        iCUBE
+                      </h3>
+                      <p className={`text-white/90 text-base leading-relaxed mb-4 font-nunito transition-opacity duration-500 delay-100 ${activeCard === 'icube' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                        Interactive 3D puzzle game with engaging mechanics and stunning visuals for an immersive gaming experience.
+                      </p>
+                      <div className={`flex flex-wrap gap-2 mb-4 transition-opacity duration-500 delay-200 ${activeCard === 'icube' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">React</span>
+                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Game</span>
+                        <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">Interactive</span>
+                      </div>
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          // Link to be added later
+                        }}
+                        className={`inline-flex items-center gap-2 bg-tech-yellow/50 text-tech-navy px-6 py-3 font-bold cursor-not-allowed transition-all group/btn shadow-lg duration-500 delay-300 ${activeCard === 'icube' ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                      >
+                        <span>Coming Soon</span>
+                        <ExternalLink className="w-5 h-5" />
+                      </button>
+                    </div>
+                  </div>
+                </Card>
               </div>
             </div>
           )}
