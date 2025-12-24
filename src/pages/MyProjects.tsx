@@ -240,36 +240,39 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Full Background Image */}
-      <section className="pt-16 pb-8 relative overflow-hidden min-h-[280px] md:min-h-[320px]">
+      <section className="pt-20 pb-12 relative overflow-hidden min-h-[380px] md:min-h-[450px] flex items-end">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20"></div>
         
         <div className="container mx-auto px-4 relative z-10">
           {/* Back Button */}
           <button 
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-white/70 hover:text-tech-yellow transition-colors mb-4 font-poppins group text-sm"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-tech-yellow transition-colors mb-6 font-poppins group"
           >
-            <ArrowLeft className="w-3 h-3 transition-transform group-hover:-translate-x-1" />
-            <span>Back</span>
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span className="text-sm">Back to Home</span>
           </button>
           
           {/* Hero Content */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-4">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold text-white font-poppins leading-tight mb-2">
-                My <span className="text-tech-yellow">Projects</span>
+          <div className="flex flex-col gap-6 pb-2">
+            <div className="text-center md:text-left">
+              <span className="inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm">
+                Portfolio Showcase
+              </span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white font-poppins leading-tight mb-4">
+                My Creative <span className="text-tech-yellow">Projects</span>
               </h1>
-              <p className="text-white/60 text-sm max-w-md">
-                Web solutions and creative designs crafted with precision
+              <p className="text-white/70 text-base md:text-lg max-w-2xl leading-relaxed">
+                A curated collection of web solutions and creative designs crafted with passion and precision
               </p>
             </div>
 
             {/* Category Pills */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
               {categories.map((cat) => {
                 const Icon = cat.icon;
                 const isActive = selectedCategory === cat.id;
@@ -277,13 +280,13 @@ const MyProjects = () => {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id as any)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm md:text-base font-semibold transition-all duration-300 ${
                       isActive
-                        ? 'bg-tech-yellow text-tech-navy'
-                        : 'bg-white/10 text-white/80 hover:bg-white/20'
+                        ? 'bg-tech-yellow text-tech-navy shadow-lg shadow-tech-yellow/30'
+                        : 'bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm border border-white/20'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <Icon className="w-4 h-4 md:w-5 md:h-5" />
                     <span>{cat.label}</span>
                   </button>
                 );
