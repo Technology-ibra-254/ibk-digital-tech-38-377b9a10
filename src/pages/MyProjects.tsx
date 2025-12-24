@@ -320,8 +320,8 @@ const MyProjects = () => {
                       onMouseLeave={() => setHoveredProject(null)}
                       onClick={() => handleProjectLink(project.link)}
                     >
-                      {/* Image Container - Variable Heights */}
-                      <div className={`relative overflow-hidden ${project.size === 'tall' ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}>
+                      {/* Image Container - Square */}
+                      <div className="relative overflow-hidden aspect-square">
                         <img
                           src={project.image}
                           alt={project.title}
