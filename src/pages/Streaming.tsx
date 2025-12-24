@@ -97,7 +97,7 @@ const Streaming = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/streaming-hero-bg.jpg)' }}
         >
-          <div className="absolute inset-0 bg-tech-navy/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
         </div>
 
         <div className="container mx-auto px-4 relative z-10">

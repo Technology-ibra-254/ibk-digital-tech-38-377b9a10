@@ -74,7 +74,7 @@ const TechTips = () => {
             className="w-full h-auto object-cover"
           />
           {/* Bottom-only gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
           
           {/* Back button positioned at top */}
           <div className="absolute top-4 left-4 z-10">
