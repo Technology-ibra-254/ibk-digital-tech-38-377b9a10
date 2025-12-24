@@ -133,22 +133,23 @@ const ServicesSection = () => {
   return (
     <section id="services" className="py-20 bg-transparent relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        {/* Hero Header with Image */}
-        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 mb-16 animate-slide-in">
-          <div className="flex-1 text-left">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+        {/* Hero Header with Image and Overlay Text */}
+        <div className="relative mb-16 animate-slide-in rounded-2xl overflow-hidden shadow-xl">
+          <img 
+            src="/lovable-uploads/services-section-bg.jpg" 
+            alt="Professional at work"
+            className="w-full h-64 lg:h-80 object-cover"
+          />
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-black/50" />
+          {/* Text overlay */}
+          <div className="absolute inset-0 flex flex-col justify-center items-start p-8 lg:p-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               What I offer
             </h2>
-            <p className="text-xl text-foreground/70 max-w-2xl">
+            <p className="text-lg lg:text-xl text-white/90 max-w-2xl">
               Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
             </p>
-          </div>
-          <div className="flex-1 w-full lg:w-auto">
-            <img 
-              src="/lovable-uploads/services-section-bg.jpg" 
-              alt="Professional at work"
-              className="w-full h-64 lg:h-80 object-cover rounded-2xl shadow-xl"
-            />
           </div>
         </div>
 
