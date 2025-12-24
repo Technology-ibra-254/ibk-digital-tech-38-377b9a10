@@ -237,6 +237,16 @@ const ToolsSection = () => {
 
   return (
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
+      {/* Full-width Hero Image */}
+      <div className="w-full mb-12">
+        <img 
+          src="/lovable-uploads/tech-stack-hero-new.png" 
+          alt="Tech Stack Hero"
+          className="w-full h-auto object-cover"
+          style={{ display: 'block' }}
+        />
+      </div>
+
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-left mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 font-poppins">
