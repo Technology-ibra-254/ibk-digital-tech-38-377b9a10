@@ -55,10 +55,8 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
         )}
         
         <CardContent className="p-4 relative z-10 flex flex-col h-full">
-          <div className={`inline-flex items-center justify-center w-10 h-10 mb-3 transition-all duration-300 rounded-lg ${
-            isSpecial ? 'bg-white/20' : 'bg-foreground/10'
-          }`}>
-            <IconComponent className={`h-5 w-5 ${
+          <div className="inline-flex items-center justify-center w-10 h-10 mb-3">
+            <IconComponent className={`h-6 w-6 ${
               isSpecial ? 'text-white' : 
               buttonColor === 'red' ? 'text-tech-red' :
               buttonColor === 'yellow' ? 'text-tech-yellow' :
