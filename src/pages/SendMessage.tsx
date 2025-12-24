@@ -122,7 +122,7 @@ const SendMessage = () => {
             className="w-full h-auto object-cover"
           />
           {/* Bottom Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy/95 via-tech-navy/30 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
           {/* Text Content Inside Hero */}
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center">
             <div className="inline-flex items-center space-x-2 text-white mb-3">
