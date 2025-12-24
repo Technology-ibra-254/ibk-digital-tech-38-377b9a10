@@ -25,7 +25,7 @@ const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecia
   return (
     <div className={`${isSpecial ? 'w-full md:w-3/4 lg:w-2/3 mx-auto' : 'w-full'} aspect-square ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
       <Card
-        className={`group relative border-0 h-full flex flex-col transition-all duration-300 hover:scale-105 hover:shadow-lg rounded-none overflow-hidden ${
+        className={`group relative border-0 h-full flex flex-col transition-all duration-300 hover:scale-105 shadow-none rounded-none overflow-hidden ${
           isSpecial 
             ? 'bg-black/90' 
             : 'bg-card'
