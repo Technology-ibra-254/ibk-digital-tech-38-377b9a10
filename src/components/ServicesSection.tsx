@@ -132,26 +132,27 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="py-20 bg-transparent relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Hero Header with Image and Overlay Text */}
-        <div className="relative mb-16 animate-slide-in rounded-2xl overflow-hidden shadow-xl">
-          <img 
-            src="/lovable-uploads/services-section-bg.jpg" 
-            alt="Professional at work"
-            className="w-full h-64 lg:h-80 object-cover"
-          />
-          {/* Stylish gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-          {/* Text overlay */}
-          <div className="absolute inset-0 flex flex-col justify-center items-start p-8 lg:p-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              What I offer
-            </h2>
-            <p className="text-lg lg:text-xl text-white/90 max-w-2xl">
-              Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
-            </p>
-          </div>
+      {/* Full-width Hero Header with Image and Overlay Text */}
+      <div className="relative mb-16 animate-slide-in overflow-hidden shadow-xl w-full">
+        <img 
+          src="/lovable-uploads/services-section-bg.jpg" 
+          alt="Professional at work"
+          className="w-full h-64 md:h-72 lg:h-80 object-cover"
+        />
+        {/* Stylish gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+        {/* Text overlay */}
+        <div className="absolute inset-0 flex flex-col justify-center items-start px-4 md:px-8 lg:px-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            What I offer
+          </h2>
+          <p className="text-lg lg:text-xl text-white/90 max-w-2xl">
+            Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
+          </p>
         </div>
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => {
