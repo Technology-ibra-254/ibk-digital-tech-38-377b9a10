@@ -131,23 +131,25 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-20 relative overflow-hidden">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/lovable-uploads/services-section-bg.jpg')" }}
-      />
-      {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 bg-black/60 dark:bg-black/70" />
-
+    <section id="services" className="py-20 bg-transparent relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-left mb-16 animate-slide-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-            What I offer
-          </h2>
-          <p className="text-xl text-foreground/70 max-w-2xl">
-            Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
-          </p>
+        {/* Hero Header with Image */}
+        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 mb-16 animate-slide-in">
+          <div className="flex-1 text-left">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+              What I offer
+            </h2>
+            <p className="text-xl text-foreground/70 max-w-2xl">
+              Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
+            </p>
+          </div>
+          <div className="flex-1 w-full lg:w-auto">
+            <img 
+              src="/lovable-uploads/services-section-bg.jpg" 
+              alt="Professional at work"
+              className="w-full h-64 lg:h-80 object-cover rounded-2xl shadow-xl"
+            />
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
