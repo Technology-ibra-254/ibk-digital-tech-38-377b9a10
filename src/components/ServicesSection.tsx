@@ -132,13 +132,6 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
-      {/* Header above image */}
-      <div className="container mx-auto px-4 mb-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground font-poppins text-left">
-          What I Offer
-        </h2>
-      </div>
-
       {/* Full-bleed Hero Header with Image and Overlay Text */}
       <div className="relative mb-16 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden group">
         <img 
@@ -147,10 +140,13 @@ const ServicesSection = () => {
           className="w-full h-64 md:h-72 lg:h-80 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         {/* Stylish gradient overlay - adjusted for bottom text */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         {/* Text overlay - positioned at bottom */}
         <div className="absolute inset-0 flex flex-col justify-end items-start px-4 md:px-8 lg:px-16 pb-8 lg:pb-10">
-          <p className="text-lg lg:text-xl text-white max-w-2xl font-nunito">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+            What I offer
+          </h2>
+          <p className="text-lg lg:text-xl text-white/90 max-w-2xl">
             Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
           </p>
         </div>
