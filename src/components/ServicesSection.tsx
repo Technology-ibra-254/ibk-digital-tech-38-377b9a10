@@ -140,8 +140,8 @@ const ServicesSection = () => {
             alt="Professional at work"
             className="w-full h-64 lg:h-80 object-cover"
           />
-          {/* Dark overlay for text readability */}
-          <div className="absolute inset-0 bg-black/50" />
+          {/* Stylish gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
           {/* Text overlay */}
           <div className="absolute inset-0 flex flex-col justify-center items-start p-8 lg:p-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
