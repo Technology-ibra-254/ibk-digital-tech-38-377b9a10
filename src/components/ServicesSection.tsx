@@ -131,12 +131,14 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-20 bg-transparent relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-10 left-10 w-72 h-72 bg-gray-300/10 dark:bg-gray-600/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-gray-400/10 dark:bg-gray-500/10 rounded-full blur-3xl"></div>
-      </div>
+    <section id="services" className="py-20 relative overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/lovable-uploads/services-section-bg.jpg')" }}
+      />
+      {/* Dark overlay for better text readability */}
+      <div className="absolute inset-0 bg-black/60 dark:bg-black/70" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-left mb-16 animate-slide-in">
