@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Briefcase, FolderOpen, Lightbulb, MapPin } from "lucide-react";
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 const HeroSection = () => {
   const navigate = useNavigate();
@@ -104,6 +106,67 @@ const HeroSection = () => {
                   <span>Explore Tech Tips</span>
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </button>
+
+                {/* Social Media Links */}
+                <div className="flex items-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+                  <span className="text-sm text-white/50 font-nunito">Follow me:</span>
+                  <div className="flex items-center gap-2">
+                    <a 
+                      href="https://wa.me/254700000000" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-green-500 hover:border-green-500 hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="WhatsApp"
+                    >
+                      <FaWhatsapp className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://facebook.com" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="Facebook"
+                    >
+                      <FaFacebookF className="w-4 h-4" />
+                    </a>
+                    <a 
+                      href="https://instagram.com" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:border-pink-500 hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="Instagram"
+                    >
+                      <FaInstagram className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://twitter.com" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-black hover:border-white/40 hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="X (Twitter)"
+                    >
+                      <FaXTwitter className="w-4 h-4" />
+                    </a>
+                    <a 
+                      href="https://linkedin.com" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-blue-700 hover:border-blue-700 hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="LinkedIn"
+                    >
+                      <FaLinkedinIn className="w-4 h-4" />
+                    </a>
+                    <a 
+                      href="https://tiktok.com" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-black hover:border-white/40 hover:text-white transition-all duration-300 hover:scale-110"
+                      aria-label="TikTok"
+                    >
+                      <FaTiktok className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
               </div>
 
               {/* Right Column - Portrait */}
