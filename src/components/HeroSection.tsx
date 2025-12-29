@@ -41,6 +41,15 @@ const HeroSection = () => {
             </p>
           </div>
 
+          {/* Mobile Portrait - Centered above content */}
+          <div className="flex md:hidden justify-center py-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+            <img 
+              src="/lovable-uploads/ibrahim-portrait-hero.png" 
+              alt="K. Ibrahim - Founder of iBk Digital Tech"
+              className="w-40 h-auto object-contain drop-shadow-2xl"
+            />
+          </div>
+
           {/* Spacer to push content to bottom */}
           <div className="flex-grow"></div>
 
@@ -85,7 +94,7 @@ const HeroSection = () => {
 
               {/* CTA Section */}
               <div className="space-y-4 md:space-y-5">
-                {/* Portrait Image */}
+                {/* Desktop Portrait Image */}
                 <div className="hidden md:flex justify-center animate-fade-in" style={{ animationDelay: '0.6s' }}>
                   <img 
                     src="/lovable-uploads/ibrahim-portrait-hero.png" 
