@@ -37,10 +37,10 @@ const HeroSection = () => {
         <div className="min-h-screen flex items-center py-20 md:py-24">
           
           <div className="w-full max-w-7xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="flex flex-col items-center text-center">
               
-              {/* Left Column - Content */}
-              <div className="order-2 lg:order-1 space-y-6 md:space-y-8">
+              {/* Content */}
+              <div className="space-y-6 md:space-y-8 max-w-3xl">
                 
                 {/* Location Badge */}
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in">
@@ -60,13 +60,13 @@ const HeroSection = () => {
                 </div>
 
                 {/* Description */}
-                <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito max-w-xl animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito max-w-xl mx-auto animate-fade-in" style={{ animationDelay: '0.3s' }}>
                   Freelance Software Developer, Graphics Designer & Online Services Provider. 
                   I help businesses establish a strong digital presence with modern web solutions and creative designs.
                 </p>
 
                 {/* Services Tags */}
-                <div className="flex flex-wrap gap-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                <div className="flex flex-wrap justify-center gap-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                   {['Web Development', 'Mobile Apps', 'Graphics Design', 'Online Services'].map((service, index) => (
                     <span 
                       key={service}
@@ -78,7 +78,7 @@ const HeroSection = () => {
                 </div>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+                <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
                   <Button
                     onClick={handleViewProjects}
                     className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-8 transition-all duration-300 hover:scale-105 text-base font-poppins rounded-lg shadow-lg flex items-center justify-center gap-2"
@@ -108,7 +108,7 @@ const HeroSection = () => {
                 </button>
 
                 {/* Social Media Links */}
-                <div className="flex items-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+                <div className="flex items-center justify-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.7s' }}>
                   <span className="text-sm text-white/50 font-nunito">Follow me:</span>
                   <div className="flex items-center gap-2">
                     <a 
@@ -169,29 +169,16 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Right Column - Portrait */}
-              <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                <div className="relative">
-                  {/* Decorative ring */}
-                  <div className="absolute -inset-4 bg-gradient-to-br from-black/40 via-black/20 to-transparent rounded-full blur-xl"></div>
-                  
-                  {/* Portrait container */}
-                  <div className="relative">
-                    {/* Background shape */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-transparent rounded-t-full"></div>
-                    
-                    {/* Portrait Image */}
-                    <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden">
-                      <img 
-                        src="/lovable-uploads/ibrahim-portrait-hero.png" 
-                        alt="K. Ibrahim - Founder of iBk Digital Tech"
-                        className="w-auto h-full object-contain drop-shadow-2xl mx-auto"
-                      />
-                      {/* Bottom fade */}
-                      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/90 to-transparent"></div>
-                    </div>
-                  </div>
-
+              {/* Portrait at Bottom */}
+              <div className="mt-8 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+                <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
+                  <img 
+                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
+                    alt="K. Ibrahim - Founder of iBk Digital Tech"
+                    className="w-auto h-full object-contain drop-shadow-2xl mx-auto"
+                  />
+                  {/* Bottom fade */}
+                  <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/90 to-transparent"></div>
                 </div>
               </div>
               
