@@ -242,8 +242,8 @@ const MyProjects = () => {
       {/* Hero Section with Full Background Image */}
       <section className="pt-20 pb-12 relative overflow-hidden min-h-[450px] md:min-h-[520px] flex items-end">
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-top"
-          style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
         ></div>
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         
