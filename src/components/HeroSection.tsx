@@ -24,7 +24,7 @@ const HeroSection = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-tech-navy/95 via-tech-navy/80 to-black/90"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/95 via-black/80 to-black/90"></div>
       </div>
 
       {/* Decorative Elements */}
@@ -125,12 +125,12 @@ const HeroSection = () => {
                         className="w-auto h-full object-contain drop-shadow-2xl mx-auto"
                       />
                       {/* Bottom fade */}
-                      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-tech-navy/90 to-transparent"></div>
+                      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/90 to-transparent"></div>
                     </div>
                   </div>
 
                   {/* Floating badge */}
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-tech-navy/90 backdrop-blur-sm border border-tech-yellow/30 px-4 py-2 rounded-full shadow-xl">
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-black/90 backdrop-blur-sm border border-tech-yellow/30 px-4 py-2 rounded-full shadow-xl">
                     <span className="text-xs md:text-sm font-semibold text-tech-yellow font-poppins">
                       ✨ Available for Projects
                     </span>
