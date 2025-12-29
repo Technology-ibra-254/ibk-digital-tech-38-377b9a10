@@ -42,12 +42,15 @@ const HeroSection = () => {
           </div>
 
           {/* Mobile Portrait - Centered above content */}
-          <div className="flex md:hidden justify-center py-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <img 
-              src="/lovable-uploads/ibrahim-portrait-hero.png" 
-              alt="K. Ibrahim - Founder of iBk Digital Tech"
-              className="w-40 h-auto object-contain drop-shadow-2xl"
-            />
+          <div className="flex md:hidden justify-center py-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+            <div className="relative h-52 overflow-hidden">
+              <img 
+                src="/lovable-uploads/ibrahim-portrait-hero.png" 
+                alt="K. Ibrahim - Founder of iBk Digital Tech"
+                className="w-56 h-auto object-contain drop-shadow-2xl"
+              />
+              <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/70 to-transparent"></div>
+            </div>
           </div>
 
           {/* Spacer to push content to bottom */}
