@@ -129,12 +129,6 @@ const HeroSection = () => {
                     </div>
                   </div>
 
-                  {/* Floating badge */}
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-black/90 backdrop-blur-sm border border-tech-yellow/30 px-4 py-2 rounded-full shadow-xl">
-                    <span className="text-xs md:text-sm font-semibold text-tech-yellow font-poppins">
-                      ✨ Available for Projects
-                    </span>
-                  </div>
                 </div>
               </div>
               
