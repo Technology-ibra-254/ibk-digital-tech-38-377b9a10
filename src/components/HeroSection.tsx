@@ -85,6 +85,15 @@ const HeroSection = () => {
 
               {/* CTA Section */}
               <div className="space-y-4 md:space-y-5">
+                {/* Portrait Image */}
+                <div className="hidden md:flex justify-center animate-fade-in" style={{ animationDelay: '0.6s' }}>
+                  <img 
+                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
+                    alt="K. Ibrahim - Founder of iBk Digital Tech"
+                    className="w-48 h-auto object-contain drop-shadow-2xl"
+                  />
+                </div>
+                
                 <div className="bg-black/60 border border-white/20 p-6 md:p-8 space-y-4 shadow-2xl animate-slide-in-right" style={{ animationDelay: '0.7s' }}>
                   
                   <div className="space-y-3">
