@@ -173,12 +173,12 @@ const HeroSection = () => {
               <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: '0.3s' }}>
                 <div className="relative">
                   {/* Decorative ring */}
-                  <div className="absolute -inset-4 bg-gradient-to-br from-tech-yellow/20 via-tech-orange/10 to-transparent rounded-full blur-xl"></div>
+                  <div className="absolute -inset-4 bg-gradient-to-br from-black/40 via-black/20 to-transparent rounded-full blur-xl"></div>
                   
                   {/* Portrait container */}
                   <div className="relative">
                     {/* Background shape */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-tech-yellow/20 to-transparent rounded-t-full"></div>
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-transparent rounded-t-full"></div>
                     
                     {/* Portrait Image */}
                     <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden">
