@@ -38,11 +38,17 @@ const HeroSection = () => {
           
           <div className="w-full max-w-7xl mx-auto flex-1 flex flex-col justify-center">
             
-            {/* Greeting - Above portrait, left aligned */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in text-left mb-8" style={{ animationDelay: '0.2s' }}>
-              Hi, I'm{" "}
-              <span className="text-tech-yellow">K. IBRAHIM</span>
-            </h1>
+            {/* Greeting & Description - Above portrait, left aligned */}
+            <div className="text-left mb-8 space-y-4">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                Hi, I'm{" "}
+                <span className="text-tech-yellow">K. IBRAHIM</span>
+              </h1>
+              <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito animate-fade-in max-w-2xl" style={{ animationDelay: '0.25s' }}>
+                Freelance Software Developer, Graphics Designer & Online Services Provider. 
+                I help businesses establish a strong digital presence with modern web solutions and creative designs.
+              </p>
+            </div>
             
             <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 w-full">
               
@@ -60,12 +66,6 @@ const HeroSection = () => {
                     <span className="text-sm text-white/90 font-nunito">Based in Kenya, Working Worldwide</span>
                   </div>
                 </div>
-
-                {/* Description */}
-                <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito animate-fade-in" style={{ animationDelay: '0.4s' }}>
-                  Freelance Software Developer, Graphics Designer & Online Services Provider. 
-                  I help businesses establish a strong digital presence with modern web solutions and creative designs.
-                </p>
 
                 {/* Services Tags */}
                 <div className="flex flex-wrap justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
