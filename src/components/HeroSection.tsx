@@ -124,7 +124,7 @@ const HeroSection = () => {
             <span className="text-sm text-white/50 font-nunito">Follow me:</span>
             <div className="flex items-center gap-2">
               <a 
-                href="https://wa.me/254700000000" 
+                href="https://wa.me/254757033657" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-green-500 hover:text-green-400 transition-all duration-300 hover:scale-125"
@@ -133,7 +133,7 @@ const HeroSection = () => {
                 <FaWhatsapp className="w-6 h-6" />
               </a>
               <a 
-                href="https://facebook.com" 
+                href="https://www.facebook.com/ibrahim.khazri.12" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-blue-500 hover:text-blue-400 transition-all duration-300 hover:scale-125"
@@ -142,7 +142,7 @@ const HeroSection = () => {
                 <FaFacebookF className="w-5 h-5" />
               </a>
               <a 
-                href="https://instagram.com" 
+                href="https://www.instagram.com/officialahim11.ke" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-pink-500 hover:text-pink-400 transition-all duration-300 hover:scale-125"
@@ -151,7 +151,7 @@ const HeroSection = () => {
                 <FaInstagram className="w-6 h-6" />
               </a>
               <a 
-                href="https://twitter.com" 
+                href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
@@ -160,22 +160,13 @@ const HeroSection = () => {
                 <FaXTwitter className="w-5 h-5" />
               </a>
               <a 
-                href="https://linkedin.com" 
+                href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-blue-600 hover:text-blue-500 transition-all duration-300 hover:scale-125"
                 aria-label="LinkedIn"
               >
                 <FaLinkedinIn className="w-5 h-5" />
-              </a>
-              <a 
-                href="https://tiktok.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
-                aria-label="TikTok"
-              >
-                <FaTiktok className="w-5 h-5" />
               </a>
             </div>
           </div>
