@@ -127,55 +127,55 @@ const HeroSection = () => {
                 href="https://wa.me/254700000000" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-green-500 hover:border-green-500 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center text-green-500 hover:text-green-400 transition-all duration-300 hover:scale-125"
                 aria-label="WhatsApp"
               >
-                <FaWhatsapp className="w-5 h-5" />
+                <FaWhatsapp className="w-6 h-6" />
               </a>
               <a 
                 href="https://facebook.com" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center text-blue-500 hover:text-blue-400 transition-all duration-300 hover:scale-125"
                 aria-label="Facebook"
               >
-                <FaFacebookF className="w-4 h-4" />
+                <FaFacebookF className="w-5 h-5" />
               </a>
               <a 
                 href="https://instagram.com" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:border-pink-500 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center text-pink-500 hover:text-pink-400 transition-all duration-300 hover:scale-125"
                 aria-label="Instagram"
               >
-                <FaInstagram className="w-5 h-5" />
+                <FaInstagram className="w-6 h-6" />
               </a>
               <a 
                 href="https://twitter.com" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-black hover:border-white/40 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
                 aria-label="X (Twitter)"
               >
-                <FaXTwitter className="w-4 h-4" />
+                <FaXTwitter className="w-5 h-5" />
               </a>
               <a 
                 href="https://linkedin.com" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-blue-700 hover:border-blue-700 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center text-blue-600 hover:text-blue-500 transition-all duration-300 hover:scale-125"
                 aria-label="LinkedIn"
               >
-                <FaLinkedinIn className="w-4 h-4" />
+                <FaLinkedinIn className="w-5 h-5" />
               </a>
               <a 
                 href="https://tiktok.com" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-black hover:border-white/40 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
                 aria-label="TikTok"
               >
-                <FaTiktok className="w-4 h-4" />
+                <FaTiktok className="w-5 h-5" />
               </a>
             </div>
           </div>
