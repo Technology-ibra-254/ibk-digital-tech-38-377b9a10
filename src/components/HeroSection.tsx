@@ -36,18 +36,21 @@ const HeroSection = () => {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
         <div className="min-h-screen flex flex-col justify-center py-20 md:py-24">
           
-          <div className="w-full max-w-7xl mx-auto flex-1 flex items-center">
+          <div className="w-full max-w-7xl mx-auto flex-1 flex flex-col justify-center">
+            
+            {/* Greeting - Above portrait, left aligned */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in text-left mb-8" style={{ animationDelay: '0.2s' }}>
+              Hi, I'm{" "}
+              <span className="text-tech-yellow">K. IBRAHIM</span>
+            </h1>
+            
             <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 w-full">
               
               {/* Content - Left side */}
               <div className="order-2 lg:order-1 space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
                 
-                {/* Main Heading */}
+                {/* Sub Heading */}
                 <div className="space-y-4">
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                    Hi, I'm{" "}
-                    <span className="text-tech-yellow">K. IBRAHIM</span>
-                  </h1>
                   <p className="text-lg sm:text-xl md:text-2xl text-white/80 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.3s' }}>
                     Founder of <span className="text-tech-orange font-semibold">iBk Digital Tech</span>
                   </p>
