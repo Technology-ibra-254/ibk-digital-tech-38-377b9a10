@@ -120,8 +120,8 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Bottom gradient fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent"></div>
+      {/* Bottom gradient fade to next section - only visible in dark mode */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent dark:from-background"></div>
     </section>
   );
 };
