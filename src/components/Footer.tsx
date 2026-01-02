@@ -29,7 +29,7 @@ const Footer = () => {
                   <SiWhatsapp className="h-5 w-5 text-[hsl(var(--brand-whatsapp))] group-hover:text-white transition-colors" />
                 </a>
                 <a
-                  href="https://www.facebook.com/ibrahim.khazri.12"
+                  href="https://www.facebook.com/share/1GGrTYQqWE/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group hover:scale-110 transition-all duration-300"
@@ -38,7 +38,7 @@ const Footer = () => {
                   <Facebook className="h-5 w-5 text-[hsl(var(--brand-facebook))] group-hover:text-white transition-colors" />
                 </a>
                 <a
-                  href="https://www.instagram.com/officialahim11.ke"
+                  href="https://www.instagram.com/officialahim11.ke?igsh=MXdhNjZ2aWNtdW5jYQ=="
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group hover:scale-110 transition-all duration-300"
@@ -47,7 +47,7 @@ const Footer = () => {
                   <Instagram className="h-5 w-5 text-[hsl(var(--brand-instagram))] group-hover:text-white transition-colors" />
                 </a>
                 <a
-                  href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
+                  href="https://x.com/ibrahim11_tech"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group hover:scale-110 transition-all duration-300"
@@ -56,13 +56,22 @@ const Footer = () => {
                   <SiX className="h-5 w-5 text-white group-hover:text-gray-300 transition-colors" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
+                  href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group hover:scale-110 transition-all duration-300"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-5 w-5 text-[hsl(var(--brand-linkedin))] group-hover:text-white transition-colors" />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@ibkdigitaltech?_r=1&_t=ZM-92jjN0JfzrQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group hover:scale-110 transition-all duration-300"
+                  aria-label="TikTok"
+                >
+                  <TikTokIcon />
                 </a>
               </div>
             </div>
