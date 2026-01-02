@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Briefcase, MapPin } from "lucide-react";
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 const HeroSection = () => {
   const navigate = useNavigate();
@@ -32,16 +34,16 @@ const HeroSection = () => {
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-tech-blue/10 rounded-full blur-3xl"></div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="min-h-screen flex items-center py-20 md:py-24">
+        <div className="min-h-screen flex flex-col justify-center py-20 md:py-24">
           
-          <div className="w-full max-w-7xl mx-auto">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+          <div className="w-full max-w-7xl mx-auto flex-1 flex items-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 w-full">
               
               {/* Content - Left side */}
               <div className="order-2 lg:order-1 space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
                 
                 {/* Location Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy border border-white/20 animate-fade-in">
                   <MapPin className="w-4 h-4 text-tech-yellow" />
                   <span className="text-sm text-white/90 font-nunito">Based in Kenya, Working Worldwide</span>
                 </div>
@@ -68,7 +70,7 @@ const HeroSection = () => {
                   {['Web Development', 'Mobile Apps', 'Graphics Design', 'Online Services'].map((service) => (
                     <span 
                       key={service}
-                      className="px-3 py-1.5 text-xs md:text-sm font-medium bg-white/5 border border-white/10 text-white/80 rounded-full backdrop-blur-sm"
+                      className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-navy border border-white/20 text-white/90"
                     >
                       {service}
                     </span>
@@ -79,7 +81,7 @@ const HeroSection = () => {
                 <div className="flex flex-col items-center lg:items-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
                   <Button 
                     onClick={handleHireMe}
-                    className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-full shadow-xl flex items-center justify-center gap-3"
+                    className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins shadow-xl flex items-center justify-center gap-3"
                   >
                     <Briefcase className="w-5 h-5" />
                     Let's Work Together
@@ -116,10 +118,71 @@ const HeroSection = () => {
               </div>
             </div>
           </div>
+
+          {/* Social Media Links - Bottom */}
+          <div className="flex items-center justify-center gap-3 mt-8 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+            <span className="text-sm text-white/50 font-nunito">Follow me:</span>
+            <div className="flex items-center gap-2">
+              <a 
+                href="https://wa.me/254700000000" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-green-500 hover:border-green-500 transition-all duration-300 hover:scale-110"
+                aria-label="WhatsApp"
+              >
+                <FaWhatsapp className="w-5 h-5" />
+              </a>
+              <a 
+                href="https://facebook.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 hover:scale-110"
+                aria-label="Facebook"
+              >
+                <FaFacebookF className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://instagram.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:border-pink-500 transition-all duration-300 hover:scale-110"
+                aria-label="Instagram"
+              >
+                <FaInstagram className="w-5 h-5" />
+              </a>
+              <a 
+                href="https://twitter.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-black hover:border-white/40 transition-all duration-300 hover:scale-110"
+                aria-label="X (Twitter)"
+              >
+                <FaXTwitter className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-blue-700 hover:border-blue-700 transition-all duration-300 hover:scale-110"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://tiktok.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center bg-tech-navy border border-white/20 text-white hover:bg-black hover:border-white/40 transition-all duration-300 hover:scale-110"
+                aria-label="TikTok"
+              >
+                <FaTiktok className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom gradient fade to next section - only visible in dark mode */}
+      {/* Bottom gradient fade to next section */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent dark:from-background"></div>
     </section>
   );
