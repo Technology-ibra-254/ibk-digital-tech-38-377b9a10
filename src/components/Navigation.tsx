@@ -43,7 +43,7 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[300] backdrop-blur-md shadow-lg header-3d bg-gradient-to-r from-black/95 via-white/15 to-black/95 border-b border-white/10">
+      <nav className="fixed top-0 w-full z-[300] backdrop-blur-md shadow-lg header-3d border-b border-black/10 dark:border-white/10 bg-white dark:bg-gradient-to-r dark:from-black/95 dark:via-white/15 dark:to-black/95">
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -61,19 +61,19 @@ const Navigation = () => {
             <div className="hidden md:flex items-center space-x-8">
               <button
                 onClick={() => scrollToSection('home')}
-                className="text-white hover:text-tech-orange transition-colors font-medium"
+                className="text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
               >
                 Home
               </button>
               <button
                 onClick={() => scrollToSection('services')}
-                className="text-white hover:text-tech-orange transition-colors font-medium"
+                className="text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
               >
                 Services
               </button>
               <button
                 onClick={() => window.location.href = '/streaming'}
-                className="text-white hover:text-tech-orange transition-colors font-medium"
+                className="text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
               >
                 Streaming Hub
               </button>
@@ -85,14 +85,14 @@ const Navigation = () => {
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-1 text-white hover:text-tech-orange transition-colors"
+                className="flex items-center space-x-1 text-black dark:text-white hover:text-tech-orange transition-colors"
               >
                 <Phone className="h-4 w-4" />
                 <span>+254757033657</span>
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="flex items-center space-x-1 text-white hover:text-tech-orange transition-colors"
+                className="flex items-center space-x-1 text-black dark:text-white hover:text-tech-orange transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 <span>ibrahktech@gmail.com</span>
@@ -104,7 +104,7 @@ const Navigation = () => {
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-white"
+                className="text-black dark:text-white"
               >
                 {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
