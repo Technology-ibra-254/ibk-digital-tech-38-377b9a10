@@ -133,7 +133,7 @@ const HeroSection = () => {
                 <FaWhatsapp className="w-6 h-6" />
               </a>
               <a 
-                href="https://www.facebook.com/ibrahim.khazri.12" 
+                href="https://www.facebook.com/share/1GGrTYQqWE/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-blue-500 hover:text-blue-400 transition-all duration-300 hover:scale-125"
@@ -142,7 +142,7 @@ const HeroSection = () => {
                 <FaFacebookF className="w-5 h-5" />
               </a>
               <a 
-                href="https://www.instagram.com/officialahim11.ke" 
+                href="https://www.instagram.com/officialahim11.ke?igsh=MXdhNjZ2aWNtdW5jYQ==" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-pink-500 hover:text-pink-400 transition-all duration-300 hover:scale-125"
@@ -151,7 +151,7 @@ const HeroSection = () => {
                 <FaInstagram className="w-6 h-6" />
               </a>
               <a 
-                href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09" 
+                href="https://x.com/ibrahim11_tech" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
@@ -160,13 +160,22 @@ const HeroSection = () => {
                 <FaXTwitter className="w-5 h-5" />
               </a>
               <a 
-                href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258" 
+                href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 flex items-center justify-center text-blue-600 hover:text-blue-500 transition-all duration-300 hover:scale-125"
                 aria-label="LinkedIn"
               >
                 <FaLinkedinIn className="w-5 h-5" />
+              </a>
+              <a 
+                href="https://www.tiktok.com/@ibkdigitaltech?_r=1&_t=ZM-92jjN0JfzrQ" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
+                aria-label="TikTok"
+              >
+                <FaTiktok className="w-5 h-5" />
               </a>
             </div>
           </div>
