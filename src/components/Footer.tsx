@@ -15,7 +15,7 @@ const Footer = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
       >
-        <div className="absolute inset-0 bg-black/90 dark:bg-gradient-to-r dark:from-black/95 dark:via-black/85 dark:to-black/95"></div>
+        <div className="absolute inset-0 bg-black/90"></div>
       </div>
       
       <div className="container mx-auto px-4 relative z-10">
