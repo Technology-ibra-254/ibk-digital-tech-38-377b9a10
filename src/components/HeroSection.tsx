@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Briefcase, MapPin } from "lucide-react";
-import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
 
 const HeroSection = () => {
   const navigate = useNavigate();
@@ -37,10 +35,21 @@ const HeroSection = () => {
         <div className="min-h-screen flex items-center py-20 md:py-24">
           
           <div className="w-full max-w-7xl mx-auto">
-            <div className="flex flex-col items-center text-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
               
+              {/* Portrait - Now beside the content */}
+              <div className="order-1 lg:order-none animate-fade-in" style={{ animationDelay: '0.1s' }}>
+                <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-tech-yellow/30 shadow-2xl">
+                  <img 
+                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
+                    alt="K. Ibrahim - Founder of iBk Digital Tech"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
               {/* Content */}
-              <div className="space-y-6 md:space-y-8 max-w-3xl">
+              <div className="order-2 lg:order-none space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
                 
                 {/* Location Badge */}
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in">
@@ -50,24 +59,24 @@ const HeroSection = () => {
                 
                 {/* Main Heading */}
                 <div className="space-y-4">
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in" style={{ animationDelay: '0.2s' }}>
                     Hi, I'm{" "}
                     <span className="text-tech-yellow">K. IBRAHIM</span>
                   </h1>
-                  <p className="text-lg sm:text-xl md:text-2xl text-white/80 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                  <p className="text-lg sm:text-xl md:text-2xl text-white/80 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.3s' }}>
                     Founder of <span className="text-tech-orange font-semibold">iBk Digital Tech</span>
                   </p>
                 </div>
 
                 {/* Description */}
-                <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito max-w-xl mx-auto animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito animate-fade-in" style={{ animationDelay: '0.4s' }}>
                   Freelance Software Developer, Graphics Designer & Online Services Provider. 
                   I help businesses establish a strong digital presence with modern web solutions and creative designs.
                 </p>
 
                 {/* Services Tags */}
-                <div className="flex flex-wrap justify-center gap-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-                  {['Web Development', 'Mobile Apps', 'Graphics Design', 'Online Services'].map((service, index) => (
+                <div className="flex flex-wrap justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+                  {['Web Development', 'Mobile Apps', 'Graphics Design', 'Online Services'].map((service) => (
                     <span 
                       key={service}
                       className="px-3 py-1.5 text-xs md:text-sm font-medium bg-white/5 border border-white/10 text-white/80 rounded-full backdrop-blur-sm"
@@ -78,7 +87,7 @@ const HeroSection = () => {
                 </div>
 
                 {/* Primary CTA Button */}
-                <div className="flex flex-col items-center gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+                <div className="flex flex-col items-center lg:items-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
                   <Button 
                     onClick={handleHireMe}
                     className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-full shadow-xl flex items-center justify-center gap-3"
@@ -103,80 +112,6 @@ const HeroSection = () => {
                       Tech Tips
                     </button>
                   </div>
-                </div>
-
-                {/* Social Media Links */}
-                <div className="flex items-center justify-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.7s' }}>
-                  <span className="text-sm text-white/50 font-nunito">Follow me:</span>
-                  <div className="flex items-center gap-2">
-                    <a 
-                      href="https://wa.me/254700000000" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-green-500 hover:border-green-500 hover:text-white transition-all duration-300 hover:scale-110"
-                      aria-label="WhatsApp"
-                    >
-                      <FaWhatsapp className="w-5 h-5" />
-                    </a>
-                    <a 
-                      href="https://facebook.com" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300 hover:scale-110"
-                      aria-label="Facebook"
-                    >
-                      <FaFacebookF className="w-4 h-4" />
-                    </a>
-                    <a 
-                      href="https://instagram.com" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:border-pink-500 hover:text-white transition-all duration-300 hover:scale-110"
-                      aria-label="Instagram"
-                    >
-                      <FaInstagram className="w-5 h-5" />
-                    </a>
-                    <a 
-                      href="https://twitter.com" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-black hover:border-white/40 hover:text-white transition-all duration-300 hover:scale-110"
-                      aria-label="X (Twitter)"
-                    >
-                      <FaXTwitter className="w-4 h-4" />
-                    </a>
-                    <a 
-                      href="https://linkedin.com" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-blue-700 hover:border-blue-700 hover:text-white transition-all duration-300 hover:scale-110"
-                      aria-label="LinkedIn"
-                    >
-                      <FaLinkedinIn className="w-4 h-4" />
-                    </a>
-                    <a 
-                      href="https://tiktok.com" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-black hover:border-white/40 hover:text-white transition-all duration-300 hover:scale-110"
-                      aria-label="TikTok"
-                    >
-                      <FaTiktok className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Portrait at Bottom */}
-              <div className="mt-8 animate-fade-in" style={{ animationDelay: '0.8s' }}>
-                <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
-                  <img 
-                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
-                    alt="K. Ibrahim - Founder of iBk Digital Tech"
-                    className="w-auto h-full object-contain drop-shadow-2xl mx-auto"
-                  />
-                  {/* Bottom fade */}
-                  <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/90 to-transparent"></div>
                 </div>
               </div>
               
