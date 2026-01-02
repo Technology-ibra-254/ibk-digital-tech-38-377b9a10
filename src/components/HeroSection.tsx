@@ -37,19 +37,8 @@ const HeroSection = () => {
           <div className="w-full max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
               
-              {/* Portrait - Now beside the content */}
-              <div className="order-1 lg:order-none animate-fade-in" style={{ animationDelay: '0.1s' }}>
-                <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-tech-yellow/30 shadow-2xl">
-                  <img 
-                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
-                    alt="K. Ibrahim - Founder of iBk Digital Tech"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="order-2 lg:order-none space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
+              {/* Content - Left side */}
+              <div className="order-2 lg:order-1 space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
                 
                 {/* Location Badge */}
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in">
@@ -114,7 +103,17 @@ const HeroSection = () => {
                   </div>
                 </div>
               </div>
-              
+
+              {/* Portrait - Right side */}
+              <div className="order-1 lg:order-2 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+                <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-tech-yellow/30 shadow-2xl">
+                  <img 
+                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
+                    alt="K. Ibrahim - Founder of iBk Digital Tech"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
