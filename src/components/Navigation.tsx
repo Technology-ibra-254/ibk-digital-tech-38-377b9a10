@@ -43,7 +43,7 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[300] bg-tech-navy backdrop-blur-md shadow-lg header-3d" style={{ backgroundColor: 'rgba(0, 20, 45, 0.98)' }}>
+      <nav className="fixed top-0 w-full z-[300] backdrop-blur-md shadow-lg header-3d bg-gradient-to-r from-black/90 via-tech-navy/95 to-white/10 border-b border-white/10">
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -123,7 +123,7 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer */}
-          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300" style={{ backgroundColor: 'rgba(0, 20, 45, 0.98)' }}>
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300 bg-gradient-to-b from-black/95 via-tech-navy/95 to-black/90">
             <div className="min-h-full">
               {/* Menu Items */}
               <div className="py-2 pt-20">
