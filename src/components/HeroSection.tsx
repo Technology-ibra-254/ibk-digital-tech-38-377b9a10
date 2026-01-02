@@ -42,12 +42,6 @@ const HeroSection = () => {
               {/* Content - Left side */}
               <div className="order-2 lg:order-1 space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
                 
-                {/* Location Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy border border-white/20 animate-fade-in">
-                  <MapPin className="w-4 h-4 text-tech-yellow" />
-                  <span className="text-sm text-white/90 font-nunito">Based in Kenya, Working Worldwide</span>
-                </div>
-                
                 {/* Main Heading */}
                 <div className="space-y-4">
                   <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in" style={{ animationDelay: '0.2s' }}>
@@ -57,6 +51,11 @@ const HeroSection = () => {
                   <p className="text-lg sm:text-xl md:text-2xl text-white/80 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.3s' }}>
                     Founder of <span className="text-tech-orange font-semibold">iBk Digital Tech</span>
                   </p>
+                  {/* Location Badge */}
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy border border-white/20 animate-fade-in" style={{ animationDelay: '0.35s' }}>
+                    <MapPin className="w-4 h-4 text-tech-yellow" />
+                    <span className="text-sm text-white/90 font-nunito">Based in Kenya, Working Worldwide</span>
+                  </div>
                 </div>
 
                 {/* Description */}
