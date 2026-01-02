@@ -9,7 +9,7 @@ const TikTokIcon = () => (
 
 const Footer = () => {
   return (
-    <footer className="text-white border-t border-white/20 py-16 scroll-reveal bg-gradient-to-r from-black/95 via-black/85 to-white/10">
+    <footer className="text-white border-t border-white/20 py-16 scroll-reveal bg-gradient-to-r from-black/95 via-white/15 to-black/95">
       <div className="container mx-auto px-4">
         
         {/* Main Footer Content */}
