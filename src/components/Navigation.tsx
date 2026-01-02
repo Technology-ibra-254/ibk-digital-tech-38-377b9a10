@@ -49,10 +49,17 @@ const Navigation = () => {
             {/* Logo */}
             <div className="flex items-center space-x-3 relative">
               <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
+                {/* Light mode logo */}
+                <img 
+                  src="/lovable-uploads/ibk-logo-light-mode.png" 
+                  alt="IBK Digital Tech" 
+                  className="w-18 h-14 object-contain rounded-lg dark:hidden"
+                />
+                {/* Dark mode logo */}
                 <img 
                   src="/lovable-uploads/ibk-logo-header.png" 
                   alt="IBK Digital Tech" 
-                  className="w-18 h-14 object-contain rounded-lg"
+                  className="w-18 h-14 object-contain rounded-lg hidden dark:block"
                 />
               </div>
             </div>
