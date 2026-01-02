@@ -41,12 +41,11 @@ const OpeningAnimation = () => {
         fadeOut ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Dark blue base background */}
+      {/* Black base background */}
       <div 
-        className={`absolute inset-0 transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-black transition-opacity duration-500 ${
           showWhiteOverlay ? 'opacity-0' : 'opacity-100'
         }`}
-        style={{ backgroundColor: 'rgba(0, 31, 63, 1)' }}
       />
       
       {/* White overlay that fades in */}
