@@ -47,21 +47,19 @@ const Navigation = () => {
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <div className="flex items-center space-x-3 relative">
-              <div className="w-20 h-16 bg-transparent p-1 flex items-center justify-center relative">
-                {/* Light mode logo */}
-                <img 
-                  src="/lovable-uploads/ibk-logo-light-mode.png" 
-                  alt="IBK Digital Tech" 
-                  className="w-60 h-50 object-contain rounded-lg dark:hidden"
-                />
-                {/* Dark mode logo */}
-                <img 
-                  src="/lovable-uploads/ibk-logo-header.png" 
-                  alt="IBK Digital Tech" 
-                  className="w-18 h-14 object-contain rounded-lg hidden dark:block"
-                />
-              </div>
+            <div className="flex items-center relative h-16">
+              {/* Light mode logo */}
+              <img 
+                src="/lovable-uploads/ibk-logo-light-mode.png" 
+                alt="IBK Digital Tech" 
+                className="h-16 w-auto object-contain dark:hidden"
+              />
+              {/* Dark mode logo */}
+              <img 
+                src="/lovable-uploads/ibk-logo-header.png" 
+                alt="IBK Digital Tech" 
+                className="h-14 w-auto object-contain hidden dark:block"
+              />
             </div>
 
             {/* Desktop Navigation */}
