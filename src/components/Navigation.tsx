@@ -53,7 +53,7 @@ const Navigation = () => {
                 <img 
                   src="/lovable-uploads/ibk-logo-light-mode.png" 
                   alt="IBK Digital Tech" 
-                  className="w-32 h-28 object-contain rounded-lg dark:hidden"
+                  className="w-40 h-36 object-contain rounded-lg dark:hidden"
                 />
                 {/* Dark mode logo */}
                 <img 
