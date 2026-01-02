@@ -97,10 +97,10 @@ const HeroSection = () => {
                     </button>
                     <span className="text-white/30">|</span>
                     <button 
-                      onClick={handleTechTips}
+                      onClick={handleHireMe}
                       className="text-white/70 hover:text-tech-yellow transition-colors underline underline-offset-4"
                     >
-                      Tech Tips
+                      Book a Service
                     </button>
                   </div>
                 </div>
