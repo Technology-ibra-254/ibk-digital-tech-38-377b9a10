@@ -52,7 +52,7 @@ const HeroSection = () => {
                     Founder of <span className="text-tech-orange font-semibold">iBk Digital Tech</span>
                   </p>
                   {/* Location Badge */}
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-tech-navy border border-white/20 animate-fade-in" style={{ animationDelay: '0.35s' }}>
+                  <div className="inline-flex items-center gap-2 animate-fade-in" style={{ animationDelay: '0.35s' }}>
                     <MapPin className="w-4 h-4 text-tech-yellow" />
                     <span className="text-sm text-white/90 font-nunito">Based in Kenya, Working Worldwide</span>
                   </div>
