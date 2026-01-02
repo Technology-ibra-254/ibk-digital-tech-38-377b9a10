@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Briefcase, FolderOpen, Lightbulb, MapPin } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -77,35 +77,33 @@ const HeroSection = () => {
                   ))}
                 </div>
 
-                {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
-                  <Button
-                    onClick={handleViewProjects}
-                    className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-8 transition-all duration-300 hover:scale-105 text-base font-poppins rounded-lg shadow-lg flex items-center justify-center gap-2"
-                  >
-                    <FolderOpen className="w-5 h-5" />
-                    View My Projects
-                  </Button>
-
+                {/* Primary CTA Button */}
+                <div className="flex flex-col items-center gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
                   <Button 
                     onClick={handleHireMe}
-                    className="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white hover:bg-white/20 font-bold py-6 px-8 transition-all duration-300 hover:scale-105 text-base font-poppins rounded-lg flex items-center justify-center gap-2"
+                    className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins rounded-full shadow-xl flex items-center justify-center gap-3"
                   >
                     <Briefcase className="w-5 h-5" />
-                    Book a Service
+                    Let's Work Together
                   </Button>
+                  
+                  {/* Secondary Links */}
+                  <div className="flex items-center gap-6 text-sm font-nunito">
+                    <button 
+                      onClick={handleViewProjects}
+                      className="text-white/70 hover:text-tech-yellow transition-colors underline underline-offset-4"
+                    >
+                      View Projects
+                    </button>
+                    <span className="text-white/30">|</span>
+                    <button 
+                      onClick={handleTechTips}
+                      className="text-white/70 hover:text-tech-yellow transition-colors underline underline-offset-4"
+                    >
+                      Tech Tips
+                    </button>
+                  </div>
                 </div>
-
-                {/* Tech Tips Link */}
-                <button 
-                  onClick={handleTechTips}
-                  className="inline-flex items-center gap-2 text-tech-yellow hover:text-tech-yellow/80 transition-colors font-medium font-poppins group animate-fade-in"
-                  style={{ animationDelay: '0.6s' }}
-                >
-                  <Lightbulb className="w-5 h-5" />
-                  <span>Explore Tech Tips</span>
-                  <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </button>
 
                 {/* Social Media Links */}
                 <div className="flex items-center justify-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.7s' }}>
