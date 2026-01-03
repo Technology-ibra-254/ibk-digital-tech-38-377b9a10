@@ -69,14 +69,30 @@ const HeroSection = () => {
 
                 {/* Services Tags */}
                 <div className="flex flex-wrap justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
-                  {['Web Development', 'Mobile Apps', 'Graphics Design', 'Online Services'].map((service) => (
-                    <span 
-                      key={service}
-                      className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-navy border border-white/20 text-white/90"
-                    >
-                      {service}
-                    </span>
-                  ))}
+                  <button 
+                    onClick={() => navigate('/service/web-development')}
+                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-blue border border-tech-blue/50 text-white hover:bg-tech-blue/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                  >
+                    Web Development
+                  </button>
+                  <button 
+                    onClick={() => navigate('/service/mobile-apps')}
+                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-red border border-tech-red/50 text-white hover:bg-tech-red/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                  >
+                    Mobile Apps
+                  </button>
+                  <button 
+                    onClick={() => navigate('/service/graphics-design')}
+                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-yellow border border-tech-yellow/50 text-tech-navy hover:bg-tech-yellow/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                  >
+                    Graphics Design
+                  </button>
+                  <button 
+                    onClick={() => navigate('/service/online-services')}
+                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-navy border border-tech-navy/50 text-white hover:bg-tech-navy/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                  >
+                    Online Services
+                  </button>
                 </div>
 
                 {/* Primary CTA Button */}
