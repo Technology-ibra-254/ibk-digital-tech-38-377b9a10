@@ -70,25 +70,25 @@ const HeroSection = () => {
                 {/* Services Tags */}
                 <div className="flex flex-wrap justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
                   <button 
-                    onClick={() => navigate('/service/web-development')}
+                    onClick={() => navigate('/service/personal-brand-website')}
                     className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-blue border border-tech-blue/50 text-white hover:bg-tech-blue/80 transition-all duration-300 hover:scale-105 cursor-pointer"
                   >
                     Web Development
                   </button>
                   <button 
-                    onClick={() => navigate('/service/mobile-apps')}
+                    onClick={() => navigate('/service/mobile-app-development')}
                     className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-red border border-tech-red/50 text-white hover:bg-tech-red/80 transition-all duration-300 hover:scale-105 cursor-pointer"
                   >
                     Mobile Apps
                   </button>
                   <button 
-                    onClick={() => navigate('/service/graphics-design')}
+                    onClick={() => navigate('/service/business-logo-branding')}
                     className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-yellow border border-tech-yellow/50 text-tech-navy hover:bg-tech-yellow/80 transition-all duration-300 hover:scale-105 cursor-pointer"
                   >
                     Graphics Design
                   </button>
                   <button 
-                    onClick={() => navigate('/service/online-services')}
+                    onClick={() => navigate('/service/online-it-services')}
                     className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-navy border border-tech-navy/50 text-white hover:bg-tech-navy/80 transition-all duration-300 hover:scale-105 cursor-pointer"
                   >
                     Online Services
@@ -99,9 +99,8 @@ const HeroSection = () => {
                 <div className="flex flex-col items-center lg:items-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
                   <Button 
                     onClick={handleHireMe}
-                    className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins shadow-xl flex items-center justify-center gap-3"
+                    className="bg-black text-white hover:bg-black/80 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins shadow-xl"
                   >
-                    <Briefcase className="w-5 h-5" />
                     Let's Work Together
                   </Button>
                   
