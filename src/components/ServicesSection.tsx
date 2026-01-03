@@ -12,8 +12,21 @@ import {
 } from "lucide-react";
 import ServiceCard from "@/components/ServiceCard";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 const ServicesSection = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const heroImages = [
+    "/lovable-uploads/services-section-bg.jpg",
+    "/lovable-uploads/what-i-offer-2.jpg"
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
   const services = [
     {
       icon: Globe,
@@ -132,15 +145,22 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
-      {/* Full-bleed Hero Header with Image and Overlay Text */}
+      {/* Full-bleed Hero Header with Sliding Images */}
       <div className="relative mb-16 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden group">
-        <img 
-          src="/lovable-uploads/services-section-bg.jpg" 
-          alt="Professional at work"
-          className="w-full h-64 md:h-72 lg:h-80 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+        <div className="relative w-full h-64 md:h-72 lg:h-80 overflow-hidden">
+          {heroImages.map((image, index) => (
+            <img 
+              key={index}
+              src={image} 
+              alt={`Professional at work ${index + 1}`}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out group-hover:scale-105 ${
+                index === currentSlide ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-full'
+              }`}
+            />
+          ))}
+        </div>
         {/* Stylish gradient overlay - adjusted for bottom text */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
         {/* Text overlay - positioned at bottom */}
         <div className="absolute inset-0 flex flex-col justify-end items-start px-4 md:px-8 lg:px-16 pb-8 lg:pb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
