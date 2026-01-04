@@ -3,25 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Briefcase, MapPin } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { useState, useEffect } from "react";
 
 const HeroSection = () => {
   const navigate = useNavigate();
-
-  const heroCarouselImages = [
-    "/lovable-uploads/services-section-bg.jpg",
-    "/lovable-uploads/what-i-offer-2.jpg",
-    "/lovable-uploads/hero-carousel-3.jpg"
-  ];
-
-  const [heroSlide, setHeroSlide] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setHeroSlide((prev) => (prev + 1) % heroCarouselImages.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleViewProjects = () => {
     navigate('/my-projects');
@@ -217,24 +201,6 @@ const HeroSection = () => {
 
       {/* Bottom gradient fade to next section */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent dark:from-background"></div>
-      
-      {/* Sliding Hero Carousel Below Main Section */}
-      <div className="w-full relative overflow-hidden h-[250px] md:h-[350px] mt-0">
-        <div 
-          className="flex transition-transform duration-1000 ease-in-out h-full"
-          style={{ transform: `translateX(-${heroSlide * 100}%)` }}
-        >
-          {heroCarouselImages.map((img, imgIndex) => (
-            <img 
-              key={imgIndex}
-              src={img} 
-              alt={`Hero carousel ${imgIndex + 1}`}
-              className="w-full h-full object-cover flex-shrink-0"
-              style={{ minWidth: '100%' }}
-            />
-          ))}
-        </div>
-      </div>
     </section>
   );
 };
