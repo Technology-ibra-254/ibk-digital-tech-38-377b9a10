@@ -201,8 +201,6 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Bottom border accent */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-tech-blue via-tech-yellow to-tech-red"></div>
     </section>
   );
 };
