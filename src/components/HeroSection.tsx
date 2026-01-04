@@ -45,8 +45,7 @@ const HeroSection = () => {
                 <span className="text-tech-yellow">K. IBRAHIM</span>
               </h1>
               <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito animate-fade-in max-w-2xl" style={{ animationDelay: '0.25s' }}>
-                Freelance Software Developer, Graphics Designer & Online Services Provider. 
-                I help businesses establish a strong digital presence with modern web solutions and creative designs.
+                Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
               </p>
             </div>
             
