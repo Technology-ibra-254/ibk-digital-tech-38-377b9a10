@@ -303,23 +303,19 @@ const ToolsSection = () => {
               )}
               {/* Sliding Hero Images */}
               {category.heroImages && category.heroImages.length > 0 && (
-                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden bg-background h-[300px] md:h-[400px]">
+                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden h-[250px] md:h-[350px]">
                   <div 
                     className="flex transition-transform duration-1000 ease-in-out h-full"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                   >
                     {category.heroImages.map((img, imgIndex) => (
-                      <div 
+                      <img 
                         key={imgIndex}
-                        className="flex-shrink-0 w-full h-full flex items-center justify-center"
+                        src={img} 
+                        alt={`${category.category} hero ${imgIndex + 1}`}
+                        className="w-full h-full object-cover flex-shrink-0"
                         style={{ minWidth: '100%' }}
-                      >
-                        <img 
-                          src={img} 
-                          alt={`${category.category} hero ${imgIndex + 1}`}
-                          className="max-w-full max-h-full object-contain"
-                        />
-                      </div>
+                      />
                     ))}
                   </div>
                 </div>
