@@ -17,16 +17,19 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-background dark:via-background dark:to-background">
+    <section id="home" className="min-h-screen relative overflow-hidden">
       
-      {/* Subtle grid pattern overlay */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-      }}></div>
+      {/* Background Image with Gradient Overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-black/75 to-black/85"></div>
+      </div>
 
       {/* Decorative accent shapes */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-tech-yellow/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tech-blue/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-tech-yellow/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tech-blue/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
         <div className="min-h-screen flex items-center py-20 md:py-24">
@@ -62,31 +65,31 @@ const HeroSection = () => {
                 
                 {/* Eyebrow text */}
                 <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                  <span className="inline-block px-4 py-2 bg-tech-navy/10 dark:bg-tech-navy/30 text-tech-navy dark:text-tech-yellow text-sm font-semibold tracking-wider uppercase">
+                  <span className="inline-block px-4 py-2 bg-white/10 text-tech-yellow text-sm font-semibold tracking-wider uppercase">
                     Freelance Developer & Designer
                   </span>
                 </div>
                 
                 {/* Main heading - Name emphasized */}
                 <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight font-poppins leading-[1.1]">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight font-poppins leading-[1.1]">
                     Hi, I'm
                     <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
                   </h1>
-                  <p className="text-lg md:text-xl text-tech-navy dark:text-white/80 font-medium font-nunito">
+                  <p className="text-lg md:text-xl text-white/80 font-medium font-nunito">
                     Founder of <span className="text-tech-orange">iBk Digital Tech</span>
                   </p>
                 </div>
 
                 {/* Description */}
-                <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-nunito max-w-xl mx-auto lg:mx-0 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito max-w-xl mx-auto lg:mx-0 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                   Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
                 </p>
 
                 {/* Location */}
                 <div className="flex items-center justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.45s' }}>
                   <MapPin className="w-5 h-5 text-tech-yellow" />
-                  <span className="text-sm text-muted-foreground font-nunito">Based in Kenya, Working Worldwide</span>
+                  <span className="text-sm text-white/70 font-nunito">Based in Kenya, Working Worldwide</span>
                 </div>
 
                 {/* Services Tags */}
@@ -129,7 +132,7 @@ const HeroSection = () => {
                   
                   <button 
                     onClick={handleViewProjects}
-                    className="text-tech-navy dark:text-white font-medium hover:text-tech-yellow transition-colors underline underline-offset-4 decoration-2"
+                    className="text-white font-medium hover:text-tech-yellow transition-colors underline underline-offset-4 decoration-2"
                   >
                     View My Projects
                   </button>
@@ -137,7 +140,7 @@ const HeroSection = () => {
 
                 {/* Social Links */}
                 <div className="flex items-center justify-center lg:justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
-                  <span className="text-sm text-muted-foreground font-nunito">Follow me:</span>
+                  <span className="text-sm text-white/60 font-nunito">Follow me:</span>
                   <div className="flex items-center gap-1">
                     <a 
                       href="https://wa.me/254757033657" 
@@ -170,7 +173,7 @@ const HeroSection = () => {
                       href="https://x.com/ibrahim11_tech" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center text-foreground hover:text-muted-foreground transition-all duration-300 hover:scale-110"
+                      className="w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-all duration-300 hover:scale-110"
                       aria-label="X (Twitter)"
                     >
                       <FaXTwitter className="w-5 h-5" />
@@ -188,7 +191,7 @@ const HeroSection = () => {
                       href="https://www.tiktok.com/@ibkdigitaltech?_r=1&_t=ZM-92jjN0JfzrQ" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-10 h-10 flex items-center justify-center text-foreground hover:text-muted-foreground transition-all duration-300 hover:scale-110"
+                      className="w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-all duration-300 hover:scale-110"
                       aria-label="TikTok"
                     >
                       <FaTiktok className="w-5 h-5" />
