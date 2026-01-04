@@ -199,7 +199,6 @@ const ToolsSection = () => {
     {
       category: "Database Tools",
       categoryColor: "text-tech-yellow",
-      heroImage: "/lovable-uploads/database-hero.jpg",
       technologies: [
         {
           id: "sql",
