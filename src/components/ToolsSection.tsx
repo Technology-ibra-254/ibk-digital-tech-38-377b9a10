@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more', accentColor = 'text-tech-navy' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
   const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
@@ -199,6 +200,11 @@ const ToolsSection = () => {
     {
       category: "Database Tools",
       categoryColor: "text-tech-yellow",
+      heroImages: [
+        "/lovable-uploads/database-hero-1.jpg",
+        "/lovable-uploads/database-hero-2.png",
+        "/lovable-uploads/database-hero-3.png"
+      ],
       technologies: [
         {
           id: "sql",
@@ -265,7 +271,19 @@ const ToolsSection = () => {
         </div>
 
         <div className="max-w-6xl mx-auto space-y-16">
-          {techCategories.map((category, categoryIndex) => (
+          {techCategories.map((category, categoryIndex) => {
+            const [currentSlide, setCurrentSlide] = useState(0);
+            
+            useEffect(() => {
+              if (category.heroImages && category.heroImages.length > 1) {
+                const interval = setInterval(() => {
+                  setCurrentSlide((prev) => (prev + 1) % category.heroImages!.length);
+                }, 4000);
+                return () => clearInterval(interval);
+              }
+            }, [category.heroImages]);
+
+            return (
             <div key={categoryIndex}>
               {/* Category Hero Image - Full Width */}
               {category.heroImage && (
@@ -276,6 +294,25 @@ const ToolsSection = () => {
                     className="w-full h-auto object-cover"
                     style={{ display: 'block' }}
                   />
+                </div>
+              )}
+              {/* Sliding Hero Images */}
+              {category.heroImages && category.heroImages.length > 0 && (
+                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden">
+                  <div 
+                    className="flex transition-transform duration-1000 ease-in-out"
+                    style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                  >
+                    {category.heroImages.map((img, imgIndex) => (
+                      <img 
+                        key={imgIndex}
+                        src={img} 
+                        alt={`${category.category} hero ${imgIndex + 1}`}
+                        className="w-full h-auto object-cover flex-shrink-0"
+                        style={{ display: 'block', minWidth: '100%' }}
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
               <h3 className={`text-2xl md:text-3xl font-bold ${category.categoryColor} mb-8 text-left font-poppins`}>
@@ -296,7 +333,8 @@ const ToolsSection = () => {
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
