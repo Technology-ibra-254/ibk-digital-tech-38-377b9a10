@@ -18,7 +18,8 @@ const ServicesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const heroImages = [
     "/lovable-uploads/services-section-bg.jpg",
-    "/lovable-uploads/what-i-offer-2.jpg"
+    "/lovable-uploads/what-i-offer-2.jpg",
+    "/lovable-uploads/hero-carousel-3.jpg"
   ];
 
   useEffect(() => {
