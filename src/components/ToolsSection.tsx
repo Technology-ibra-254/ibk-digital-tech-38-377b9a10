@@ -156,7 +156,8 @@ const ToolsSection = () => {
       heroImages: [
         "/lovable-uploads/design-hero-1.jpg",
         "/lovable-uploads/design-hero-2.jpg",
-        "/lovable-uploads/design-hero-3.jpg"
+        "/lovable-uploads/design-hero-3.jpg",
+        "/lovable-uploads/design-hero-4.jpg"
       ],
       technologies: [
         {
@@ -302,7 +303,7 @@ const ToolsSection = () => {
               )}
               {/* Sliding Hero Images */}
               {category.heroImages && category.heroImages.length > 0 && (
-                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden">
+                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden bg-background">
                   <div 
                     className="flex transition-transform duration-1000 ease-in-out"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -312,8 +313,8 @@ const ToolsSection = () => {
                         key={imgIndex}
                         src={img} 
                         alt={`${category.category} hero ${imgIndex + 1}`}
-                        className="w-full h-auto object-cover flex-shrink-0"
-                        style={{ display: 'block', minWidth: '100%' }}
+                        className="w-full h-auto object-contain flex-shrink-0"
+                        style={{ display: 'block', minWidth: '100%', maxHeight: '400px' }}
                       />
                     ))}
                   </div>
