@@ -172,8 +172,8 @@ const ServicesSection = () => {
 
       {/* Description below carousel */}
       <div className="container mx-auto px-4 mb-12">
-        <p className="text-lg lg:text-xl text-foreground/80 max-w-2xl">
-          Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
+        <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl">
+          Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
         </p>
       </div>
 
