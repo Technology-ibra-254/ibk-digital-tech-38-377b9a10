@@ -147,7 +147,7 @@ const ServicesSection = () => {
   return (
     <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
       {/* Full-bleed Hero Header with Sliding Images */}
-      <div className="relative mb-16 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden group">
+      <div className="relative mb-8 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden group">
         <div className="relative w-full h-64 md:h-72 lg:h-80 overflow-hidden">
           {heroImages.map((image, index) => (
             <img 
@@ -167,10 +167,14 @@ const ServicesSection = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
             What I offer
           </h2>
-          <p className="text-lg lg:text-xl text-white/90 max-w-2xl">
-            Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
-          </p>
         </div>
+      </div>
+
+      {/* Description below carousel */}
+      <div className="container mx-auto px-4 mb-12">
+        <p className="text-lg lg:text-xl text-foreground/80 max-w-2xl">
+          Comprehensive digital solutions designed to elevate your business and personal brand in the digital landscape.
+        </p>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
