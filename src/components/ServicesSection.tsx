@@ -14,13 +14,23 @@ import ServiceCard from "@/components/ServiceCard";
 import { Link } from "react-router-dom";
 
 
+import { useState, useEffect } from "react";
+
 const ServicesSection = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
   const heroImages = [
     "/lovable-uploads/website-development-hero.jpg",
     "/lovable-uploads/ecommerce-development-hero.jpg",
     "/lovable-uploads/graphic-design-hero-new.jpg",
     "/lovable-uploads/technical-support-hero.jpg"
   ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
   const services = [
     {
       icon: Globe,
@@ -139,25 +149,43 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
-      {/* Static Hero Images Grid */}
+      {/* Sliding Hero Images */}
       <div className="relative mb-8 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+        <div className="relative w-full h-56 md:h-72 lg:h-80 overflow-hidden">
           {heroImages.map((image, index) => (
-            <div key={index} className="relative group overflow-hidden">
-              <img 
-                src={image} 
-                alt={`Service ${index + 1}`}
-                className="w-full h-40 md:h-56 lg:h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
-            </div>
+            <img 
+              key={index}
+              src={image} 
+              alt={`Service ${index + 1}`}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out ${
+                index === currentSlide 
+                  ? 'opacity-100 translate-x-0' 
+                  : index < currentSlide || (currentSlide === 0 && index === heroImages.length - 1 && currentSlide !== index)
+                    ? 'opacity-0 -translate-x-full'
+                    : 'opacity-0 translate-x-full'
+              }`}
+            />
           ))}
         </div>
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
         {/* Title overlay */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-lg">
             What I offer
           </h2>
+        </div>
+        {/* Slide indicators */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                index === currentSlide ? 'bg-white w-6' : 'bg-white/50'
+              }`}
+            />
+          ))}
         </div>
       </div>
 
