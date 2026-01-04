@@ -45,26 +45,32 @@ const HeroSection = () => {
 
             <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
               
-              {/* Portrait - Left side - Minimal with accent line */}
+              {/* Portrait - Left side - Clean professional look */}
               <div className="order-1 flex-shrink-0 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                <div className="relative">
-                  {/* Accent line - left side */}
-                  <div className="absolute -left-4 top-8 bottom-8 w-1 bg-tech-yellow"></div>
+                <div className="relative group">
+                  {/* Subtle glow effect */}
+                  <div className="absolute -inset-1 bg-gradient-to-br from-tech-yellow/20 via-tech-blue/10 to-tech-navy/20 blur-xl opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
                   
-                  {/* Portrait image */}
-                  <div className="w-64 h-80 sm:w-72 sm:h-96 lg:w-80 lg:h-[28rem] overflow-hidden">
-                    <img 
-                      src="/lovable-uploads/ibrahim-portrait-hero.png" 
-                      alt="K. Ibrahim - Founder of iBk Digital Tech"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  
-                  {/* Experience badge - bottom accent */}
-                  <div className="absolute -bottom-3 left-0 right-0 flex items-center">
-                    <div className="h-[2px] flex-1 bg-tech-yellow"></div>
-                    <div className="bg-tech-navy text-white px-4 py-2 text-sm font-semibold tracking-wide">
-                      5+ Years Experience
+                  {/* Portrait container with border accent */}
+                  <div className="relative">
+                    {/* Top accent bar */}
+                    <div className="absolute -top-2 left-4 right-4 h-1 bg-gradient-to-r from-tech-yellow via-tech-orange to-tech-red"></div>
+                    
+                    {/* Portrait image */}
+                    <div className="relative w-72 sm:w-80 lg:w-96 overflow-hidden bg-tech-navy/5 dark:bg-tech-navy/20">
+                      <img 
+                        src="/lovable-uploads/ibrahim-portrait-hero.jpg" 
+                        alt="K. Ibrahim - Founder of iBk Digital Tech"
+                        className="w-full h-auto object-cover"
+                      />
+                    </div>
+                    
+                    {/* Bottom accent with badge */}
+                    <div className="absolute -bottom-2 left-4 right-4 h-1 bg-gradient-to-r from-tech-red via-tech-orange to-tech-yellow"></div>
+                    
+                    {/* Experience badge */}
+                    <div className="absolute bottom-6 -right-3 bg-tech-navy text-white px-5 py-3 shadow-xl">
+                      <span className="text-sm font-bold tracking-wide">5+ Years Experience</span>
                     </div>
                   </div>
                 </div>
