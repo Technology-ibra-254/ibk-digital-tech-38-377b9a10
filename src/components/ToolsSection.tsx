@@ -153,7 +153,11 @@ const ToolsSection = () => {
     {
       category: "Design Tools",
       categoryColor: "text-tech-red",
-      heroImage: "/lovable-uploads/graphic-design-hero.jpg",
+      heroImages: [
+        "/lovable-uploads/design-hero-1.jpg",
+        "/lovable-uploads/design-hero-2.jpg",
+        "/lovable-uploads/design-hero-3.jpg"
+      ],
       technologies: [
         {
           id: "canva",
@@ -286,7 +290,7 @@ const ToolsSection = () => {
             return (
             <div key={categoryIndex}>
               {/* Category Hero Image - Full Width */}
-              {category.heroImage && (
+              {'heroImage' in category && typeof category.heroImage === 'string' && (
                 <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8">
                   <img 
                     src={category.heroImage} 
