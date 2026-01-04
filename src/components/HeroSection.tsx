@@ -58,17 +58,10 @@ const HeroSection = () => {
               </div>
 
               {/* Content - Right side */}
-              <div className="order-2 flex-1 space-y-8 text-center lg:text-left">
+              <div className="order-2 flex-1 space-y-8 text-left">
                 
-                {/* Eyebrow text */}
-                <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                  <span className="inline-block px-4 py-2 bg-tech-navy/10 dark:bg-tech-navy/30 text-tech-navy dark:text-tech-yellow text-sm font-semibold tracking-wider uppercase">
-                    Freelance Developer & Designer
-                  </span>
-                </div>
-                
-                {/* Main heading - Name emphasized */}
-                <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                {/* Main heading - Name emphasized - FIRST at top */}
+                <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight font-poppins leading-[1.1]">
                     Hi, I'm
                     <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
@@ -78,19 +71,26 @@ const HeroSection = () => {
                   </p>
                 </div>
 
+                {/* Eyebrow text */}
+                <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                  <span className="inline-block px-4 py-2 bg-tech-navy/10 dark:bg-tech-navy/30 text-tech-navy dark:text-tech-yellow text-sm font-semibold tracking-wider uppercase">
+                    Freelance Developer & Designer
+                  </span>
+                </div>
+
                 {/* Description */}
-                <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-nunito max-w-xl mx-auto lg:mx-0 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-nunito max-w-xl animate-fade-in" style={{ animationDelay: '0.4s' }}>
                   Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
                 </p>
 
                 {/* Location */}
-                <div className="flex items-center justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.45s' }}>
+                <div className="flex items-center justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.45s' }}>
                   <MapPin className="w-5 h-5 text-tech-yellow" />
                   <span className="text-sm text-muted-foreground font-nunito">Based in Kenya, Working Worldwide</span>
                 </div>
 
                 {/* Services Tags */}
-                <div className="flex flex-wrap justify-center lg:justify-start gap-3 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+                <div className="flex flex-wrap justify-start gap-3 animate-fade-in" style={{ animationDelay: '0.5s' }}>
                   <button 
                     onClick={() => navigate('/service/personal-brand-website')}
                     className="px-4 py-2 text-sm font-medium bg-tech-blue text-white hover:bg-tech-blue/90 transition-all duration-300 hover:translate-y-[-2px] shadow-md"
@@ -118,7 +118,7 @@ const HeroSection = () => {
                 </div>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+                <div className="flex flex-col sm:flex-row items-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
                   <Button 
                     onClick={handleHireMe}
                     className="bg-tech-navy text-white hover:bg-tech-navy/90 font-bold py-6 px-10 transition-all duration-300 hover:translate-y-[-2px] text-base md:text-lg font-poppins shadow-xl group"
@@ -136,7 +136,7 @@ const HeroSection = () => {
                 </div>
 
                 {/* Social Links */}
-                <div className="flex items-center justify-center lg:justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+                <div className="flex items-center justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
                   <span className="text-sm text-muted-foreground font-nunito">Follow me:</span>
                   <div className="flex items-center gap-1">
                     <a 
