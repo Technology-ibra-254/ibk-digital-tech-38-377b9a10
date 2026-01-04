@@ -1,6 +1,7 @@
+import React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Briefcase, MapPin } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -15,191 +16,193 @@ const HeroSection = () => {
     navigate('/send-message');
   };
 
-  const handleTechTips = () => {
-    navigate('/tech-tips');
-  };
-
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden">
-      {/* Background Image with Gradient Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-black/95 via-black/80 to-black/90"></div>
-      </div>
+    <section id="home" className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-background dark:via-background dark:to-background">
+      
+      {/* Subtle grid pattern overlay */}
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+      }}></div>
 
-      {/* Decorative Elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-tech-yellow/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-tech-blue/10 rounded-full blur-3xl"></div>
+      {/* Decorative accent shapes */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-tech-yellow/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tech-blue/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="min-h-screen flex flex-col justify-center py-20 md:py-24">
+        <div className="min-h-screen flex items-center py-20 md:py-24">
           
-          <div className="w-full max-w-7xl mx-auto flex-1 flex flex-col justify-center">
-            
-            {/* Greeting & Description - Above portrait, left aligned */}
-            <div className="text-left mb-8 space-y-4">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight font-poppins leading-tight animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Hi, I'm{" "}
-                <span className="text-tech-yellow">K. IBRAHIM</span>
-              </h1>
-              <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito animate-fade-in max-w-2xl" style={{ animationDelay: '0.25s' }}>
-                Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
-              </p>
-            </div>
-            
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 w-full">
+          <div className="w-full max-w-7xl mx-auto">
+            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
               
-              {/* Content - Left side */}
-              <div className="order-2 lg:order-1 space-y-6 md:space-y-8 max-w-xl text-center lg:text-left">
-                
-                {/* Sub Heading */}
-                <div className="space-y-4">
-                  <p className="text-lg sm:text-xl md:text-2xl text-white/80 font-light font-nunito animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                    Founder of <span className="text-tech-orange font-semibold">iBk Digital Tech</span>
-                  </p>
-                  {/* Location Badge */}
-                  <div className="inline-flex items-center gap-2 animate-fade-in" style={{ animationDelay: '0.35s' }}>
-                    <MapPin className="w-4 h-4 text-tech-yellow" />
-                    <span className="text-sm text-white/90 font-nunito">Based in Kenya, Working Worldwide</span>
+              {/* Portrait - Left side */}
+              <div className="order-1 flex-shrink-0 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+                <div className="relative">
+                  {/* Decorative frame */}
+                  <div className="absolute -inset-4 border-2 border-tech-yellow/30 -z-10"></div>
+                  <div className="absolute -inset-8 border border-tech-navy/10 -z-20"></div>
+                  
+                  {/* Portrait image */}
+                  <div className="w-64 h-80 sm:w-72 sm:h-96 lg:w-80 lg:h-[28rem] overflow-hidden bg-gradient-to-b from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800">
+                    <img 
+                      src="/lovable-uploads/ibrahim-portrait-hero.png" 
+                      alt="K. Ibrahim - Founder of iBk Digital Tech"
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
+                  
+                  {/* Floating badge */}
+                  <div className="absolute -bottom-4 -right-4 bg-tech-navy text-white px-6 py-3 shadow-xl">
+                    <span className="text-sm font-semibold tracking-wide">5+ Years Experience</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content - Right side */}
+              <div className="order-2 flex-1 space-y-8 text-center lg:text-left">
+                
+                {/* Eyebrow text */}
+                <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                  <span className="inline-block px-4 py-2 bg-tech-navy/10 dark:bg-tech-navy/30 text-tech-navy dark:text-tech-yellow text-sm font-semibold tracking-wider uppercase">
+                    Freelance Developer & Designer
+                  </span>
+                </div>
+                
+                {/* Main heading - Name emphasized */}
+                <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight font-poppins leading-[1.1]">
+                    Hi, I'm
+                    <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
+                  </h1>
+                  <p className="text-lg md:text-xl text-tech-navy dark:text-white/80 font-medium font-nunito">
+                    Founder of <span className="text-tech-orange">iBk Digital Tech</span>
+                  </p>
+                </div>
+
+                {/* Description */}
+                <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-nunito max-w-xl mx-auto lg:mx-0 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                  Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
+                </p>
+
+                {/* Location */}
+                <div className="flex items-center justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.45s' }}>
+                  <MapPin className="w-5 h-5 text-tech-yellow" />
+                  <span className="text-sm text-muted-foreground font-nunito">Based in Kenya, Working Worldwide</span>
                 </div>
 
                 {/* Services Tags */}
-                <div className="flex flex-wrap justify-center lg:justify-start gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+                <div className="flex flex-wrap justify-center lg:justify-start gap-3 animate-fade-in" style={{ animationDelay: '0.5s' }}>
                   <button 
                     onClick={() => navigate('/service/personal-brand-website')}
-                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-blue border border-tech-blue/50 text-white hover:bg-tech-blue/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium bg-tech-blue text-white hover:bg-tech-blue/90 transition-all duration-300 hover:translate-y-[-2px] shadow-md"
                   >
                     Web Development
                   </button>
                   <button 
                     onClick={() => navigate('/service/mobile-app-development')}
-                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-red border border-tech-red/50 text-white hover:bg-tech-red/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium bg-tech-red text-white hover:bg-tech-red/90 transition-all duration-300 hover:translate-y-[-2px] shadow-md"
                   >
                     Mobile Apps
                   </button>
                   <button 
                     onClick={() => navigate('/service/business-logo-branding')}
-                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-yellow border border-tech-yellow/50 text-tech-navy hover:bg-tech-yellow/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 transition-all duration-300 hover:translate-y-[-2px] shadow-md"
                   >
                     Graphics Design
                   </button>
                   <button 
                     onClick={() => navigate('/service/online-it-services')}
-                    className="px-3 py-1.5 text-xs md:text-sm font-medium bg-tech-navy border border-tech-navy/50 text-white hover:bg-tech-navy/80 transition-all duration-300 hover:scale-105 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium bg-tech-navy text-white hover:bg-tech-navy/90 transition-all duration-300 hover:translate-y-[-2px] shadow-md"
                   >
                     Online Services
                   </button>
                 </div>
 
-                {/* Primary CTA Button */}
-                <div className="flex flex-col items-center lg:items-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+                {/* CTA Buttons */}
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
                   <Button 
                     onClick={handleHireMe}
-                    className="bg-black text-white hover:bg-black/80 font-bold py-6 px-10 transition-all duration-300 hover:scale-105 text-base md:text-lg font-poppins shadow-xl"
+                    className="bg-tech-navy text-white hover:bg-tech-navy/90 font-bold py-6 px-10 transition-all duration-300 hover:translate-y-[-2px] text-base md:text-lg font-poppins shadow-xl group"
                   >
                     Let's Work Together
+                    <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
                   </Button>
                   
-                  {/* Secondary Links */}
-                  <div className="flex items-center gap-6 text-sm font-nunito">
-                    <button 
-                      onClick={handleViewProjects}
-                      className="text-white/70 hover:text-tech-yellow transition-colors underline underline-offset-4"
+                  <button 
+                    onClick={handleViewProjects}
+                    className="text-tech-navy dark:text-white font-medium hover:text-tech-yellow transition-colors underline underline-offset-4 decoration-2"
+                  >
+                    View My Projects
+                  </button>
+                </div>
+
+                {/* Social Links */}
+                <div className="flex items-center justify-center lg:justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+                  <span className="text-sm text-muted-foreground font-nunito">Follow me:</span>
+                  <div className="flex items-center gap-1">
+                    <a 
+                      href="https://wa.me/254757033657" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center text-green-600 hover:text-green-500 transition-all duration-300 hover:scale-110"
+                      aria-label="WhatsApp"
                     >
-                      View Projects
-                    </button>
-                    <span className="text-white/30">|</span>
-                    <button 
-                      onClick={handleHireMe}
-                      className="text-white/70 hover:text-tech-yellow transition-colors underline underline-offset-4"
+                      <FaWhatsapp className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://www.facebook.com/share/1GGrTYQqWE/" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center text-blue-600 hover:text-blue-500 transition-all duration-300 hover:scale-110"
+                      aria-label="Facebook"
                     >
-                      Book a Service
-                    </button>
+                      <FaFacebookF className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://www.instagram.com/officialahim11.ke?igsh=MXdhNjZ2aWNtdW5jYQ==" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center text-pink-600 hover:text-pink-500 transition-all duration-300 hover:scale-110"
+                      aria-label="Instagram"
+                    >
+                      <FaInstagram className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://x.com/ibrahim11_tech" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center text-foreground hover:text-muted-foreground transition-all duration-300 hover:scale-110"
+                      aria-label="X (Twitter)"
+                    >
+                      <FaXTwitter className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center text-blue-700 hover:text-blue-600 transition-all duration-300 hover:scale-110"
+                      aria-label="LinkedIn"
+                    >
+                      <FaLinkedinIn className="w-5 h-5" />
+                    </a>
+                    <a 
+                      href="https://www.tiktok.com/@ibkdigitaltech?_r=1&_t=ZM-92jjN0JfzrQ" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 flex items-center justify-center text-foreground hover:text-muted-foreground transition-all duration-300 hover:scale-110"
+                      aria-label="TikTok"
+                    >
+                      <FaTiktok className="w-5 h-5" />
+                    </a>
                   </div>
                 </div>
               </div>
-
-              {/* Portrait - Right side */}
-              <div className="order-1 lg:order-2 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-                <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-tech-yellow/30 shadow-2xl">
-                  <img 
-                    src="/lovable-uploads/ibrahim-portrait-hero.png" 
-                    alt="K. Ibrahim - Founder of iBk Digital Tech"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Social Media Links - Bottom */}
-          <div className="flex items-center justify-center gap-3 mt-8 animate-fade-in" style={{ animationDelay: '0.7s' }}>
-            <span className="text-sm text-white/50 font-nunito">Follow me:</span>
-            <div className="flex items-center gap-2">
-              <a 
-                href="https://wa.me/254757033657" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-green-500 hover:text-green-400 transition-all duration-300 hover:scale-125"
-                aria-label="WhatsApp"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-              </a>
-              <a 
-                href="https://www.facebook.com/share/1GGrTYQqWE/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-blue-500 hover:text-blue-400 transition-all duration-300 hover:scale-125"
-                aria-label="Facebook"
-              >
-                <FaFacebookF className="w-5 h-5" />
-              </a>
-              <a 
-                href="https://www.instagram.com/officialahim11.ke?igsh=MXdhNjZ2aWNtdW5jYQ==" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-pink-500 hover:text-pink-400 transition-all duration-300 hover:scale-125"
-                aria-label="Instagram"
-              >
-                <FaInstagram className="w-6 h-6" />
-              </a>
-              <a 
-                href="https://x.com/ibrahim11_tech" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
-                aria-label="X (Twitter)"
-              >
-                <FaXTwitter className="w-5 h-5" />
-              </a>
-              <a 
-                href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-blue-600 hover:text-blue-500 transition-all duration-300 hover:scale-125"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedinIn className="w-5 h-5" />
-              </a>
-              <a 
-                href="https://www.tiktok.com/@ibkdigitaltech?_r=1&_t=ZM-92jjN0JfzrQ" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-all duration-300 hover:scale-125"
-                aria-label="TikTok"
-              >
-                <FaTiktok className="w-5 h-5" />
-              </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom gradient fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent dark:from-background"></div>
+      {/* Bottom border accent */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-tech-blue via-tech-yellow to-tech-red"></div>
     </section>
   );
 };
