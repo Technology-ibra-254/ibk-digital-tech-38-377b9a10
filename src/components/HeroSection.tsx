@@ -32,10 +32,21 @@ const HeroSection = () => {
         <div className="min-h-screen flex items-center py-20 md:py-24">
           
           <div className="w-full max-w-7xl mx-auto">
+            {/* Name & Title - Above everything */}
+            <div className="mb-8 lg:mb-12 text-left animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight font-poppins leading-[1.1]">
+                Hi, I'm
+                <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
+              </h1>
+              <p className="text-lg md:text-xl text-tech-navy dark:text-white/80 font-medium font-nunito mt-4">
+                Founder of <span className="text-tech-orange">iBk Digital Tech</span>
+              </p>
+            </div>
+
             <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
               
               {/* Portrait - Left side */}
-              <div className="order-1 flex-shrink-0 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              <div className="order-1 flex-shrink-0 animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 <div className="relative">
                   {/* Decorative frame */}
                   <div className="absolute -inset-4 border-2 border-tech-yellow/30 -z-10"></div>
@@ -59,17 +70,6 @@ const HeroSection = () => {
 
               {/* Content - Right side */}
               <div className="order-2 flex-1 space-y-8 text-left">
-                
-                {/* Main heading - Name emphasized - FIRST at top */}
-                <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight font-poppins leading-[1.1]">
-                    Hi, I'm
-                    <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
-                  </h1>
-                  <p className="text-lg md:text-xl text-tech-navy dark:text-white/80 font-medium font-nunito">
-                    Founder of <span className="text-tech-orange">iBk Digital Tech</span>
-                  </p>
-                </div>
 
                 {/* Eyebrow text */}
                 <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
