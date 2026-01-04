@@ -1,32 +1,40 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
-const CategoryCarousel = ({ images, categoryName }: { images: string[]; categoryName: string }) => {
+const CategoryCarousel = ({
+  images,
+  categoryName,
+}: {
+  images: string[];
+  categoryName: string;
+}) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
-    if (images.length > 1) {
-      const interval = setInterval(() => {
-        setCurrentSlide((prev) => (prev + 1) % images.length);
-      }, 4000);
-      return () => clearInterval(interval);
-    }
+    if (images.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % images.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
   }, [images.length]);
 
   return (
     <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden h-[250px] md:h-[350px]">
-      <div 
-        className="flex transition-transform duration-1000 ease-in-out h-full"
-        style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+      <div
+        className="flex h-full transition-transform duration-1000 ease-in-out"
+        style={{ transform: `translate3d(-${currentSlide * 100}%, 0, 0)` }}
       >
         {images.map((img, imgIndex) => (
-          <img 
-            key={imgIndex}
-            src={img} 
-            alt={`${categoryName} hero ${imgIndex + 1}`}
-            className="w-full h-full object-cover flex-shrink-0"
-            style={{ minWidth: '100%' }}
-          />
+          <div key={imgIndex} className="h-full flex-[0_0_100%]">
+            <img
+              src={img}
+              alt={`${categoryName} hero ${imgIndex + 1}`}
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -307,18 +315,19 @@ const ToolsSection = () => {
 
       {/* Sliding Hero Images */}
       <div className="w-full mb-8 relative overflow-hidden h-[250px] md:h-[350px]">
-        <div 
-          className="flex transition-transform duration-1000 ease-in-out h-full"
-          style={{ transform: `translateX(-${mainHeroSlide * 100}%)` }}
+        <div
+          className="flex h-full transition-transform duration-1000 ease-in-out"
+          style={{ transform: `translate3d(-${mainHeroSlide * 100}%, 0, 0)` }}
         >
           {mainHeroImages.map((img, imgIndex) => (
-            <img 
-              key={imgIndex}
-              src={img} 
-              alt={`Tech Stack Hero ${imgIndex + 1}`}
-              className="w-full h-full object-cover flex-shrink-0"
-              style={{ minWidth: '100%' }}
-            />
+            <div key={imgIndex} className="h-full flex-[0_0_100%]">
+              <img
+                src={img}
+                alt={`Tech Stack Hero ${imgIndex + 1}`}
+                className="h-full w-full object-cover"
+                loading={imgIndex === 0 ? "eager" : "lazy"}
+              />
+            </div>
           ))}
         </div>
       </div>
