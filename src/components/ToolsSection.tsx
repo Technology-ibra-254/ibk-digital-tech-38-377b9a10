@@ -247,6 +247,23 @@ const ToolsSection = () => {
     }
   ];
 
+  const mainHeroImages = [
+    "/lovable-uploads/tech-stack-hero-new.png",
+    "/lovable-uploads/tech-stack-hero-2.jpg",
+    "/lovable-uploads/tech-stack-hero-3.jpg",
+    "/lovable-uploads/tech-stack-hero-4.jpg",
+    "/lovable-uploads/tech-stack-hero-5.jpg"
+  ];
+
+  const [mainHeroSlide, setMainHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setMainHeroSlide((prev) => (prev + 1) % mainHeroImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="py-20 bg-transparent relative overflow-hidden scroll-reveal">
       {/* Header above image */}
@@ -256,14 +273,22 @@ const ToolsSection = () => {
         </h2>
       </div>
 
-      {/* Full-width Hero Image */}
-      <div className="w-full mb-8">
-        <img 
-          src="/lovable-uploads/tech-stack-hero-new.png" 
-          alt="Tech Stack Hero"
-          className="w-full h-auto object-cover"
-          style={{ display: 'block' }}
-        />
+      {/* Sliding Hero Images */}
+      <div className="w-full mb-8 relative overflow-hidden h-[250px] md:h-[350px]">
+        <div 
+          className="flex transition-transform duration-1000 ease-in-out h-full"
+          style={{ transform: `translateX(-${mainHeroSlide * 100}%)` }}
+        >
+          {mainHeroImages.map((img, imgIndex) => (
+            <img 
+              key={imgIndex}
+              src={img} 
+              alt={`Tech Stack Hero ${imgIndex + 1}`}
+              className="w-full h-full object-cover flex-shrink-0"
+              style={{ minWidth: '100%' }}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
