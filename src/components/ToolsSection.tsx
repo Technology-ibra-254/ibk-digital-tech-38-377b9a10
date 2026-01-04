@@ -152,6 +152,7 @@ const ToolsSection = () => {
     {
       category: "Design Tools",
       categoryColor: "text-tech-red",
+      heroImage: "/lovable-uploads/graphic-design-hero.jpg",
       technologies: [
         {
           id: "canva",
@@ -266,6 +267,17 @@ const ToolsSection = () => {
         <div className="max-w-6xl mx-auto space-y-16">
           {techCategories.map((category, categoryIndex) => (
             <div key={categoryIndex}>
+              {/* Category Hero Image - Full Width */}
+              {category.heroImage && (
+                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8">
+                  <img 
+                    src={category.heroImage} 
+                    alt={`${category.category} hero`}
+                    className="w-full h-auto object-cover"
+                    style={{ display: 'block' }}
+                  />
+                </div>
+              )}
               <h3 className={`text-2xl md:text-3xl font-bold ${category.categoryColor} mb-8 text-left font-poppins`}>
                 {category.category}
               </h3>
