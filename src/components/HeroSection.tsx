@@ -45,15 +45,14 @@ const HeroSection = () => {
 
             <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
               
-              {/* Portrait - Left side */}
+              {/* Portrait - Left side - Minimal with accent line */}
               <div className="order-1 flex-shrink-0 animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 <div className="relative">
-                  {/* Decorative frame */}
-                  <div className="absolute -inset-4 border-2 border-tech-yellow/30 -z-10"></div>
-                  <div className="absolute -inset-8 border border-tech-navy/10 -z-20"></div>
+                  {/* Accent line - left side */}
+                  <div className="absolute -left-4 top-8 bottom-8 w-1 bg-tech-yellow"></div>
                   
                   {/* Portrait image */}
-                  <div className="w-64 h-80 sm:w-72 sm:h-96 lg:w-80 lg:h-[28rem] overflow-hidden bg-gradient-to-b from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800">
+                  <div className="w-64 h-80 sm:w-72 sm:h-96 lg:w-80 lg:h-[28rem] overflow-hidden">
                     <img 
                       src="/lovable-uploads/ibrahim-portrait-hero.png" 
                       alt="K. Ibrahim - Founder of iBk Digital Tech"
@@ -61,9 +60,12 @@ const HeroSection = () => {
                     />
                   </div>
                   
-                  {/* Floating badge */}
-                  <div className="absolute -bottom-4 -right-4 bg-tech-navy text-white px-6 py-3 shadow-xl">
-                    <span className="text-sm font-semibold tracking-wide">5+ Years Experience</span>
+                  {/* Experience badge - bottom accent */}
+                  <div className="absolute -bottom-3 left-0 right-0 flex items-center">
+                    <div className="h-[2px] flex-1 bg-tech-yellow"></div>
+                    <div className="bg-tech-navy text-white px-4 py-2 text-sm font-semibold tracking-wide">
+                      5+ Years Experience
+                    </div>
                   </div>
                 </div>
               </div>
