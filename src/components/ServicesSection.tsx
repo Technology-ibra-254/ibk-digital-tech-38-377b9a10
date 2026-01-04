@@ -180,7 +180,7 @@ const ServicesSection = () => {
       {/* Description below carousel */}
       <div className="container mx-auto px-4 mb-12">
         <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl">
-          Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
+          From custom websites and mobile apps to stunning logos, professional resumes, and seamless online government services — I deliver end-to-end digital solutions tailored to your unique needs. My goal is to transform your ideas into reality while ensuring quality, affordability, and timely delivery.
         </p>
       </div>
 
