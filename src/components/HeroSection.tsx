@@ -42,28 +42,19 @@ const HeroSection = () => {
                 <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
               </h1>
               <p className="text-lg md:text-xl text-white/90 font-medium font-nunito mt-4">
+                Software Developer & Graphics Designer | <span className="text-tech-yellow">5+ Years Experience</span>
+              </p>
+              <p className="text-base md:text-lg text-white/80 font-nunito mt-2">
                 Founder of <span className="text-tech-orange">iBk Digital Tech</span>
               </p>
-            </div>
-
-            {/* Experience badge */}
-            <div className="inline-block bg-tech-yellow text-tech-navy px-5 py-2 mb-8 animate-fade-in" style={{ animationDelay: '0.15s' }}>
-              <span className="text-sm font-bold tracking-wide">5+ Years Experience</span>
             </div>
 
             {/* Content */}
             <div className="space-y-6 text-left">
 
-              {/* Eyebrow text */}
-              <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm text-white text-sm font-semibold tracking-wider uppercase">
-                  Freelance Developer & Designer
-                </span>
-              </div>
-
               {/* Description */}
               <p className="text-base md:text-lg text-white/80 leading-relaxed font-nunito max-w-xl animate-fade-in" style={{ animationDelay: '0.4s' }}>
-                Freelance Software Developer, Graphics Designer & Online Services Provider. I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
+                I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
               </p>
 
               {/* Location */}
