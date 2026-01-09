@@ -154,6 +154,9 @@ const ServicesSection = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-foreground text-left">
           What I Offer
         </h2>
+        <p className="text-foreground/70 mt-2 text-left text-base md:text-lg">
+          Digital solutions crafted to elevate your brand and grow your business
+        </p>
       </div>
 
       {/* Sliding Hero Images */}
