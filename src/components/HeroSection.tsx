@@ -27,8 +27,8 @@ const HeroSection = () => {
           className="w-full h-full object-cover object-top"
         />
         {/* Dark overlay for text visibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/85 to-black/70"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
       </div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
