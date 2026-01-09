@@ -149,6 +149,13 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
+      {/* Title above carousel - left aligned */}
+      <div className="container mx-auto px-4 py-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground text-left">
+          What I Offer
+        </h2>
+      </div>
+
       {/* Sliding Hero Images */}
       <div className="relative mb-8 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden">
         <div className="relative w-full h-56 md:h-72 lg:h-80 overflow-hidden">
@@ -169,12 +176,6 @@ const ServicesSection = () => {
         </div>
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-        {/* Title overlay */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-lg">
-            What I offer
-          </h2>
-        </div>
       </div>
 
       {/* Description below carousel */}
