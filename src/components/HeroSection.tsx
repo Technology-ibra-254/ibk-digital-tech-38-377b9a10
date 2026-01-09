@@ -4,9 +4,12 @@ import { useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const roles = ['Software Developer', 'Graphics Designer', 'Online Services Provider'];
+  const typedRole = useTypingAnimation(roles, 80, 40, 2000);
 
   const handleViewProjects = () => {
     navigate('/my-projects');
@@ -41,8 +44,10 @@ const HeroSection = () => {
                 Hi, I'm
                 <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
               </h1>
-              <p className="text-lg md:text-xl text-white/90 font-medium font-nunito mt-4">
-                Software Developer & Graphics Designer | <span className="text-tech-yellow">5+ Years Experience</span>
+              <p className="text-lg md:text-xl text-white/90 font-medium font-nunito mt-4 h-8">
+                <span className="text-tech-yellow">{typedRole}</span>
+                <span className="animate-pulse text-tech-yellow">|</span>
+                <span className="ml-2">5+ Years Experience</span>
               </p>
               <p className="text-base md:text-lg text-white/80 font-nunito mt-2">
                 Founder of <span className="text-tech-orange">iBk Digital Tech</span>
