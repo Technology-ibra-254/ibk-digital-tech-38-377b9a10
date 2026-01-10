@@ -58,7 +58,7 @@ const Navigation = () => {
               <img 
                 src="/lovable-uploads/ibk-logo-header.png" 
                 alt="IBK Digital Tech" 
-                className="h-18 w-auto object-contain hidden dark:block"
+                className="h-20 w-auto object-contain hidden dark:block"
               />
             </div>
 
