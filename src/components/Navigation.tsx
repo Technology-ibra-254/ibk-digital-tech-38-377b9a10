@@ -136,56 +136,56 @@ const Navigation = () => {
                   onClick={() => scrollToSection('home')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-100"
                 >
-                  <Home className="h-6 w-6" />
-                  <span className="font-bold text-base">Home</span>
+                  <Home className="h-5 w-5" />
+                  <span className="font-semibold">Home</span>
                 </button>
 
                 <button
                   onClick={() => scrollToSection('services')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-150"
                 >
-                  <Briefcase className="h-6 w-6" />
-                  <span className="font-bold text-base">Services</span>
+                  <Briefcase className="h-5 w-5" />
+                  <span className="font-semibold">Services</span>
                 </button>
 
                 <button
                   onClick={() => scrollToSection('tools')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-200"
                 >
-                  <Wrench className="h-6 w-6" />
-                  <span className="font-bold text-base">Tech Stack</span>
+                  <Wrench className="h-5 w-5" />
+                  <span className="font-semibold">Tech Stack</span>
                 </button>
 
                 <button
                   onClick={() => handleNavigation('/streaming')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-300"
                 >
-                  <Video className="h-6 w-6" />
-                  <span className="font-bold text-base">Streaming Hub</span>
+                  <Video className="h-5 w-5" />
+                  <span className="font-semibold">Streaming Hub</span>
                 </button>
 
                 <button
                   onClick={() => handleNavigation('/my-projects')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[350ms]"
                 >
-                  <FolderKanban className="h-6 w-6" />
-                  <span className="font-bold text-base">My Live Projects</span>
+                  <FolderKanban className="h-5 w-5" />
+                  <span className="font-semibold">My Live Projects</span>
                 </button>
 
                 <button
                   onClick={() => handleNavigation('/tech-tips')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[375ms]"
                 >
-                  <Lightbulb className="h-6 w-6" />
-                  <span className="font-bold text-base">Tech Tips</span>
+                  <Lightbulb className="h-5 w-5" />
+                  <span className="font-semibold">Tech Tips</span>
                 </button>
 
                 <button
                   onClick={() => handleNavigation('/send-message')}
                   className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[400ms]"
                 >
-                  <Calendar className="h-6 w-6" />
-                  <span className="font-bold text-base">Book Service</span>
+                  <Calendar className="h-5 w-5" />
+                  <span className="font-semibold">Book Service</span>
                 </button>
               </div>
 
