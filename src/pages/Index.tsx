@@ -25,7 +25,7 @@ const Index = () => {
           </div>
           
           {/* Main content with top padding for fixed header */}
-          <div className="pt-16">
+          <div className="pt-20">
             <div className="animate-fade-in-up">
               <HeroSection />
             </div>

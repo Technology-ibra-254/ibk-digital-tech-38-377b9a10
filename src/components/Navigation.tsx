@@ -45,73 +45,73 @@ const Navigation = () => {
     <>
       <nav className="fixed top-0 w-full z-[300] backdrop-blur-md shadow-lg header-3d border-b border-black/10 dark:border-white/10 bg-white dark:bg-black">
         <div className="container mx-auto px-4 relative">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <div className="flex items-center relative h-16">
+            <div className="flex items-center relative h-20">
               {/* Light mode logo */}
               <img 
                 src="/lovable-uploads/ibk-logo-light-mode.png" 
                 alt="IBK Digital Tech" 
-                className="h-16 w-auto object-contain dark:hidden"
+                className="h-20 w-auto object-contain dark:hidden"
               />
               {/* Dark mode logo */}
               <img 
                 src="/lovable-uploads/ibk-logo-header.png" 
                 alt="IBK Digital Tech" 
-                className="h-14 w-auto object-contain hidden dark:block"
+                className="h-18 w-auto object-contain hidden dark:block"
               />
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-10">
               <button
                 onClick={() => scrollToSection('home')}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
+                className="text-black dark:text-white hover:text-tech-orange transition-colors font-semibold text-base"
               >
                 Home
               </button>
               <button
                 onClick={() => scrollToSection('services')}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
+                className="text-black dark:text-white hover:text-tech-orange transition-colors font-semibold text-base"
               >
                 Services
               </button>
               <button
                 onClick={() => window.location.href = '/streaming'}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
+                className="text-black dark:text-white hover:text-tech-orange transition-colors font-semibold text-base"
               >
                 Streaming Hub
               </button>
             </div>
 
             {/* Contact Bar */}
-            <div className="hidden lg:flex items-center space-x-4 text-sm">
+            <div className="hidden lg:flex items-center space-x-5 text-base">
               <a
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-1 text-black dark:text-white hover:text-tech-orange transition-colors"
+                className="flex items-center space-x-2 text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-5 w-5" />
                 <span>+254757033657</span>
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="flex items-center space-x-1 text-black dark:text-white hover:text-tech-orange transition-colors"
+                className="flex items-center space-x-2 text-black dark:text-white hover:text-tech-orange transition-colors font-medium"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-5 w-5" />
                 <span>ibrahktech@gmail.com</span>
               </a>
               <ThemeToggle />
             </div>
 
-            <div className="flex items-center space-x-2 md:hidden">
+            <div className="flex items-center space-x-3 md:hidden">
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-black dark:text-white"
               >
-                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
               </button>
             </div>
           </div>
