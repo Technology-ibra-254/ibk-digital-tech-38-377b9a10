@@ -1,13 +1,14 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight } from "lucide-react";
+import { MapPin, ArrowRight, MessageCircle, X } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const [showSocials, setShowSocials] = React.useState(false);
   const roles = ['Software Developer', 'Graphics Designer', 'Online Services Provider'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
 
@@ -18,6 +19,51 @@ const HeroSection = () => {
   const handleHireMe = () => {
     navigate('/send-message');
   };
+
+  const socialLinks = [
+    { 
+      name: 'WhatsApp', 
+      icon: FaWhatsapp, 
+      href: 'https://wa.me/254757033657', 
+      color: 'bg-[#25D366]',
+      hoverColor: 'hover:bg-[#1da851]'
+    },
+    { 
+      name: 'Facebook', 
+      icon: FaFacebookF, 
+      href: 'https://www.facebook.com/share/1GGrTYQqWE/', 
+      color: 'bg-[#1877F2]',
+      hoverColor: 'hover:bg-[#0d65d9]'
+    },
+    { 
+      name: 'Instagram', 
+      icon: FaInstagram, 
+      href: 'https://www.instagram.com/officialahim11.ke', 
+      color: 'bg-gradient-to-br from-[#833AB4] via-[#E4405F] to-[#FCAF45]',
+      hoverColor: 'hover:opacity-90'
+    },
+    { 
+      name: 'X', 
+      icon: FaXTwitter, 
+      href: 'https://x.com/ibrahim11_tech', 
+      color: 'bg-black',
+      hoverColor: 'hover:bg-zinc-800'
+    },
+    { 
+      name: 'LinkedIn', 
+      icon: FaLinkedinIn, 
+      href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', 
+      color: 'bg-[#0A66C2]',
+      hoverColor: 'hover:bg-[#084d94]'
+    },
+    { 
+      name: 'TikTok', 
+      icon: FaTiktok, 
+      href: 'https://www.tiktok.com/@ibkdigitaltech', 
+      color: 'bg-black',
+      hoverColor: 'hover:bg-zinc-800'
+    },
+  ];
 
   return (
     <section id="home" className="min-h-screen relative overflow-hidden">
@@ -55,19 +101,8 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Vertical Decorative Line Connecting Sections */}
-          <div className="flex-1 flex items-center justify-start pl-1 md:pl-2">
-            <div className="relative h-full min-h-[100px] md:min-h-[120px] flex flex-col items-center">
-              {/* Top dot */}
-              <div className="w-3 h-3 rounded-full bg-tech-yellow shadow-lg shadow-tech-yellow/50"></div>
-              {/* Animated vertical line */}
-              <div className="flex-1 w-0.5 bg-gradient-to-b from-tech-yellow via-tech-orange to-tech-red relative overflow-hidden">
-                <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-white/60 to-transparent animate-pulse"></div>
-              </div>
-              {/* Bottom dot */}
-              <div className="w-3 h-3 rounded-full bg-tech-red shadow-lg shadow-tech-red/50"></div>
-            </div>
-          </div>
+          {/* Spacer */}
+          <div className="flex-1 min-h-[60px] md:min-h-[80px]"></div>
 
           {/* Bottom Section - Content */}
           <div className="w-full max-w-3xl">
@@ -130,64 +165,61 @@ const HeroSection = () => {
                 </button>
               </div>
 
-              {/* Social Links */}
-              <div className="flex items-center justify-start gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
-                <span className="text-sm text-white/70 font-nunito">Follow me:</span>
-                <div className="flex items-center gap-1">
-                  <a 
-                    href="https://wa.me/254757033657" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 flex items-center justify-center text-green-400 hover:text-green-300 transition-all duration-300 hover:scale-110"
-                    aria-label="WhatsApp"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="https://www.facebook.com/share/1GGrTYQqWE/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 flex items-center justify-center text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-110"
-                    aria-label="Facebook"
-                  >
-                    <FaFacebookF className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="https://www.instagram.com/officialahim11.ke?igsh=MXdhNjZ2aWNtdW5jYQ==" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 flex items-center justify-center text-pink-400 hover:text-pink-300 transition-all duration-300 hover:scale-110"
-                    aria-label="Instagram"
-                  >
-                    <FaInstagram className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="https://x.com/ibrahim11_tech" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-all duration-300 hover:scale-110"
-                    aria-label="X (Twitter)"
-                  >
-                    <FaXTwitter className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 flex items-center justify-center text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-110"
-                    aria-label="LinkedIn"
-                  >
-                    <FaLinkedinIn className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="https://www.tiktok.com/@ibkdigitaltech?_r=1&_t=ZM-92jjN0JfzrQ" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-all duration-300 hover:scale-110"
-                    aria-label="TikTok"
-                  >
-                    <FaTiktok className="w-5 h-5" />
-                  </a>
+              {/* Connect With Me Tab */}
+              <div className="relative animate-fade-in" style={{ animationDelay: '0.7s' }}>
+                <button
+                  onClick={() => setShowSocials(!showSocials)}
+                  className="flex items-center gap-2 px-5 py-3 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold hover:bg-white/20 transition-all duration-300 group"
+                >
+                  <MessageCircle className="w-5 h-5 text-tech-yellow" />
+                  <span>Connect With Me</span>
+                  <div className={`transition-transform duration-300 ${showSocials ? 'rotate-180' : ''}`}>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </button>
+
+                {/* Social Links Popup */}
+                <div 
+                  className={`absolute bottom-full left-0 mb-3 transition-all duration-300 ease-out ${
+                    showSocials 
+                      ? 'opacity-100 translate-y-0 pointer-events-auto' 
+                      : 'opacity-0 translate-y-4 pointer-events-none'
+                  }`}
+                >
+                  <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-4 shadow-2xl">
+                    {/* Close button */}
+                    <button
+                      onClick={() => setShowSocials(false)}
+                      className="absolute top-2 right-2 text-white/60 hover:text-white transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                    
+                    <p className="text-white/70 text-sm font-medium mb-3">Follow me on:</p>
+                    
+                    <div className="flex flex-wrap gap-2">
+                      {socialLinks.map((social, index) => (
+                        <a
+                          key={social.name}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`flex items-center gap-2 px-3 py-2 ${social.color} ${social.hoverColor} text-white font-medium text-sm transition-all duration-300 hover:scale-105 shadow-lg`}
+                          style={{
+                            transitionDelay: showSocials ? `${index * 50}ms` : '0ms',
+                            transform: showSocials ? 'translateY(0)' : 'translateY(10px)',
+                            opacity: showSocials ? 1 : 0,
+                          }}
+                          aria-label={social.name}
+                        >
+                          <social.icon className="w-4 h-4" />
+                          <span>{social.name}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
