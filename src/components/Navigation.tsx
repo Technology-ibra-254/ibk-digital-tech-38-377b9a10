@@ -1,23 +1,21 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, Home, Briefcase, Wrench, Calendar, Video, FolderKanban, Facebook, Instagram, Linkedin, Lightbulb } from "lucide-react";
+import * as React from "react";
+import { Menu, X, Phone, Mail, ChevronDown, ChevronUp, Facebook, Instagram, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import ThemeToggle from "./ThemeToggle";
 
 const Navigation = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [openDropdown, setOpenDropdown] = React.useState<string | null>(null);
   const { isChatbotOpen } = useChatbot();
   const navigate = useNavigate();
 
-  // Hide navigation when chatbot is open
   if (isChatbotOpen) {
     return null;
   }
 
   const scrollToSection = (id: string) => {
-    // Check if we're on the home page
     if (window.location.pathname !== '/') {
       navigate('/');
       setTimeout(() => {
@@ -33,13 +31,33 @@ const Navigation = () => {
       }
     }
     setIsMenuOpen(false);
+    setOpenDropdown(null);
   };
 
   const handleNavigation = (path: string) => {
     navigate(path);
     setIsMenuOpen(false);
+    setOpenDropdown(null);
   };
 
+  const toggleDropdown = (name: string) => {
+    setOpenDropdown(openDropdown === name ? null : name);
+  };
+
+  const menuItems = [
+    { label: "Home", action: () => scrollToSection('home') },
+    { label: "Services", action: () => scrollToSection('services') },
+    {
+      label: "Explore",
+      dropdown: [
+        { label: "Streaming Hub", action: () => handleNavigation('/streaming') },
+        { label: "My Live Projects", action: () => handleNavigation('/my-projects') },
+        { label: "Tech Tips", action: () => handleNavigation('/tech-tips') },
+        { label: "Tech Stack", action: () => scrollToSection('tools') },
+      ]
+    },
+    { label: "Book Service", action: () => handleNavigation('/send-message') },
+  ];
 
   return (
     <>
@@ -48,13 +66,11 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex items-center relative h-20">
-              {/* Light mode logo */}
               <img 
                 src="/lovable-uploads/ibk-logo-light-mode.png" 
                 alt="IBK Digital Tech" 
                 className="h-20 w-auto object-contain dark:hidden"
               />
-              {/* Dark mode logo */}
               <img 
                 src="/lovable-uploads/ibk-logo-header.png" 
                 alt="IBK Digital Tech" 
@@ -118,148 +134,149 @@ const Navigation = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay - Outside nav */}
+      {/* Mobile Menu Overlay */}
       {isMenuOpen && (
         <>
           {/* Backdrop */}
           <div 
-            className="md:hidden fixed inset-0 bg-black/50 z-[400] animate-fade-in"
+            className="md:hidden fixed inset-0 bg-black/60 z-[400] animate-fade-in"
             onClick={() => setIsMenuOpen(false)}
           />
           
-          {/* Menu Drawer */}
-          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[75%] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300 bg-gradient-to-b from-black/95 via-black/90 to-white/10">
-            <div className="min-h-full">
-              {/* Menu Items */}
-              <div className="py-2 pt-20">
-                <button
-                  onClick={() => scrollToSection('home')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-100"
-                >
-                  <Home className="h-6 w-6" />
-                  <span className="font-bold text-base">Home</span>
-                </button>
+          {/* Menu Drawer - WordPress-style modern design */}
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[80%] max-w-[320px] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300 bg-white dark:bg-zinc-900">
+            
+            {/* Header */}
+            <div className="sticky top-0 bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-700 px-6 py-5 flex items-center justify-between">
+              <span className="text-lg font-bold text-black dark:text-white tracking-tight">Menu</span>
+              <button 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-gray-500 hover:text-black dark:hover:text-white transition-colors"
+              >
+                <X className="h-6 w-6" />
+              </button>
+            </div>
 
-                <button
-                  onClick={() => scrollToSection('services')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-150"
-                >
-                  <Briefcase className="h-6 w-6" />
-                  <span className="font-bold text-base">Services</span>
-                </button>
+            {/* Navigation Items */}
+            <div className="py-4">
+              {menuItems.map((item, index) => (
+                <div key={index}>
+                  {item.dropdown ? (
+                    <>
+                      {/* Dropdown Parent */}
+                      <button
+                        onClick={() => toggleDropdown(item.label)}
+                        className="flex items-center justify-between w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                      >
+                        <span className="text-[15px] font-medium">{item.label}</span>
+                        {openDropdown === item.label ? (
+                          <ChevronUp className="h-4 w-4 text-gray-500" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 text-gray-500" />
+                        )}
+                      </button>
+                      
+                      {/* Dropdown Items */}
+                      {openDropdown === item.label && (
+                        <div className="bg-gray-50 dark:bg-zinc-800/50 border-l-2 border-tech-orange ml-6">
+                          {item.dropdown.map((subItem, subIndex) => (
+                            <button
+                              key={subIndex}
+                              onClick={subItem.action}
+                              className="block w-full px-6 py-3 text-left text-[14px] text-gray-600 dark:text-gray-300 hover:text-tech-orange hover:bg-gray-100 dark:hover:bg-zinc-700 transition-colors"
+                            >
+                              {subItem.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <button
+                      onClick={item.action}
+                      className="flex items-center w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-tech-orange transition-colors"
+                    >
+                      <span className="text-[15px] font-medium">{item.label}</span>
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
 
-                <button
-                  onClick={() => scrollToSection('tools')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-200"
-                >
-                  <Wrench className="h-6 w-6" />
-                  <span className="font-bold text-base">Tech Stack</span>
-                </button>
+            {/* Divider */}
+            <div className="border-t border-gray-200 dark:border-zinc-700 mx-6" />
 
-                <button
-                  onClick={() => handleNavigation('/streaming')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-300"
-                >
-                  <Video className="h-6 w-6" />
-                  <span className="font-bold text-base">Streaming Hub</span>
-                </button>
+            {/* Contact Section */}
+            <div className="px-6 py-5">
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Contact</p>
+              <a
+                href="https://wa.me/254757033657"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
+              >
+                +254 757 033657
+              </a>
+              <a
+                href="mailto:ibrahktech@gmail.com"
+                className="block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
+              >
+                ibrahktech@gmail.com
+              </a>
+            </div>
 
-                <button
-                  onClick={() => handleNavigation('/my-projects')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[350ms]"
-                >
-                  <FolderKanban className="h-6 w-6" />
-                  <span className="font-bold text-base">My Live Projects</span>
-                </button>
+            {/* Divider */}
+            <div className="border-t border-gray-200 dark:border-zinc-700 mx-6" />
 
-                <button
-                  onClick={() => handleNavigation('/tech-tips')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[375ms]"
-                >
-                  <Lightbulb className="h-6 w-6" />
-                  <span className="font-bold text-base">Tech Tips</span>
-                </button>
-
-                <button
-                  onClick={() => handleNavigation('/send-message')}
-                  className="flex items-center space-x-3 w-full px-5 py-3 text-white hover:bg-white/10 hover:text-tech-orange transition-all duration-300 border-l-4 border-transparent hover:border-tech-orange animate-in fade-in slide-in-from-left-3 duration-300 delay-[400ms]"
-                >
-                  <Calendar className="h-6 w-6" />
-                  <span className="font-bold text-base">Book Service</span>
-                </button>
-              </div>
-
-              {/* Contact Section */}
-              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4 animate-in fade-in slide-in-from-bottom-3 duration-300 delay-500">
-                <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Get in Touch</p>
+            {/* Social Media */}
+            <div className="px-6 py-5">
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Follow</p>
+              <div className="flex items-center space-x-5">
                 <a
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
+                  className="text-gray-600 dark:text-gray-400 hover:text-[#25D366] transition-colors"
+                  aria-label="WhatsApp"
                 >
-                  <Phone className="h-4 w-4" />
-                  <span className="text-sm">+254 757 033657</span>
+                  <SiWhatsapp className="h-5 w-5" />
                 </a>
                 <a
-                  href="mailto:ibrahktech@gmail.com"
-                  className="flex items-center space-x-3 py-2 text-white/90 hover:text-tech-orange transition-colors duration-200"
+                  href="https://www.facebook.com/ibrahim.khazri.12"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 dark:text-gray-400 hover:text-[#1877F2] transition-colors"
+                  aria-label="Facebook"
                 >
-                  <Mail className="h-4 w-4" />
-                  <span className="text-sm">ibrahktech@gmail.com</span>
+                  <Facebook className="h-5 w-5" />
                 </a>
-              </div>
-
-              {/* Social Media Section */}
-              <div className="border-t border-white/20 bg-tech-navy/50 px-5 py-4 animate-in fade-in slide-in-from-bottom-3 duration-300 delay-600">
-                <p className="text-xs font-semibold text-tech-orange uppercase tracking-wider mb-3">Connect With Me</p>
-                <div className="flex items-center space-x-4">
-                  <a
-                    href="https://wa.me/254757033657"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group hover:scale-110 transition-all duration-300"
-                    aria-label="WhatsApp"
-                  >
-                    <SiWhatsapp className="h-5 w-5 text-[#25D366] group-hover:text-white transition-colors" />
-                  </a>
-                  <a
-                    href="https://www.facebook.com/ibrahim.khazri.12"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group hover:scale-110 transition-all duration-300"
-                    aria-label="Facebook"
-                  >
-                    <Facebook className="h-5 w-5 text-[#1877F2] group-hover:text-white transition-colors" />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/officialahim11.ke"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group hover:scale-110 transition-all duration-300"
-                    aria-label="Instagram"
-                  >
-                    <Instagram className="h-5 w-5 text-[#E4405F] group-hover:text-white transition-colors" />
-                  </a>
-                  <a
-                    href="https://x.com/ibrahim11_tech?t=bn-pq5i8wpm68RkwaI7cOg&s=09"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group hover:scale-110 transition-all duration-300"
-                    aria-label="X (Twitter)"
-                  >
-                    <SiX className="h-5 w-5 text-white group-hover:text-gray-300 transition-colors" />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group hover:scale-110 transition-all duration-300"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="h-5 w-5 text-[#0A66C2] group-hover:text-white transition-colors" />
-                  </a>
-                </div>
+                <a
+                  href="https://www.instagram.com/officialahim11.ke"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 dark:text-gray-400 hover:text-[#E4405F] transition-colors"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a
+                  href="https://x.com/ibrahim11_tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+                  aria-label="X (Twitter)"
+                >
+                  <SiX className="h-5 w-5" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 dark:text-gray-400 hover:text-[#0A66C2] transition-colors"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="h-5 w-5" />
+                </a>
               </div>
             </div>
           </div>
