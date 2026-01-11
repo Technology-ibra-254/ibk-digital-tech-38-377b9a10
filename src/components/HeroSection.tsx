@@ -35,11 +35,11 @@ const HeroSection = () => {
       </div>
 
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="min-h-screen flex items-start pt-28 md:pt-32 pb-20">
+        <div className="min-h-screen flex flex-col justify-between pt-24 md:pt-28 pb-12 md:pb-16">
           
+          {/* Top Section - Name & Title near header */}
           <div className="w-full max-w-3xl">
-            {/* Name & Title */}
-            <div className="mb-6 text-left animate-fade-in" style={{ animationDelay: '0.1s' }}>
+            <div className="text-left animate-fade-in" style={{ animationDelay: '0.1s' }}>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight font-poppins leading-[1.1]">
                 Hi, I'm
                 <span className="block text-tech-yellow mt-2">K. IBRAHIM</span>
@@ -53,8 +53,10 @@ const HeroSection = () => {
                 Founder of <span className="text-tech-orange">iBk Digital Tech</span>
               </p>
             </div>
+          </div>
 
-            {/* Content */}
+          {/* Bottom Section - Content */}
+          <div className="w-full max-w-3xl">
             <div className="space-y-6 text-left">
 
               {/* Description */}
