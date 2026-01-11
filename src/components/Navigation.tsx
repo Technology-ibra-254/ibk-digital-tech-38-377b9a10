@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Menu, X, Phone, Mail, ChevronDown, ChevronUp, Facebook, Instagram, Linkedin } from "lucide-react";
-import { SiWhatsapp, SiX } from "react-icons/si";
+import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import ThemeToggle from "./ThemeToggle";
@@ -45,18 +45,26 @@ const Navigation = () => {
   };
 
   const menuItems = [
-    { label: "Home", action: () => scrollToSection('home') },
-    { label: "Services", action: () => scrollToSection('services') },
+    { label: "HOME", action: () => scrollToSection('home') },
     {
-      label: "Explore",
+      label: "SERVICES",
       dropdown: [
-        { label: "Streaming Hub", action: () => handleNavigation('/streaming') },
-        { label: "My Live Projects", action: () => handleNavigation('/my-projects') },
-        { label: "Tech Tips", action: () => handleNavigation('/tech-tips') },
-        { label: "Tech Stack", action: () => scrollToSection('tools') },
+        { label: "WEB DEVELOPMENT", action: () => handleNavigation('/service/personal-brand-website') },
+        { label: "MOBILE APPS", action: () => handleNavigation('/service/mobile-app-development') },
+        { label: "GRAPHICS DESIGN", action: () => handleNavigation('/service/business-logo-branding') },
+        { label: "ONLINE SERVICES", action: () => handleNavigation('/service/online-it-services') },
       ]
     },
-    { label: "Book Service", action: () => handleNavigation('/send-message') },
+    {
+      label: "EXPLORE",
+      dropdown: [
+        { label: "STREAMING HUB", action: () => handleNavigation('/streaming') },
+        { label: "MY LIVE PROJECTS", action: () => handleNavigation('/my-projects') },
+        { label: "TECH TIPS", action: () => handleNavigation('/tech-tips') },
+        { label: "TECH STACK", action: () => scrollToSection('tools') },
+      ]
+    },
+    { label: "BOOK SERVICE", action: () => handleNavigation('/send-message') },
   ];
 
   return (
@@ -148,7 +156,7 @@ const Navigation = () => {
             
             {/* Header */}
             <div className="sticky top-0 bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-700 px-6 py-5 flex items-center justify-between">
-              <span className="text-lg font-bold text-black dark:text-white tracking-tight">Menu</span>
+              <span className="text-lg font-bold text-black dark:text-white tracking-tight uppercase">Menu</span>
               <button 
                 onClick={() => setIsMenuOpen(false)}
                 className="text-gray-500 hover:text-black dark:hover:text-white transition-colors"
@@ -166,37 +174,46 @@ const Navigation = () => {
                       {/* Dropdown Parent */}
                       <button
                         onClick={() => toggleDropdown(item.label)}
-                        className="flex items-center justify-between w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                        className="flex items-center justify-between w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all duration-200"
                       >
-                        <span className="text-[15px] font-medium">{item.label}</span>
-                        {openDropdown === item.label ? (
-                          <ChevronUp className="h-4 w-4 text-gray-500" />
-                        ) : (
+                        <span className="text-[14px] font-bold uppercase tracking-wide">{item.label}</span>
+                        <div className={`transition-transform duration-300 ease-out ${openDropdown === item.label ? 'rotate-180' : 'rotate-0'}`}>
                           <ChevronDown className="h-4 w-4 text-gray-500" />
-                        )}
+                        </div>
                       </button>
                       
-                      {/* Dropdown Items */}
-                      {openDropdown === item.label && (
+                      {/* Dropdown Items with smooth animation */}
+                      <div 
+                        className={`overflow-hidden transition-all duration-300 ease-out ${
+                          openDropdown === item.label 
+                            ? 'max-h-96 opacity-100' 
+                            : 'max-h-0 opacity-0'
+                        }`}
+                      >
                         <div className="bg-gray-50 dark:bg-zinc-800/50 border-l-2 border-tech-orange ml-6">
                           {item.dropdown.map((subItem, subIndex) => (
                             <button
                               key={subIndex}
                               onClick={subItem.action}
-                              className="block w-full px-6 py-3 text-left text-[14px] text-gray-600 dark:text-gray-300 hover:text-tech-orange hover:bg-gray-100 dark:hover:bg-zinc-700 transition-colors"
+                              className="block w-full px-6 py-3 text-left text-[13px] font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-300 hover:text-tech-orange hover:bg-gray-100 dark:hover:bg-zinc-700 transition-all duration-200"
+                              style={{ 
+                                transitionDelay: openDropdown === item.label ? `${subIndex * 50}ms` : '0ms',
+                                transform: openDropdown === item.label ? 'translateX(0)' : 'translateX(-10px)',
+                                opacity: openDropdown === item.label ? 1 : 0,
+                              }}
                             >
                               {subItem.label}
                             </button>
                           ))}
                         </div>
-                      )}
+                      </div>
                     </>
                   ) : (
                     <button
                       onClick={item.action}
-                      className="flex items-center w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-tech-orange transition-colors"
+                      className="flex items-center w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-tech-orange transition-all duration-200"
                     >
-                      <span className="text-[15px] font-medium">{item.label}</span>
+                      <span className="text-[14px] font-bold uppercase tracking-wide">{item.label}</span>
                     </button>
                   )}
                 </div>
@@ -208,18 +225,18 @@ const Navigation = () => {
 
             {/* Contact Section */}
             <div className="px-6 py-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Contact</p>
+              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Contact</p>
               <a
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
+                className="block py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
               >
                 +254 757 033657
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
+                className="block py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
               >
                 ibrahktech@gmail.com
               </a>
@@ -230,22 +247,22 @@ const Navigation = () => {
 
             {/* Social Media */}
             <div className="px-6 py-5">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Follow</p>
+              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Follow</p>
               <div className="flex items-center space-x-5">
                 <a
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 dark:text-gray-400 hover:text-[#25D366] transition-colors"
+                  className="text-[#25D366] hover:scale-110 transition-transform duration-200"
                   aria-label="WhatsApp"
                 >
                   <SiWhatsapp className="h-5 w-5" />
                 </a>
                 <a
-                  href="https://www.facebook.com/ibrahim.khazri.12"
+                  href="https://www.facebook.com/share/1GGrTYQqWE/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 dark:text-gray-400 hover:text-[#1877F2] transition-colors"
+                  className="text-[#1877F2] hover:scale-110 transition-transform duration-200"
                   aria-label="Facebook"
                 >
                   <Facebook className="h-5 w-5" />
@@ -254,7 +271,7 @@ const Navigation = () => {
                   href="https://www.instagram.com/officialahim11.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 dark:text-gray-400 hover:text-[#E4405F] transition-colors"
+                  className="text-[#E4405F] hover:scale-110 transition-transform duration-200"
                   aria-label="Instagram"
                 >
                   <Instagram className="h-5 w-5" />
@@ -263,7 +280,7 @@ const Navigation = () => {
                   href="https://x.com/ibrahim11_tech"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+                  className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
                   aria-label="X (Twitter)"
                 >
                   <SiX className="h-5 w-5" />
@@ -272,10 +289,19 @@ const Navigation = () => {
                   href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 dark:text-gray-400 hover:text-[#0A66C2] transition-colors"
+                  className="text-[#0A66C2] hover:scale-110 transition-transform duration-200"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-5 w-5" />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@ibkdigitaltech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
+                  aria-label="TikTok"
+                >
+                  <SiTiktok className="h-5 w-5" />
                 </a>
               </div>
             </div>
