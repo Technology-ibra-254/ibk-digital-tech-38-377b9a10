@@ -55,6 +55,20 @@ const HeroSection = () => {
             </div>
           </div>
 
+          {/* Vertical Decorative Line Connecting Sections */}
+          <div className="flex-1 flex items-center justify-start pl-1 md:pl-2">
+            <div className="relative h-full min-h-[100px] md:min-h-[120px] flex flex-col items-center">
+              {/* Top dot */}
+              <div className="w-3 h-3 rounded-full bg-tech-yellow shadow-lg shadow-tech-yellow/50"></div>
+              {/* Animated vertical line */}
+              <div className="flex-1 w-0.5 bg-gradient-to-b from-tech-yellow via-tech-orange to-tech-red relative overflow-hidden">
+                <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-white/60 to-transparent animate-pulse"></div>
+              </div>
+              {/* Bottom dot */}
+              <div className="w-3 h-3 rounded-full bg-tech-red shadow-lg shadow-tech-red/50"></div>
+            </div>
+          </div>
+
           {/* Bottom Section - Content */}
           <div className="w-full max-w-3xl">
             <div className="space-y-6 text-left">
