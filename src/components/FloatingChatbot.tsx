@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import { X, Send, ArrowLeft, User } from 'lucide-react';
+import { X, Send, ArrowLeft } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
+import chatbotAvatar from '@/assets/chatbot-avatar.png';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -635,10 +636,10 @@ const FloatingChatbot = () => {
         </div>
       )}
 
-      {/* Floating Buttons - WhatsApp + Chatbot */}
-      <div className="fixed bottom-32 right-4 z-40 flex items-center gap-3">
+      {/* Floating Buttons - WhatsApp + Chatbot - Stacked vertically on mobile */}
+      <div className="fixed bottom-32 right-4 z-40 flex flex-col-reverse md:flex-row items-end md:items-center gap-3">
         {!isOpen && (
-          <div className="bg-[#1E3A8A] px-4 py-2 rounded-2xl shadow-lg animate-fade-in relative before:content-[''] before:absolute before:right-[-12px] before:top-1/2 before:-translate-y-1/2 before:border-[10px] before:border-transparent before:border-l-[#1E3A8A]">
+          <div className="hidden md:block bg-[#1E3A8A] px-4 py-2 rounded-2xl shadow-lg animate-fade-in relative before:content-[''] before:absolute before:right-[-12px] before:top-1/2 before:-translate-y-1/2 before:border-[10px] before:border-transparent before:border-l-[#1E3A8A]">
             <p className="text-sm font-semibold text-white whitespace-nowrap">Let's Chat</p>
           </div>
         )}
@@ -648,24 +649,29 @@ const FloatingChatbot = () => {
           href="https://wa.me/254757033657"
           target="_blank"
           rel="noopener noreferrer"
-          className="h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#20BA5A] flex items-center justify-center transition-all duration-300 hover:scale-105"
+          className="h-12 w-12 md:h-14 md:w-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#20BA5A] flex items-center justify-center transition-all duration-300 hover:scale-105"
           aria-label="Chat on WhatsApp"
         >
-          <FaWhatsapp className="h-7 w-7 text-white" />
+          <FaWhatsapp className="h-6 w-6 md:h-7 md:w-7 text-white" />
         </a>
 
-        {/* Chatbot Button with Person Icon */}
-        <Button
+        {/* Chatbot Button with Avatar Image */}
+        <button
           onClick={() => setIsOpen(!isOpen)}
-          className="h-14 w-14 rounded-full shadow-glow hover:shadow-card-hover !bg-[#2E7D32] hover:!bg-[#1B5E20] border-0 transition-all duration-300 hover:scale-105"
-          size="sm"
+          className="h-12 w-12 md:h-14 md:w-14 rounded-full shadow-glow hover:shadow-card-hover overflow-hidden border-2 border-white transition-all duration-300 hover:scale-105"
         >
           {isOpen ? (
-            <X className="h-6 w-6 text-white" />
+            <div className="h-full w-full bg-[#2E7D32] flex items-center justify-center">
+              <X className="h-5 w-5 md:h-6 md:w-6 text-white" />
+            </div>
           ) : (
-            <User className="h-7 w-7 text-white" />
+            <img 
+              src={chatbotAvatar} 
+              alt="Chat Assistant" 
+              className="h-full w-full object-cover"
+            />
           )}
-        </Button>
+        </button>
       </div>
     </>
   );
