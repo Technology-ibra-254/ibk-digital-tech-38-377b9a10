@@ -152,16 +152,16 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer - WordPress-style modern design */}
-          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[80%] max-w-[320px] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300 bg-white dark:bg-zinc-900">
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[80%] max-w-[320px] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300 bg-tech-navy">
             
             {/* Header */}
-            <div className="sticky top-0 bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-700 px-6 py-5 flex items-center justify-between">
-              <span className="text-lg font-bold text-black dark:text-white tracking-tight uppercase">Menu</span>
+            <div className="sticky top-0 bg-tech-navy border-b border-white/20 px-6 py-5 flex items-center justify-between">
+              <span className="text-xl font-extrabold text-white tracking-tight uppercase">Menu</span>
               <button 
                 onClick={() => setIsMenuOpen(false)}
-                className="text-gray-500 hover:text-black dark:hover:text-white transition-colors"
+                className="text-white/80 hover:text-white transition-colors"
               >
-                <X className="h-6 w-6" />
+                <X className="h-7 w-7" />
               </button>
             </div>
 
@@ -174,11 +174,11 @@ const Navigation = () => {
                       {/* Dropdown Parent */}
                       <button
                         onClick={() => toggleDropdown(item.label)}
-                        className="flex items-center justify-between w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all duration-200"
+                        className="flex items-center justify-between w-full px-6 py-4 text-left text-white hover:bg-white/10 transition-all duration-200"
                       >
-                        <span className="text-[14px] font-bold uppercase tracking-wide">{item.label}</span>
+                        <span className="text-[15px] font-extrabold uppercase tracking-wider">{item.label}</span>
                         <div className={`transition-transform duration-300 ease-out ${openDropdown === item.label ? 'rotate-180' : 'rotate-0'}`}>
-                          <ChevronDown className="h-4 w-4 text-gray-500" />
+                          <ChevronDown className="h-5 w-5 text-tech-yellow" />
                         </div>
                       </button>
                       
@@ -190,12 +190,12 @@ const Navigation = () => {
                             : 'max-h-0 opacity-0'
                         }`}
                       >
-                        <div className="bg-gray-50 dark:bg-zinc-800/50 border-l-2 border-tech-orange ml-6">
+                        <div className="bg-white/5 border-l-4 border-tech-yellow ml-6">
                           {item.dropdown.map((subItem, subIndex) => (
                             <button
                               key={subIndex}
                               onClick={subItem.action}
-                              className="block w-full px-6 py-3 text-left text-[13px] font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-300 hover:text-tech-orange hover:bg-gray-100 dark:hover:bg-zinc-700 transition-all duration-200"
+                              className="block w-full px-6 py-3 text-left text-[13px] font-bold uppercase tracking-wide text-white/80 hover:text-tech-yellow hover:bg-white/10 transition-all duration-200"
                               style={{ 
                                 transitionDelay: openDropdown === item.label ? `${subIndex * 50}ms` : '0ms',
                                 transform: openDropdown === item.label ? 'translateX(0)' : 'translateX(-10px)',
@@ -211,9 +211,9 @@ const Navigation = () => {
                   ) : (
                     <button
                       onClick={item.action}
-                      className="flex items-center w-full px-6 py-4 text-left text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-tech-orange transition-all duration-200"
+                      className="flex items-center w-full px-6 py-4 text-left text-white hover:bg-white/10 hover:text-tech-yellow transition-all duration-200"
                     >
-                      <span className="text-[14px] font-bold uppercase tracking-wide">{item.label}</span>
+                      <span className="text-[15px] font-extrabold uppercase tracking-wider">{item.label}</span>
                     </button>
                   )}
                 </div>
@@ -221,87 +221,87 @@ const Navigation = () => {
             </div>
 
             {/* Divider */}
-            <div className="border-t border-gray-200 dark:border-zinc-700 mx-6" />
+            <div className="border-t border-white/20 mx-6" />
 
             {/* Contact Section */}
             <div className="px-6 py-5">
-              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Contact</p>
+              <p className="text-xs font-extrabold text-tech-yellow uppercase tracking-wider mb-4">Contact</p>
               <a
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
+                className="block py-2 text-sm font-bold text-white/90 hover:text-tech-yellow transition-colors"
               >
                 +254 757 033657
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="block py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-tech-orange transition-colors"
+                className="block py-2 text-sm font-bold text-white/90 hover:text-tech-yellow transition-colors"
               >
                 ibrahktech@gmail.com
               </a>
             </div>
 
             {/* Divider */}
-            <div className="border-t border-gray-200 dark:border-zinc-700 mx-6" />
+            <div className="border-t border-white/20 mx-6" />
 
             {/* Social Media */}
             <div className="px-6 py-5">
-              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">Follow</p>
-              <div className="flex items-center space-x-5">
+              <p className="text-xs font-extrabold text-tech-yellow uppercase tracking-wider mb-4">Follow</p>
+              <div className="flex items-center space-x-4">
                 <a
                   href="https://wa.me/254757033657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#25D366] hover:scale-110 transition-transform duration-200"
+                  className="w-10 h-10 rounded-xl bg-[#25D366] flex items-center justify-center hover:scale-110 transition-transform duration-200"
                   aria-label="WhatsApp"
                 >
-                  <SiWhatsapp className="h-5 w-5" />
+                  <SiWhatsapp className="h-5 w-5 text-white" />
                 </a>
                 <a
                   href="https://www.facebook.com/share/1GGrTYQqWE/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#1877F2] hover:scale-110 transition-transform duration-200"
+                  className="w-10 h-10 rounded-xl bg-[#1877F2] flex items-center justify-center hover:scale-110 transition-transform duration-200"
                   aria-label="Facebook"
                 >
-                  <Facebook className="h-5 w-5" />
+                  <Facebook className="h-5 w-5 text-white" />
                 </a>
                 <a
                   href="https://www.instagram.com/officialahim11.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#E4405F] hover:scale-110 transition-transform duration-200"
+                  className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#833AB4] via-[#E4405F] to-[#FCAF45] flex items-center justify-center hover:scale-110 transition-transform duration-200"
                   aria-label="Instagram"
                 >
-                  <Instagram className="h-5 w-5" />
+                  <Instagram className="h-5 w-5 text-white" />
                 </a>
                 <a
                   href="https://x.com/ibrahim11_tech"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
+                  className="w-10 h-10 rounded-xl bg-black flex items-center justify-center hover:scale-110 transition-transform duration-200"
                   aria-label="X (Twitter)"
                 >
-                  <SiX className="h-5 w-5" />
+                  <SiX className="h-5 w-5 text-white" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0A66C2] hover:scale-110 transition-transform duration-200"
+                  className="w-10 h-10 rounded-xl bg-[#0A66C2] flex items-center justify-center hover:scale-110 transition-transform duration-200"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="h-5 w-5" />
+                  <Linkedin className="h-5 w-5 text-white" />
                 </a>
                 <a
                   href="https://www.tiktok.com/@ibkdigitaltech"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-black dark:text-white hover:scale-110 transition-transform duration-200"
+                  className="w-10 h-10 rounded-xl bg-black flex items-center justify-center hover:scale-110 transition-transform duration-200"
                   aria-label="TikTok"
                 >
-                  <SiTiktok className="h-5 w-5" />
+                  <SiTiktok className="h-5 w-5 text-white" />
                 </a>
               </div>
             </div>
