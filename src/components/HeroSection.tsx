@@ -101,8 +101,8 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Spacer */}
-          <div className="flex-1 min-h-[60px] md:min-h-[80px]"></div>
+          {/* Spacer - Reduced gap */}
+          <div className="flex-1 min-h-[20px] md:min-h-[30px] max-h-[60px] md:max-h-[80px]"></div>
 
           {/* Bottom Section - Content */}
           <div className="w-full max-w-3xl">
