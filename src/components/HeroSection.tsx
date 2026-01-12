@@ -95,14 +95,14 @@ const HeroSection = () => {
                 <span className="animate-pulse text-tech-yellow">|</span>
                 <span className="ml-2">5+ Years Experience</span>
               </p>
-              <p className="text-base md:text-lg text-white/80 font-nunito mt-2">
+              <p className="text-base md:text-lg text-white/80 font-nunito mt-2 mb-2 md:mb-0">
                 Founder of <span className="text-tech-orange">iBk Digital Tech</span>
               </p>
             </div>
           </div>
 
           {/* Spacer - Minimal gap on mobile */}
-          <div className="flex-1 min-h-[10px] md:min-h-[30px] max-h-[30px] md:max-h-[80px]"></div>
+          <div className="flex-1 min-h-[5px] md:min-h-[30px] max-h-[15px] md:max-h-[80px]"></div>
 
           {/* Bottom Section - Content */}
           <div className="w-full max-w-3xl">
@@ -175,7 +175,7 @@ const HeroSection = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center justify-center w-9 h-9 md:w-10 md:h-10 ${social.color} ${social.hoverColor} text-white transition-all duration-300 hover:scale-110 shadow-lg`}
+                      className={`flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-xl ${social.color} ${social.hoverColor} text-white transition-all duration-300 hover:scale-110 shadow-lg`}
                       aria-label={social.name}
                     >
                       <social.icon className="w-4 h-4 md:w-5 md:h-5" />
