@@ -101,12 +101,12 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Spacer - Reduced gap */}
-          <div className="flex-1 min-h-0 max-h-[8px] md:max-h-[60px]"></div>
+          {/* Spacer - Minimal on mobile */}
+          <div className="flex-1 min-h-0 max-h-[2px] md:max-h-[60px]"></div>
 
           {/* Bottom Section - Content */}
           <div className="w-full max-w-3xl">
-            <div className="space-y-4 md:space-y-6 text-left">
+            <div className="space-y-2 md:space-y-6 text-left">
 
               {/* Description */}
               <p className="text-base md:text-lg text-white/80 leading-relaxed font-nunito max-w-xl animate-fade-in" style={{ animationDelay: '0.4s' }}>

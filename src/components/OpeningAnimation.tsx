@@ -45,37 +45,13 @@ const OpeningAnimation = () => {
         stage >= 4 ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Animated background lines */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(5)].map((_, i) => (
-          <div
-            key={i}
-            className={`absolute h-px bg-gradient-to-r from-transparent via-tech-yellow/30 to-transparent transition-all duration-1000 ${
-              stage >= 1 ? 'w-full opacity-100' : 'w-0 opacity-0'
-            }`}
-            style={{
-              top: `${20 + i * 15}%`,
-              left: 0,
-              transitionDelay: `${i * 100}ms`,
-            }}
-          />
-        ))}
-      </div>
-
       {/* Center content */}
       <div className="relative flex flex-col items-center z-10">
         
-        {/* Logo container with reveal effect */}
+        {/* Logo container with reveal effect - no glow */}
         <div className={`relative transition-all duration-700 ease-out ${
           stage >= 1 ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
         }`}>
-          {/* Glow ring */}
-          <div className={`absolute inset-0 rounded-full transition-all duration-1000 ${
-            stage >= 2 ? 'opacity-100 scale-150' : 'opacity-0 scale-100'
-          }`}>
-            <div className="absolute inset-0 rounded-full bg-tech-yellow/20 blur-xl animate-pulse" />
-          </div>
-          
           {/* Logo */}
           <img 
             src={ibkLogoWhite} 
@@ -114,37 +90,29 @@ const OpeningAnimation = () => {
           </div>
         </div>
 
-        {/* Tagline with typewriter effect */}
+        {/* Tagline */}
         <div className={`mt-4 overflow-hidden transition-all duration-700 ${
           stage >= 3 ? 'max-h-10 opacity-100' : 'max-h-0 opacity-0'
         }`}>
-          <p className={`text-sm md:text-base text-tech-yellow/90 tracking-widest uppercase transition-all duration-500 ${
+          <p className={`text-sm md:text-base text-white/70 tracking-widest uppercase transition-all duration-500 ${
             stage >= 3 ? 'translate-y-0' : 'translate-y-4'
           }`}>
             Innovation & Technology
           </p>
         </div>
 
-        {/* Loading bar */}
+        {/* Simple loading bar - white only, no gradient */}
         <div className={`mt-8 w-48 h-0.5 bg-white/10 rounded-full overflow-hidden transition-opacity duration-300 ${
           stage >= 1 && stage < 4 ? 'opacity-100' : 'opacity-0'
         }`}>
           <div 
-            className="h-full bg-gradient-to-r from-tech-yellow via-tech-red to-tech-blue rounded-full transition-all duration-2000 ease-out"
+            className="h-full bg-white/60 rounded-full transition-all duration-2000 ease-out"
             style={{ 
               width: stage >= 3 ? '100%' : stage >= 2 ? '60%' : stage >= 1 ? '30%' : '0%',
             }}
           />
         </div>
       </div>
-
-      {/* Corner decorations */}
-      <div className={`absolute top-8 left-8 w-16 h-16 border-l-2 border-t-2 border-tech-yellow/30 transition-all duration-700 ${
-        stage >= 2 ? 'opacity-100 scale-100' : 'opacity-0 scale-50'
-      }`} />
-      <div className={`absolute bottom-8 right-8 w-16 h-16 border-r-2 border-b-2 border-tech-yellow/30 transition-all duration-700 ${
-        stage >= 2 ? 'opacity-100 scale-100' : 'opacity-0 scale-50'
-      }`} style={{ transitionDelay: '100ms' }} />
     </div>
   );
 };

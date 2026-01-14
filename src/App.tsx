@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route } from "react-router-dom";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
-import RouteProgress from "@/components/RouteProgress";
 import Index from "./pages/Index";
 import Streaming from "./pages/Streaming";
 import SendMessage from "./pages/SendMessage";
@@ -30,7 +29,6 @@ const App = () => (
         <Toaster />
         <Sonner />
         <ScrollToTop />
-        <RouteProgress />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/tools" element={<Tools />} />

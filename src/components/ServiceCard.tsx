@@ -152,9 +152,9 @@ const ServiceCard = ({
             </>
           )}
           
-          {/* Icon Badge */}
-          <div className={`absolute bottom-4 left-4 w-12 h-12 rounded-lg ${colors.bg} flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all duration-300`}>
-            <IconComponent className="h-6 w-6 text-white" />
+          {/* Icon Badge - No background */}
+          <div className="absolute bottom-4 left-4 w-12 h-12 rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+            <IconComponent className={`h-7 w-7 ${colors.icon} drop-shadow-lg`} />
           </div>
         </div>
         
