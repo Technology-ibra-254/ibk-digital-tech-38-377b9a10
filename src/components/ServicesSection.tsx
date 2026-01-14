@@ -190,8 +190,8 @@ const ServicesSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => {
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.filter(s => !s.isSpecial).map((service, index) => {
             const price = priceByTitle[service.title as keyof typeof priceByTitle];
             const colors = ['red', 'yellow', 'blue', 'navy', 'red', 'blue', 'yellow'];
             return (
@@ -210,6 +210,23 @@ const ServicesSection = () => {
               />
             );
           })}
+        </div>
+        
+        {/* Featured Service - Full Width */}
+        <div className="mt-8">
+          {services.filter(s => s.isSpecial).map((service, index) => (
+            <ServiceCard
+              key={`special-${index}`}
+              icon={service.icon}
+              title={service.title}
+              description={service.description}
+              images={service.images}
+              isSpecial={service.isSpecial}
+              index={7}
+              buttonText={service.buttonText}
+              backgroundImage={service.backgroundImage}
+            />
+          ))}
         </div>
 
         <div className="text-center mt-12">
