@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -16,118 +15,178 @@ interface ServiceCardProps {
   backgroundImage?: string;
 }
 
-const ServiceCard = ({ icon: IconComponent, title, description, images, isSpecial, price, index, buttonColor = 'red', buttonText = 'Learn More', backgroundImage }: ServiceCardProps) => {
-  // Create URL-friendly service ID
+const ServiceCard = ({ 
+  icon: IconComponent, 
+  title, 
+  description, 
+  images, 
+  isSpecial, 
+  price, 
+  index, 
+  buttonColor = 'red', 
+  buttonText = 'Learn More', 
+  backgroundImage 
+}: ServiceCardProps) => {
   const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-
   const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
   
-  return (
-    <div className={`${isSpecial ? 'w-full md:w-3/4 lg:w-2/3 mx-auto' : 'w-full'} aspect-square ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
-      <Card
-        className={`group relative border-0 h-full flex flex-col transition-all duration-300 hover:scale-105 shadow-none rounded-none overflow-hidden ${
-          isSpecial 
-            ? 'bg-black/90' 
-            : 'bg-card'
-        }`}
-      >
-        {/* Background Image */}
-        {(images.length > 0 || backgroundImage) && (
-          <div className="absolute inset-0 z-0">
-            <img 
-              src={backgroundImage || images[0]} 
-              alt={`${title} background`}
-              className="w-full h-full object-cover opacity-40"
-            />
-            <div className="absolute inset-0 bg-background/75"></div>
-          </div>
-        )}
-        
-        {isSpecial && backgroundImage && (
-          <div className="absolute inset-0 z-0">
-            <img 
-              src={backgroundImage} 
-              alt={`${title} background`}
-              className="w-full h-full object-cover opacity-60"
-            />
-            <div className="absolute inset-0 bg-black/60"></div>
-          </div>
-        )}
-        
-        <CardContent className="p-4 relative z-10 flex flex-col h-full">
-          <div className="inline-flex items-center justify-center w-10 h-10 mb-3">
-            <IconComponent className={`h-6 w-6 ${
-              isSpecial ? 'text-white' : 
-              buttonColor === 'red' ? 'text-tech-red' :
-              buttonColor === 'yellow' ? 'text-tech-yellow' :
-              buttonColor === 'blue' ? 'text-tech-blue' :
-              buttonColor === 'navy' ? 'text-tech-navy' :
-              'text-foreground'
-            }`} />
-          </div>
+  const getAccentColor = () => {
+    switch (buttonColor) {
+      case 'red': return 'hsl(var(--tech-red))';
+      case 'yellow': return 'hsl(var(--tech-yellow))';
+      case 'blue': return 'hsl(var(--tech-blue))';
+      case 'navy': return 'hsl(var(--tech-navy))';
+      default: return 'hsl(var(--tech-red))';
+    }
+  };
+
+  const getColorClasses = () => {
+    switch (buttonColor) {
+      case 'red': return {
+        icon: 'text-tech-red',
+        border: 'border-tech-red',
+        bg: 'bg-tech-red',
+        hoverBg: 'group-hover:bg-tech-red/10',
+        button: 'bg-tech-red hover:bg-tech-red/90 text-white'
+      };
+      case 'yellow': return {
+        icon: 'text-tech-yellow',
+        border: 'border-tech-yellow',
+        bg: 'bg-tech-yellow',
+        hoverBg: 'group-hover:bg-tech-yellow/10',
+        button: 'bg-tech-yellow hover:bg-tech-yellow/90 text-black'
+      };
+      case 'blue': return {
+        icon: 'text-tech-blue',
+        border: 'border-tech-blue',
+        bg: 'bg-tech-blue',
+        hoverBg: 'group-hover:bg-tech-blue/10',
+        button: 'bg-tech-blue hover:bg-tech-blue/90 text-white'
+      };
+      case 'navy': return {
+        icon: 'text-tech-navy',
+        border: 'border-tech-navy',
+        bg: 'bg-tech-navy',
+        hoverBg: 'group-hover:bg-tech-navy/10',
+        button: 'bg-tech-navy hover:bg-tech-navy/90 text-white'
+      };
+      default: return {
+        icon: 'text-tech-red',
+        border: 'border-tech-red',
+        bg: 'bg-tech-red',
+        hoverBg: 'group-hover:bg-tech-red/10',
+        button: 'bg-tech-red hover:bg-tech-red/90 text-white'
+      };
+    }
+  };
+
+  const colors = getColorClasses();
+
+  if (isSpecial) {
+    return (
+      <div className={`w-full md:col-span-2 lg:col-span-3 ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
+        <div className="group relative overflow-hidden bg-black h-64 md:h-72 transition-all duration-500 hover:shadow-2xl">
+          {/* Background Image */}
+          {backgroundImage && (
+            <div className="absolute inset-0">
+              <img 
+                src={backgroundImage} 
+                alt={title}
+                className="w-full h-full object-cover opacity-60 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+            </div>
+          )}
           
-          <h3 className={`text-base font-bold mb-2 transition-colors line-clamp-2 font-poppins ${
-            isSpecial ? 'text-white' : 'text-foreground'
-          }`}>
+          {/* Content */}
+          <div className="relative z-10 h-full flex flex-col justify-center p-8 md:p-12 max-w-xl">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 rounded-full bg-tech-yellow/20 flex items-center justify-center">
+                <IconComponent className="h-6 w-6 text-tech-yellow" />
+              </div>
+              <span className="text-tech-yellow text-sm font-semibold tracking-wider uppercase">Featured</span>
+            </div>
+            
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 font-poppins">
+              {title}
+            </h3>
+            
+            <p className="text-white/80 text-sm md:text-base mb-6 font-nunito leading-relaxed">
+              {description}
+            </p>
+            
+            <Button 
+              size="lg" 
+              className="w-fit bg-tech-yellow text-black hover:bg-tech-yellow/90 font-nunito font-bold transition-all duration-300 hover:translate-x-1"
+              asChild
+            >
+              <Link to="/streaming" className="flex items-center gap-2">
+                Stream Now
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`w-full ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
+      <div className="group relative bg-card border border-border/50 overflow-hidden transition-all duration-500 hover:shadow-xl hover:border-transparent hover:-translate-y-1">
+        {/* Accent top border */}
+        <div 
+          className={`absolute top-0 left-0 right-0 h-1 ${colors.bg} transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}
+        />
+        
+        {/* Image Section */}
+        <div className="relative h-48 overflow-hidden bg-muted">
+          {images.length > 0 && (
+            <>
+              <img 
+                src={images[1] || images[0]} 
+                alt={title}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-60" />
+            </>
+          )}
+          
+          {/* Icon Badge */}
+          <div className={`absolute bottom-4 left-4 w-12 h-12 rounded-lg ${colors.bg} flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all duration-300`}>
+            <IconComponent className="h-6 w-6 text-white" />
+          </div>
+        </div>
+        
+        {/* Content Section */}
+        <div className="p-6">
+          <h3 className="text-lg font-bold text-foreground mb-2 font-poppins group-hover:text-tech-navy dark:group-hover:text-tech-yellow transition-colors duration-300">
             {title}
           </h3>
           
-          {images.length > 1 && (
-            <div className="mb-3 border border-border overflow-hidden flex-shrink-0 rounded-xl bg-background/90">
-              <img 
-                src={images[1] || images[0]} 
-                alt={`${title} preview`}
-                className="w-full h-44 object-cover"
-              />
+          <p className="text-muted-foreground text-sm mb-4 font-nunito leading-relaxed line-clamp-3">
+            {description}
+          </p>
+          
+          {/* Price Tag */}
+          {price && (
+            <div className="mb-4">
+              <span className={`inline-block px-3 py-1 text-xs font-semibold ${colors.bg} text-white rounded-full`}>
+                {price}
+              </span>
             </div>
           )}
-
-          <div className="relative mb-2 flex-grow">
-            <p className={`text-xs font-bold leading-relaxed p-3 border relative z-10 font-nunito rounded-lg ${
-              isSpecial 
-                ? 'text-white bg-white/10 border-white/30' 
-                : 'text-foreground bg-foreground/5 border-border'
-            }`}>
-              {description}
-            </p>
-          </div>
-
-          <div className="flex items-center justify-end mt-auto gap-1">
-            {!isSpecial && (
-              <Button 
-                variant="outline" 
-                size="sm" 
-                asChild
-                className={`flex items-center gap-1 transition-colors text-xs px-2 h-7 border font-nunito font-bold rounded-lg ${
-                  buttonColor === 'red' ? 'bg-tech-red border-tech-red text-white hover:bg-tech-red/90' :
-                  buttonColor === 'yellow' ? 'bg-tech-yellow border-tech-yellow text-black hover:bg-tech-yellow/90' :
-                  buttonColor === 'blue' ? 'bg-tech-blue border-tech-blue text-white hover:bg-tech-blue/90' :
-                  buttonColor === 'navy' ? 'bg-tech-navy border-tech-navy text-white hover:bg-tech-navy/90' :
-                  'bg-black border-black text-white hover:bg-black/90'
-                }`}
-              >
-                <Link to={`/services/${serviceId}`} className="flex items-center gap-1">
-                  {buttonText}
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </Button>
-            )}
-
-            {isSpecial && (
-              <Button 
-                size="sm" 
-                className="text-xs px-2 h-7 bg-tech-yellow text-black hover:bg-tech-yellow/90 font-nunito font-bold rounded-lg"
-                asChild
-              >
-                <Link to="/streaming">
-                  Hub
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </Button>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+          
+          {/* Action Button */}
+          <Link 
+            to={`/services/${serviceId}`}
+            className={`inline-flex items-center gap-2 text-sm font-semibold ${colors.icon} hover:gap-3 transition-all duration-300 font-nunito`}
+          >
+            {buttonText}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
     </div>
   );
 };
