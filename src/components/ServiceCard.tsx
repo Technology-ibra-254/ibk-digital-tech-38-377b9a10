@@ -133,14 +133,14 @@ const ServiceCard = ({
 
   return (
     <div className={`w-full ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
-      <div className="group relative bg-card border border-border/50 overflow-hidden transition-all duration-500 hover:shadow-xl hover:border-transparent hover:-translate-y-1">
+      <div className="group relative bg-card border border-border/50 dark:border-transparent dark:bg-transparent overflow-hidden transition-all duration-500 hover:shadow-xl dark:hover:shadow-none hover:border-transparent hover:-translate-y-1">
         {/* Accent top border */}
         <div 
           className={`absolute top-0 left-0 right-0 h-1 ${colors.bg} transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}
         />
         
         {/* Image Section */}
-        <div className="relative h-48 overflow-hidden bg-muted">
+        <div className="relative h-48 overflow-hidden bg-muted dark:bg-transparent">
           {images.length > 0 && (
             <>
               <img 
