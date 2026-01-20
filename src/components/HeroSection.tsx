@@ -46,10 +46,10 @@ const HeroSection = () => {
 
       {/* Main Content Container */}
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="min-h-screen flex flex-col justify-center py-24 md:py-32">
+        <div className="min-h-screen flex flex-col justify-between py-24 md:py-32 pb-8 md:pb-12">
           
           {/* Content Wrapper */}
-          <div className="w-full max-w-2xl space-y-6 md:space-y-8">
+          <div className="w-full max-w-2xl space-y-5 md:space-y-6">
             
             {/* Identity Block */}
             <div className="space-y-3 animate-fade-in" style={{ animationDelay: '0.1s' }}>
@@ -111,27 +111,27 @@ const HeroSection = () => {
                 View My Projects
               </button>
             </div>
-
-            {/* Social Links */}
-            <div className="space-y-2 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-              <p className="text-white/50 text-xs font-medium uppercase tracking-wider">Connect with me</p>
-              <div className="flex flex-wrap gap-2">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-xl ${social.color} ${social.hoverColor} text-white transition-all duration-300 hover:scale-110 shadow-lg`}
-                    aria-label={social.name}
-                  >
-                    <social.icon className="w-4 h-4 md:w-5 md:h-5" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
           </div>
+
+          {/* Social Links - Positioned at bottom */}
+          <div className="w-full max-w-2xl animate-fade-in" style={{ animationDelay: '0.6s' }}>
+            <p className="text-white/50 text-xs font-medium uppercase tracking-wider mb-2">Connect with me</p>
+            <div className="flex flex-wrap gap-2">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-xl ${social.color} ${social.hoverColor} text-white transition-all duration-300 hover:scale-110 shadow-lg`}
+                  aria-label={social.name}
+                >
+                  <social.icon className="w-4 h-4 md:w-5 md:h-5" />
+                </a>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
