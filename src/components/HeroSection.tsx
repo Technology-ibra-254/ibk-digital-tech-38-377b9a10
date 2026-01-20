@@ -18,9 +18,9 @@ const HeroSection = () => {
     { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'bg-[#25D366]', hoverColor: 'hover:bg-[#1da851]' },
     { name: 'Facebook', icon: FaFacebookF, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'bg-[#1877F2]', hoverColor: 'hover:bg-[#0d65d9]' },
     { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/officialahim11.ke', color: 'bg-gradient-to-br from-[#833AB4] via-[#E4405F] to-[#FCAF45]', hoverColor: 'hover:opacity-90' },
-    { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'bg-black', hoverColor: 'hover:bg-zinc-800' },
+    { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'bg-black ring-1 ring-white/40', hoverColor: 'hover:bg-zinc-800' },
     { name: 'LinkedIn', icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'bg-[#0A66C2]', hoverColor: 'hover:bg-[#084d94]' },
-    { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'bg-black', hoverColor: 'hover:bg-zinc-800' },
+    { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'bg-black ring-1 ring-white/40', hoverColor: 'hover:bg-zinc-800' },
   ];
 
   const serviceTags = [
