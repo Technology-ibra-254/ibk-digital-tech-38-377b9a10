@@ -5,12 +5,14 @@ import { MapPin, ArrowRight } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
+import { useParallax } from "@/hooks/useParallax";
 
 const HeroSection = () => {
   const navigate = useNavigate();
   
   const roles = ['Software Developer', 'Graphics Designer', 'Online Services Provider'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
+  const parallaxOffset = useParallax(0.3);
 
   const socialLinks = [
     { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'bg-[#25D366]', hoverColor: 'hover:bg-[#1da851]' },
@@ -35,7 +37,8 @@ const HeroSection = () => {
         <img 
           src="/lovable-uploads/ibrahim-portrait-hero.jpg" 
           alt="K. Ibrahim - Founder of iBk Digital Tech"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-top scale-110 transition-transform duration-100 will-change-transform"
+          style={{ transform: `translateY(${parallaxOffset}px) scale(1.1)` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
