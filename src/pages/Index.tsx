@@ -16,38 +16,38 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
-        <OpeningAnimation />
-        {/* Main scrollable content */}
-        <div>
-          {/* Fixed header */}
-          <div className="fixed top-0 left-0 right-0 z-[100]">
-            <Navigation />
-          </div>
-          
-          {/* Main content with top padding for fixed header */}
-          <div className="pt-20">
-            <div className="animate-fade-in-up">
-              <HeroSection />
-            </div>
-            
-            <div id="services" className="scroll-reveal stagger-1">
-              <ServicesSection />
-            </div>
-            <div id="tools" className="scroll-reveal stagger-2">
-              <ToolsSection />
-            </div>
-            <div className="scroll-reveal stagger-25">
-              <TestimonialsSection />
-            </div>
-            <div id="faq" className="scroll-reveal stagger-4">
-              <FAQSection />
-            </div>
-            <div id="contact" className="scroll-reveal stagger-5">
-              <Footer />
-            </div>
-          </div>
-        </div>
+      <OpeningAnimation />
+      
+      {/* Fixed header */}
+      <div className="fixed top-0 left-0 right-0 z-[100]">
+        <Navigation />
       </div>
+      
+      {/* Main content with top padding for fixed header */}
+      <main className="pt-20">
+        <HeroSection />
+        
+        <section id="services" className="scroll-reveal-up">
+          <ServicesSection />
+        </section>
+        
+        <section id="tools" className="scroll-reveal-left">
+          <ToolsSection />
+        </section>
+        
+        <section className="scroll-reveal-right">
+          <TestimonialsSection />
+        </section>
+        
+        <section id="faq" className="scroll-reveal-scale">
+          <FAQSection />
+        </section>
+        
+        <section id="contact" className="scroll-reveal-fade">
+          <Footer />
+        </section>
+      </main>
+    </div>
   );
 };
 
