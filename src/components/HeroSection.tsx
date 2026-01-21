@@ -6,6 +6,7 @@ import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "re
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useParallax } from "@/hooks/useParallax";
+import { useScrollZoom } from "@/hooks/useScrollZoom";
 
 const HeroSection = () => {
   const navigate = useNavigate();
@@ -13,6 +14,7 @@ const HeroSection = () => {
   const roles = ['Software Developer', 'Graphics Designer', 'Online Services Provider'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
   const parallaxOffset = useParallax(0.3);
+  const zoomScale = useScrollZoom({ startScale: 1.15, endScale: 1, speed: 0.0003 });
 
   const socialLinks = [
     { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'bg-[#25D366]', hoverColor: 'hover:bg-[#1da851]' },
@@ -31,46 +33,48 @@ const HeroSection = () => {
   ];
 
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden">
-      {/* Background Image with Overlays */}
-      <div className="absolute inset-0">
+    <section id="home" className="h-screen relative overflow-hidden">
+      {/* Background Image with Zoom Effect */}
+      <div 
+        className="absolute inset-0 transition-transform duration-300 ease-out will-change-transform"
+        style={{ transform: `scale(${zoomScale})` }}
+      >
         <img 
           src="/lovable-uploads/ibrahim-portrait-hero.jpg" 
           alt="K. Ibrahim - Founder of iBk Digital Tech"
-          className="w-full h-full object-cover object-top scale-110 transition-transform duration-100 will-change-transform"
-          style={{ transform: `translateY(${parallaxOffset}px) scale(1.1)` }}
+          className="w-full h-full object-cover object-top"
+          style={{ transform: `translateY(${parallaxOffset}px)` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
       </div>
 
       {/* Main Content Container */}
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="min-h-screen flex flex-col justify-between py-24 md:py-32 pb-8 md:pb-12">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 h-full">
+        <div className="h-full flex flex-col justify-between pt-28 md:pt-32 pb-6 md:pb-10">
           
-          {/* Content Wrapper */}
-          <div className="w-full max-w-2xl space-y-5 md:space-y-6">
+          {/* Top Content - Identity */}
+          <div className="w-full max-w-2xl space-y-2 md:space-y-3 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight font-poppins leading-[1.1]">
+              Hi, I'm
+              <span className="block text-tech-yellow mt-1">K. IBRAHIM</span>
+            </h1>
             
-            {/* Identity Block */}
-            <div className="space-y-3 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight font-poppins leading-[1.1]">
-                Hi, I'm
-                <span className="block text-tech-yellow mt-1 md:mt-2">K. IBRAHIM</span>
-              </h1>
-              
-              <div className="flex flex-wrap items-center gap-x-3 text-base md:text-lg text-white/90 font-nunito">
-                <span className="text-tech-yellow font-medium">{typedRole}</span>
-                <span className="animate-pulse text-tech-yellow">|</span>
-                <span>5+ Years Experience</span>
-              </div>
-              
-              <p className="text-sm md:text-base text-white/70 font-nunito">
-                Founder of <span className="text-tech-orange font-medium">iBk Digital Tech</span>
-              </p>
+            <div className="flex flex-wrap items-center gap-x-3 text-base md:text-lg text-white/90 font-nunito">
+              <span className="text-tech-yellow font-medium">{typedRole}</span>
+              <span className="animate-pulse text-tech-yellow">|</span>
+              <span>5+ Years Experience</span>
             </div>
+            
+            <p className="text-sm md:text-base text-white/70 font-nunito">
+              Founder of <span className="text-tech-orange font-medium">iBk Digital Tech</span>
+            </p>
+          </div>
 
+          {/* Bottom Content - Description, Tags, CTA */}
+          <div className="w-full max-w-2xl space-y-4 md:space-y-5">
             {/* Description & Location */}
-            <div className="space-y-3 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+            <div className="space-y-2 animate-fade-in" style={{ animationDelay: '0.3s' }}>
               <p className="text-sm md:text-base text-white/80 leading-relaxed font-nunito max-w-xl">
                 I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
               </p>

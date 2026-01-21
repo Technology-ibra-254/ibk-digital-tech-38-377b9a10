@@ -1,29 +1,36 @@
-import { useEffect, RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export const useScrollZoom = (ref: RefObject<HTMLElement>, options = { startScale: 1.1, endScale: 1 }) => {
+export const useScrollZoom = (options = { startScale: 1.05, endScale: 1, speed: 0.0003 }) => {
+  const [scale, setScale] = useState(options.startScale);
+  const rafRef = useRef<number | null>(null);
+
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
     const handleScroll = () => {
-      const rect = element.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const elementCenter = rect.top + rect.height / 2;
+      if (rafRef.current) return;
       
-      // Calculate progress: 0 when entering viewport, 1 when centered, then back to 0
-      const progress = Math.max(0, Math.min(1, 1 - Math.abs(elementCenter - windowHeight / 2) / (windowHeight / 2)));
-      
-      // Interpolate scale based on progress
-      const scale = options.startScale - (options.startScale - options.endScale) * progress;
-      
-      element.style.transform = `scale(${scale})`;
-      element.style.transition = 'transform 0.3s ease-out';
+      rafRef.current = requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        const windowHeight = window.innerHeight;
+        
+        // Calculate progress based on scroll position (0 to 1 over first viewport)
+        const progress = Math.min(1, scrollY / windowHeight);
+        
+        // Smooth zoom out from startScale to endScale
+        const newScale = options.startScale - (options.startScale - options.endScale) * progress;
+        
+        setScale(Math.max(options.endScale, newScale));
+        rafRef.current = null;
+      });
     };
 
-    // Initial check
     handleScroll();
-    
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [ref, options.startScale, options.endScale]);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [options.startScale, options.endScale]);
+
+  return scale;
 };
