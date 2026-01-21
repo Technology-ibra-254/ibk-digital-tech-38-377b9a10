@@ -4,19 +4,19 @@ const PageLoader = () => {
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-background">
       {/* Windows-style circular spinning dots */}
-      <div className="relative w-12 h-12">
+      <div className="relative w-20 h-20">
         {[...Array(5)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-2.5 h-2.5 rounded-full bg-tech-blue"
+            className="absolute w-3 h-3 rounded-full bg-tech-blue"
             style={{
               top: '50%',
               left: '50%',
-              marginTop: '-5px',
-              marginLeft: '-5px',
-              animation: `windowsCircle 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
-              animationDelay: `${-0.12 * (5 - i)}s`,
-              transformOrigin: '5px 24px',
+              marginTop: '-6px',
+              marginLeft: '-6px',
+              animation: `windowsCircle 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
+              animationDelay: `${-0.25 * (5 - i)}s`,
+              transformOrigin: '6px 40px',
             }}
           />
         ))}
