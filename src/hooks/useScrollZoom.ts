@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import * as React from 'react';
 
 export const useScrollZoom = (options = { startScale: 1.05, endScale: 1, speed: 0.0003 }) => {
-  const [scale, setScale] = useState(options.startScale);
-  const rafRef = useRef<number | null>(null);
+  const [scale, setScale] = React.useState(options.startScale);
+  const rafRef = React.useRef<number | null>(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const handleScroll = () => {
       if (rafRef.current) return;
       
