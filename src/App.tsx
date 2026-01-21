@@ -9,6 +9,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import FloatingChatbot from "./components/FloatingChatbot";
 import SplashScreen from "./components/SplashScreen";
 import PageLoader from "./components/PageLoader";
+import { useNProgress } from "./hooks/useNProgress";
 
 // Lazy load all pages
 const Index = React.lazy(() => import("./pages/Index"));
@@ -31,6 +32,9 @@ const AppContent = () => {
   const [showSplash, setShowSplash] = React.useState(true);
   const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
   const location = useLocation();
+  
+  // Initialize NProgress for route changes
+  useNProgress();
 
   React.useEffect(() => {
     // Only show splash on first visit to homepage
