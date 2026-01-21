@@ -5,7 +5,6 @@ import { MapPin, ArrowRight } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
-import { useParallax } from "@/hooks/useParallax";
 import { useScrollZoom } from "@/hooks/useScrollZoom";
 
 const HeroSection = () => {
@@ -13,8 +12,7 @@ const HeroSection = () => {
   
   const roles = ['Software Developer', 'Graphics Designer', 'Online Services Provider'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
-  const parallaxOffset = useParallax(0.3);
-  const zoomScale = useScrollZoom({ startScale: 1.15, endScale: 1, speed: 0.0003 });
+  const zoomScale = useScrollZoom({ startScale: 1.2, endScale: 1, speed: 0.0003 });
 
   const socialLinks = [
     { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'bg-[#25D366]', hoverColor: 'hover:bg-[#1da851]' },
@@ -34,16 +32,15 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="h-screen relative overflow-hidden">
-      {/* Background Image with Zoom Effect */}
+      {/* Background Image with WordPress-style Zoom Out Effect */}
       <div 
-        className="absolute inset-0 transition-transform duration-300 ease-out will-change-transform"
+        className="absolute inset-0 origin-center transition-transform duration-500 ease-out will-change-transform"
         style={{ transform: `scale(${zoomScale})` }}
       >
         <img 
           src="/lovable-uploads/ibrahim-portrait-hero.jpg" 
           alt="K. Ibrahim - Founder of iBk Digital Tech"
-          className="w-full h-full object-cover object-top"
-          style={{ transform: `translateY(${parallaxOffset}px)` }}
+          className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
