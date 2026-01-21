@@ -69,67 +69,67 @@ const HeroSection = () => {
         
         {/* Main Content - Fills available space */}
         <div className="flex-1 flex flex-col justify-center">
-          <div className="max-w-2xl space-y-5 animate-fade-in">
+          <div className="max-w-2xl space-y-8 animate-fade-in">
             
             {/* Welcome & Name Section */}
-            <div className="space-y-3">
-              <p className="text-tech-yellow text-base md:text-lg font-medium">
+            <div className="space-y-4">
+              <p className="text-tech-yellow text-lg md:text-xl font-medium">
                 Welcome to my portfolio
               </p>
-              <div className="space-y-1">
-                <p className="text-white/60 text-base md:text-lg font-light">I'm</p>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[0.9]">
+              <div className="space-y-2">
+                <p className="text-white/60 text-lg md:text-xl font-light">I'm</p>
+                <h1 className="text-5xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-[0.9]">
                   K. IBRAHIM
                 </h1>
               </div>
-              <div className="flex items-center gap-3 pt-1">
-                <div className="w-10 h-[2px] bg-tech-yellow" />
-                <span className="text-white/90 font-light text-base md:text-lg">
+              <div className="flex items-center gap-3 pt-2">
+                <div className="w-12 h-[2px] bg-tech-yellow" />
+                <span className="text-white/90 font-light text-lg md:text-xl">
                   {typedRole}
                   <span className="animate-pulse text-tech-yellow ml-1">|</span>
                 </span>
               </div>
               
               {/* Stats Row */}
-              <div className="flex items-center gap-5 pt-2">
+              <div className="flex items-center gap-6 pt-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xl md:text-2xl font-bold text-white">5+</span>
-                  <span className="text-white/40 text-xs uppercase tracking-wider">Years Exp.</span>
+                  <span className="text-2xl md:text-3xl font-bold text-white">5+</span>
+                  <span className="text-white/40 text-sm uppercase tracking-wider">Years Exp.</span>
                 </div>
-                <div className="w-px h-5 bg-white/20" />
+                <div className="w-px h-6 bg-white/20" />
                 <div className="flex items-center gap-2">
-                  <span className="text-white font-semibold text-xs">Founder</span>
-                  <span className="text-tech-yellow text-xs font-medium">iBk Digital Tech</span>
+                  <span className="text-white font-semibold text-sm">Founder</span>
+                  <span className="text-tech-yellow text-sm font-medium">iBk Digital Tech</span>
                 </div>
               </div>
             </div>
 
             {/* Description */}
-            <p className="text-white/50 text-sm md:text-base leading-relaxed max-w-lg">
+            <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-lg">
               Helping brands establish a powerful digital presence through modern web solutions, 
               creative design, and reliable tech support.
             </p>
             
             {/* Location */}
             <div className="flex items-center gap-2 text-white/40">
-              <MapPin className="w-3.5 h-3.5" />
-              <span className="text-xs">Based in Kenya • Working Worldwide</span>
+              <MapPin className="w-4 h-4" />
+              <span className="text-sm">Based in Kenya • Working Worldwide</span>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-4">
               <Button 
                 onClick={() => navigate('/send-message')}
-                className="bg-white text-black hover:bg-white/90 font-semibold py-5 px-8 text-xs uppercase tracking-wider transition-all duration-300 group"
+                className="bg-white text-black hover:bg-white/90 font-semibold py-6 px-10 text-sm uppercase tracking-wider transition-all duration-300 group"
               >
                 Start a Project
-                <ArrowRight className="ml-2 w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
               
               <Button 
                 onClick={() => navigate('/my-projects')}
                 variant="ghost"
-                className="text-white hover:text-white hover:bg-white/10 font-semibold py-5 px-6 text-xs uppercase tracking-wider transition-all duration-300 border border-white/20 hover:border-white/40"
+                className="text-white hover:text-white hover:bg-white/10 font-semibold py-6 px-8 text-sm uppercase tracking-wider transition-all duration-300 border border-white/20 hover:border-white/40"
               >
                 View Work
               </Button>
