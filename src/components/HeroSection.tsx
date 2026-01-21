@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown, Code, Palette, Globe } from "lucide-react";
+import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
@@ -19,27 +19,6 @@ const HeroSection = () => {
     { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'text-white' },
     { name: 'LinkedIn', icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'text-blue-400' },
     { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'text-white' },
-  ];
-
-  const services = [
-    { 
-      label: 'Web Development', 
-      icon: Code, 
-      path: '/service/personal-brand-website',
-      description: 'Custom websites & applications'
-    },
-    { 
-      label: 'Graphics Design', 
-      icon: Palette, 
-      path: '/service/business-logo-branding',
-      description: 'Branding & visual identity'
-    },
-    { 
-      label: 'Online Services', 
-      icon: Globe, 
-      path: '/service/online-it-services',
-      description: 'Digital solutions & support'
-    },
   ];
 
   const scrollToNext = () => {
@@ -62,10 +41,10 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
       </div>
 
-      {/* Vertical Side Bar - Left */}
+      {/* Vertical Side Bar - Left (Desktop) */}
       <div className="absolute left-0 top-0 bottom-0 w-16 md:w-20 hidden lg:flex flex-col items-center justify-between py-8 z-20">
-        <div className="w-px h-24 bg-gradient-to-b from-transparent via-white/30 to-white/10" />
-        <div className="flex flex-col items-center gap-6">
+        <div className="w-px h-20 bg-gradient-to-b from-transparent via-white/30 to-white/10" />
+        <div className="flex flex-col items-center gap-5">
           {socialLinks.slice(0, 4).map((social) => (
             <a
               key={social.name}
@@ -79,146 +58,98 @@ const HeroSection = () => {
             </a>
           ))}
         </div>
-        <div className="w-px h-24 bg-gradient-to-t from-transparent via-white/30 to-white/10" />
+        <div className="w-px h-20 bg-gradient-to-t from-transparent via-white/30 to-white/10" />
       </div>
       
       {/* Main Content */}
       <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col justify-start pt-28 md:pt-32 pb-20">
+        <div className="min-h-screen flex flex-col justify-center py-20">
           
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-8 animate-fade-in">
-              
-              {/* Welcome & Name Section */}
-              <div className="space-y-4">
-                <p className="text-tech-yellow text-lg md:text-xl font-medium">
-                  Welcome to my portfolio
-                </p>
-                <div className="space-y-2">
-                  <p className="text-white/60 text-lg md:text-xl font-light">I'm</p>
-                  <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter leading-[0.85]">
-                    K. IBRAHIM
-                  </h1>
-                </div>
-                <div className="flex items-center gap-3 pt-2">
-                  <div className="w-12 h-[2px] bg-tech-yellow" />
-                  <span className="text-white/90 font-light text-xl md:text-2xl">
-                    {typedRole}
-                    <span className="animate-pulse text-tech-yellow ml-1">|</span>
-                  </span>
-                </div>
-                
-                {/* Stats Row - Below Typing */}
-                <div className="flex items-center gap-6 pt-4">
-                  <div>
-                    <span className="text-2xl md:text-3xl font-bold text-white">5+</span>
-                    <span className="text-white/40 text-xs uppercase tracking-wider ml-2">Years Exp.</span>
-                  </div>
-                  <div className="w-px h-6 bg-white/20" />
-                  <div>
-                    <span className="text-white font-semibold text-sm">Founder</span>
-                    <span className="text-tech-yellow text-sm font-medium ml-2">iBk Digital Tech</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Description - Clean Editorial Style */}
-              <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-xl font-light">
-                Helping brands establish a powerful digital presence through modern web solutions, 
-                creative design, and reliable tech support.
+          {/* Content */}
+          <div className="max-w-2xl space-y-6 animate-fade-in">
+            
+            {/* Welcome & Name Section */}
+            <div className="space-y-3">
+              <p className="text-tech-yellow text-base md:text-lg font-medium">
+                Welcome to my portfolio
               </p>
+              <div className="space-y-1">
+                <p className="text-white/60 text-base md:text-lg font-light">I'm</p>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[0.9]">
+                  K. IBRAHIM
+                </h1>
+              </div>
+              <div className="flex items-center gap-3 pt-1">
+                <div className="w-10 h-[2px] bg-tech-yellow" />
+                <span className="text-white/90 font-light text-base md:text-lg">
+                  {typedRole}
+                  <span className="animate-pulse text-tech-yellow ml-1">|</span>
+                </span>
+              </div>
               
-              {/* Location */}
-              <div className="flex items-center gap-2 text-white/50">
-                <MapPin className="w-4 h-4" />
-                <span className="text-sm">Based in Kenya • Working Worldwide</span>
-              </div>
-
-              {/* CTA Buttons - WordPress Style */}
-              <div className="flex flex-wrap items-center gap-4 pt-4">
-                <Button 
-                  onClick={() => navigate('/send-message')}
-                  className="bg-white text-black hover:bg-white/90 font-semibold py-6 px-10 text-sm uppercase tracking-wider transition-all duration-300 group"
-                >
-                  Start a Project
-                  <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-                
-                <Button 
-                  onClick={() => navigate('/my-projects')}
-                  variant="ghost"
-                  className="text-white hover:text-white hover:bg-white/10 font-semibold py-6 px-8 text-sm uppercase tracking-wider transition-all duration-300 border border-white/20 hover:border-white/40"
-                >
-                  View Work
-                </Button>
-              </div>
-            </div>
-
-            {/* Right Side - Services Cards */}
-            <div className="lg:col-span-5 hidden lg:block">
-              <div className="space-y-6">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="w-8 h-[1px] bg-white/30" />
-                  <h3 className="text-white/50 text-xs uppercase tracking-[0.3em]">Services</h3>
+              {/* Stats Row */}
+              <div className="flex items-center gap-5 pt-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl md:text-2xl font-bold text-white">5+</span>
+                  <span className="text-white/40 text-xs uppercase tracking-wider">Years Exp.</span>
                 </div>
-                
-                <div className="space-y-4">
-                  {services.map((service, index) => (
-                    <button
-                      key={service.label}
-                      onClick={() => navigate(service.path)}
-                      className="group w-full p-6 hover:bg-white/5 transition-all duration-500 text-left"
-                      style={{ animationDelay: `${index * 100}ms` }}
-                    >
-                      <div className="flex items-center gap-5">
-                        <div className="w-12 h-12 flex items-center justify-center">
-                          <service.icon className="w-6 h-6 text-white/50 group-hover:text-white transition-colors" />
-                        </div>
-                        <div className="flex-1">
-                          <span className="text-white text-base font-semibold block">{service.label}</span>
-                          <p className="text-white/40 text-sm mt-1">{service.description}</p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-white/60 transition-all group-hover:translate-x-1" />
-                      </div>
-                    </button>
-                  ))}
+                <div className="w-px h-5 bg-white/20" />
+                <div className="flex items-center gap-2">
+                  <span className="text-white font-semibold text-xs">Founder</span>
+                  <span className="text-tech-yellow text-xs font-medium">iBk Digital Tech</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Mobile Services Row */}
-          <div className="lg:hidden flex flex-wrap gap-3 mt-10 animate-fade-in">
-            {services.map((service) => (
-              <button
-                key={service.label}
-                onClick={() => navigate(service.path)}
-                className="flex items-center gap-2 px-5 py-3 text-white text-xs font-medium uppercase tracking-wider hover:bg-white/5 transition-all"
+            {/* Description */}
+            <p className="text-white/50 text-sm md:text-base leading-relaxed max-w-lg">
+              Helping brands establish a powerful digital presence through modern web solutions, 
+              creative design, and reliable tech support.
+            </p>
+            
+            {/* Location */}
+            <div className="flex items-center gap-2 text-white/40">
+              <MapPin className="w-3.5 h-3.5" />
+              <span className="text-xs">Based in Kenya • Working Worldwide</span>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Button 
+                onClick={() => navigate('/send-message')}
+                className="bg-white text-black hover:bg-white/90 font-semibold py-5 px-8 text-xs uppercase tracking-wider transition-all duration-300 group"
               >
-                <service.icon className="w-4 h-4 text-white/70" />
-                {service.label}
-              </button>
-            ))}
+                Start a Project
+                <ArrowRight className="ml-2 w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </Button>
+              
+              <Button 
+                onClick={() => navigate('/my-projects')}
+                variant="ghost"
+                className="text-white hover:text-white hover:bg-white/10 font-semibold py-5 px-6 text-xs uppercase tracking-wider transition-all duration-300 border border-white/20 hover:border-white/40"
+              >
+                View Work
+              </Button>
+            </div>
           </div>
 
         </div>
       </div>
 
       {/* Mobile Social Links - Left Aligned */}
-      <div className="lg:hidden absolute bottom-24 left-6 z-10 flex items-center gap-4">
-        <span className="text-white/40 text-xs uppercase tracking-wider">Connect</span>
-        <span className="w-6 h-px bg-white/20" />
+      <div className="lg:hidden absolute bottom-20 left-6 z-10 flex items-center gap-3">
+        <span className="text-white/40 text-[10px] uppercase tracking-wider">Connect</span>
+        <span className="w-4 h-px bg-white/20" />
         {socialLinks.map((social) => (
           <a
             key={social.name}
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/30 rounded-full p-1' : ''}`}
+            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/30 rounded-full p-0.5' : ''}`}
             aria-label={social.name}
           >
-            <social.icon className="w-5 h-5" />
+            <social.icon className="w-4 h-4" />
           </a>
         ))}
       </div>
@@ -226,10 +157,10 @@ const HeroSection = () => {
       {/* Scroll Indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white transition-colors"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-white/30 hover:text-white transition-colors"
         aria-label="Scroll to next section"
       >
-        <ChevronDown className="w-5 h-5 animate-bounce" />
+        <ChevronDown className="w-4 h-4 animate-bounce" />
       </button>
 
       {/* Bottom Line */}
