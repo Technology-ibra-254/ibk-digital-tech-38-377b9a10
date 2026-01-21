@@ -67,6 +67,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- NProgress CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css" />
+    <style>
+      #nprogress .bar {
+        background: hsl(45, 93%, 47%) !important;
+        height: 2px !important;
+      }
+      #nprogress .peg {
+        box-shadow: 0 0 10px hsl(45, 93%, 47%), 0 0 5px hsl(45, 93%, 47%) !important;
+      }
+    </style>
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+    <script>
+      NProgress.configure({ showSpinner: false, minimum: 0.1, speed: 400, trickleSpeed: 200 });
+      NProgress.start();
+    </script>
   </head>
 
   <body>
