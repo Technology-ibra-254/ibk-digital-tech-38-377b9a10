@@ -866,10 +866,9 @@ html {
   transition: transform 0.1s ease-out;
 }
 
-/* Modern glassmorphism effects */
+/* Solid background effect (glassmorphism removed) */
 .glass-effect {
-  backdrop-filter: blur(20px) saturate(180%);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(0, 0, 0, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 

@@ -821,7 +821,7 @@ const TechDetail = () => {
               }
             }, 100);
           }}
-          className="bg-background/80 backdrop-blur-sm"
+          className="bg-background"
         >
           <ArrowLeft className="h-5 w-5" />
           <span className="sr-only">Back</span>
@@ -853,7 +853,7 @@ const TechDetail = () => {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center scroll-reveal stagger-1">
-            <div className="inline-block px-4 py-2 backdrop-blur-sm rounded-full mb-6" style={{ backgroundColor: `${accentColor}33` }}>
+            <div className="inline-block px-4 py-2 rounded-full mb-6" style={{ backgroundColor: `${accentColor}33` }}>
               <span className="font-semibold font-nunito" style={{ color: accentColor }}>{tech.category}</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins drop-shadow-lg">
@@ -884,7 +884,7 @@ const TechDetail = () => {
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Common Use Cases</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {tech.useCases.map((useCase, index) => (
-                  <div key={index} className="flex items-start bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-4 transition-all duration-300" style={{ borderColor: `${accentColor}80` }}>
+                  <div key={index} className="flex items-start bg-background border border-border/20 rounded-lg p-4 transition-all duration-300" style={{ borderColor: `${accentColor}80` }}>
                     <div className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0" style={{ backgroundColor: accentColor }}></div>
                     <span className="text-foreground/80 font-nunito">{useCase}</span>
                   </div>
@@ -925,7 +925,7 @@ const TechDetail = () => {
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Projects Using {tech.title}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {tech.projects.map((project, index) => (
-                  <div key={index} className="bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-5 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${accentColor}80` }}>
+                  <div key={index} className="bg-background border border-border/20 rounded-lg p-5 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${accentColor}80` }}>
                     <div className="flex items-start">
                       <div className="w-8 h-8 rounded-full flex items-center justify-center mr-3 flex-shrink-0" style={{ backgroundColor: `${accentColor}33` }}>
                         <span className="font-bold font-poppins" style={{ color: accentColor }}>{index + 1}</span>

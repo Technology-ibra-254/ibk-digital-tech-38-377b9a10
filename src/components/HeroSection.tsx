@@ -41,11 +41,11 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
       </div>
 
-      {/* Vertical Side Bar - Left (Desktop) */}
+      {/* Vertical Side Bar - Left (Desktop) - Larger Icons */}
       <div className="absolute left-0 top-0 bottom-0 w-16 md:w-20 hidden lg:flex flex-col items-center justify-between py-8 z-20">
         <div className="w-px h-20 bg-gradient-to-b from-transparent via-white/30 to-white/10" />
-        <div className="flex flex-col items-center gap-5">
-          {socialLinks.slice(0, 4).map((social) => (
+        <div className="flex flex-col items-center gap-6 animate-fade-in" style={{ animationDelay: '0.9s' }}>
+          {socialLinks.slice(0, 4).map((social, index) => (
             <a
               key={social.name}
               href={social.href}
@@ -53,8 +53,9 @@ const HeroSection = () => {
               rel="noopener noreferrer"
               className={`${social.color} transition-all duration-300 hover:scale-125 opacity-70 hover:opacity-100`}
               aria-label={social.name}
+              style={{ animationDelay: `${1 + index * 0.1}s` }}
             >
-              <social.icon className="w-4 h-4" />
+              <social.icon className="w-6 h-6" />
             </a>
           ))}
         </div>
@@ -64,25 +65,25 @@ const HeroSection = () => {
       {/* Main Content */}
       <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 h-screen flex flex-col">
         
-        {/* Top Spacer for Header */}
-        <div className="h-24 md:h-28 flex-shrink-0" />
+        {/* Top Spacer for Header - Reduced */}
+        <div className="h-20 md:h-24 flex-shrink-0" />
         
-        {/* Main Content - Fills available space */}
-        <div className="flex-1 flex flex-col justify-center">
-          <div className="max-w-2xl space-y-8 animate-fade-in">
+        {/* Main Content - Shifted up */}
+        <div className="flex-1 flex flex-col justify-start pt-4 md:pt-8">
+          <div className="max-w-2xl space-y-6">
             
-            {/* Welcome & Name Section */}
+            {/* Welcome & Name Section - Staggered animations */}
             <div className="space-y-4">
-              <p className="text-tech-yellow text-lg md:text-xl font-medium">
+              <p className="text-tech-yellow text-lg md:text-xl font-medium animate-fade-in" style={{ animationDelay: '0.1s' }}>
                 Welcome to my portfolio
               </p>
-              <div className="space-y-2">
+              <div className="space-y-2 animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 <p className="text-white/60 text-lg md:text-xl font-light">I'm</p>
                 <h1 className="text-5xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-[0.9]">
                   K. IBRAHIM
                 </h1>
               </div>
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-3 pt-2 animate-fade-in" style={{ animationDelay: '0.3s' }}>
                 <div className="w-12 h-[2px] bg-tech-yellow" />
                 <span className="text-white/90 font-light text-lg md:text-xl">
                   {typedRole}
@@ -91,7 +92,7 @@ const HeroSection = () => {
               </div>
               
               {/* Stats Row */}
-              <div className="flex items-center gap-6 pt-4">
+              <div className="flex items-center gap-6 pt-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl md:text-3xl font-bold text-white">5+</span>
                   <span className="text-white/40 text-sm uppercase tracking-wider">Years Exp.</span>
@@ -104,20 +105,20 @@ const HeroSection = () => {
               </div>
             </div>
 
-            {/* Description */}
-            <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-lg">
-              Helping brands establish a powerful digital presence through modern web solutions, 
-              creative design, and reliable tech support.
+            {/* Description - Updated */}
+            <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-lg animate-fade-in" style={{ animationDelay: '0.5s' }}>
+              Crafting stunning websites, mobile apps, and digital solutions that elevate your brand 
+              and drive real business results.
             </p>
             
             {/* Location */}
-            <div className="flex items-center gap-2 text-white/40">
+            <div className="flex items-center gap-2 text-white/40 animate-fade-in" style={{ animationDelay: '0.6s' }}>
               <MapPin className="w-4 h-4" />
               <span className="text-sm">Based in Kenya • Working Worldwide</span>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
               <Button 
                 onClick={() => navigate('/send-message')}
                 className="bg-white text-black hover:bg-white/90 font-semibold py-6 px-10 text-sm uppercase tracking-wider transition-all duration-300 group"
@@ -138,12 +139,12 @@ const HeroSection = () => {
         </div>
 
         {/* Bottom Spacer for Social/Scroll */}
-        <div className="h-28 md:h-32 flex-shrink-0" />
+        <div className="h-24 md:h-28 flex-shrink-0" />
         
       </div>
 
-      {/* Mobile Social Links - Left Aligned */}
-      <div className="lg:hidden absolute bottom-20 left-6 z-10 flex items-center gap-3">
+      {/* Mobile Social Links - Left Aligned - Larger Icons */}
+      <div className="lg:hidden absolute bottom-20 left-6 z-10 flex items-center gap-4 animate-fade-in" style={{ animationDelay: '0.8s' }}>
         <span className="text-white/40 text-[10px] uppercase tracking-wider">Connect</span>
         <span className="w-4 h-px bg-white/20" />
         {socialLinks.map((social) => (
@@ -152,10 +153,10 @@ const HeroSection = () => {
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/30 rounded-full p-0.5' : ''}`}
+            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/30 rounded-full p-1' : ''}`}
             aria-label={social.name}
           >
-            <social.icon className="w-4 h-4" />
+            <social.icon className="w-6 h-6" />
           </a>
         ))}
       </div>

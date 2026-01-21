@@ -72,7 +72,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
       <Button
         variant="outline"
         size="icon"
-        className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background/80 backdrop-blur-sm border-white/20 hover:bg-background/90"
+        className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border-white/20 hover:bg-background/90"
         onClick={scrollPrev}
         disabled={prevBtnDisabled}
       >
@@ -82,7 +82,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
       <Button
         variant="outline"
         size="icon"
-        className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background/80 backdrop-blur-sm border-white/20 hover:bg-background/90"
+        className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border-white/20 hover:bg-background/90"
         onClick={scrollNext}
         disabled={nextBtnDisabled}
       >
