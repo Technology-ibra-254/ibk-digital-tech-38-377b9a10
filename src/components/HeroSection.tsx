@@ -66,8 +66,18 @@ const HeroSection = () => {
             </p>
             
             {/* Founder */}
-            <p className="text-white/50 text-sm md:text-base uppercase tracking-[0.2em]">
+            <p className="text-white/50 text-xs md:text-sm uppercase tracking-[0.2em]">
               Founder of iBk Digital Tech
+            </p>
+
+            {/* Description */}
+            <p className="text-white/60 text-xs md:text-sm leading-relaxed max-w-lg">
+              I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
+            </p>
+            
+            {/* Location */}
+            <p className="text-white/40 text-xs md:text-sm">
+              Based in Kenya, Working Worldwide
             </p>
 
             {/* CTA Buttons */}
