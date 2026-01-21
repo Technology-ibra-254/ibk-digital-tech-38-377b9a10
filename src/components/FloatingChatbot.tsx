@@ -24,6 +24,27 @@ const FloatingChatbot = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isExpanded, setIsExpanded] = React.useState(false);
   const [isAiChatMode, setIsAiChatMode] = React.useState(false);
+  const [isPastHero, setIsPastHero] = React.useState(false);
+
+  // Track scroll position to show/hide floating buttons
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const heroSection = document.getElementById('home');
+      if (heroSection) {
+        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+        setIsPastHero(window.scrollY > heroBottom - 100);
+      } else {
+        // If no hero section, always show
+        setIsPastHero(true);
+      }
+    };
+
+    // Check initial position
+    handleScroll();
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
   const [messages, setMessages] = React.useState<Message[]>([
     {
       id: '1',
@@ -637,7 +658,11 @@ const FloatingChatbot = () => {
       )}
 
       {/* Floating Buttons - WhatsApp + Chatbot - Stacked vertically on mobile */}
-      <div className="fixed bottom-32 right-4 z-40 flex flex-col-reverse md:flex-row items-end md:items-center gap-3">
+      <div 
+        className={`fixed bottom-32 right-4 z-40 flex flex-col-reverse md:flex-row items-end md:items-center gap-3 transition-all duration-500 ${
+          isPastHero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
         {!isOpen && (
           <div className="hidden md:block bg-[#1E3A8A] px-4 py-2 rounded-2xl shadow-lg animate-fade-in relative before:content-[''] before:absolute before:right-[-12px] before:top-1/2 before:-translate-y-1/2 before:border-[10px] before:border-transparent before:border-l-[#1E3A8A]">
             <p className="text-sm font-semibold text-white whitespace-nowrap">Let's Chat</p>
