@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
+import { MapPin, ArrowRight, ChevronDown, Code, Palette, Headphones, Globe } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
@@ -13,12 +13,19 @@ const HeroSection = () => {
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
 
   const socialLinks = [
-    { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'hover:bg-green-500' },
-    { name: 'Facebook', icon: FaFacebookF, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'hover:bg-blue-600' },
-    { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/officialahim11.ke', color: 'hover:bg-pink-500' },
-    { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'hover:bg-gray-700' },
-    { name: 'LinkedIn', icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'hover:bg-blue-700' },
-    { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'hover:bg-gray-800' },
+    { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'hover:text-green-500' },
+    { name: 'Facebook', icon: FaFacebookF, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'hover:text-blue-500' },
+    { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/officialahim11.ke', color: 'hover:text-pink-500' },
+    { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'hover:text-white' },
+    { name: 'LinkedIn', icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'hover:text-blue-400' },
+    { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'hover:text-white' },
+  ];
+
+  const services = [
+    { label: 'Web Development', icon: Code, color: 'text-tech-blue' },
+    { label: 'Graphics Design', icon: Palette, color: 'text-tech-yellow' },
+    { label: 'Tech Support', icon: Headphones, color: 'text-tech-red' },
+    { label: 'Online Services', icon: Globe, color: 'text-green-400' },
   ];
 
   const scrollToNext = () => {
@@ -29,7 +36,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden">
+    <section id="home" className="min-h-screen relative overflow-hidden bg-black">
       {/* Background Image with Ken Burns Effect */}
       <div className="absolute inset-0 animate-ken-burns origin-center will-change-transform">
         <img 
@@ -37,129 +44,140 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        {/* Gradient overlay - darker on left for text, lighter on right to show face */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+        {/* Professional gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
       </div>
 
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tech-red via-tech-yellow to-tech-blue" />
+      
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col pt-24 md:pt-28">
+        <div className="min-h-screen flex flex-col justify-center py-24 md:py-28">
           
-          {/* Welcome Badge - Near Header - No glassmorphism */}
-          <div className="animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-tech-navy border border-white/10 rounded-full">
-              <span className="w-2 h-2 bg-tech-red rounded-full animate-pulse" />
-              <span className="text-white text-xs font-medium uppercase tracking-wider">Welcome to my portfolio</span>
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-7 space-y-6 animate-fade-in">
+              
+              {/* Welcome Badge */}
+              <div className="inline-flex items-center gap-3">
+                <span className="w-12 h-px bg-tech-red" />
+                <span className="text-tech-red text-xs font-semibold uppercase tracking-[0.2em]">
+                  Welcome to my portfolio
+                </span>
+              </div>
+
+              {/* Name Section */}
+              <div className="space-y-2">
+                <p className="text-white/60 text-lg md:text-xl font-light tracking-wide">
+                  Hello, I'm
+                </p>
+                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[0.9]">
+                  K. Ibrahim
+                </h1>
+                <div className="flex items-center gap-2 pt-2">
+                  <span className="w-3 h-3 bg-tech-yellow rounded-full" />
+                  <span className="text-tech-yellow font-semibold text-lg md:text-xl lg:text-2xl">
+                    {typedRole}
+                  </span>
+                  <span className="animate-pulse text-tech-yellow text-2xl">|</span>
+                </div>
+              </div>
+
+              {/* Stats */}
+              <div className="flex items-center gap-6 py-4 border-l-2 border-tech-blue pl-4">
+                <div>
+                  <span className="text-3xl md:text-4xl font-bold text-white">5+</span>
+                  <p className="text-white/50 text-xs uppercase tracking-wider">Years Exp.</p>
+                </div>
+                <div className="w-px h-10 bg-white/20" />
+                <div>
+                  <span className="text-tech-yellow font-bold text-sm">Founder</span>
+                  <p className="text-white text-sm font-medium">iBk Digital Tech</p>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-lg">
+                I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
+              </p>
+              
+              {/* Location */}
+              <div className="flex items-center gap-2 text-white/40">
+                <MapPin className="w-4 h-4 text-tech-red" />
+                <span className="text-sm tracking-wide">Based in Kenya, Working Worldwide</span>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <Button 
+                  onClick={() => navigate('/send-message')}
+                  className="bg-tech-red hover:bg-tech-red/90 text-white font-bold py-6 px-8 text-base transition-all duration-300 group rounded-none"
+                >
+                  Get in Touch
+                  <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </Button>
+                
+                <Button 
+                  onClick={() => navigate('/my-projects')}
+                  variant="outline"
+                  className="border-2 border-white/30 text-white hover:bg-white hover:text-black font-bold py-6 px-8 text-base transition-all duration-300 rounded-none"
+                >
+                  View Projects
+                </Button>
+              </div>
+
+              {/* Social Links */}
+              <div className="flex items-center gap-4 pt-6">
+                <span className="text-white/30 text-xs uppercase tracking-wider">Connect</span>
+                <span className="w-8 h-px bg-white/20" />
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-white/40 transition-all duration-300 hover:scale-125 ${social.color}`}
+                    aria-label={social.name}
+                  >
+                    <social.icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Side - Services Grid */}
+            <div className="lg:col-span-5 hidden lg:block">
+              <div className="grid grid-cols-2 gap-3">
+                {services.map((service, index) => (
+                  <button
+                    key={service.label}
+                    onClick={() => navigate('/services')}
+                    className="group p-5 bg-white/5 border border-white/10 hover:border-white/30 transition-all duration-300 text-left"
+                    style={{ animationDelay: `${index * 100}ms` }}
+                  >
+                    <service.icon className={`w-6 h-6 ${service.color} mb-3 transition-transform group-hover:scale-110`} />
+                    <span className="text-white text-sm font-medium block">{service.label}</span>
+                    <ArrowRight className="w-4 h-4 text-white/30 mt-2 transition-all group-hover:text-white group-hover:translate-x-1" />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Hero Content - Shifted down */}
-          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in mt-10 md:mt-14 mb-auto pb-24 md:pb-32">
-
-            {/* Quick Service Tabs */}
-            <div className="flex flex-wrap gap-2 pb-2">
-              <button 
+          {/* Mobile Services Row */}
+          <div className="lg:hidden flex flex-wrap gap-2 mt-8 animate-fade-in">
+            {services.map((service) => (
+              <button
+                key={service.label}
                 onClick={() => navigate('/services')}
-                className="px-3 py-1.5 text-xs font-medium bg-tech-blue/20 text-tech-blue border border-tech-blue/30 rounded-full hover:bg-tech-blue hover:text-white transition-all duration-300"
+                className="flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 text-white/70 text-xs font-medium hover:bg-white/10 transition-all"
               >
-                Web Development
+                <service.icon className={`w-3.5 h-3.5 ${service.color}`} />
+                {service.label}
               </button>
-              <button 
-                onClick={() => navigate('/services')}
-                className="px-3 py-1.5 text-xs font-medium bg-tech-yellow/20 text-tech-yellow border border-tech-yellow/30 rounded-full hover:bg-tech-yellow hover:text-black transition-all duration-300"
-              >
-                Graphics Design
-              </button>
-              <button 
-                onClick={() => navigate('/services')}
-                className="px-3 py-1.5 text-xs font-medium bg-tech-red/20 text-tech-red border border-tech-red/30 rounded-full hover:bg-tech-red hover:text-white transition-all duration-300"
-              >
-                Tech Support
-              </button>
-              <button 
-                onClick={() => navigate('/services')}
-                className="px-3 py-1.5 text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30 rounded-full hover:bg-green-500 hover:text-white transition-all duration-300"
-              >
-                Online Services
-              </button>
-            </div>
-            
-            {/* Name Section */}
-            <div className="space-y-1">
-              <p className="text-white/70 text-base md:text-lg font-light">
-                I'm
-              </p>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-[0.95]">
-                K. Ibrahim
-              </h1>
-            </div>
-            
-            {/* Role with typing animation */}
-            <div className="flex items-center gap-3 text-lg md:text-xl lg:text-2xl">
-              <span className="text-tech-yellow font-medium">{typedRole}</span>
-              <span className="animate-pulse text-tech-yellow">|</span>
-            </div>
-            
-            {/* Stats Row - No glassmorphism */}
-            <div className="flex flex-wrap items-center gap-3 md:gap-4 py-2">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-tech-navy rounded-lg border border-white/10">
-                <span className="text-tech-blue font-bold text-sm">5+</span>
-                <span className="text-white/70 text-xs">Years Experience</span>
-              </div>
-              <div className="h-4 w-px bg-white/20 hidden md:block" />
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-tech-navy rounded-lg border border-white/10">
-                <span className="text-tech-yellow font-bold text-xs">Founder of</span>
-                <span className="text-white text-xs font-medium">iBk Digital Tech</span>
-              </div>
-            </div>
-
-            {/* Description */}
-            <p className="text-white/60 text-sm md:text-base leading-relaxed max-w-xl">
-              I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
-            </p>
-            
-            {/* Location */}
-            <div className="flex items-center gap-2 text-white/50">
-              <MapPin className="w-4 h-4 text-tech-red" />
-              <span className="text-xs md:text-sm">Based in Kenya, Working Worldwide</span>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-4">
-              <Button 
-                onClick={() => navigate('/send-message')}
-                className="bg-tech-red hover:bg-tech-red/90 text-white font-semibold py-5 md:py-6 px-6 md:px-8 text-sm md:text-base transition-all duration-300 group shadow-lg shadow-tech-red/20"
-              >
-                Get in Touch
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-              
-              <Button 
-                onClick={() => navigate('/my-projects')}
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10 hover:border-white/50 font-medium py-5 md:py-6 px-6 md:px-8 text-sm md:text-base transition-all duration-300"
-              >
-                View Projects
-              </Button>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-2 pt-4">
-              <span className="text-white/40 text-xs mr-2 hidden md:block">Follow me:</span>
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-transparent transition-all duration-300 hover:scale-110 ${social.color}`}
-                  aria-label={social.name}
-                >
-                  <social.icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
+            ))}
           </div>
 
         </div>
@@ -168,12 +186,15 @@ const HeroSection = () => {
       {/* Scroll Indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors animate-bounce"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white transition-colors"
         aria-label="Scroll to next section"
       >
-        <span className="text-xs tracking-wider hidden md:block">Scroll</span>
-        <ChevronDown className="w-5 h-5" />
+        <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+        <ChevronDown className="w-5 h-5 animate-bounce" />
       </button>
+
+      {/* Bottom Decorative Line */}
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     </section>
   );
 };
