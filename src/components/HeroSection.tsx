@@ -1,18 +1,16 @@
-import React from 'react';
+import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
-import { useScrollZoom } from "@/hooks/useScrollZoom";
 
 const HeroSection = () => {
   const navigate = useNavigate();
   
   const roles = ['Software Developer', 'Graphics Designer', 'Online Services Provider'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
-  const zoomScale = useScrollZoom({ startScale: 1.2, endScale: 1, speed: 0.0003 });
 
   const socialLinks = [
     { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'bg-[#25D366]', hoverColor: 'hover:bg-[#1da851]' },
@@ -32,11 +30,8 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="h-screen relative overflow-hidden">
-      {/* Background Image with WordPress-style Zoom Out Effect */}
-      <div 
-        className="absolute inset-0 origin-center transition-transform duration-500 ease-out will-change-transform"
-        style={{ transform: `scale(${zoomScale})` }}
-      >
+      {/* Background Image with WordPress-style Ken Burns Zoom Effect */}
+      <div className="absolute inset-0 animate-ken-burns origin-center will-change-transform">
         <img 
           src="/lovable-uploads/ibrahim-portrait-hero.jpg" 
           alt="K. Ibrahim - Founder of iBk Digital Tech"
