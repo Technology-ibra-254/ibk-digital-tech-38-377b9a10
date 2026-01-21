@@ -68,7 +68,7 @@ const TestimonialsSection = () => {
   }, [api]);
 
   return (
-    <section className="py-20 bg-gradient-to-br from-background via-background to-muted/20 relative overflow-hidden">
+    <section className="py-20 bg-gradient-to-br from-background via-background to-muted/20 relative overflow-hidden scroll-zoom-in">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 right-20 w-96 h-96 bg-primary rounded-full blur-3xl"></div>

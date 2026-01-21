@@ -19,7 +19,7 @@ export const useScrollReveal = () => {
     // Small delay to ensure DOM is ready
     const timeoutId = setTimeout(() => {
       const elements = document.querySelectorAll(
-        '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-up, .scroll-reveal-fade'
+        '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-up, .scroll-reveal-fade, .scroll-zoom-in'
       );
       elements.forEach((el) => observer.observe(el));
     }, 100);

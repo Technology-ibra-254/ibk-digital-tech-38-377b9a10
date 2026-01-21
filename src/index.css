@@ -440,6 +440,29 @@ All colors MUST be HSL.
   animation: ken-burns-zoom 20s ease-out forwards;
 }
 
+/* Scroll-triggered Zoom Out Animation */
+@keyframes scroll-zoom-out {
+  0% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.scroll-zoom-in {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-zoom-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* Enhanced Animations */
 @layer utilities {
   .animate-glow {
