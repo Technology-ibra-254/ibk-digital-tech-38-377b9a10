@@ -2,11 +2,9 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
-import BookingForm from "@/components/BookingForm";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import OpeningAnimation from "@/components/OpeningAnimation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 
@@ -16,7 +14,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
-      <OpeningAnimation />
       
       {/* Fixed header */}
       <div className="fixed top-0 left-0 right-0 z-[100]">
