@@ -28,7 +28,7 @@ const ServiceCard = ({
   backgroundImage 
 }: ServiceCardProps) => {
   const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-  const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
+  const scrollClass = 'scroll-zoom-in';
   
   const getAccentColor = () => {
     switch (buttonColor) {
