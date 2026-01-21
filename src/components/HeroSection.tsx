@@ -84,7 +84,7 @@ const HeroSection = () => {
       
       {/* Main Content */}
       <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col justify-center py-28 md:py-32">
+        <div className="min-h-screen flex flex-col justify-start pt-28 md:pt-32 pb-20">
           
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Content */}
@@ -97,7 +97,7 @@ const HeroSection = () => {
                 </p>
                 <div className="space-y-2">
                   <p className="text-white/60 text-lg md:text-xl font-light">I'm</p>
-                  <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black text-white tracking-tighter leading-[0.85]">
+                  <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter leading-[0.85]">
                     K. IBRAHIM
                   </h1>
                 </div>
@@ -210,8 +210,8 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Mobile Social Links */}
-      <div className="lg:hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex items-center gap-5">
+      {/* Mobile Social Links - Left Aligned */}
+      <div className="lg:hidden absolute bottom-24 left-6 z-10 flex items-center gap-5">
         {socialLinks.map((social) => (
           <a
             key={social.name}
