@@ -211,7 +211,9 @@ const HeroSection = () => {
       </div>
 
       {/* Mobile Social Links - Left Aligned */}
-      <div className="lg:hidden absolute bottom-24 left-6 z-10 flex items-center gap-5">
+      <div className="lg:hidden absolute bottom-24 left-6 z-10 flex items-center gap-4">
+        <span className="text-white/40 text-xs uppercase tracking-wider">Connect</span>
+        <span className="w-6 h-px bg-white/20" />
         {socialLinks.map((social) => (
           <a
             key={social.name}
