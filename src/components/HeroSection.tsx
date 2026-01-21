@@ -108,6 +108,19 @@ const HeroSection = () => {
                     <span className="animate-pulse text-tech-yellow ml-1">|</span>
                   </span>
                 </div>
+                
+                {/* Stats Row - Below Typing */}
+                <div className="flex items-center gap-6 pt-4">
+                  <div>
+                    <span className="text-2xl md:text-3xl font-bold text-white">5+</span>
+                    <span className="text-white/40 text-xs uppercase tracking-wider ml-2">Years Exp.</span>
+                  </div>
+                  <div className="w-px h-6 bg-white/20" />
+                  <div>
+                    <span className="text-white font-semibold text-sm">Founder</span>
+                    <span className="text-tech-yellow text-sm font-medium ml-2">iBk Digital Tech</span>
+                  </div>
+                </div>
               </div>
 
               {/* Description - Clean Editorial Style */}
@@ -115,24 +128,6 @@ const HeroSection = () => {
                 Helping brands establish a powerful digital presence through modern web solutions, 
                 creative design, and reliable tech support.
               </p>
-
-              {/* Stats Row - Minimal */}
-              <div className="flex items-center gap-8 py-2">
-                <div className="text-center">
-                  <span className="text-4xl md:text-5xl font-bold text-white">5+</span>
-                  <p className="text-white/40 text-xs uppercase tracking-wider mt-1">Years</p>
-                </div>
-                <div className="w-px h-12 bg-white/10" />
-                <div className="text-center">
-                  <span className="text-4xl md:text-5xl font-bold text-white">50+</span>
-                  <p className="text-white/40 text-xs uppercase tracking-wider mt-1">Projects</p>
-                </div>
-                <div className="w-px h-12 bg-white/10" />
-                <div>
-                  <span className="text-white font-semibold text-sm">Founder</span>
-                  <p className="text-tech-yellow text-sm font-medium">iBk Digital Tech</p>
-                </div>
-              </div>
               
               {/* Location */}
               <div className="flex items-center gap-2 text-white/50">
