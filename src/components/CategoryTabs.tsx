@@ -56,7 +56,7 @@ const CategoryTabs = () => {
   return (
     <>
       <div className="fixed top-20 left-1/2 -translate-x-1/2 flex justify-center py-3 z-[250] animate-fade-in">
-          <div className="bg-background/90 dark:bg-background/80 backdrop-blur-xl rounded-full border border-border/50 px-2 py-2 shadow-tech transition-all duration-300">
+          <div className="bg-background dark:bg-background rounded-full border border-border/50 px-2 py-2 shadow-tech transition-all duration-300">
           <div className="flex items-center space-x-1">
             {tabs.map((tab) => {
               const IconComponent = tab.icon;
