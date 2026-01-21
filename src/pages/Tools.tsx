@@ -10,10 +10,10 @@ const Tools = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="py-16 scroll-reveal stagger-1">
+      <div className="py-16 scroll-zoom-in">
         <CategoryTabs />
       </div>
-      <main id="tools" className="scroll-reveal stagger-2">
+      <main id="tools" className="scroll-zoom-in">
         <ToolsSection />
       </main>
       <SubpageFooter />

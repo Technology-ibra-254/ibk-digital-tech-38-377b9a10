@@ -25,11 +25,5 @@ export default defineConfig(({ mode }) => ({
   optimizeDeps: {
     include: ['react', 'react-dom', 'react/jsx-runtime'],
     force: true,
-    esbuildOptions: {
-      // Force fresh build
-      define: {
-        'process.env.VITE_BUILD_TIME': JSON.stringify(Date.now().toString()),
-      },
-    },
   },
 }));

@@ -10,10 +10,10 @@ const Booking = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="py-16 scroll-reveal stagger-1">
+      <div className="py-16 scroll-zoom-in">
         <CategoryTabs />
       </div>
-      <main id="booking" className="scroll-reveal stagger-2">
+      <main id="booking" className="scroll-zoom-in">
         <BookingForm />
       </main>
       <SubpageFooter />

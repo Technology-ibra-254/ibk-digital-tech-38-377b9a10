@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown, Code, Palette, Headphones, Globe } from "lucide-react";
-import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
+import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok, FaCode, FaPaintBrush, FaGlobe } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 
@@ -13,19 +13,39 @@ const HeroSection = () => {
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
 
   const socialLinks = [
-    { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'hover:text-green-500' },
-    { name: 'Facebook', icon: FaFacebookF, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'hover:text-blue-500' },
-    { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/officialahim11.ke', color: 'hover:text-pink-500' },
-    { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'hover:text-white' },
-    { name: 'LinkedIn', icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'hover:text-blue-400' },
-    { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'hover:text-white' },
+    { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/254757033657', color: 'text-green-500' },
+    { name: 'Facebook', icon: FaFacebookF, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'text-blue-600' },
+    { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/officialahim11.ke', color: 'text-pink-500' },
+    { name: 'X', icon: FaXTwitter, href: 'https://x.com/ibrahim11_tech', color: 'text-white' },
+    { name: 'LinkedIn', icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'text-blue-400' },
+    { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'text-white' },
   ];
 
   const services = [
-    { label: 'Web Development', icon: Code, color: 'text-tech-blue', path: '/service/personal-brand-website' },
-    { label: 'Graphics Design', icon: Palette, color: 'text-tech-yellow', path: '/service/business-logo-branding' },
-    { label: 'Tech Support', icon: Headphones, color: 'text-tech-red', path: '/service/online-it-services' },
-    { label: 'Online Services', icon: Globe, color: 'text-green-400', path: '/service/online-it-services' },
+    { 
+      label: 'Web Development', 
+      icon: FaCode, 
+      bgColor: 'bg-tech-blue', 
+      textColor: 'text-white',
+      path: '/service/personal-brand-website',
+      description: 'Modern responsive websites & web apps'
+    },
+    { 
+      label: 'Graphics Design', 
+      icon: FaPaintBrush, 
+      bgColor: 'bg-tech-yellow', 
+      textColor: 'text-black',
+      path: '/service/business-logo-branding',
+      description: 'Logos, branding & visual identity'
+    },
+    { 
+      label: 'Online Services', 
+      icon: FaGlobe, 
+      bgColor: 'bg-tech-red', 
+      textColor: 'text-white',
+      path: '/service/online-it-services',
+      description: 'Streaming, domains & digital solutions'
+    },
   ];
 
   const scrollToNext = () => {
@@ -44,13 +64,10 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        {/* Professional gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+        {/* Professional gradient overlay - more visible on top */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
       </div>
-
-      {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tech-red via-tech-yellow to-tech-blue" />
       
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 min-h-screen">
@@ -60,12 +77,14 @@ const HeroSection = () => {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 animate-fade-in">
               
-              {/* Welcome Badge */}
-              <div className="inline-flex items-center gap-3">
-                <span className="w-12 h-px bg-tech-red" />
-                <span className="text-tech-red text-xs font-semibold uppercase tracking-[0.2em]">
-                  Hello, welcome to my portfolio
-                </span>
+              {/* Hello and Welcome - Separate Lines */}
+              <div className="space-y-1">
+                <h2 className="text-tech-yellow text-2xl md:text-3xl lg:text-4xl font-bold">
+                  Hello
+                </h2>
+                <p className="text-tech-yellow text-lg md:text-xl lg:text-2xl font-bold">
+                  Welcome to my portfolio
+                </p>
               </div>
 
               {/* Name Section */}
@@ -128,7 +147,7 @@ const HeroSection = () => {
                 </Button>
               </div>
 
-              {/* Social Links */}
+              {/* Social Links - Colored */}
               <div className="flex items-center gap-4 pt-6">
                 <span className="text-white/30 text-xs uppercase tracking-wider">Connect</span>
                 <span className="w-8 h-px bg-white/20" />
@@ -138,7 +157,7 @@ const HeroSection = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`text-white/40 transition-all duration-300 hover:scale-125 ${social.color}`}
+                    className={`${social.color} transition-all duration-300 hover:scale-125`}
                     aria-label={social.name}
                   >
                     <social.icon className="w-5 h-5" />
@@ -149,19 +168,27 @@ const HeroSection = () => {
 
             {/* Right Side - Services Grid */}
             <div className="lg:col-span-5 hidden lg:block">
-              <div className="grid grid-cols-2 gap-3">
-                {services.map((service, index) => (
-                  <button
-                    key={service.label}
-                    onClick={() => navigate(service.path)}
-                    className="group p-5 bg-tech-navy border border-white/10 hover:border-white/30 transition-all duration-300 text-left"
-                    style={{ animationDelay: `${index * 100}ms` }}
-                  >
-                    <service.icon className={`w-6 h-6 ${service.color} mb-3 transition-transform group-hover:scale-110`} />
-                    <span className="text-white text-sm font-medium block">{service.label}</span>
-                    <ArrowRight className="w-4 h-4 text-white/30 mt-2 transition-all group-hover:text-white group-hover:translate-x-1" />
-                  </button>
-                ))}
+              <div className="space-y-4">
+                <h3 className="text-white/60 text-sm uppercase tracking-widest mb-4">What I Do</h3>
+                <div className="grid grid-cols-1 gap-4">
+                  {services.map((service, index) => (
+                    <button
+                      key={service.label}
+                      onClick={() => navigate(service.path)}
+                      className={`group p-5 ${service.bgColor} border-none transition-all duration-300 text-left hover:scale-[1.02] hover:shadow-xl`}
+                      style={{ animationDelay: `${index * 100}ms` }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <service.icon className={`w-8 h-8 ${service.textColor} transition-transform group-hover:scale-110`} />
+                        <div className="flex-1">
+                          <span className={`${service.textColor} text-lg font-bold block`}>{service.label}</span>
+                          <p className={`${service.textColor}/80 text-sm mt-1`}>{service.description}</p>
+                        </div>
+                        <ArrowRight className={`w-5 h-5 ${service.textColor}/50 transition-all group-hover:${service.textColor} group-hover:translate-x-1`} />
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -172,9 +199,9 @@ const HeroSection = () => {
               <button
                 key={service.label}
                 onClick={() => navigate(service.path)}
-                className="flex items-center gap-2 px-3 py-2 bg-tech-navy border border-white/10 text-white/70 text-xs font-medium hover:bg-tech-navy/80 transition-all"
+                className={`flex items-center gap-2 px-4 py-3 ${service.bgColor} ${service.textColor} text-xs font-bold hover:scale-105 transition-all`}
               >
-                <service.icon className={`w-3.5 h-3.5 ${service.color}`} />
+                <service.icon className="w-4 h-4" />
                 {service.label}
               </button>
             ))}
@@ -193,8 +220,8 @@ const HeroSection = () => {
         <ChevronDown className="w-5 h-5 animate-bounce" />
       </button>
 
-      {/* Bottom Decorative Line */}
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      {/* Bottom Decorative Line - Only visible in light mode */}
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent dark:hidden" />
     </section>
   );
 };
