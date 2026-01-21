@@ -21,13 +21,6 @@ const HeroSection = () => {
     { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech' },
   ];
 
-  const serviceTags = [
-    { label: 'Web Development', route: '/service/personal-brand-website' },
-    { label: 'Mobile Apps', route: '/service/mobile-app-development' },
-    { label: 'Graphics Design', route: '/service/business-logo-branding' },
-    { label: 'Online Services', route: '/service/online-it-services' },
-  ];
-
   return (
     <section id="home" className="min-h-screen relative overflow-hidden">
       {/* Background Image with Ken Burns Effect */}
@@ -42,50 +35,43 @@ const HeroSection = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col justify-between pt-28 md:pt-36 pb-8 md:pb-12">
+        <div className="min-h-screen flex flex-col justify-center pt-20 md:pt-0">
           
-          {/* Top Section - Identity */}
-          <div className="w-full max-w-2xl animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            <p className="text-white/60 text-sm uppercase tracking-widest mb-4">Founder of iBk Digital Tech</p>
+          {/* Hero Content */}
+          <div className="w-full max-w-3xl space-y-6 animate-fade-in">
             
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight font-poppins leading-[0.95]">
-              K. Ibrahim
+            {/* Welcome Text */}
+            <p className="text-white/60 text-sm md:text-base uppercase tracking-[0.3em]">
+              Welcome to my portfolio
+            </p>
+            
+            {/* I'm */}
+            <p className="text-white/80 text-xl md:text-2xl font-light">
+              I'm
+            </p>
+            
+            {/* Name */}
+            <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-white tracking-tight leading-none uppercase">
+              K. IBRAHIM
             </h1>
             
-            <div className="mt-4 text-xl md:text-2xl text-white/80 font-light">
-              {typedRole}<span className="animate-pulse">|</span>
+            {/* Role with typing animation */}
+            <div className="text-2xl md:text-3xl lg:text-4xl text-white/90 font-light">
+              {typedRole}<span className="animate-pulse text-white">|</span>
             </div>
-          </div>
-
-          {/* Bottom Section */}
-          <div className="w-full max-w-xl space-y-8">
-            {/* Description */}
-            <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
-              <p className="text-base md:text-lg text-white/70 leading-relaxed font-nunito">
-                I help businesses establish a strong digital presence with modern web solutions, creative designs, and 24/7 tech support.
-              </p>
-              
-              <div className="flex items-center gap-2 mt-4">
-                <MapPin className="w-4 h-4 text-white/50" />
-                <span className="text-sm text-white/50">Kenya • Worldwide</span>
-              </div>
-            </div>
-
-            {/* Service Tags */}
-            <div className="flex flex-wrap gap-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-              {serviceTags.map((tag) => (
-                <button 
-                  key={tag.label}
-                  onClick={() => navigate(tag.route)}
-                  className="px-4 py-2 text-sm text-white/80 border border-white/20 hover:bg-white hover:text-black transition-all duration-300"
-                >
-                  {tag.label}
-                </button>
-              ))}
-            </div>
+            
+            {/* Experience */}
+            <p className="text-white/60 text-base md:text-lg tracking-wide">
+              5+ Years Experience
+            </p>
+            
+            {/* Founder */}
+            <p className="text-white/50 text-sm md:text-base uppercase tracking-[0.2em]">
+              Founder of iBk Digital Tech
+            </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+            <div className="flex flex-wrap items-center gap-4 pt-6">
               <Button 
                 onClick={() => navigate('/send-message')}
                 className="bg-white text-black hover:bg-white/90 font-medium py-6 px-8 text-base transition-all duration-300 group"
@@ -103,7 +89,7 @@ const HeroSection = () => {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+            <div className="flex items-center gap-4 pt-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
