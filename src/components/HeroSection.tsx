@@ -55,7 +55,7 @@ const HeroSection = () => {
           </div>
 
           {/* Hero Content - Positioned higher */}
-          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in mt-6 md:mt-8">
+          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in mt-6 md:mt-8 mb-auto pb-24 md:pb-32">
             
             {/* Name Section */}
             <div className="space-y-1">
