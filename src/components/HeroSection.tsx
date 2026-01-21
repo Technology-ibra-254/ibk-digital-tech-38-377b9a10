@@ -46,16 +46,44 @@ const HeroSection = () => {
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 min-h-screen">
         <div className="min-h-screen flex flex-col pt-24 md:pt-28">
           
-          {/* Welcome Badge - Near Header */}
+          {/* Welcome Badge - Near Header - No glassmorphism */}
           <div className="animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-tech-red/20 border border-tech-red/30 rounded-full">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-tech-navy border border-white/10 rounded-full">
               <span className="w-2 h-2 bg-tech-red rounded-full animate-pulse" />
-              <span className="text-tech-red text-xs font-medium uppercase tracking-wider">Welcome to my portfolio</span>
+              <span className="text-white text-xs font-medium uppercase tracking-wider">Welcome to my portfolio</span>
             </div>
           </div>
 
-          {/* Hero Content - Positioned higher */}
-          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in mt-6 md:mt-8 mb-auto pb-24 md:pb-32">
+          {/* Hero Content - Shifted down */}
+          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in mt-10 md:mt-14 mb-auto pb-24 md:pb-32">
+
+            {/* Quick Service Tabs */}
+            <div className="flex flex-wrap gap-2 pb-2">
+              <button 
+                onClick={() => navigate('/services')}
+                className="px-3 py-1.5 text-xs font-medium bg-tech-blue/20 text-tech-blue border border-tech-blue/30 rounded-full hover:bg-tech-blue hover:text-white transition-all duration-300"
+              >
+                Web Development
+              </button>
+              <button 
+                onClick={() => navigate('/services')}
+                className="px-3 py-1.5 text-xs font-medium bg-tech-yellow/20 text-tech-yellow border border-tech-yellow/30 rounded-full hover:bg-tech-yellow hover:text-black transition-all duration-300"
+              >
+                Graphics Design
+              </button>
+              <button 
+                onClick={() => navigate('/services')}
+                className="px-3 py-1.5 text-xs font-medium bg-tech-red/20 text-tech-red border border-tech-red/30 rounded-full hover:bg-tech-red hover:text-white transition-all duration-300"
+              >
+                Tech Support
+              </button>
+              <button 
+                onClick={() => navigate('/services')}
+                className="px-3 py-1.5 text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30 rounded-full hover:bg-green-500 hover:text-white transition-all duration-300"
+              >
+                Online Services
+              </button>
+            </div>
             
             {/* Name Section */}
             <div className="space-y-1">
