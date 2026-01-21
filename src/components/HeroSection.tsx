@@ -62,11 +62,14 @@ const HeroSection = () => {
       </div>
       
       {/* Main Content */}
-      <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col justify-center py-20">
-          
-          {/* Content */}
-          <div className="max-w-2xl space-y-6 animate-fade-in">
+      <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 h-screen flex flex-col">
+        
+        {/* Top Spacer for Header */}
+        <div className="h-24 md:h-28 flex-shrink-0" />
+        
+        {/* Main Content - Fills available space */}
+        <div className="flex-1 flex flex-col justify-center">
+          <div className="max-w-2xl space-y-5 animate-fade-in">
             
             {/* Welcome & Name Section */}
             <div className="space-y-3">
@@ -88,7 +91,7 @@ const HeroSection = () => {
               </div>
               
               {/* Stats Row */}
-              <div className="flex items-center gap-5 pt-3">
+              <div className="flex items-center gap-5 pt-2">
                 <div className="flex items-center gap-2">
                   <span className="text-xl md:text-2xl font-bold text-white">5+</span>
                   <span className="text-white/40 text-xs uppercase tracking-wider">Years Exp.</span>
@@ -132,8 +135,11 @@ const HeroSection = () => {
               </Button>
             </div>
           </div>
-
         </div>
+
+        {/* Bottom Spacer for Social/Scroll */}
+        <div className="h-28 md:h-32 flex-shrink-0" />
+        
       </div>
 
       {/* Mobile Social Links - Left Aligned */}
