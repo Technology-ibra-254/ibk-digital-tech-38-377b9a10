@@ -141,23 +141,6 @@ const HeroSection = () => {
                 </Button>
               </div>
 
-              {/* Social Links - Colored */}
-              <div className="flex items-center gap-4 pt-6">
-                <span className="text-white/30 text-xs uppercase tracking-wider">Connect</span>
-                <span className="w-8 h-px bg-white/20" />
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${social.color} transition-all duration-300 hover:scale-125`}
-                    aria-label={social.name}
-                  >
-                    <social.icon className="w-5 h-5" />
-                  </a>
-                ))}
-              </div>
             </div>
 
             {/* Right Side - Services Grid */}
@@ -204,10 +187,28 @@ const HeroSection = () => {
         </div>
       </div>
 
+      {/* Social Links - Bottom of Hero */}
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 flex items-center gap-4">
+        <span className="text-white/30 text-xs uppercase tracking-wider hidden sm:block">Connect</span>
+        <span className="w-8 h-px bg-white/20 hidden sm:block" />
+        {socialLinks.map((social) => (
+          <a
+            key={social.name}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/40 rounded-full p-1' : ''}`}
+            aria-label={social.name}
+          >
+            <social.icon className="w-5 h-5" />
+          </a>
+        ))}
+      </div>
+
       {/* Scroll Indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white transition-colors"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white transition-colors"
         aria-label="Scroll to next section"
       >
         <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
