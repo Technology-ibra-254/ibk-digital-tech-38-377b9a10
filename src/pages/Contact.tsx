@@ -9,10 +9,10 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="py-16 scroll-reveal stagger-1">
+      <div className="py-16 scroll-zoom-in">
         <CategoryTabs />
       </div>
-      <main id="contact" className="scroll-reveal-fade stagger-2">
+      <main id="contact" className="scroll-zoom-in">
         {/* Contact content */}
       </main>
       <SubpageFooter />

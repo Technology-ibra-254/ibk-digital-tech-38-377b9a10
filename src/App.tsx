@@ -1,34 +1,63 @@
+import * as React from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
-import Index from "./pages/Index";
-import Streaming from "./pages/Streaming";
-import SendMessage from "./pages/SendMessage";
-import NotFound from "./pages/NotFound";
-import Tools from "./pages/Tools";
-import Services from "./pages/Services";
-import Booking from "./pages/Booking";
-import FAQ from "./pages/FAQ";
-import Contact from "./pages/Contact";
-import MyProjects from "./pages/MyProjects";
 import FloatingChatbot from "./components/FloatingChatbot";
-import ServiceDetail from "./pages/ServiceDetail";
-import TechDetail from "./pages/TechDetail";
-import TechTips from "./pages/TechTips";
+import SplashScreen from "./components/SplashScreen";
+import PageLoader from "./components/PageLoader";
+
+// Lazy load all pages
+const Index = React.lazy(() => import("./pages/Index"));
+const Streaming = React.lazy(() => import("./pages/Streaming"));
+const SendMessage = React.lazy(() => import("./pages/SendMessage"));
+const NotFound = React.lazy(() => import("./pages/NotFound"));
+const Tools = React.lazy(() => import("./pages/Tools"));
+const Services = React.lazy(() => import("./pages/Services"));
+const Booking = React.lazy(() => import("./pages/Booking"));
+const FAQ = React.lazy(() => import("./pages/FAQ"));
+const Contact = React.lazy(() => import("./pages/Contact"));
+const MyProjects = React.lazy(() => import("./pages/MyProjects"));
+const ServiceDetail = React.lazy(() => import("./pages/ServiceDetail"));
+const TechDetail = React.lazy(() => import("./pages/TechDetail"));
+const TechTips = React.lazy(() => import("./pages/TechTips"));
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ChatbotProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <ScrollToTop />
+const AppContent = () => {
+  const [showSplash, setShowSplash] = React.useState(true);
+  const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
+  const location = useLocation();
+
+  React.useEffect(() => {
+    // Only show splash on first visit to homepage
+    const seen = sessionStorage.getItem('hasSeenSplash');
+    if (seen) {
+      setShowSplash(false);
+      setHasSeenSplash(true);
+    }
+  }, []);
+
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+    setHasSeenSplash(true);
+    sessionStorage.setItem('hasSeenSplash', 'true');
+  };
+
+  // Show splash only on homepage and first visit
+  if (showSplash && location.pathname === '/' && !hasSeenSplash) {
+    return <SplashScreen isVisible={true} onComplete={handleSplashComplete} />;
+  }
+
+  return (
+    <>
+      <Toaster />
+      <Sonner />
+      <ScrollToTop />
+      <React.Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/tools" element={<Tools />} />
@@ -46,7 +75,17 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <FloatingChatbot />
+      </React.Suspense>
+      <FloatingChatbot />
+    </>
+  );
+};
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <ChatbotProvider>
+      <TooltipProvider>
+        <AppContent />
       </TooltipProvider>
     </ChatbotProvider>
   </QueryClientProvider>
