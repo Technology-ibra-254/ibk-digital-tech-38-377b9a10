@@ -25,24 +25,18 @@ const HeroSection = () => {
     { 
       label: 'Web Development', 
       icon: FaCode, 
-      bgColor: 'bg-tech-blue', 
-      textColor: 'text-white',
       path: '/service/personal-brand-website',
       description: 'Modern responsive websites & web apps'
     },
     { 
       label: 'Graphics Design', 
       icon: FaPaintBrush, 
-      bgColor: 'bg-tech-yellow', 
-      textColor: 'text-black',
       path: '/service/business-logo-branding',
       description: 'Logos, branding & visual identity'
     },
     { 
       label: 'Online Services', 
       icon: FaGlobe, 
-      bgColor: 'bg-tech-red', 
-      textColor: 'text-white',
       path: '/service/online-it-services',
       description: 'Streaming, domains & digital solutions'
     },
@@ -175,16 +169,16 @@ const HeroSection = () => {
                     <button
                       key={service.label}
                       onClick={() => navigate(service.path)}
-                      className={`group p-5 ${service.bgColor} border-none transition-all duration-300 text-left hover:scale-[1.02] hover:shadow-xl`}
+                      className="group p-5 border border-white/20 hover:border-white/50 transition-all duration-300 text-left hover:bg-white/5"
                       style={{ animationDelay: `${index * 100}ms` }}
                     >
                       <div className="flex items-start gap-4">
-                        <service.icon className={`w-8 h-8 ${service.textColor} transition-transform group-hover:scale-110`} />
+                        <service.icon className="w-8 h-8 text-white transition-transform group-hover:scale-110" />
                         <div className="flex-1">
-                          <span className={`${service.textColor} text-lg font-bold block`}>{service.label}</span>
-                          <p className={`${service.textColor}/80 text-sm mt-1`}>{service.description}</p>
+                          <span className="text-white text-lg font-bold block">{service.label}</span>
+                          <p className="text-white/60 text-sm mt-1">{service.description}</p>
                         </div>
-                        <ArrowRight className={`w-5 h-5 ${service.textColor}/50 transition-all group-hover:${service.textColor} group-hover:translate-x-1`} />
+                        <ArrowRight className="w-5 h-5 text-white/30 transition-all group-hover:text-white group-hover:translate-x-1" />
                       </div>
                     </button>
                   ))}
@@ -199,7 +193,7 @@ const HeroSection = () => {
               <button
                 key={service.label}
                 onClick={() => navigate(service.path)}
-                className={`flex items-center gap-2 px-4 py-3 ${service.bgColor} ${service.textColor} text-xs font-bold hover:scale-105 transition-all`}
+                className="flex items-center gap-2 px-4 py-3 border border-white/20 text-white text-xs font-bold hover:border-white/50 hover:bg-white/5 transition-all"
               >
                 <service.icon className="w-4 h-4" />
                 {service.label}
