@@ -280,7 +280,7 @@ const MyProjects = () => {
                     className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm md:text-base font-semibold transition-all duration-300 ${
                       isActive
                         ? 'bg-tech-yellow text-tech-navy shadow-lg shadow-tech-yellow/30'
-                        : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'
+                        : 'bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm border border-white/20'
                     }`}
                   >
                     <Icon className="w-4 h-4 md:w-5 md:h-5" />
@@ -352,7 +352,7 @@ const MyProjects = () => {
                           {/* Tags */}
                           <div className="flex flex-wrap gap-1 mb-2">
                             {project.tags.map((tag) => (
-                              <span key={tag} className="px-2 py-0.5 bg-white/20 text-white text-[10px] font-medium">
+                              <span key={tag} className="px-2 py-0.5 bg-white/20 backdrop-blur-sm text-white text-[10px] font-medium">
                                 {tag}
                               </span>
                             ))}
@@ -420,6 +420,30 @@ const MyProjects = () => {
             </div>
           )}
 
+          {/* Coming Soon Section */}
+          <div className="mt-12 scroll-reveal">
+            <div className="flex items-center gap-3 mb-6">
+              <Code className="w-5 h-5 text-tech-yellow animate-pulse" />
+              <h2 className="text-xl font-bold text-foreground font-poppins">Coming Soon</h2>
+              <div className="h-px flex-1 bg-tech-yellow/20"></div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {[1, 2, 3, 4].map((index) => (
+                <div
+                  key={index}
+                  className="relative overflow-hidden border border-dashed border-tech-yellow/30 bg-tech-navy/5 aspect-[4/3] flex items-center justify-center"
+                >
+                  <div className="text-center p-4">
+                    <div className="w-10 h-10 mx-auto rounded-full bg-tech-yellow/10 flex items-center justify-center mb-2 animate-pulse">
+                      <Code className="w-5 h-5 text-tech-yellow/60" />
+                    </div>
+                    <p className="text-foreground/40 text-xs">Project #{index}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
         </div>
       </main>

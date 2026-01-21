@@ -19,7 +19,7 @@ const SocialFooter = () => {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-b from-tech-navy/80 to-tech-navy border-t-2 border-tech-orange/30">
+    <section className="py-16 bg-gradient-to-b from-tech-navy/80 to-tech-navy backdrop-blur-md border-t-2 border-tech-orange/30">
       <div className="container mx-auto px-4">
         {/* Follow Me Section */}
         <div className="text-center mb-10">

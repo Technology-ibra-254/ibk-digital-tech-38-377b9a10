@@ -102,7 +102,7 @@ const AuthModal = ({ isVisible, onClose }: AuthModalProps) => {
   if (!isVisible) return null;
 
   return (
-    <div data-auth-modal className="fixed inset-0 z-[200] flex items-center justify-center transition-all duration-300 bg-black/60 animate-fade-in">
+    <div data-auth-modal className="fixed inset-0 z-[200] flex items-center justify-center transition-all duration-300 bg-background/80 backdrop-blur-sm animate-fade-in">
       <Card className="w-full max-w-md mx-4 animate-scale-in transition-all duration-300 bg-white dark:bg-background border border-border shadow-elevated">
         <CardHeader className="relative text-center">
           <Button

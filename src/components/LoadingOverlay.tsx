@@ -9,7 +9,7 @@ const LoadingOverlay = ({ isVisible, message = "Loading..." }: LoadingOverlayPro
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center cursor-wait">
       {/* Enhanced Backdrop */}
-      <div className="absolute inset-0 bg-background animate-fade-in" />
+      <div className="absolute inset-0 bg-background/80 backdrop-blur-xl animate-fade-in" />
       
       {/* Loading Content */}
       <div className="relative z-10 flex flex-col items-center space-y-6 animate-scale-in">

@@ -275,7 +275,7 @@ const ServiceDetail = () => {
             navigate('/');
             setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
           }}
-          className="bg-background"
+          className="bg-background/80 backdrop-blur-sm"
         >
           <ArrowLeft className="h-5 w-5" />
           <span className="sr-only">Back</span>

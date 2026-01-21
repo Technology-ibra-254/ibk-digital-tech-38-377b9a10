@@ -101,7 +101,7 @@ const TechTips = () => {
           <div className="absolute top-4 left-4 z-10">
             <Link 
               to="/" 
-              className="inline-flex items-center text-white/90 hover:text-white transition-colors bg-black/50 px-3 py-1.5 rounded-full"
+              className="inline-flex items-center text-white/90 hover:text-white transition-colors bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               <span className="text-sm font-medium">Back to Home</span>
@@ -113,7 +113,7 @@ const TechTips = () => {
             <div className="container mx-auto">
               <div className="max-w-2xl">
                 <span 
-                  className={`inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 rounded-full transition-all duration-700 ease-out ${
+                  className={`inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 backdrop-blur-sm rounded-full transition-all duration-700 ease-out ${
                     isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                   }`}
                 >
@@ -179,7 +179,7 @@ const TechTips = () => {
                   </div>
                 </div>
                 {/* Tip number badge */}
-                <div className="absolute top-3 left-3 bg-tech-navy text-white text-xs font-bold px-2.5 py-1">
+                <div className="absolute top-3 left-3 bg-tech-navy/90 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1">
                   #{tip.id}
                 </div>
               </div>
