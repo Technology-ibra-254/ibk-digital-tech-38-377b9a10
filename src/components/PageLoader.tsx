@@ -8,15 +8,15 @@ const PageLoader = () => {
         {[...Array(5)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-3 h-3 rounded-full bg-tech-blue"
+            className="absolute w-1.5 h-1.5 rounded-full bg-tech-blue"
             style={{
               top: '50%',
               left: '50%',
-              marginTop: '-6px',
-              marginLeft: '-6px',
+              marginTop: '-3px',
+              marginLeft: '-3px',
               animation: `windowsCircle 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
               animationDelay: `${-0.25 * (5 - i)}s`,
-              transformOrigin: '6px 40px',
+              transformOrigin: '3px 40px',
             }}
           />
         ))}
