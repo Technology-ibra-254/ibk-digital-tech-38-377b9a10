@@ -22,10 +22,10 @@ const HeroSection = () => {
   ];
 
   const services = [
-    { label: 'Web Development', icon: Code, color: 'text-tech-blue' },
-    { label: 'Graphics Design', icon: Palette, color: 'text-tech-yellow' },
-    { label: 'Tech Support', icon: Headphones, color: 'text-tech-red' },
-    { label: 'Online Services', icon: Globe, color: 'text-green-400' },
+    { label: 'Web Development', icon: Code, color: 'text-tech-blue', path: '/service/personal-brand-website' },
+    { label: 'Graphics Design', icon: Palette, color: 'text-tech-yellow', path: '/service/business-logo-branding' },
+    { label: 'Tech Support', icon: Headphones, color: 'text-tech-red', path: '/service/online-it-services' },
+    { label: 'Online Services', icon: Globe, color: 'text-green-400', path: '/service/online-it-services' },
   ];
 
   const scrollToNext = () => {
@@ -64,14 +64,14 @@ const HeroSection = () => {
               <div className="inline-flex items-center gap-3">
                 <span className="w-12 h-px bg-tech-red" />
                 <span className="text-tech-red text-xs font-semibold uppercase tracking-[0.2em]">
-                  Welcome to my portfolio
+                  Hello, welcome to my portfolio
                 </span>
               </div>
 
               {/* Name Section */}
               <div className="space-y-2">
                 <p className="text-white/60 text-lg md:text-xl font-light tracking-wide">
-                  Hello, I'm
+                  I'm
                 </p>
                 <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[0.9]">
                   K. Ibrahim
@@ -122,7 +122,7 @@ const HeroSection = () => {
                 <Button 
                   onClick={() => navigate('/my-projects')}
                   variant="outline"
-                  className="border-2 border-white/30 text-white hover:bg-white hover:text-black font-bold py-6 px-8 text-base transition-all duration-300 rounded-none"
+                  className="border-2 border-white/30 text-white hover:bg-white hover:text-black dark:border-white/30 dark:text-white dark:hover:bg-white dark:hover:text-black font-bold py-6 px-8 text-base transition-all duration-300 rounded-none bg-transparent"
                 >
                   View Projects
                 </Button>
@@ -153,8 +153,8 @@ const HeroSection = () => {
                 {services.map((service, index) => (
                   <button
                     key={service.label}
-                    onClick={() => navigate('/services')}
-                    className="group p-5 bg-white/5 border border-white/10 hover:border-white/30 transition-all duration-300 text-left"
+                    onClick={() => navigate(service.path)}
+                    className="group p-5 bg-tech-navy border border-white/10 hover:border-white/30 transition-all duration-300 text-left"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <service.icon className={`w-6 h-6 ${service.color} mb-3 transition-transform group-hover:scale-110`} />
@@ -171,8 +171,8 @@ const HeroSection = () => {
             {services.map((service) => (
               <button
                 key={service.label}
-                onClick={() => navigate('/services')}
-                className="flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 text-white/70 text-xs font-medium hover:bg-white/10 transition-all"
+                onClick={() => navigate(service.path)}
+                className="flex items-center gap-2 px-3 py-2 bg-tech-navy border border-white/10 text-white/70 text-xs font-medium hover:bg-tech-navy/80 transition-all"
               >
                 <service.icon className={`w-3.5 h-3.5 ${service.color}`} />
                 {service.label}

@@ -23,7 +23,7 @@ import { ArrowLeft, Send, Mail, Phone, MessageCircle } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import OpeningAnimation from "@/components/OpeningAnimation";
+
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const SendMessage = () => {

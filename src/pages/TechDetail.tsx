@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import OpeningAnimation from "@/components/OpeningAnimation";
+
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 interface TechInfo {
