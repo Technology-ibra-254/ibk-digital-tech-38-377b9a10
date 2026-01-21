@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown, Code, Palette, Globe, Sparkles } from "lucide-react";
+import { MapPin, ArrowRight, ChevronDown, Code, Palette, Globe } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
@@ -90,20 +90,18 @@ const HeroSection = () => {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-8 animate-fade-in">
               
-              {/* Tagline */}
-              <div className="flex items-center gap-3">
-                <Sparkles className="w-4 h-4 text-tech-yellow" />
-                <span className="text-tech-yellow text-sm font-medium uppercase tracking-[0.2em]">
-                  Creative Developer
-                </span>
-              </div>
-
-              {/* Name Section - WordPress Style Large Typography */}
+              {/* Welcome & Name Section */}
               <div className="space-y-4">
-                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black text-white tracking-tighter leading-[0.85]">
-                  K. Ibrahim
-                </h1>
-                <div className="flex items-center gap-3">
+                <p className="text-tech-yellow text-lg md:text-xl font-medium">
+                  Welcome to my portfolio
+                </p>
+                <div className="space-y-2">
+                  <p className="text-white/60 text-lg md:text-xl font-light">I'm</p>
+                  <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black text-white tracking-tighter leading-[0.85]">
+                    K. IBRAHIM
+                  </h1>
+                </div>
+                <div className="flex items-center gap-3 pt-2">
                   <div className="w-12 h-[2px] bg-tech-yellow" />
                   <span className="text-white/90 font-light text-xl md:text-2xl">
                     {typedRole}
@@ -175,15 +173,12 @@ const HeroSection = () => {
                     <button
                       key={service.label}
                       onClick={() => navigate(service.path)}
-                      className="group w-full p-6 border border-white/10 hover:border-white/30 transition-all duration-500 text-left relative overflow-hidden"
+                      className="group w-full p-6 hover:bg-white/5 transition-all duration-500 text-left"
                       style={{ animationDelay: `${index * 100}ms` }}
                     >
-                      {/* Hover Background */}
-                      <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      
-                      <div className="relative flex items-center gap-5">
-                        <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-white/40 transition-colors">
-                          <service.icon className="w-5 h-5 text-white/70 group-hover:text-white transition-colors" />
+                      <div className="flex items-center gap-5">
+                        <div className="w-12 h-12 flex items-center justify-center">
+                          <service.icon className="w-6 h-6 text-white/50 group-hover:text-white transition-colors" />
                         </div>
                         <div className="flex-1">
                           <span className="text-white text-base font-semibold block">{service.label}</span>
@@ -204,7 +199,7 @@ const HeroSection = () => {
               <button
                 key={service.label}
                 onClick={() => navigate(service.path)}
-                className="flex items-center gap-2 px-5 py-3 border border-white/15 text-white text-xs font-medium uppercase tracking-wider hover:border-white/40 hover:bg-white/5 transition-all"
+                className="flex items-center gap-2 px-5 py-3 text-white text-xs font-medium uppercase tracking-wider hover:bg-white/5 transition-all"
               >
                 <service.icon className="w-4 h-4 text-white/70" />
                 {service.label}
