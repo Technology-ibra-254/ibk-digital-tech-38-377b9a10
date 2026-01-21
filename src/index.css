@@ -426,6 +426,20 @@ All colors MUST be HSL.
 }
 
 
+/* Ken Burns Zoom Animation for Hero */
+@keyframes ken-burns-zoom {
+  0% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-zoom 20s ease-out forwards;
+}
+
 /* Enhanced Animations */
 @layer utilities {
   .animate-glow {
