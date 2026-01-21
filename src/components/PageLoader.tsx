@@ -3,28 +3,36 @@ import * as React from 'react';
 const PageLoader = () => {
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-background">
-      {/* Windows-style loading dots */}
-      <div className="flex items-center gap-1.5">
-        {[0, 1, 2, 3, 4].map((i) => (
+      {/* Windows-style circular spinning dots */}
+      <div className="relative w-12 h-12">
+        {[...Array(5)].map((_, i) => (
           <div
             key={i}
-            className="w-2.5 h-2.5 rounded-full bg-tech-blue"
+            className="absolute w-2.5 h-2.5 rounded-full bg-tech-blue"
             style={{
-              animation: 'windowsDots 2s ease-in-out infinite',
-              animationDelay: `${i * 0.15}s`,
+              top: '50%',
+              left: '50%',
+              marginTop: '-5px',
+              marginLeft: '-5px',
+              animation: `windowsCircle 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
+              animationDelay: `${-0.12 * (5 - i)}s`,
+              transformOrigin: '5px 24px',
             }}
           />
         ))}
       </div>
       
       <style>{`
-        @keyframes windowsDots {
-          0%, 80%, 100% {
-            transform: scale(0.4);
-            opacity: 0.3;
+        @keyframes windowsCircle {
+          0% {
+            transform: rotate(0deg);
+            opacity: 1;
           }
-          40% {
-            transform: scale(1);
+          50% {
+            opacity: 0.4;
+          }
+          100% {
+            transform: rotate(360deg);
             opacity: 1;
           }
         }
