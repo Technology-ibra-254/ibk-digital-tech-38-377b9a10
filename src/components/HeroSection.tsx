@@ -47,15 +47,15 @@ const HeroSection = () => {
         <div className="min-h-screen flex flex-col pt-24 md:pt-28">
           
           {/* Welcome Badge - Near Header */}
-          <div className="mb-auto animate-fade-in">
+          <div className="animate-fade-in">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-tech-red/20 border border-tech-red/30 rounded-full">
               <span className="w-2 h-2 bg-tech-red rounded-full animate-pulse" />
               <span className="text-tech-red text-xs font-medium uppercase tracking-wider">Welcome to my portfolio</span>
             </div>
           </div>
 
-          {/* Hero Content - Centered */}
-          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in pb-20">
+          {/* Hero Content - Positioned higher */}
+          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in mt-6 md:mt-8">
             
             {/* Name Section */}
             <div className="space-y-1">
