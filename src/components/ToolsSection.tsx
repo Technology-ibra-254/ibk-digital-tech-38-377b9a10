@@ -42,10 +42,8 @@ const CategoryCarousel = ({
 };
 
 const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more', accentColor = 'text-tech-navy' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
-  const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
-  
   return (
-    <Link to={`/tech/${techId}`} className={scrollClass} style={{ transitionDelay: `${index * 0.08}s` }}>
+    <Link to={`/tech/${techId}`} className="scroll-zoom-in" style={{ transitionDelay: `${index * 0.08}s` }}>
       <div className="relative bg-background/50 backdrop-blur-sm border border-border/20 rounded-lg p-6 hover:border-tech-navy/50 transition-all duration-300 hover:shadow-lg cursor-pointer group overflow-hidden">
         {/* Background Image */}
         {heroImage && (
