@@ -44,16 +44,18 @@ const HeroSection = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col justify-center pt-24 pb-20 md:pt-0 md:pb-0">
+        <div className="min-h-screen flex flex-col pt-24 md:pt-28">
           
-          {/* Hero Content */}
-          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in">
-            
-            {/* Welcome Badge */}
+          {/* Welcome Badge - Near Header */}
+          <div className="mb-auto animate-fade-in">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-tech-red/20 border border-tech-red/30 rounded-full">
               <span className="w-2 h-2 bg-tech-red rounded-full animate-pulse" />
               <span className="text-tech-red text-xs font-medium uppercase tracking-wider">Welcome to my portfolio</span>
             </div>
+          </div>
+
+          {/* Hero Content - Centered */}
+          <div className="w-full max-w-2xl space-y-4 md:space-y-5 animate-fade-in pb-20">
             
             {/* Name Section */}
             <div className="space-y-1">
@@ -71,14 +73,14 @@ const HeroSection = () => {
               <span className="animate-pulse text-tech-yellow">|</span>
             </div>
             
-            {/* Stats Row */}
+            {/* Stats Row - No glassmorphism */}
             <div className="flex flex-wrap items-center gap-3 md:gap-4 py-2">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-tech-navy rounded-lg border border-white/10">
                 <span className="text-tech-blue font-bold text-sm">5+</span>
                 <span className="text-white/70 text-xs">Years Experience</span>
               </div>
               <div className="h-4 w-px bg-white/20 hidden md:block" />
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-tech-navy rounded-lg border border-white/10">
                 <span className="text-tech-yellow font-bold text-xs">Founder of</span>
                 <span className="text-white text-xs font-medium">iBk Digital Tech</span>
               </div>
