@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
-import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok, FaCode, FaPaintBrush, FaGlobe } from "react-icons/fa";
+import { MapPin, ArrowRight, ChevronDown, Code, Palette, Globe, Sparkles } from "lucide-react";
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 
@@ -24,21 +24,21 @@ const HeroSection = () => {
   const services = [
     { 
       label: 'Web Development', 
-      icon: FaCode, 
+      icon: Code, 
       path: '/service/personal-brand-website',
-      description: 'Modern responsive websites & web apps'
+      description: 'Custom websites & applications'
     },
     { 
       label: 'Graphics Design', 
-      icon: FaPaintBrush, 
+      icon: Palette, 
       path: '/service/business-logo-branding',
-      description: 'Logos, branding & visual identity'
+      description: 'Branding & visual identity'
     },
     { 
       label: 'Online Services', 
-      icon: FaGlobe, 
+      icon: Globe, 
       path: '/service/online-it-services',
-      description: 'Streaming, domains & digital solutions'
+      description: 'Digital solutions & support'
     },
   ];
 
@@ -58,110 +58,138 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        {/* Professional gradient overlay - more visible on top */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+      </div>
+
+      {/* Vertical Side Bar - Left */}
+      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-20 hidden lg:flex flex-col items-center justify-between py-8 z-20">
+        <div className="w-px h-24 bg-gradient-to-b from-transparent via-white/30 to-white/10" />
+        <div className="flex flex-col items-center gap-6">
+          {socialLinks.slice(0, 4).map((social) => (
+            <a
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${social.color} transition-all duration-300 hover:scale-125 opacity-70 hover:opacity-100`}
+              aria-label={social.name}
+            >
+              <social.icon className="w-4 h-4" />
+            </a>
+          ))}
+        </div>
+        <div className="w-px h-24 bg-gradient-to-t from-transparent via-white/30 to-white/10" />
       </div>
       
       {/* Main Content */}
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10 min-h-screen">
-        <div className="min-h-screen flex flex-col justify-center py-24 md:py-28">
+      <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 min-h-screen">
+        <div className="min-h-screen flex flex-col justify-center py-28 md:py-32">
           
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6 animate-fade-in">
+            <div className="lg:col-span-7 space-y-8 animate-fade-in">
               
-              {/* Hello and Welcome - Separate Lines */}
-              <div className="space-y-1">
-                <h2 className="text-tech-yellow text-2xl md:text-3xl lg:text-4xl font-bold">
-                  Hello
-                </h2>
-                <p className="text-tech-yellow text-lg md:text-xl lg:text-2xl font-bold">
-                  Welcome to my portfolio
-                </p>
+              {/* Tagline */}
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-4 h-4 text-tech-yellow" />
+                <span className="text-tech-yellow text-sm font-medium uppercase tracking-[0.2em]">
+                  Creative Developer
+                </span>
               </div>
 
-              {/* Name Section */}
-              <div className="space-y-2">
-                <p className="text-white/60 text-lg md:text-xl font-light tracking-wide">
-                  I'm
-                </p>
-                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[0.9]">
+              {/* Name Section - WordPress Style Large Typography */}
+              <div className="space-y-4">
+                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black text-white tracking-tighter leading-[0.85]">
                   K. Ibrahim
                 </h1>
-                <div className="flex items-center gap-2 pt-2">
-                  <span className="w-3 h-3 bg-tech-yellow rounded-full" />
-                  <span className="text-tech-yellow font-semibold text-lg md:text-xl lg:text-2xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-[2px] bg-tech-yellow" />
+                  <span className="text-white/90 font-light text-xl md:text-2xl">
                     {typedRole}
+                    <span className="animate-pulse text-tech-yellow ml-1">|</span>
                   </span>
-                  <span className="animate-pulse text-tech-yellow text-2xl">|</span>
                 </div>
               </div>
 
-              {/* Stats */}
-              <div className="flex items-center gap-6 py-4 border-l-2 border-tech-blue pl-4">
-                <div>
-                  <span className="text-3xl md:text-4xl font-bold text-white">5+</span>
-                  <p className="text-white/50 text-xs uppercase tracking-wider">Years Exp.</p>
-                </div>
-                <div className="w-px h-10 bg-white/20" />
-                <div>
-                  <span className="text-tech-yellow font-bold text-sm">Founder</span>
-                  <p className="text-white text-sm font-medium">iBk Digital Tech</p>
-                </div>
-              </div>
-
-              {/* Description */}
-              <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-lg">
-                I help businesses, start-ups, brands, organizations establish a strong digital presence with modern web solutions and creative designs while providing 24/7 Tech support.
+              {/* Description - Clean Editorial Style */}
+              <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-xl font-light">
+                Helping brands establish a powerful digital presence through modern web solutions, 
+                creative design, and reliable tech support.
               </p>
+
+              {/* Stats Row - Minimal */}
+              <div className="flex items-center gap-8 py-2">
+                <div className="text-center">
+                  <span className="text-4xl md:text-5xl font-bold text-white">5+</span>
+                  <p className="text-white/40 text-xs uppercase tracking-wider mt-1">Years</p>
+                </div>
+                <div className="w-px h-12 bg-white/10" />
+                <div className="text-center">
+                  <span className="text-4xl md:text-5xl font-bold text-white">50+</span>
+                  <p className="text-white/40 text-xs uppercase tracking-wider mt-1">Projects</p>
+                </div>
+                <div className="w-px h-12 bg-white/10" />
+                <div>
+                  <span className="text-white font-semibold text-sm">Founder</span>
+                  <p className="text-tech-yellow text-sm font-medium">iBk Digital Tech</p>
+                </div>
+              </div>
               
               {/* Location */}
-              <div className="flex items-center gap-2 text-white/40">
-                <MapPin className="w-4 h-4 text-tech-red" />
-                <span className="text-sm tracking-wide">Based in Kenya, Working Worldwide</span>
+              <div className="flex items-center gap-2 text-white/50">
+                <MapPin className="w-4 h-4" />
+                <span className="text-sm">Based in Kenya • Working Worldwide</span>
               </div>
 
-              {/* CTA Buttons */}
+              {/* CTA Buttons - WordPress Style */}
               <div className="flex flex-wrap items-center gap-4 pt-4">
                 <Button 
                   onClick={() => navigate('/send-message')}
-                  className="bg-tech-red hover:bg-tech-red/90 text-white font-bold py-6 px-8 text-base transition-all duration-300 group rounded-none"
+                  className="bg-white text-black hover:bg-white/90 font-semibold py-6 px-10 text-sm uppercase tracking-wider transition-all duration-300 group"
                 >
-                  Get in Touch
-                  <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                  Start a Project
+                  <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
                 
                 <Button 
                   onClick={() => navigate('/my-projects')}
-                  variant="outline"
-                  className="border-2 border-white/30 text-white hover:bg-white hover:text-black dark:border-white/30 dark:text-white dark:hover:bg-white dark:hover:text-black font-bold py-6 px-8 text-base transition-all duration-300 rounded-none bg-transparent"
+                  variant="ghost"
+                  className="text-white hover:text-white hover:bg-white/10 font-semibold py-6 px-8 text-sm uppercase tracking-wider transition-all duration-300 border border-white/20 hover:border-white/40"
                 >
-                  View Projects
+                  View Work
                 </Button>
               </div>
-
             </div>
 
-            {/* Right Side - Services Grid */}
+            {/* Right Side - Services Cards */}
             <div className="lg:col-span-5 hidden lg:block">
-              <div className="space-y-4">
-                <h3 className="text-white/60 text-sm uppercase tracking-widest mb-4">What I Do</h3>
-                <div className="grid grid-cols-1 gap-4">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-8 h-[1px] bg-white/30" />
+                  <h3 className="text-white/50 text-xs uppercase tracking-[0.3em]">Services</h3>
+                </div>
+                
+                <div className="space-y-4">
                   {services.map((service, index) => (
                     <button
                       key={service.label}
                       onClick={() => navigate(service.path)}
-                      className="group p-5 border border-white/20 hover:border-white/50 transition-all duration-300 text-left hover:bg-white/5"
+                      className="group w-full p-6 border border-white/10 hover:border-white/30 transition-all duration-500 text-left relative overflow-hidden"
                       style={{ animationDelay: `${index * 100}ms` }}
                     >
-                      <div className="flex items-start gap-4">
-                        <service.icon className="w-8 h-8 text-white transition-transform group-hover:scale-110" />
-                        <div className="flex-1">
-                          <span className="text-white text-lg font-bold block">{service.label}</span>
-                          <p className="text-white/60 text-sm mt-1">{service.description}</p>
+                      {/* Hover Background */}
+                      <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      
+                      <div className="relative flex items-center gap-5">
+                        <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-white/40 transition-colors">
+                          <service.icon className="w-5 h-5 text-white/70 group-hover:text-white transition-colors" />
                         </div>
-                        <ArrowRight className="w-5 h-5 text-white/30 transition-all group-hover:text-white group-hover:translate-x-1" />
+                        <div className="flex-1">
+                          <span className="text-white text-base font-semibold block">{service.label}</span>
+                          <p className="text-white/40 text-sm mt-1">{service.description}</p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-white/60 transition-all group-hover:translate-x-1" />
                       </div>
                     </button>
                   ))}
@@ -171,14 +199,14 @@ const HeroSection = () => {
           </div>
 
           {/* Mobile Services Row */}
-          <div className="lg:hidden flex flex-wrap gap-2 mt-8 animate-fade-in">
+          <div className="lg:hidden flex flex-wrap gap-3 mt-10 animate-fade-in">
             {services.map((service) => (
               <button
                 key={service.label}
                 onClick={() => navigate(service.path)}
-                className="flex items-center gap-2 px-4 py-3 border border-white/20 text-white text-xs font-bold hover:border-white/50 hover:bg-white/5 transition-all"
+                className="flex items-center gap-2 px-5 py-3 border border-white/15 text-white text-xs font-medium uppercase tracking-wider hover:border-white/40 hover:bg-white/5 transition-all"
               >
-                <service.icon className="w-4 h-4" />
+                <service.icon className="w-4 h-4 text-white/70" />
                 {service.label}
               </button>
             ))}
@@ -187,17 +215,15 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Social Links - Bottom of Hero */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 flex items-center gap-4">
-        <span className="text-white/30 text-xs uppercase tracking-wider hidden sm:block">Connect</span>
-        <span className="w-8 h-px bg-white/20 hidden sm:block" />
+      {/* Mobile Social Links */}
+      <div className="lg:hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex items-center gap-5">
         {socialLinks.map((social) => (
           <a
             key={social.name}
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/40 rounded-full p-1' : ''}`}
+            className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/30 rounded-full p-1' : ''}`}
             aria-label={social.name}
           >
             <social.icon className="w-5 h-5" />
@@ -208,15 +234,14 @@ const HeroSection = () => {
       {/* Scroll Indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white transition-colors"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white transition-colors"
         aria-label="Scroll to next section"
       >
-        <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <ChevronDown className="w-5 h-5 animate-bounce" />
       </button>
 
-      {/* Bottom Decorative Line - Only visible in light mode */}
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent dark:hidden" />
+      {/* Bottom Line */}
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
     </section>
   );
 };
