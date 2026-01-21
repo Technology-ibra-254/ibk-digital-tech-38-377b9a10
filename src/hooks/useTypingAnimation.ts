@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
+import * as React from 'react';
 
 export const useTypingAnimation = (words: string[], typingSpeed = 100, deletingSpeed = 50, pauseDuration = 2000) => {
-  const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [currentWordIndex, setCurrentWordIndex] = React.useState(0);
+  const [currentText, setCurrentText] = React.useState('');
+  const [isDeleting, setIsDeleting] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const currentWord = words[currentWordIndex];
     
     const timeout = setTimeout(() => {
