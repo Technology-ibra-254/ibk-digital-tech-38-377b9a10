@@ -14,10 +14,10 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar, inde
   
   // Define 4 different color schemes with visible text
   const colorSchemes = [
-    { bg: 'bg-black/90', border: 'border-white/30', hoverBorder: 'hover:border-white/40', text: 'text-white', iconBg: 'bg-white/20' },
-    { bg: 'bg-[#001f3f]', border: 'border-blue-300/30', hoverBorder: 'hover:border-blue-300/40', text: 'text-white', iconBg: 'bg-blue-300/20' },
-    { bg: 'bg-red-900', border: 'border-red-300/30', hoverBorder: 'hover:border-red-300/40', text: 'text-white', iconBg: 'bg-red-300/20' },
-    { bg: 'bg-yellow-600', border: 'border-yellow-200/30', hoverBorder: 'hover:border-yellow-200/40', text: 'text-white', iconBg: 'bg-yellow-200/20' },
+    { bg: 'bg-black', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
+    { bg: 'bg-tech-navy', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
+    { bg: 'bg-tech-red', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
+    { bg: 'bg-tech-yellow', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
   ];
   
   const colorScheme = colorSchemes[index % 4];

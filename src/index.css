@@ -868,8 +868,8 @@ html {
 
 /* Solid background effect (glassmorphism removed) */
 .glass-effect {
-  background-color: rgba(0, 0, 0, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
 }
 
 /* Enhanced hover animations */

@@ -19,7 +19,7 @@ const SocialFooter = () => {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-b from-tech-navy/80 to-tech-navy border-t-2 border-tech-orange/30">
+    <section className="py-16 bg-tech-navy border-t-2 border-border">
       <div className="container mx-auto px-4">
         {/* Follow Me Section */}
         <div className="text-center mb-10">
@@ -36,7 +36,7 @@ const SocialFooter = () => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group p-4 rounded-xl bg-white/5 border-2 border-white/10 hover:border-tech-orange/50 hover:bg-white/10 transition-all duration-500 hover:scale-110 hover:-translate-y-1 ${social.color} hover:shadow-[0_0_20px_rgba(255,119,0,0.3)] animate-fade-in`}
+                  className={`group p-4 rounded-xl bg-background border-2 border-border transition-all duration-500 hover:scale-110 hover:-translate-y-1 ${social.color} hover:shadow-tech animate-fade-in`}
                   title={social.label}
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >

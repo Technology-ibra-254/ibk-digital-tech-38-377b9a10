@@ -84,7 +84,7 @@ const Streaming = () => {
           size="sm"
           onClick={() => navigate('/')}
           aria-label="Back"
-          className="bg-transparent backdrop-blur-none border border-border hover:bg-foreground/5 transition-all duration-300"
+          className="bg-background border border-border hover:bg-muted transition-all duration-300"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={3} />
           <span className="sr-only">Back</span>
@@ -164,7 +164,7 @@ const Streaming = () => {
                     </div>
                     <div className="relative z-10">
                       <div className="flex items-center space-x-3 mb-3">
-                        <div className="p-3 bg-white/10 rounded-lg">
+                        <div className="p-3 bg-background rounded-lg border border-border">
                           <IconComponent className="h-8 w-8 text-white" />
                         </div>
                         <div>
@@ -219,7 +219,7 @@ const Streaming = () => {
 
           {/* CTA Section */}
           <div className="text-center mt-16 scroll-reveal-fade stagger-4">
-            <div className="p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300" style={{ backgroundColor: 'rgba(0, 31, 63, 0.95)' }}>
+            <div className="p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300 bg-tech-navy">
             <h2 className="text-3xl font-bold mb-4 text-white">
               <span className="text-white">Ready to Get Started?</span>
             </h2>

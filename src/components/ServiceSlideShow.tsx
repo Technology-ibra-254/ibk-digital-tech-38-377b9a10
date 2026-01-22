@@ -43,9 +43,7 @@ const ServiceSlideShow = ({
 
   return (
     <div className="relative overflow-hidden rounded-2xl">
-      <Card className="group relative bg-card/60 border-border/30 hover:border-border/60 transition-all duration-500 hover:shadow-elevated animate-slide-in overflow-hidden">
-        {/* Gradient overlay */}
-        <div className={`absolute inset-0 bg-gradient-to-br ${currentService.color || 'from-foreground/80 to-foreground/50'} opacity-5 group-hover:opacity-10 transition-opacity`}></div>
+      <Card className="group relative bg-card border-border transition-all duration-500 hover:shadow-elevated animate-slide-in overflow-hidden">
         
         <CardContent className="p-8 relative z-10">
           <div className="flex items-start space-x-4 mb-6">
@@ -73,7 +71,7 @@ const ServiceSlideShow = ({
 
           {/* Image Slideshow with Crossfade */}
           {currentService.images && currentService.images.length > 0 && (
-            <div className="mb-6 relative overflow-hidden rounded-lg bg-background/5 h-48">
+            <div className="mb-6 relative overflow-hidden rounded-lg bg-muted h-48">
               {currentService.images.map((image, imgIndex) => (
                 <div 
                   key={imgIndex} 
@@ -101,7 +99,7 @@ const ServiceSlideShow = ({
                       className={`w-2 h-2 rounded-full transition-all duration-300 ${
                         imgIndex === (currentIndex % currentService.images.length) 
                           ? 'bg-tech-accent scale-110' 
-                          : 'bg-white/50'
+                          : 'bg-muted-foreground'
                       }`}
                     />
                   ))}

@@ -147,7 +147,7 @@ const Navigation = () => {
         <>
           {/* Backdrop */}
           <div 
-            className="md:hidden fixed inset-0 bg-black/60 z-[400] animate-fade-in"
+            className="md:hidden fixed inset-0 bg-background z-[400] animate-fade-in"
             onClick={() => setIsMenuOpen(false)}
           />
           
@@ -155,7 +155,7 @@ const Navigation = () => {
           <div className="md:hidden fixed top-0 left-0 bottom-0 w-[80%] max-w-[320px] z-[450] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-300 bg-tech-navy">
             
             {/* Header */}
-            <div className="sticky top-0 bg-tech-navy border-b border-white/20 px-6 py-5 flex items-center justify-between">
+            <div className="sticky top-0 bg-tech-navy border-b border-border px-6 py-5 flex items-center justify-between">
               <span className="text-xl font-extrabold text-white tracking-tight uppercase">Menu</span>
               <button 
                 onClick={() => setIsMenuOpen(false)}
@@ -174,7 +174,7 @@ const Navigation = () => {
                       {/* Dropdown Parent */}
                       <button
                         onClick={() => toggleDropdown(item.label)}
-                        className="flex items-center justify-between w-full px-6 py-4 text-left text-white hover:bg-white/10 transition-all duration-200"
+                        className="flex items-center justify-between w-full px-6 py-4 text-left text-white hover:bg-background transition-all duration-200"
                       >
                         <span className="text-[15px] font-extrabold uppercase tracking-wider">{item.label}</span>
                         <div className={`transition-transform duration-300 ease-out ${openDropdown === item.label ? 'rotate-180' : 'rotate-0'}`}>
@@ -190,12 +190,12 @@ const Navigation = () => {
                             : 'max-h-0 opacity-0'
                         }`}
                       >
-                        <div className="bg-white/5 border-l-4 border-tech-yellow ml-6">
+                        <div className="bg-background border-l-4 border-tech-yellow ml-6">
                           {item.dropdown.map((subItem, subIndex) => (
                             <button
                               key={subIndex}
                               onClick={subItem.action}
-                              className="block w-full px-6 py-3 text-left text-[13px] font-bold uppercase tracking-wide text-white/80 hover:text-tech-yellow hover:bg-white/10 transition-all duration-200"
+                              className="block w-full px-6 py-3 text-left text-[13px] font-bold uppercase tracking-wide text-white/80 hover:text-tech-yellow hover:bg-background transition-all duration-200"
                               style={{ 
                                 transitionDelay: openDropdown === item.label ? `${subIndex * 50}ms` : '0ms',
                                 transform: openDropdown === item.label ? 'translateX(0)' : 'translateX(-10px)',
@@ -211,7 +211,7 @@ const Navigation = () => {
                   ) : (
                     <button
                       onClick={item.action}
-                      className="flex items-center w-full px-6 py-4 text-left text-white hover:bg-white/10 hover:text-tech-yellow transition-all duration-200"
+                      className="flex items-center w-full px-6 py-4 text-left text-white hover:bg-background hover:text-tech-yellow transition-all duration-200"
                     >
                       <span className="text-[15px] font-extrabold uppercase tracking-wider">{item.label}</span>
                     </button>
@@ -221,7 +221,7 @@ const Navigation = () => {
             </div>
 
             {/* Divider */}
-            <div className="border-t border-white/20 mx-6" />
+            <div className="border-t border-border mx-6" />
 
             {/* Contact Section */}
             <div className="px-6 py-5">
@@ -243,7 +243,7 @@ const Navigation = () => {
             </div>
 
             {/* Divider */}
-            <div className="border-t border-white/20 mx-6" />
+            <div className="border-t border-border mx-6" />
 
             {/* Social Media */}
             <div className="px-6 py-5">
