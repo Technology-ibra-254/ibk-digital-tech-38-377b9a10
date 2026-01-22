@@ -37,8 +37,9 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        {/* Reduced darkness at top, stronger at bottom */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
       </div>
 
       {/* Vertical Side Bar - Left (Desktop) - Larger Icons */}
@@ -65,12 +66,12 @@ const HeroSection = () => {
       {/* Main Content */}
       <div className="container mx-auto px-6 md:px-8 lg:px-24 relative z-10 h-screen flex flex-col">
         
-        {/* Top Spacer for Header - Reduced */}
-        <div className="h-20 md:h-24 flex-shrink-0" />
+        {/* Top Spacer for Header */}
+        <div className="h-24 flex-shrink-0" />
         
-        {/* Main Content - Shifted up */}
-        <div className="flex-1 flex flex-col justify-start pt-4 md:pt-8">
-          <div className="max-w-2xl space-y-6">
+        {/* Main Content - Compact spacing */}
+        <div className="flex-1 flex flex-col justify-start">
+          <div className="max-w-2xl space-y-4">
             
             {/* Welcome & Name Section - Staggered animations */}
             <div className="space-y-4">
@@ -91,13 +92,13 @@ const HeroSection = () => {
                 </span>
               </div>
               
-              {/* Stats Row */}
-              <div className="flex items-center gap-6 pt-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              {/* Stats Row - tighter spacing */}
+              <div className="flex items-center gap-5 pt-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl md:text-3xl font-bold text-white">5+</span>
-                  <span className="text-white/40 text-sm uppercase tracking-wider">Years Exp.</span>
+                  <span className="text-white/40 text-xs uppercase tracking-wider">Years Exp.</span>
                 </div>
-                <div className="w-px h-6 bg-white/20" />
+                <div className="w-px h-5 bg-white/20" />
                 <div className="flex items-center gap-2">
                   <span className="text-white font-semibold text-sm">Founder</span>
                   <span className="text-tech-yellow text-sm font-medium">iBk Digital Tech</span>
@@ -117,8 +118,8 @@ const HeroSection = () => {
               <span className="text-sm">Based in Kenya • Working Worldwide</span>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+            {/* CTA Buttons - reduced top padding */}
+            <div className="flex flex-wrap items-center gap-4 pt-2 animate-fade-in" style={{ animationDelay: '0.7s' }}>
               <Button 
                 onClick={() => navigate('/send-message')}
                 className="bg-white text-black hover:bg-white/90 font-semibold py-6 px-10 text-sm uppercase tracking-wider transition-all duration-300 group"
