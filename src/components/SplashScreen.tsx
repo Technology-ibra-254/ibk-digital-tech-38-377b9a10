@@ -66,6 +66,18 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         </div>
       </div>
 
+      {/* Watermark */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+        <p className="text-white/70 text-sm tracking-wide">
+          Powered by{' '}
+          <span className="font-bold">
+            <span className="watermark-letter text-black">i</span>
+            <span className="watermark-letter text-tech-red">B</span>
+            <span className="watermark-letter text-tech-blue">K</span>
+          </span>
+        </p>
+      </div>
+
       <style>{`
         .splash-logo-container {
           display: flex;
@@ -116,6 +128,15 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
             transform: rotate(360deg);
             opacity: 1;
           }
+        }
+
+        .watermark-letter {
+          font-weight: 700;
+          text-shadow: 
+            -1px -1px 0 white,
+            1px -1px 0 white,
+            -1px 1px 0 white,
+            1px 1px 0 white;
         }
       `}</style>
     </div>
