@@ -95,7 +95,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
 
         .spinning-dots-container {
           opacity: 0;
-          animation: fadeInDots 0.5s ease-out 1.5s forwards;
+          animation: fadeInDots 0.3s ease-out forwards;
         }
 
         @keyframes fadeInDots {
