@@ -96,44 +96,40 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
 
         .spinning-dots {
           position: relative;
-          width: 80px;
-          height: 80px;
+          width: 50px;
+          height: 50px;
         }
 
         .dot {
           position: absolute;
-          width: 12px;
-          height: 12px;
+          width: 6px;
+          height: 6px;
           border-radius: 50%;
+          background-color: white;
           top: 50%;
           left: 50%;
-          margin-top: -6px;
-          margin-left: -6px;
+          margin-top: -3px;
+          margin-left: -3px;
           animation: spinDots 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
         }
 
         .dot-1 {
-          background-color: #3b82f6;
           animation-delay: 0s;
         }
 
         .dot-2 {
-          background-color: #ef4444;
           animation-delay: -0.5s;
         }
 
         .dot-3 {
-          background-color: #1e3a5f;
           animation-delay: -1s;
         }
 
         .dot-4 {
-          background-color: #3b82f6;
           animation-delay: -1.5s;
         }
 
         .dot-5 {
-          background-color: #ef4444;
           animation-delay: -2s;
         }
 
