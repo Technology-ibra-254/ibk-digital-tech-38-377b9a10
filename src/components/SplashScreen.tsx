@@ -53,6 +53,9 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           <div className="dot dot-3"></div>
           <div className="dot dot-4"></div>
           <div className="dot dot-5"></div>
+          <div className="dot dot-6"></div>
+          <div className="dot dot-7"></div>
+          <div className="dot dot-8"></div>
         </div>
       </div>
 
@@ -118,19 +121,31 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         }
 
         .dot-2 {
-          animation-delay: -0.5s;
+          animation-delay: -0.3125s;
         }
 
         .dot-3 {
-          animation-delay: -1s;
+          animation-delay: -0.625s;
         }
 
         .dot-4 {
-          animation-delay: -1.5s;
+          animation-delay: -0.9375s;
         }
 
         .dot-5 {
-          animation-delay: -2s;
+          animation-delay: -1.25s;
+        }
+
+        .dot-6 {
+          animation-delay: -1.5625s;
+        }
+
+        .dot-7 {
+          animation-delay: -1.875s;
+        }
+
+        .dot-8 {
+          animation-delay: -2.1875s;
         }
 
         @keyframes spinDots {
