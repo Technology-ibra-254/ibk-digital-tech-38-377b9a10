@@ -32,6 +32,7 @@ const AppContent = () => {
   const [showSplash, setShowSplash] = React.useState(true);
   const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
   const [showContent, setShowContent] = React.useState(false);
+  const [fromSplash, setFromSplash] = React.useState(false);
   const location = useLocation();
   const splashKey = 'hasSeenSplash_v2';
   
@@ -48,12 +49,22 @@ const AppContent = () => {
     }
   }, [splashKey]);
 
+  // Preload Index page during splash screen
+  React.useEffect(() => {
+    if (showSplash && location.pathname === '/') {
+      import("./pages/Index");
+    }
+  }, [showSplash, location.pathname]);
+
   const handleSplashComplete = () => {
+    setFromSplash(true);
     setShowSplash(false);
     setHasSeenSplash(true);
     sessionStorage.setItem(splashKey, 'true');
     // Trigger content animation after a tiny delay
     setTimeout(() => setShowContent(true), 50);
+    // Reset fromSplash after transition
+    setTimeout(() => setFromSplash(false), 1000);
   };
 
   // Show splash only on homepage and first visit
@@ -73,7 +84,7 @@ const AppContent = () => {
             : 'opacity-0 translate-y-8 scale-[0.98]'
         }`}
       >
-        <React.Suspense fallback={<PageLoader />}>
+        <React.Suspense fallback={fromSplash ? null : <PageLoader />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/tools" element={<Tools />} />
