@@ -307,7 +307,7 @@ const MyProjects = () => {
               
               {/* Masonry Grid */}
               <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
-                {webProjects.map((project, index) => {
+                {webProjects.filter((p) => Boolean(p.link)).map((project, index) => {
                   const Icon = project.icon;
                   const isHovered = hoveredProject === project.id;
                   

@@ -1,6 +1,14 @@
 import * as React from 'react';
 
 const PageLoader = () => {
+  const dotColors = [
+    'bg-tech-blue',
+    'bg-tech-red',
+    'bg-foreground',
+    'bg-tech-blue',
+    'bg-tech-red',
+  ];
+
   return (
     <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-background">
       {/* Windows-style circular spinning dots */}
@@ -8,7 +16,7 @@ const PageLoader = () => {
         {[...Array(5)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1.5 h-1.5 rounded-full bg-tech-blue"
+            className={`absolute w-1.5 h-1.5 rounded-full ${dotColors[i]}`}
             style={{
               top: '50%',
               left: '50%',
