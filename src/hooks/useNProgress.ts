@@ -16,32 +16,31 @@ export const useNProgress = () => {
   const isFirstRender = React.useRef(true);
   const previousPath = React.useRef(location.pathname);
 
-  // Complete initial load
+  // Complete initial load - always runs, no early return
   React.useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       // Don't start NProgress on initial load - splash screen handles it
       window.NProgress?.done();
-      return;
     }
   }, []);
 
   // Handle route changes (not initial load)
   React.useEffect(() => {
-    // Skip if this is the first render or coming from splash (homepage initial)
-    if (isFirstRender.current) return;
-    
-    // Only trigger NProgress for actual navigation (path changed)
-    if (previousPath.current !== location.pathname) {
-      previousPath.current = location.pathname;
-      window.NProgress?.start();
-      
-      // Complete after a short delay for smooth transition
-      const timer = setTimeout(() => {
-        window.NProgress?.done();
-      }, 300);
-
-      return () => clearTimeout(timer);
+    // Skip if this is the first render
+    if (previousPath.current === location.pathname) {
+      return;
     }
+    
+    // Update previous path
+    previousPath.current = location.pathname;
+    window.NProgress?.start();
+    
+    // Complete after a short delay for smooth transition
+    const timer = setTimeout(() => {
+      window.NProgress?.done();
+    }, 300);
+
+    return () => clearTimeout(timer);
   }, [location.pathname]);
 };
