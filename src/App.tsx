@@ -8,7 +8,7 @@ import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingChatbot from "./components/FloatingChatbot";
 import SplashScreen from "./components/SplashScreen";
-import PageLoader from "./components/PageLoader";
+
 import { useNProgress } from "./hooks/useNProgress";
 
 // Lazy load all pages
@@ -32,7 +32,6 @@ const AppContent = () => {
   const [showSplash, setShowSplash] = React.useState(true);
   const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
   const [showContent, setShowContent] = React.useState(false);
-  const [fromSplash, setFromSplash] = React.useState(false);
   const location = useLocation();
   const splashKey = 'hasSeenSplash_v2';
   
@@ -57,14 +56,11 @@ const AppContent = () => {
   }, [showSplash, location.pathname]);
 
   const handleSplashComplete = () => {
-    setFromSplash(true);
     setShowSplash(false);
     setHasSeenSplash(true);
     sessionStorage.setItem(splashKey, 'true');
     // Trigger content animation after a tiny delay
     setTimeout(() => setShowContent(true), 50);
-    // Reset fromSplash after transition
-    setTimeout(() => setFromSplash(false), 1000);
   };
 
   // Show splash only on homepage and first visit
@@ -84,7 +80,7 @@ const AppContent = () => {
             : 'opacity-0 translate-y-8 scale-[0.98]'
         }`}
       >
-        <React.Suspense fallback={fromSplash ? null : <PageLoader />}>
+        <React.Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/tools" element={<Tools />} />
