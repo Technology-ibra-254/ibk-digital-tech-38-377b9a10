@@ -101,7 +101,7 @@ const TechTips = () => {
           <div className="absolute top-4 left-4 z-10">
             <Link 
               to="/" 
-              className="inline-flex items-center text-white/90 hover:text-white transition-colors bg-black/50 px-3 py-1.5 rounded-full"
+              className="inline-flex items-center text-foreground hover:text-foreground transition-colors bg-background px-3 py-1.5 rounded-full border border-border"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               <span className="text-sm font-medium">Back to Home</span>
@@ -113,7 +113,7 @@ const TechTips = () => {
             <div className="container mx-auto">
               <div className="max-w-2xl">
                 <span 
-                  className={`inline-block px-4 py-1.5 bg-tech-yellow/20 border border-tech-yellow/40 text-tech-yellow text-sm font-medium mb-4 rounded-full transition-all duration-700 ease-out ${
+                  className={`inline-block px-4 py-1.5 bg-tech-yellow border border-border text-tech-navy text-sm font-medium mb-4 rounded-full transition-all duration-700 ease-out ${
                     isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                   }`}
                 >
@@ -173,8 +173,8 @@ const TechTips = () => {
                   />
                 </div>
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-tech-navy/0 group-hover:bg-tech-navy/20 transition-all duration-300 flex items-center justify-center">
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 px-4 py-2">
+                <div className="absolute inset-0 bg-transparent group-hover:bg-tech-navy transition-all duration-300 flex items-center justify-center">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background px-4 py-2 border border-border">
                     <span className="text-tech-navy font-semibold text-sm">Click to view</span>
                   </div>
                 </div>
@@ -191,26 +191,26 @@ const TechTips = () => {
       {/* Lightbox Modal */}
       {selectedIndex !== null && (
         <div 
-          className="fixed inset-0 z-[500] bg-black/95 flex items-center justify-center"
+          className="fixed inset-0 z-[500] bg-background flex items-center justify-center"
           onClick={closeLightbox}
         >
           {/* Close Button */}
           <button 
             onClick={closeLightbox}
-            className="absolute top-4 right-4 p-2 text-white/80 hover:text-white bg-white/10 rounded-full transition-colors z-10"
+            className="absolute top-4 right-4 p-2 text-foreground hover:text-foreground bg-muted rounded-full transition-colors z-10 border border-border"
           >
             <X className="h-6 w-6" />
           </button>
 
           {/* Counter */}
-          <div className="absolute top-4 left-4 text-white/80 text-sm font-medium bg-white/10 px-3 py-1 rounded-full">
+          <div className="absolute top-4 left-4 text-foreground text-sm font-medium bg-muted px-3 py-1 rounded-full border border-border">
             {selectedIndex + 1} / {techTips.length}
           </div>
 
           {/* Previous Button */}
           <button 
             onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
-            className="absolute left-2 md:left-4 p-2 md:p-3 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+            className="absolute left-2 md:left-4 p-2 md:p-3 text-foreground hover:text-foreground bg-muted rounded-full transition-colors z-10 border border-border"
           >
             <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" />
           </button>
@@ -230,7 +230,7 @@ const TechTips = () => {
           {/* Next Button */}
           <button 
             onClick={(e) => { e.stopPropagation(); goToNext(); }}
-            className="absolute right-2 md:right-4 p-2 md:p-3 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+            className="absolute right-2 md:right-4 p-2 md:p-3 text-foreground hover:text-foreground bg-muted rounded-full transition-colors z-10 border border-border"
           >
             <ChevronRight className="h-6 w-6 md:h-8 md:w-8" />
           </button>

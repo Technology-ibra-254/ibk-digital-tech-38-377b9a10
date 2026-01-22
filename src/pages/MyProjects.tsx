@@ -280,7 +280,7 @@ const MyProjects = () => {
                     className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm md:text-base font-semibold transition-all duration-300 ${
                       isActive
                         ? 'bg-tech-yellow text-tech-navy shadow-lg shadow-tech-yellow/30'
-                        : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'
+                        : 'bg-background text-foreground hover:bg-muted border border-border'
                     }`}
                   >
                     <Icon className="w-4 h-4 md:w-5 md:h-5" />
@@ -352,7 +352,7 @@ const MyProjects = () => {
                           {/* Tags */}
                           <div className="flex flex-wrap gap-1 mb-2">
                             {project.tags.map((tag) => (
-                              <span key={tag} className="px-2 py-0.5 bg-white/20 text-white text-[10px] font-medium">
+                              <span key={tag} className="px-2 py-0.5 bg-background text-foreground text-[10px] font-medium border border-border">
                                 {tag}
                               </span>
                             ))}

@@ -61,7 +61,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
                   className="w-full h-full object-cover rounded-lg"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent rounded-lg" />
               </div>
             </div>
           ))}
@@ -72,7 +72,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
       <Button
         variant="outline"
         size="icon"
-        className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border-white/20 hover:bg-background/90"
+        className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border-border hover:bg-background"
         onClick={scrollPrev}
         disabled={prevBtnDisabled}
       >
@@ -82,7 +82,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
       <Button
         variant="outline"
         size="icon"
-        className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border-white/20 hover:bg-background/90"
+        className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border-border hover:bg-background"
         onClick={scrollNext}
         disabled={nextBtnDisabled}
       >
@@ -94,7 +94,7 @@ export const ImageCarousel = ({ images, title, autoplay = true, autoplayDelay = 
         {images.map((_, index) => (
           <button
             key={index}
-            className="w-2 h-2 rounded-full bg-white/30 hover:bg-white/50 transition-colors"
+            className="w-2 h-2 rounded-full bg-muted-foreground hover:bg-foreground transition-colors"
             onClick={() => emblaApi?.scrollTo(index)}
           />
         ))}

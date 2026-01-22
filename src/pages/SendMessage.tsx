@@ -105,7 +105,7 @@ const SendMessage = () => {
           size="sm"
           onClick={() => navigate(-1)}
           aria-label="Back"
-          className="bg-transparent backdrop-blur-none border border-border hover:bg-foreground/5 transition-all duration-300 cursor-pointer"
+          className="bg-background border border-border hover:bg-muted transition-all duration-300 cursor-pointer"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={3} />
           <span className="sr-only">Back</span>
