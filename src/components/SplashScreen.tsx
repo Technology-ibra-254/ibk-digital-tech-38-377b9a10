@@ -7,20 +7,35 @@ interface SplashScreenProps {
 }
 
 const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
+  const [isFadingOut, setIsFadingOut] = React.useState(false);
+
   React.useEffect(() => {
     if (isVisible) {
-      const timer = setTimeout(() => {
-        onComplete?.();
-      }, 2500);
+      // Start fade-out after zoom animation completes
+      const fadeTimer = setTimeout(() => {
+        setIsFadingOut(true);
+      }, 2200);
 
-      return () => clearTimeout(timer);
+      // Complete after fade-out finishes
+      const completeTimer = setTimeout(() => {
+        onComplete?.();
+      }, 2700);
+
+      return () => {
+        clearTimeout(fadeTimer);
+        clearTimeout(completeTimer);
+      };
     }
   }, [isVisible, onComplete]);
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-tech-navy overflow-hidden">
+    <div 
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-tech-navy overflow-hidden transition-opacity duration-500 ease-out ${
+        isFadingOut ? 'opacity-0' : 'opacity-100'
+      }`}
+    >
       {/* Centered Logo with Zoom Animation */}
       <div className="splash-logo-container">
         <img
