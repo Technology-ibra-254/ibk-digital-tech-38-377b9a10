@@ -45,17 +45,14 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         />
       </div>
 
-      {/* Spinning Dots Loader */}
-      <div className="spinning-dots-container mt-8">
-        <div className="spinning-dots">
-          <div className="dot dot-1"></div>
-          <div className="dot dot-2"></div>
-          <div className="dot dot-3"></div>
-          <div className="dot dot-4"></div>
-          <div className="dot dot-5"></div>
-          <div className="dot dot-6"></div>
-          <div className="dot dot-7"></div>
-          <div className="dot dot-8"></div>
+      {/* Windows-style Cascading Dots Loader */}
+      <div className="windows-dots-container mt-8">
+        <div className="windows-dots">
+          <div className="win-dot"></div>
+          <div className="win-dot"></div>
+          <div className="win-dot"></div>
+          <div className="win-dot"></div>
+          <div className="win-dot"></div>
         </div>
       </div>
 
@@ -86,7 +83,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           }
         }
 
-        .spinning-dots-container {
+        .windows-dots-container {
           opacity: 0;
           animation: fadeInDots 0.5s ease-out 1.5s forwards;
         }
@@ -97,63 +94,61 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           }
         }
 
-        .spinning-dots {
-          position: relative;
-          width: 50px;
-          height: 50px;
+        .windows-dots {
+          display: flex;
+          gap: 8px;
+          align-items: center;
         }
 
-        .dot {
-          position: absolute;
-          width: 6px;
-          height: 6px;
+        .win-dot {
+          width: 8px;
+          height: 8px;
           border-radius: 50%;
           background-color: white;
-          top: 50%;
-          left: 50%;
-          margin-top: -3px;
-          margin-left: -3px;
-          animation: spinDots 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+          opacity: 0;
+          animation: windowsCascade 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
 
-        .dot-1 {
+        .win-dot:nth-child(1) {
           animation-delay: 0s;
         }
 
-        .dot-2 {
-          animation-delay: -0.3125s;
+        .win-dot:nth-child(2) {
+          animation-delay: 0.15s;
         }
 
-        .dot-3 {
-          animation-delay: -0.625s;
+        .win-dot:nth-child(3) {
+          animation-delay: 0.3s;
         }
 
-        .dot-4 {
-          animation-delay: -0.9375s;
+        .win-dot:nth-child(4) {
+          animation-delay: 0.45s;
         }
 
-        .dot-5 {
-          animation-delay: -1.25s;
+        .win-dot:nth-child(5) {
+          animation-delay: 0.6s;
         }
 
-        .dot-6 {
-          animation-delay: -1.5625s;
-        }
-
-        .dot-7 {
-          animation-delay: -1.875s;
-        }
-
-        .dot-8 {
-          animation-delay: -2.1875s;
-        }
-
-        @keyframes spinDots {
+        @keyframes windowsCascade {
           0% {
-            transform: rotate(0deg) translateX(30px) rotate(0deg);
+            opacity: 0;
+            transform: translateY(-20px);
+          }
+          15% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          30% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          50% {
+            opacity: 0;
+            transform: translateY(20px);
           }
           100% {
-            transform: rotate(360deg) translateX(30px) rotate(-360deg);
+            opacity: 0;
+            transform: translateY(-20px);
           }
         }
       `}</style>
