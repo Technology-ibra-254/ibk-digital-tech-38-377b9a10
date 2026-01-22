@@ -133,10 +133,10 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         .watermark-letter {
           font-weight: 700;
           text-shadow: 
-            -1px -1px 0 white,
-            1px -1px 0 white,
-            -1px 1px 0 white,
-            1px 1px 0 white;
+            -0.5px -0.5px 0 white,
+            0.5px -0.5px 0 white,
+            -0.5px 0.5px 0 white,
+            0.5px 0.5px 0 white;
         }
       `}</style>
     </div>
