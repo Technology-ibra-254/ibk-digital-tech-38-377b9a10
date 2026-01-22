@@ -5,12 +5,24 @@ import { BrowserRouter } from "react-router-dom";
 import App from './App.tsx'
 import './index.css'
 
-// Register service worker for PWA
+// Service worker:
+// - Enable only in production builds (prevents stale caching / blank screens in dev/preview)
+// - In dev/preview, actively unregister any previously installed service worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js')
-      .then(reg => console.log('Service Worker registered', reg))
-      .catch(err => console.error('Service Worker registration failed', err));
+    if (import.meta.env.PROD) {
+      navigator.serviceWorker
+        .register('/service-worker.js')
+        .then((reg) => console.log('Service Worker registered', reg))
+        .catch((err) => console.error('Service Worker registration failed', err));
+    } else {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+        .catch(() => {
+          // ignore
+        });
+    }
   });
 }
 
