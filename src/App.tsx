@@ -31,6 +31,7 @@ const queryClient = new QueryClient();
 const AppContent = () => {
   const [showSplash, setShowSplash] = React.useState(true);
   const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
+  const [showContent, setShowContent] = React.useState(false);
   const location = useLocation();
   const splashKey = 'hasSeenSplash_v2';
   
@@ -43,6 +44,7 @@ const AppContent = () => {
     if (seen) {
       setShowSplash(false);
       setHasSeenSplash(true);
+      setShowContent(true);
     }
   }, [splashKey]);
 
@@ -50,6 +52,8 @@ const AppContent = () => {
     setShowSplash(false);
     setHasSeenSplash(true);
     sessionStorage.setItem(splashKey, 'true');
+    // Trigger content animation after a tiny delay
+    setTimeout(() => setShowContent(true), 50);
   };
 
   // Show splash only on homepage and first visit
@@ -62,25 +66,33 @@ const AppContent = () => {
       <Toaster />
       <Sonner />
       <ScrollToTop />
-      <React.Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/tools" element={<Tools />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/service/:serviceId" element={<ServiceDetail />} />
-          <Route path="/services/:serviceId" element={<ServiceDetail />} />
-          <Route path="/tech/:techId" element={<TechDetail />} />
-          <Route path="/booking" element={<Booking />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/my-projects" element={<MyProjects />} />
-          <Route path="/tech-tips" element={<TechTips />} />
-          <Route path="/streaming" element={<Streaming />} />
-          <Route path="/send-message" element={<SendMessage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </React.Suspense>
+      <div 
+        className={`transition-all duration-700 ease-out ${
+          showContent 
+            ? 'opacity-100 translate-y-0 scale-100' 
+            : 'opacity-0 translate-y-8 scale-[0.98]'
+        }`}
+      >
+        <React.Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/tools" element={<Tools />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/service/:serviceId" element={<ServiceDetail />} />
+            <Route path="/services/:serviceId" element={<ServiceDetail />} />
+            <Route path="/tech/:techId" element={<TechDetail />} />
+            <Route path="/booking" element={<Booking />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/my-projects" element={<MyProjects />} />
+            <Route path="/tech-tips" element={<TechTips />} />
+            <Route path="/streaming" element={<Streaming />} />
+            <Route path="/send-message" element={<SendMessage />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </React.Suspense>
+      </div>
       <FloatingChatbot />
     </>
   );
