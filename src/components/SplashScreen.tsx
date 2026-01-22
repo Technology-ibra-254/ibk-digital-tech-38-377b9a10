@@ -23,9 +23,27 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           <img
             src="/lovable-uploads/c2eb3dd5-0813-4ae0-8a16-34b121f61955.png"
             alt="IBK Digital Tech Logo"
-            className="w-32 h-32 md:w-44 md:h-44 mx-auto object-contain animate-pulse"
+            className="w-32 h-32 md:w-44 md:h-44 mx-auto object-contain animate-scale-in"
+            style={{ animation: 'logoEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards' }}
           />
         </div>
+        
+        <style>{`
+          @keyframes logoEntrance {
+            0% {
+              transform: scale(0.3);
+              opacity: 0;
+            }
+            50% {
+              transform: scale(1.05);
+              opacity: 1;
+            }
+            100% {
+              transform: scale(1);
+              opacity: 1;
+            }
+          }
+        `}</style>
 
         {/* Brand Name */}
         <div className="space-y-3">
