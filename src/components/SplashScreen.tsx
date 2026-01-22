@@ -45,14 +45,24 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         />
       </div>
 
-      {/* Windows-style Cascading Dots Loader */}
-      <div className="windows-dots-container mt-8">
-        <div className="windows-dots">
-          <div className="win-dot"></div>
-          <div className="win-dot"></div>
-          <div className="win-dot"></div>
-          <div className="win-dot"></div>
-          <div className="win-dot"></div>
+      {/* Circular Spinning Dots Loader - same style as PageLoader */}
+      <div className="spinning-dots-container mt-8">
+        <div className="relative w-12 h-12">
+          {[...Array(5)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1.5 h-1.5 rounded-full bg-white"
+              style={{
+                top: '50%',
+                left: '50%',
+                marginTop: '-3px',
+                marginLeft: '-3px',
+                animation: `windowsCircle 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
+                animationDelay: `${-0.25 * (5 - i)}s`,
+                transformOrigin: '3px 30px',
+              }}
+            />
+          ))}
         </div>
       </div>
 
@@ -83,7 +93,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           }
         }
 
-        .windows-dots-container {
+        .spinning-dots-container {
           opacity: 0;
           animation: fadeInDots 0.5s ease-out 1.5s forwards;
         }
@@ -94,61 +104,17 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           }
         }
 
-        .windows-dots {
-          display: flex;
-          gap: 8px;
-          align-items: center;
-        }
-
-        .win-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background-color: white;
-          opacity: 0;
-          animation: windowsCascade 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        .win-dot:nth-child(1) {
-          animation-delay: 0s;
-        }
-
-        .win-dot:nth-child(2) {
-          animation-delay: 0.15s;
-        }
-
-        .win-dot:nth-child(3) {
-          animation-delay: 0.3s;
-        }
-
-        .win-dot:nth-child(4) {
-          animation-delay: 0.45s;
-        }
-
-        .win-dot:nth-child(5) {
-          animation-delay: 0.6s;
-        }
-
-        @keyframes windowsCascade {
+        @keyframes windowsCircle {
           0% {
-            opacity: 0;
-            transform: translateY(-20px);
-          }
-          15% {
+            transform: rotate(0deg);
             opacity: 1;
-            transform: translateY(0);
-          }
-          30% {
-            opacity: 1;
-            transform: translateY(0);
           }
           50% {
-            opacity: 0;
-            transform: translateY(20px);
+            opacity: 0.4;
           }
           100% {
-            opacity: 0;
-            transform: translateY(-20px);
+            transform: rotate(360deg);
+            opacity: 1;
           }
         }
       `}</style>
