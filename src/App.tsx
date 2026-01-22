@@ -32,23 +32,24 @@ const AppContent = () => {
   const [showSplash, setShowSplash] = React.useState(true);
   const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
   const location = useLocation();
+  const splashKey = 'hasSeenSplash_v2';
   
   // Initialize NProgress for route changes
   useNProgress();
 
   React.useEffect(() => {
     // Only show splash on first visit to homepage
-    const seen = sessionStorage.getItem('hasSeenSplash');
+    const seen = sessionStorage.getItem(splashKey);
     if (seen) {
       setShowSplash(false);
       setHasSeenSplash(true);
     }
-  }, []);
+  }, [splashKey]);
 
   const handleSplashComplete = () => {
     setShowSplash(false);
     setHasSeenSplash(true);
-    sessionStorage.setItem('hasSeenSplash', 'true');
+    sessionStorage.setItem(splashKey, 'true');
   };
 
   // Show splash only on homepage and first visit

@@ -55,7 +55,7 @@ const HeroSection = () => {
               aria-label={social.name}
               style={{ animationDelay: `${1 + index * 0.1}s` }}
             >
-              <social.icon className="w-6 h-6" />
+              <social.icon className="w-7 h-7" />
             </a>
           ))}
         </div>
@@ -156,7 +156,7 @@ const HeroSection = () => {
             className={`${social.color} transition-all duration-300 hover:scale-125 ${social.name === 'X' || social.name === 'TikTok' ? 'ring-1 ring-white/30 rounded-full p-1' : ''}`}
             aria-label={social.name}
           >
-            <social.icon className="w-6 h-6" />
+            <social.icon className="w-7 h-7" />
           </a>
         ))}
       </div>
