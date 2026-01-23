@@ -29,7 +29,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden bg-tech-navy">
+    <section id="home" className="min-h-screen relative overflow-hidden bg-black">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img 
@@ -37,9 +37,9 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        {/* Professional dark overlay - solid, no blur */}
-        <div className="absolute inset-0 bg-gradient-to-r from-tech-navy via-tech-navy/95 to-tech-navy/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-transparent to-tech-navy/40" />
+        {/* Professional dark overlay - solid black */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/95 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
       </div>
 
       {/* Decorative Elements */}
@@ -84,23 +84,6 @@ const HeroSection = () => {
               and drive real business results.
             </p>
 
-            {/* Stats */}
-            <div className="flex flex-wrap items-center gap-8 animate-fade-in" style={{ animationDelay: '0.5s' }}>
-              <div className="text-center">
-                <span className="block text-4xl md:text-5xl font-bold text-white">5+</span>
-                <span className="text-white/50 text-sm uppercase tracking-wider">Years Experience</span>
-              </div>
-              <div className="w-px h-12 bg-white/20 hidden sm:block" />
-              <div className="text-center">
-                <span className="block text-4xl md:text-5xl font-bold text-white">100+</span>
-                <span className="text-white/50 text-sm uppercase tracking-wider">Projects Done</span>
-              </div>
-              <div className="w-px h-12 bg-white/20 hidden sm:block" />
-              <div className="text-center">
-                <span className="block text-4xl md:text-5xl font-bold text-white">50+</span>
-                <span className="text-white/50 text-sm uppercase tracking-wider">Happy Clients</span>
-              </div>
-            </div>
 
             {/* Location */}
             <div className="flex items-center gap-2 text-white/60 animate-fade-in" style={{ animationDelay: '0.6s' }}>
