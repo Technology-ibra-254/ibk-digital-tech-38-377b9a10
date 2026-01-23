@@ -66,14 +66,14 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         </div>
       </div>
 
-      {/* Watermark */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+      {/* Watermark with entrance animation */}
+      <div className="watermark-container absolute bottom-8 left-1/2 -translate-x-1/2">
         <p className="text-white/70 text-sm tracking-wide">
-          Powered by{' '}
-          <span className="font-bold">
-            <span className="watermark-letter text-black">i</span>
-            <span className="watermark-letter text-tech-red">B</span>
-            <span className="watermark-letter text-tech-blue">K</span>
+          <span className="watermark-text">Powered by</span>{' '}
+          <span className="font-bold watermark-letters">
+            <span className="watermark-letter letter-i text-black">i</span>
+            <span className="watermark-letter letter-b text-tech-red">B</span>
+            <span className="watermark-letter letter-k text-tech-blue">K</span>
           </span>
         </p>
       </div>
@@ -130,13 +130,78 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           }
         }
 
+        .watermark-container {
+          opacity: 0;
+          animation: watermarkSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation-delay: 2.5s;
+        }
+
+        @keyframes watermarkSlideUp {
+          0% {
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+        }
+
+        .watermark-text {
+          opacity: 0;
+          animation: fadeInText 0.5s ease-out forwards;
+          animation-delay: 2.6s;
+        }
+
+        @keyframes fadeInText {
+          to {
+            opacity: 1;
+          }
+        }
+
+        .watermark-letters {
+          display: inline-flex;
+        }
+
         .watermark-letter {
           font-weight: 700;
+          opacity: 0;
+          transform: translateY(10px) scale(0.8);
+          display: inline-block;
           text-shadow: 
             -0.5px -0.5px 0 white,
             0.5px -0.5px 0 white,
             -0.5px 0.5px 0 white,
             0.5px 0.5px 0 white;
+        }
+
+        .letter-i {
+          animation: letterBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          animation-delay: 2.8s;
+        }
+
+        .letter-b {
+          animation: letterBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          animation-delay: 2.95s;
+        }
+
+        .letter-k {
+          animation: letterBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          animation-delay: 3.1s;
+        }
+
+        @keyframes letterBounceIn {
+          0% {
+            opacity: 0;
+            transform: translateY(10px) scale(0.8);
+          }
+          60% {
+            transform: translateY(-3px) scale(1.1);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
         }
       `}</style>
     </div>
