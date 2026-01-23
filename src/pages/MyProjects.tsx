@@ -192,18 +192,18 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-20 relative overflow-hidden scroll-zoom-in">
+      <section className="pt-20 relative overflow-hidden scroll-zoom-in min-h-[50vh] md:min-h-[60vh] flex items-end">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img 
-            src="/lovable-uploads/ibi-digital-tech-hero.jpg" 
+            src="/lovable-uploads/my-projects-hero.jpg" 
             alt="My Projects"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/80 to-tech-navy/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
         </div>
         
-        <div className="container mx-auto px-4 relative z-10 py-20 md:py-28">
+        <div className="container mx-auto px-4 relative z-10 pb-12 md:pb-16">
           <div className="max-w-3xl">
             <span className="inline-block px-4 py-1.5 bg-tech-yellow text-tech-navy text-sm font-bold uppercase tracking-wider mb-6">
               Portfolio
