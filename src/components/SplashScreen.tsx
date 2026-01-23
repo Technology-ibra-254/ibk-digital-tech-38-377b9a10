@@ -41,7 +41,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
       >
-        <div className="absolute inset-0 bg-tech-navy/90"></div>
+        <div className="absolute inset-0 bg-tech-navy/95"></div>
       </div>
       {/* Centered Logo with Zoom Animation */}
       <div className="splash-logo-container">
