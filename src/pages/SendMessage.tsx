@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import { ArrowLeft, Send, Mail, Phone, MessageCircle } from "lucide-react";
+import { Send, Mail, Phone, MessageSquare } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -27,7 +27,7 @@ import { toast } from "sonner";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const SendMessage = () => {
-  const navigate = useNavigate();
+  const _navigate = useNavigate();
   useScrollReveal();
   const [formData, setFormData] = useState({
     name: "",
@@ -98,35 +98,54 @@ const SendMessage = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="pt-16 relative overflow-hidden scroll-zoom-in">
-        {/* Background Image Container */}
-        <div className="relative w-full">
-          <img 
-            src="/lovable-uploads/send-message-hero-new.jpg" 
-            alt="Book a Service Hero"
-            className="w-full h-auto object-cover"
-          />
-          {/* Bottom Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-          {/* Text Content Inside Hero */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-center">
-            <div className="inline-flex items-center space-x-2 text-white mb-3">
-              <MessageCircle className="h-5 w-5" />
-              <span className="text-xs font-medium tracking-wide uppercase">Get In Touch</span>
-            </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2">
+      {/* Hero Section - Professional WordPress Style */}
+      <section className="pt-28 pb-20 bg-tech-navy relative overflow-hidden scroll-zoom-in">
+        {/* Subtle Pattern Overlay */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
+            backgroundSize: '40px 40px'
+          }}></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            {/* Badge */}
+            <span className="inline-block px-4 py-1.5 bg-tech-yellow text-tech-navy text-sm font-bold uppercase tracking-wider mb-6">
+              Get In Touch
+            </span>
+            
+            {/* Main Heading */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-poppins leading-tight mb-6">
               Book a Service
             </h1>
-            <p className="text-white/80 text-sm md:text-base max-w-md mx-auto">
-              Let's bring your ideas to life together
+            
+            {/* Description */}
+            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-xl mx-auto mb-8">
+              Ready to start your next project? Fill out the form below and let's bring your ideas to life together.
             </p>
+            
+            {/* Quick Contact Stats */}
+            <div className="flex flex-wrap justify-center gap-8 text-white/70">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-tech-yellow rounded-full"></div>
+                <span className="text-sm font-medium">Fast Response</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-tech-yellow rounded-full"></div>
+                <span className="text-sm font-medium">24/7 Available</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-tech-yellow rounded-full"></div>
+                <span className="text-sm font-medium">Free Consultation</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-16 bg-transparent scroll-zoom-in">
+      <section className="py-16 bg-muted/30 scroll-zoom-in">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
             <div className="bg-white border-2 border-tech-navy/50 p-8 shadow-lg">
@@ -272,7 +291,7 @@ const SendMessage = () => {
                   rel="noopener noreferrer"
                   className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <MessageSquare className="h-5 w-5" />
                   <span>WhatsApp</span>
                 </a>
               </div>
