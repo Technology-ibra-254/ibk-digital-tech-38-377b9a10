@@ -133,9 +133,9 @@ const Navigation = () => {
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-black dark:text-white"
+                className="w-11 h-11 flex items-center justify-center rounded-lg bg-tech-navy text-white hover:bg-tech-navy/90 transition-all duration-200 shadow-md"
               >
-                {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
           </div>

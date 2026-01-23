@@ -37,9 +37,9 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        {/* Professional dark overlay - lighter at top */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20" />
+        {/* Professional dark overlay - lighter at top to show face */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
       </div>
 
       {/* Decorative Elements */}

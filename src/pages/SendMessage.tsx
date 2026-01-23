@@ -98,17 +98,19 @@ const SendMessage = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Section - Professional WordPress Style */}
-      <section className="pt-28 pb-20 bg-tech-navy relative overflow-hidden scroll-zoom-in">
-        {/* Subtle Pattern Overlay */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-            backgroundSize: '40px 40px'
-          }}></div>
+      {/* Hero Section with Background Image */}
+      <section className="pt-20 relative overflow-hidden scroll-zoom-in">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <img 
+            src="/lovable-uploads/ibi-digital-tech-hero.jpg" 
+            alt="Book a Service"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/80 to-tech-navy/40" />
         </div>
         
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-10 py-20 md:py-28">
           <div className="max-w-3xl mx-auto text-center">
             {/* Badge */}
             <span className="inline-block px-4 py-1.5 bg-tech-yellow text-tech-navy text-sm font-bold uppercase tracking-wider mb-6">
