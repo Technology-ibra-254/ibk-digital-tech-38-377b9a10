@@ -97,16 +97,6 @@ const TechTips = () => {
           {/* Bottom-only gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
           
-          {/* Back button positioned at top */}
-          <div className="absolute top-4 left-4 z-10">
-            <Link 
-              to="/" 
-              className="inline-flex items-center text-foreground hover:text-foreground transition-colors bg-background px-3 py-1.5 rounded-full border border-border"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              <span className="text-sm font-medium">Back to Home</span>
-            </Link>
-          </div>
           
           {/* Text content positioned at bottom with animations */}
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">

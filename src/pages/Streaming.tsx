@@ -77,20 +77,6 @@ const Streaming = () => {
     <div className="min-h-screen bg-transparent dark:bg-[hsl(var(--background))]">
       <Navigation />
       
-      {/* Back Button */}
-      <div className="fixed top-24 left-4 z-40">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => navigate('/')}
-          aria-label="Back"
-          className="bg-background border border-border hover:bg-muted transition-all duration-300"
-        >
-          <ArrowLeft className="h-5 w-5" strokeWidth={3} />
-          <span className="sr-only">Back</span>
-        </Button>
-      </div>
-      
       {/* Hero Section */}
       <section className="pt-20 pb-16 relative overflow-hidden">
         <div 

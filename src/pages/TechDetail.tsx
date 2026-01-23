@@ -806,27 +806,6 @@ const TechDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
-      {/* Back Button */}
-      <div className="fixed top-24 left-4 z-40">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            navigate('/');
-            setTimeout(() => {
-              const toolsSection = document.getElementById('tools');
-              if (toolsSection) {
-                toolsSection.scrollIntoView({ behavior: 'smooth' });
-              }
-            }, 100);
-          }}
-          className="bg-background"
-        >
-          <ArrowLeft className="h-5 w-5" />
-          <span className="sr-only">Back</span>
-        </Button>
-      </div>
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 relative overflow-hidden">
