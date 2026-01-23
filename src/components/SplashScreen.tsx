@@ -133,7 +133,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         .watermark-container {
           opacity: 0;
           animation: watermarkSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-          animation-delay: 2.5s;
+          animation-delay: 0.3s;
         }
 
         @keyframes watermarkSlideUp {
@@ -150,7 +150,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         .watermark-text {
           opacity: 0;
           animation: fadeInText 0.5s ease-out forwards;
-          animation-delay: 2.6s;
+          animation-delay: 0.4s;
         }
 
         @keyframes fadeInText {
@@ -177,17 +177,17 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
 
         .letter-i {
           animation: letterBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-          animation-delay: 2.8s;
+          animation-delay: 0.5s;
         }
 
         .letter-b {
           animation: letterBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-          animation-delay: 2.95s;
+          animation-delay: 0.65s;
         }
 
         .letter-k {
           animation: letterBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-          animation-delay: 3.1s;
+          animation-delay: 0.8s;
         }
 
         @keyframes letterBounceIn {
