@@ -196,8 +196,6 @@ const HeroSection = () => {
         <ChevronDown className="w-5 h-5 animate-bounce" />
       </button>
 
-      {/* Bottom Accent Line */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-tech-yellow to-transparent" />
     </section>
   );
 };
