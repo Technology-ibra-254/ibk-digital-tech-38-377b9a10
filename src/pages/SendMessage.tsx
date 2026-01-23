@@ -99,19 +99,19 @@ const SendMessage = () => {
       <Navigation />
 
       {/* Hero Section with Background Image */}
-      <section className="pt-20 relative overflow-hidden">
-        {/* Background Image */}
+      <section className="pt-20 relative overflow-hidden min-h-[50vh] md:min-h-[60vh] flex items-end">
+        {/* Background Image - Full visibility */}
         <div className="absolute inset-0">
           <img 
             src="/lovable-uploads/book-service-hero.jpg" 
             alt="Book a Service"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-center"
           />
           {/* Dark bottom overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
         </div>
         
-        <div className="container mx-auto px-4 relative z-10 py-16 md:py-24">
+        <div className="container mx-auto px-4 relative z-10 py-10 md:py-16">
           <div className="max-w-3xl">
             {/* Breadcrumb */}
             <nav className="text-white/70 text-sm mb-6">
