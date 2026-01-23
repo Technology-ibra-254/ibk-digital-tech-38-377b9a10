@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
 declare global {
   interface Window {
@@ -23,6 +23,7 @@ const NProgressContext = React.createContext<NProgressContextType | null>(null);
 
 export const NProgressProvider = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const isFirstRender = React.useRef(true);
   const previousPath = React.useRef(location.pathname);
   const isLoading = React.useRef(false);
@@ -35,16 +36,22 @@ export const NProgressProvider = ({ children }: { children: React.ReactNode }) =
     }
   }, []);
 
-  // Start loading on route change
+  // Start loading on route change - skip for back/forward (POP) navigation
   React.useEffect(() => {
     if (previousPath.current === location.pathname) {
       return;
     }
     
     previousPath.current = location.pathname;
+    
+    // Skip progress bar for back/forward navigation (pages are cached)
+    if (navigationType === 'POP') {
+      return;
+    }
+    
     isLoading.current = true;
     window.NProgress?.start();
-  }, [location.pathname]);
+  }, [location.pathname, navigationType]);
 
   const signalLoadComplete = React.useCallback(() => {
     if (isLoading.current) {
@@ -75,6 +82,7 @@ export const useNProgressSignal = () => {
 // Legacy hook for backward compatibility
 export const useNProgress = () => {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const isFirstRender = React.useRef(true);
   const previousPath = React.useRef(location.pathname);
 
@@ -91,6 +99,12 @@ export const useNProgress = () => {
     }
     
     previousPath.current = location.pathname;
+    
+    // Skip for back/forward navigation
+    if (navigationType === 'POP') {
+      return;
+    }
+    
     window.NProgress?.start();
-  }, [location.pathname]);
+  }, [location.pathname, navigationType]);
 };
