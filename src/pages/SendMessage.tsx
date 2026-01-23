@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Send, Mail, Phone, MessageSquare } from "lucide-react";
+import { Send, Mail, Phone, MapPin, Clock } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -99,7 +99,7 @@ const SendMessage = () => {
       <Navigation />
 
       {/* Hero Section with Background Image */}
-      <section className="pt-20 relative overflow-hidden scroll-zoom-in">
+      <section className="pt-20 relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img 
@@ -107,205 +107,277 @@ const SendMessage = () => {
             alt="Book a Service"
             className="w-full h-full object-cover object-top"
           />
-          {/* Subtle dark bottom overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+          {/* Dark bottom overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
         </div>
         
-        <div className="container mx-auto px-4 relative z-10 py-20 md:py-28">
-          <div className="max-w-3xl mx-auto text-center">
-            {/* Badge */}
-            <span className="inline-block px-4 py-1.5 bg-tech-yellow text-tech-navy text-sm font-bold uppercase tracking-wider mb-6">
-              Get In Touch
-            </span>
+        <div className="container mx-auto px-4 relative z-10 py-16 md:py-24">
+          <div className="max-w-3xl">
+            {/* Breadcrumb */}
+            <nav className="text-white/70 text-sm mb-6">
+              <span className="hover:text-white cursor-pointer">Home</span>
+              <span className="mx-2">/</span>
+              <span className="text-tech-yellow">Book a Service</span>
+            </nav>
             
             {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-poppins leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-poppins leading-tight mb-4">
               Book a Service
             </h1>
             
             {/* Description */}
-            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-xl mx-auto mb-8">
-              Ready to start your next project? Fill out the form below and let's bring your ideas to life together.
+            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-xl mb-6">
+              Ready to start your next project? Fill out the form below and let's bring your ideas to life.
             </p>
-            
-            {/* Quick Contact Stats */}
-            <div className="flex flex-wrap justify-center gap-8 text-white/70">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-tech-yellow rounded-full"></div>
-                <span className="text-sm font-medium">Fast Response</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-tech-yellow rounded-full"></div>
-                <span className="text-sm font-medium">24/7 Available</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-tech-yellow rounded-full"></div>
-                <span className="text-sm font-medium">Free Consultation</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Form Section */}
-      <section className="py-16 bg-muted/30 scroll-zoom-in">
+      {/* Main Content Section */}
+      <section className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
-            <div className="bg-white border-2 border-tech-navy/50 p-8 shadow-lg">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="name" className="text-[#1E3A8A] font-bold">Full Name *</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    type="text"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
-                    placeholder="Enter your full name"
-                  />
+          <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            
+            {/* Contact Form - Takes 2 columns */}
+            <div className="lg:col-span-2">
+              <div className="bg-card border border-border rounded-none shadow-sm">
+                {/* Form Header */}
+                <div className="bg-tech-navy px-6 py-4">
+                  <h2 className="text-xl font-bold text-white">Send Us a Message</h2>
+                  <p className="text-white/70 text-sm mt-1">Fill in the details below and we'll get back to you</p>
                 </div>
+                
+                {/* Form Body */}
+                <div className="p-6 md:p-8">
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid md:grid-cols-2 gap-5">
+                      <div className="space-y-2">
+                        <Label htmlFor="name" className="text-foreground font-semibold text-sm">
+                          Full Name <span className="text-tech-red">*</span>
+                        </Label>
+                        <Input
+                          id="name"
+                          name="name"
+                          type="text"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          required
+                          className="bg-background border-border text-foreground placeholder:text-muted-foreground rounded-none h-11"
+                          placeholder="Your full name"
+                        />
+                      </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="service" className="text-[#1E3A8A] font-bold">Service Interested In *</Label>
-                  <Select
-                    value={formData.service}
-                    onValueChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
-                    required
-                  >
-                    <SelectTrigger className="cursor-pointer bg-white border-gray-300 text-black">
-                      <SelectValue placeholder="Select a service" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white border-gray-300 z-50">
-                      <SelectItem value="Website Development" className="text-black cursor-pointer hover:bg-gray-100">Website Development</SelectItem>
-                      <SelectItem value="Mobile App Development" className="text-black cursor-pointer hover:bg-gray-100">Mobile App Development</SelectItem>
-                      <SelectItem value="Graphics Design" className="text-black cursor-pointer hover:bg-gray-100">Graphics Design (Logo, Posters, Flyers)</SelectItem>
-                      <SelectItem value="SEO Optimization" className="text-black cursor-pointer hover:bg-gray-100">SEO Optimization</SelectItem>
-                      <SelectItem value="Company Registration" className="text-black cursor-pointer hover:bg-gray-100">Company Registration</SelectItem>
-                      <SelectItem value="KRA PIN Registration" className="text-black cursor-pointer hover:bg-gray-100">KRA PIN Registration</SelectItem>
-                      <SelectItem value="SHA Registration" className="text-black cursor-pointer hover:bg-gray-100">SHA Registration</SelectItem>
-                      <SelectItem value="Professional CV Creation" className="text-black cursor-pointer hover:bg-gray-100">Professional CV Creation</SelectItem>
-                      <SelectItem value="Formal Letter Writing" className="text-black cursor-pointer hover:bg-gray-100">Formal Letter Writing</SelectItem>
-                      <SelectItem value="Streaming Applications" className="text-black cursor-pointer hover:bg-gray-100">Streaming Applications (Sports, TV, Movies)</SelectItem>
-                      <SelectItem value="Other" className="text-black cursor-pointer hover:bg-gray-100">Other Service</SelectItem>
-                    </SelectContent>
-                  </Select>
+                      <div className="space-y-2">
+                        <Label htmlFor="service" className="text-foreground font-semibold text-sm">
+                          Service <span className="text-tech-red">*</span>
+                        </Label>
+                        <Select
+                          value={formData.service}
+                          onValueChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
+                          required
+                        >
+                          <SelectTrigger className="bg-background border-border text-foreground rounded-none h-11">
+                            <SelectValue placeholder="Select a service" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-card border-border z-50 rounded-none">
+                            <SelectItem value="Website Development" className="cursor-pointer">Website Development</SelectItem>
+                            <SelectItem value="Mobile App Development" className="cursor-pointer">Mobile App Development</SelectItem>
+                            <SelectItem value="Graphics Design" className="cursor-pointer">Graphics Design (Logo, Posters, Flyers)</SelectItem>
+                            <SelectItem value="SEO Optimization" className="cursor-pointer">SEO Optimization</SelectItem>
+                            <SelectItem value="Company Registration" className="cursor-pointer">Company Registration</SelectItem>
+                            <SelectItem value="KRA PIN Registration" className="cursor-pointer">KRA PIN Registration</SelectItem>
+                            <SelectItem value="SHA Registration" className="cursor-pointer">SHA Registration</SelectItem>
+                            <SelectItem value="Professional CV Creation" className="cursor-pointer">Professional CV Creation</SelectItem>
+                            <SelectItem value="Formal Letter Writing" className="cursor-pointer">Formal Letter Writing</SelectItem>
+                            <SelectItem value="Streaming Applications" className="cursor-pointer">Streaming Applications</SelectItem>
+                            <SelectItem value="Other" className="cursor-pointer">Other Service</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="subject" className="text-foreground font-semibold text-sm">
+                        Subject <span className="text-tech-red">*</span>
+                      </Label>
+                      <Input
+                        id="subject"
+                        name="subject"
+                        type="text"
+                        value={formData.subject}
+                        onChange={handleInputChange}
+                        required
+                        className="bg-background border-border text-foreground placeholder:text-muted-foreground rounded-none h-11"
+                        placeholder="Brief description of your project"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="message" className="text-foreground font-semibold text-sm">
+                        Message <span className="text-tech-red">*</span>
+                      </Label>
+                      <Textarea
+                        id="message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        required
+                        rows={5}
+                        className="resize-none bg-background border-border text-foreground placeholder:text-muted-foreground rounded-none"
+                        placeholder="Tell us about your project requirements, timeline, and any specific details..."
+                      />
+                    </div>
+
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-tech-navy text-white hover:bg-tech-navy/90 rounded-none h-12 text-base font-semibold transition-colors"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                          Processing...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-5 w-5 mr-2" />
+                          Submit Message
+                        </>
+                      )}
+                    </Button>
+                  </form>
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-[#1E3A8A] font-bold">Subject *</Label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    value={formData.subject}
-                    onChange={handleInputChange}
-                    required
-                    className="cursor-pointer bg-white border-gray-300 text-black placeholder:text-gray-500"
-                    placeholder="Brief description of your project"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="message" className="text-[#1E3A8A] font-bold">Message *</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    required
-                    rows={6}
-                    className="cursor-pointer resize-none bg-white border-gray-300 text-black placeholder:text-gray-500"
-                    placeholder="Tell me more about your project, requirements, timeline, and any specific details..."
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-tech-navy text-white hover:bg-tech-navy/90 cursor-pointer hover-scale transition-all duration-300"
-                  size="lg"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-background mr-2"></div>
-                      Validating...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-5 w-5 mr-2" />
-                      Submit Message
-                    </>
-                  )}
-                </Button>
-              </form>
+              </div>
             </div>
 
-            {/* Submission Method Dialog */}
-            <Dialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>
-              <DialogContent className="sm:max-w-md bg-tech-navy border-tech-navy">
-                <DialogHeader>
-                  <DialogTitle className="text-white text-xl">Choose Submission Method</DialogTitle>
-                  <DialogDescription className="text-white/70">
-                    How would you like to send your message?
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="flex flex-col gap-3 py-4">
-                  <Button
-                    onClick={handleWhatsAppSubmit}
-                    className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-6 text-lg"
-                  >
-                    <SiWhatsapp className="h-6 w-6 mr-2" />
-                    Send via WhatsApp
-                  </Button>
-                  <Button
-                    onClick={handleEmailSubmit}
-                    className="w-full bg-tech-orange hover:bg-tech-orange/90 text-white font-semibold py-6 text-lg"
-                  >
-                    <Mail className="h-6 w-6 mr-2" />
-                    Send via Email
-                  </Button>
+            {/* Contact Info Sidebar */}
+            <div className="lg:col-span-1 space-y-6">
+              {/* Contact Details Card */}
+              <div className="bg-card border border-border rounded-none shadow-sm">
+                <div className="bg-tech-navy px-6 py-4">
+                  <h3 className="text-lg font-bold text-white">Contact Details</h3>
                 </div>
-              </DialogContent>
-            </Dialog>
+                <div className="p-6 space-y-5">
+                  <a
+                    href="mailto:ibrahktech@gmail.com"
+                    className="flex items-start gap-4 text-foreground hover:text-tech-navy transition-colors group"
+                  >
+                    <div className="w-10 h-10 bg-tech-navy/10 flex items-center justify-center flex-shrink-0">
+                      <Mail className="h-5 w-5 text-tech-navy" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">Email</p>
+                      <p className="text-muted-foreground text-sm group-hover:text-tech-navy">ibrahktech@gmail.com</p>
+                    </div>
+                  </a>
+                  
+                  <a
+                    href="tel:+254757033657"
+                    className="flex items-start gap-4 text-foreground hover:text-tech-navy transition-colors group"
+                  >
+                    <div className="w-10 h-10 bg-tech-navy/10 flex items-center justify-center flex-shrink-0">
+                      <Phone className="h-5 w-5 text-tech-navy" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">Phone</p>
+                      <p className="text-muted-foreground text-sm group-hover:text-tech-navy">+254 757 033 657</p>
+                    </div>
+                  </a>
+                  
+                  <a
+                    href="https://wa.me/254757033657"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-4 text-foreground hover:text-green-600 transition-colors group"
+                  >
+                    <div className="w-10 h-10 bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                      <SiWhatsapp className="h-5 w-5 text-green-600" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">WhatsApp</p>
+                      <p className="text-muted-foreground text-sm group-hover:text-green-600">Chat with us</p>
+                    </div>
+                  </a>
+                  
+                  <div className="flex items-start gap-4 text-foreground">
+                    <div className="w-10 h-10 bg-tech-navy/10 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="h-5 w-5 text-tech-navy" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">Location</p>
+                      <p className="text-muted-foreground text-sm">Nairobi, Kenya</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-            {/* Contact Info */}
-            <div className="mt-12 text-center scroll-reveal-fade stagger-3">
-              <h3 className="text-xl font-semibold mb-6 text-foreground">Or reach out directly</h3>
-              <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                <a
-                  href="mailto:ibrahktech@gmail.com"
-                  className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
-                >
-                  <Mail className="h-5 w-5" />
-                  <span>ibrahktech@gmail.com</span>
-                </a>
-                <a
-                  href="tel:+254757033657"
-                  className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
-                >
-                  <Phone className="h-5 w-5" />
-                  <span>+254 757 033 657</span>
-                </a>
-                <a
-                  href="https://wa.me/254757033657"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer hover-scale"
-                >
-                  <MessageSquare className="h-5 w-5" />
-                  <span>WhatsApp</span>
-                </a>
+              {/* Business Hours Card */}
+              <div className="bg-card border border-border rounded-none shadow-sm">
+                <div className="bg-tech-navy px-6 py-4">
+                  <h3 className="text-lg font-bold text-white">Business Hours</h3>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 bg-tech-yellow/20 flex items-center justify-center flex-shrink-0">
+                      <Clock className="h-5 w-5 text-tech-yellow" />
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Mon - Fri:</span>
+                        <span className="font-medium text-foreground">8:00 AM - 6:00 PM</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Saturday:</span>
+                        <span className="font-medium text-foreground">9:00 AM - 4:00 PM</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Sunday:</span>
+                        <span className="font-medium text-foreground">Closed</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Response Note */}
+              <div className="bg-tech-navy/5 border-l-4 border-tech-navy p-4">
+                <p className="text-sm text-foreground font-medium">Fast Response Guaranteed</p>
+                <p className="text-xs text-muted-foreground mt-1">We typically respond within 2-4 hours during business hours.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="scroll-zoom-in">
-        <SubpageFooter />
-      </section>
+      {/* Submission Method Dialog */}
+      <Dialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>
+        <DialogContent className="sm:max-w-md bg-card border-border rounded-none">
+          <DialogHeader>
+            <DialogTitle className="text-foreground text-xl font-bold">Choose How to Send</DialogTitle>
+            <DialogDescription className="text-muted-foreground">
+              Select your preferred method to submit your message
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-3 py-4">
+            <Button
+              onClick={handleWhatsAppSubmit}
+              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-6 text-base rounded-none"
+            >
+              <SiWhatsapp className="h-5 w-5 mr-2" />
+              Send via WhatsApp
+            </Button>
+            <Button
+              onClick={handleEmailSubmit}
+              className="w-full bg-tech-navy hover:bg-tech-navy/90 text-white font-semibold py-6 text-base rounded-none"
+            >
+              <Mail className="h-5 w-5 mr-2" />
+              Send via Email
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <SubpageFooter />
     </div>
   );
 };
