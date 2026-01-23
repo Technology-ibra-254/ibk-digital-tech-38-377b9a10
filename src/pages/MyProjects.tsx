@@ -248,14 +248,6 @@ const MyProjects = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         
         <div className="container mx-auto px-4 relative z-10">
-          {/* Back Button */}
-          <button 
-            onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-white/80 hover:text-tech-yellow transition-colors mb-6 font-poppins group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span className="text-sm">Back to Home</span>
-          </button>
           
           {/* Hero Content */}
           <div className="flex flex-col gap-6 pb-2">
