@@ -303,7 +303,7 @@ const ToolsSection = () => {
   }, []);
 
   return (
-    <section className="py-20 bg-transparent relative overflow-hidden">
+    <section className="pt-8 pb-20 bg-transparent relative overflow-hidden">
       {/* Header above image */}
       <div className="container mx-auto px-4 mb-6">
         <h2 className="text-3xl md:text-4xl font-bold text-foreground font-poppins text-left">

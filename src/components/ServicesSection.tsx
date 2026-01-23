@@ -148,7 +148,7 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="pt-0 pb-20 bg-transparent relative overflow-hidden">
+    <section id="services" className="pt-0 pb-8 bg-transparent relative overflow-hidden">
       {/* Title above carousel - left aligned */}
       <div className="container mx-auto px-4 py-8">
         <h2 className="text-3xl md:text-4xl font-bold text-foreground text-left">
