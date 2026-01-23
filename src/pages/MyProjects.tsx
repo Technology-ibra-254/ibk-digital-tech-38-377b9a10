@@ -1,8 +1,7 @@
 import Navigation from "@/components/Navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SubpageFooter from "@/components/SubpageFooter";
-import { ExternalLink, ArrowRight } from "lucide-react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { ArrowRight } from "lucide-react";
 
 // Project data for web development
 const webProjects = [
@@ -173,7 +172,16 @@ const graphicsProjects = [
 
 const MyProjects = () => {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'web' | 'graphics'>('all');
-  useScrollReveal();
+
+  // Re-animate elements when category changes
+  useEffect(() => {
+    const elements = document.querySelectorAll('.project-card');
+    elements.forEach((el, index) => {
+      el.classList.remove('animate-fade-in');
+      void (el as HTMLElement).offsetWidth; // Force reflow
+      el.classList.add('animate-fade-in');
+    });
+  }, [selectedCategory]);
 
   const handleProjectLink = (url: string | null) => {
     if (url) {
@@ -263,7 +271,7 @@ const MyProjects = () => {
                 {webProjects.map((project, index) => (
                   <article
                     key={project.id}
-                    className="group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 scroll-reveal"
+                    className="project-card group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in"
                     style={{ animationDelay: `${index * 80}ms` }}
                   >
                     {/* Image */}
@@ -335,7 +343,7 @@ const MyProjects = () => {
                 {graphicsProjects.map((project, index) => (
                   <article
                     key={project.id}
-                    className="group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-lg scroll-reveal"
+                    className="project-card group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-lg animate-fade-in"
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
                     {/* Image */}
