@@ -123,9 +123,8 @@ const Footer = () => {
               <div className="flex items-start gap-3 mb-6">
                 <Clock className="h-5 w-5 text-tech-blue flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white text-sm font-semibold font-poppins">Working Hours</p>
-                  <p className="text-white/60 text-xs font-nunito">Mon - Sat: 8AM - 8PM</p>
-                  <p className="text-white/60 text-xs font-nunito">Sunday: By Appointment</p>
+                  <p className="text-white text-sm font-semibold font-poppins">24/7 Tech Support</p>
+                  <p className="text-white/60 text-xs font-nunito">Always Open</p>
                 </div>
               </div>
 
