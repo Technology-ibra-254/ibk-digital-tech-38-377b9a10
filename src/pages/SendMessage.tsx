@@ -99,7 +99,7 @@ const SendMessage = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-16 relative overflow-hidden">
+      <section className="pt-16 relative overflow-hidden scroll-zoom-in">
         {/* Background Image Container */}
         <div className="relative w-full">
           <img 
@@ -126,7 +126,7 @@ const SendMessage = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-16 bg-transparent">
+      <section className="py-16 bg-transparent scroll-zoom-in">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto scroll-reveal stagger-2">
             <div className="bg-white border-2 border-tech-navy/50 p-8 shadow-lg">
@@ -281,7 +281,9 @@ const SendMessage = () => {
         </div>
       </section>
 
-      <SubpageFooter />
+      <section className="scroll-zoom-in">
+        <SubpageFooter />
+      </section>
     </div>
   );
 };

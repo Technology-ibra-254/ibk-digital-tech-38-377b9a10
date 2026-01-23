@@ -808,7 +808,7 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 relative overflow-hidden">
+      <section className="pt-32 pb-16 relative overflow-hidden scroll-zoom-in">
         {/* Background Image */}
         {tech.heroImage && (
           <div 
@@ -831,7 +831,7 @@ const TechDetail = () => {
         )}
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center scroll-reveal stagger-1">
+          <div className="max-w-4xl mx-auto text-center">
             <div className="inline-block px-4 py-2 rounded-full mb-6" style={{ backgroundColor: `${accentColor}33` }}>
               <span className="font-semibold font-nunito" style={{ color: accentColor }}>{tech.category}</span>
             </div>
@@ -846,7 +846,7 @@ const TechDetail = () => {
       </section>
 
       {/* Content Section */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background scroll-zoom-in">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto space-y-12">
             
@@ -974,7 +974,9 @@ const TechDetail = () => {
         </div>
       </section>
 
-      <SubpageFooter />
+      <section className="scroll-zoom-in">
+        <SubpageFooter />
+      </section>
     </div>
   );
 };
