@@ -23,7 +23,6 @@ const Footer = () => {
     { name: "My Projects", href: "/my-projects" },
     { name: "Tech Tips", href: "/tech-tips" },
     { name: "Book a Service", href: "/send-message" },
-    { name: "FAQ", href: "/faq" },
   ];
 
   return (
@@ -36,8 +35,6 @@ const Footer = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-tech-navy/95 via-black/90 to-black"></div>
       </div>
 
-      {/* Decorative top accent */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tech-red via-tech-yellow to-tech-blue"></div>
       
       <div className="relative z-10">
         {/* Main Footer Content */}
@@ -208,11 +205,6 @@ const Footer = () => {
                 </Link>
               </div>
 
-              <div className="hidden md:flex items-center gap-2 text-white/40 text-xs">
-                <span className="font-nunito">Crafted with</span>
-                <span className="text-tech-red">❤</span>
-                <span className="font-nunito">in Kenya</span>
-              </div>
             </div>
           </div>
         </div>
