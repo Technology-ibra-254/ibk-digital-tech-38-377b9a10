@@ -229,18 +229,6 @@ const ServicesSection = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <Button 
-            size="lg"
-            className="bg-tech-navy text-white hover:bg-tech-navy/90 hover:scale-105 transition-all duration-300"
-            asChild
-          >
-            <Link to="/send-message">
-              Book a Service
-              <ArrowRight className="h-5 w-5 ml-2" />
-            </Link>
-          </Button>
-        </div>
       </div>
     </section>
   );
