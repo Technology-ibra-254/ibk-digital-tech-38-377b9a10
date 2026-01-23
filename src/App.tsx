@@ -8,8 +8,9 @@ import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingChatbot from "./components/FloatingChatbot";
 import SplashScreen from "./components/SplashScreen";
+import LazyPage from "./components/LazyPage";
 
-import { useNProgress } from "./hooks/useNProgress";
+import { NProgressProvider } from "./hooks/useNProgress";
 
 // Lazy load all pages
 const Index = React.lazy(() => import("./pages/Index"));
@@ -34,9 +35,6 @@ const AppContent = () => {
   const [showContent, setShowContent] = React.useState(false);
   const location = useLocation();
   const splashKey = 'hasSeenSplash_v2';
-  
-  // Initialize NProgress for route changes
-  useNProgress();
 
   React.useEffect(() => {
     // Only show splash on first visit to homepage
@@ -69,7 +67,7 @@ const AppContent = () => {
   }
 
   return (
-    <>
+    <NProgressProvider>
       <Toaster />
       <Sonner />
       <ScrollToTop />
@@ -82,26 +80,26 @@ const AppContent = () => {
       >
         <React.Suspense fallback={null}>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/tools" element={<Tools />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/service/:serviceId" element={<ServiceDetail />} />
-            <Route path="/services/:serviceId" element={<ServiceDetail />} />
-            <Route path="/tech/:techId" element={<TechDetail />} />
-            <Route path="/booking" element={<Booking />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/my-projects" element={<MyProjects />} />
-            <Route path="/tech-tips" element={<TechTips />} />
-            <Route path="/streaming" element={<Streaming />} />
-            <Route path="/send-message" element={<SendMessage />} />
+            <Route path="/" element={<LazyPage><Index /></LazyPage>} />
+            <Route path="/tools" element={<LazyPage><Tools /></LazyPage>} />
+            <Route path="/services" element={<LazyPage><Services /></LazyPage>} />
+            <Route path="/service/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />
+            <Route path="/services/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />
+            <Route path="/tech/:techId" element={<LazyPage><TechDetail /></LazyPage>} />
+            <Route path="/booking" element={<LazyPage><Booking /></LazyPage>} />
+            <Route path="/faq" element={<LazyPage><FAQ /></LazyPage>} />
+            <Route path="/contact" element={<LazyPage><Contact /></LazyPage>} />
+            <Route path="/my-projects" element={<LazyPage><MyProjects /></LazyPage>} />
+            <Route path="/tech-tips" element={<LazyPage><TechTips /></LazyPage>} />
+            <Route path="/streaming" element={<LazyPage><Streaming /></LazyPage>} />
+            <Route path="/send-message" element={<LazyPage><SendMessage /></LazyPage>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<LazyPage><NotFound /></LazyPage>} />
           </Routes>
         </React.Suspense>
       </div>
       <FloatingChatbot />
-    </>
+    </NProgressProvider>
   );
 };
 
