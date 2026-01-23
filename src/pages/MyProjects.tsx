@@ -1,8 +1,7 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, Camera, ShoppingCart, GraduationCap, Search, Palette, FileText, CreditCard, Megaphone, Gamepad2, Building } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 // Project data for web development
@@ -10,110 +9,65 @@ const webProjects = [
   {
     id: 'lecqay',
     title: 'LECQAY VENTURES',
-    description: 'Professional construction & engineering company website',
+    description: 'Professional construction & engineering company website with modern design and full responsiveness.',
     image: '/lovable-uploads/lecqay-construction-new.jpg',
     category: 'Construction',
-    categoryColor: 'bg-tech-yellow text-tech-navy',
-    icon: Globe,
     tags: ['React', 'Responsive', 'SEO'],
     link: 'https://lecqayventures.netlify.app/',
-    size: 'tall'
   },
   {
     id: 'yb',
     title: 'YB PRINTING',
-    description: 'Dynamic printing and branding platform',
+    description: 'Dynamic printing and branding platform with e-commerce functionality.',
     image: '/lovable-uploads/yb-printing-latest.jpg',
     category: 'E-Commerce',
-    categoryColor: 'bg-tech-red text-white',
-    icon: ShoppingCart,
     tags: ['TypeScript', 'E-commerce'],
     link: 'https://ybprintingsolutions.netlify.app/',
-    size: 'normal'
   },
   {
     id: 'pokoloko',
     title: 'Pokoloko Photography',
-    description: 'Professional photography portfolio',
+    description: 'Professional photography portfolio showcasing stunning visual work.',
     image: '/lovable-uploads/pokoloko-photography-new.jpg',
     category: 'Photography',
-    categoryColor: 'bg-purple-600 text-white',
-    icon: Camera,
     tags: ['React', 'Gallery'],
     link: 'https://pokolokophotography.netlify.app/',
-    size: 'normal'
   },
   {
     id: 'kirewe',
     title: 'Kirewe Senior School',
-    description: 'School management platform',
+    description: 'Educational institution website with management features and modern interface.',
     image: '/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png',
     category: 'Education',
-    categoryColor: 'bg-green-600 text-white',
-    icon: GraduationCap,
     tags: ['React', 'CMS'],
     link: 'https://kirewesecondaryschool.netlify.app/',
-    size: 'tall'
   },
   {
     id: 'ibsearch',
     title: 'IBsearchAI',
-    description: 'AI-powered search platform',
+    description: 'AI-powered intelligent search platform with advanced capabilities.',
     image: '/lovable-uploads/ibsearchai-logo.png',
     category: 'AI Search',
-    categoryColor: 'bg-blue-600 text-white',
-    icon: Search,
     tags: ['AI', 'React'],
     link: 'https://ibsearchai.vercel.app',
-    size: 'normal'
   },
   {
     id: 'iblooks',
     title: 'IBlooks Photo Editor',
-    description: 'AI-powered photo editing application',
+    description: 'AI-powered photo editing application with professional tools.',
     image: '/lovable-uploads/iblooks-photo-editor.jpg',
     category: 'Photo Editor',
-    categoryColor: 'bg-indigo-600 text-white',
-    icon: Camera,
     tags: ['React', 'AI'],
     link: 'https://iblooksphotoeditor.vercel.app/',
-    size: 'normal'
   },
   {
     id: 'rahisi-digital',
     title: 'Rahisi Digital',
-    description: 'Quick government access resource platform',
+    description: 'Quick government access resource platform for streamlined services.',
     image: '/lovable-uploads/rahisi-digital.jpg',
     category: 'Government',
-    categoryColor: 'bg-green-700 text-white',
-    icon: Building,
     tags: ['React', 'Services'],
     link: 'https://rahisidigital.vercel.app/',
-    size: 'normal'
-  },
-  {
-    id: 'coastconnect',
-    title: 'Coast Connect',
-    description: 'Business connectivity platform',
-    image: '/lovable-uploads/coast-connect-project.jpg',
-    category: 'Business',
-    categoryColor: 'bg-tech-navy text-white',
-    icon: Globe,
-    tags: ['React', 'TypeScript'],
-    link: null,
-    size: 'normal'
-  },
-  {
-    id: 'icube',
-    title: 'iCUBE',
-    description: 'Interactive 3D puzzle game',
-    image: '/lovable-uploads/icube-game-project.jpg',
-    category: 'Game',
-    categoryColor: 'bg-cyan-600 text-white',
-    icon: Gamepad2,
-    tags: ['React', 'Game'],
-    link: null,
-    size: 'tall'
   },
 ];
 
@@ -125,7 +79,6 @@ const graphicsProjects = [
     description: 'Retail store promotional poster',
     image: '/lovable-uploads/sp-bei-kitonga-poster.jpg',
     category: 'Retail',
-    categoryColor: 'bg-blue-600 text-white',
     type: 'poster'
   },
   {
@@ -134,7 +87,6 @@ const graphicsProjects = [
     description: 'Food store business poster',
     image: '/lovable-uploads/migo-migo-store-poster.jpg',
     category: 'Food Store',
-    categoryColor: 'bg-yellow-600 text-white',
     type: 'poster'
   },
   {
@@ -143,7 +95,6 @@ const graphicsProjects = [
     description: 'Shopping centre flyer',
     image: '/lovable-uploads/amos-viatu-mix-poster.jpg',
     category: 'Shopping',
-    categoryColor: 'bg-blue-700 text-white',
     type: 'poster'
   },
   {
@@ -152,7 +103,6 @@ const graphicsProjects = [
     description: 'Beauty salon promotional poster',
     image: '/lovable-uploads/nail-glam-poster.png',
     category: 'Beauty',
-    categoryColor: 'bg-pink-600 text-white',
     type: 'poster'
   },
   {
@@ -161,7 +111,6 @@ const graphicsProjects = [
     description: 'Web development services promo',
     image: '/lovable-uploads/ibk-web-promo-poster.jpg',
     category: 'Tech',
-    categoryColor: 'bg-tech-navy text-white',
     type: 'poster'
   },
   {
@@ -170,7 +119,6 @@ const graphicsProjects = [
     description: 'Spa services poster',
     image: '/lovable-uploads/mimmor-nail-spa-poster.jpg',
     category: 'Beauty',
-    categoryColor: 'bg-pink-600 text-white',
     type: 'poster'
   },
   {
@@ -179,7 +127,6 @@ const graphicsProjects = [
     description: 'Restaurant menu poster',
     image: '/lovable-uploads/psalms-chicken-menu-poster.jpg',
     category: 'Restaurant',
-    categoryColor: 'bg-yellow-600 text-white',
     type: 'poster'
   },
   {
@@ -188,7 +135,6 @@ const graphicsProjects = [
     description: 'Restaurant promotional poster',
     image: '/lovable-uploads/psalms-chicken-promo-poster.jpg',
     category: 'Restaurant',
-    categoryColor: 'bg-orange-600 text-white',
     type: 'poster'
   },
   {
@@ -197,7 +143,6 @@ const graphicsProjects = [
     description: 'Clean curriculum vitae design',
     image: '/lovable-uploads/cv-template-malau.png',
     category: 'Professional',
-    categoryColor: 'bg-tech-navy text-white',
     type: 'cv'
   },
   {
@@ -206,7 +151,6 @@ const graphicsProjects = [
     description: 'Creative resume design',
     image: '/lovable-uploads/cv-malau-interior-designer.png',
     category: 'Creative',
-    categoryColor: 'bg-yellow-600 text-white',
     type: 'cv'
   },
   {
@@ -215,7 +159,6 @@ const graphicsProjects = [
     description: 'Web developer resume design',
     image: '/lovable-uploads/cv-kibrahim-designer.png',
     category: 'Designer',
-    categoryColor: 'bg-tech-red text-white',
     type: 'cv'
   },
   {
@@ -224,15 +167,12 @@ const graphicsProjects = [
     description: 'IT services business card',
     image: '/lovable-uploads/jupiter-technologies-card.jpg',
     category: 'Tech',
-    categoryColor: 'bg-blue-600 text-white',
     type: 'card'
   },
 ];
 
 const MyProjects = () => {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'web' | 'graphics'>('all');
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
-  const navigate = useNavigate();
   useScrollReveal();
 
   const handleProjectLink = (url: string | null) => {
@@ -242,188 +182,202 @@ const MyProjects = () => {
   };
 
   const categories = [
-    { id: 'all', label: 'All', icon: Grid3x3 },
-    { id: 'web', label: 'Web', icon: Code },
-    { id: 'graphics', label: 'Graphics', icon: Palette },
+    { id: 'all', label: 'All Projects' },
+    { id: 'web', label: 'Web Development' },
+    { id: 'graphics', label: 'Graphics Design' },
   ];
   
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-background">
       <Navigation />
       
-      {/* Hero Section with Full Background Image */}
-      <section className="pt-20 pb-12 relative overflow-hidden min-h-[450px] md:min-h-[520px] flex items-end">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-top"
-          style={{ backgroundImage: 'url(/lovable-uploads/workspace-hero.jpg)' }}
-        ></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+      {/* Hero Section */}
+      <section className="pt-28 pb-16 bg-tech-navy relative overflow-hidden">
+        {/* Subtle Pattern Overlay */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
+            backgroundSize: '40px 40px'
+          }}></div>
+        </div>
         
         <div className="container mx-auto px-4 relative z-10">
-          
-          {/* Hero Content */}
-          <div className="flex flex-col gap-6 pb-2">
-            <div className="text-center md:text-left">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white font-poppins leading-tight mb-4">
-                My Creative <span className="text-tech-yellow">Projects</span>
-              </h1>
-              <p className="text-white/70 text-base md:text-lg max-w-2xl leading-relaxed">
-                A curated collection of web solutions and creative designs crafted with passion and precision
-              </p>
-            </div>
-
-            {/* Category Pills */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-              {categories.map((cat) => {
-                const Icon = cat.icon;
-                const isActive = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id as any)}
-                    className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm md:text-base font-semibold transition-all duration-300 ${
-                      isActive
-                        ? 'bg-tech-yellow text-tech-navy shadow-lg shadow-tech-yellow/30'
-                        : 'bg-background text-foreground hover:bg-muted border border-border'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 md:w-5 md:h-5" />
-                    <span>{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="max-w-3xl">
+            <span className="inline-block px-4 py-1.5 bg-tech-yellow text-tech-navy text-sm font-bold uppercase tracking-wider mb-6">
+              Portfolio
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-poppins leading-tight mb-6">
+              My Creative Projects
+            </h1>
+            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl">
+              A showcase of web solutions and creative designs crafted with precision, passion, and attention to detail.
+            </p>
           </div>
         </div>
       </section>
 
-      <main className="py-8 relative z-10 bg-background">
+      {/* Category Tabs */}
+      <section className="bg-background border-b border-border sticky top-20 z-30">
+        <div className="container mx-auto px-4">
+          <div className="flex gap-0">
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id as any)}
+                  className={`relative px-6 py-4 text-sm md:text-base font-semibold transition-colors duration-200 ${
+                    isActive
+                      ? 'text-tech-navy'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {cat.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-tech-yellow"></span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <main className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           
-          {/* Web Development - Masonry Grid */}
+          {/* Web Development Projects */}
           {(selectedCategory === 'all' || selectedCategory === 'web') && (
-            <div className="mb-12">
-              <div className="flex items-center gap-3 mb-6">
-                <Code className="w-5 h-5 text-tech-navy" />
-                <h2 className="text-xl font-bold text-foreground font-poppins">Web Development</h2>
-                <div className="h-px flex-1 bg-tech-navy/20"></div>
-              </div>
+            <div className="mb-20">
+              {selectedCategory === 'all' && (
+                <div className="mb-10">
+                  <h2 className="text-2xl md:text-3xl font-bold text-foreground font-poppins mb-2">
+                    Web Development
+                  </h2>
+                  <div className="w-16 h-1 bg-tech-yellow"></div>
+                </div>
+              )}
               
-              {/* Masonry Grid */}
-              <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
-                {webProjects.filter((p) => Boolean(p.link)).map((project, index) => {
-                  const Icon = project.icon;
-                  const isHovered = hoveredProject === project.id;
-                  
-                  return (
-                    <div
-                      key={project.id}
-                      className={`break-inside-avoid group relative overflow-hidden bg-card cursor-pointer transition-all duration-500 hover:shadow-xl scroll-reveal`}
-                      style={{ animationDelay: `${index * 50}ms` }}
-                      onMouseEnter={() => setHoveredProject(project.id)}
-                      onMouseLeave={() => setHoveredProject(null)}
-                      onClick={() => handleProjectLink(project.link)}
-                    >
-                      {/* Image Container - Square */}
-                      <div className="relative overflow-hidden aspect-square">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          loading="lazy"
-                        />
-                        
-                        {/* Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                        
-                        {/* Category Badge */}
-                        <div className="absolute top-3 left-3">
-                          <span className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${project.categoryColor}`}>
-                            <Icon className="w-3 h-3" />
-                            {project.category}
-                          </span>
-                        </div>
-
-                        {/* Content - Always Visible */}
-                        <div className="absolute bottom-0 left-0 right-0 p-4">
-                          <h3 className="text-lg font-bold text-white mb-1 font-poppins leading-tight">
-                            {project.title}
-                          </h3>
-                          <p className="text-white/80 text-xs mb-2">
-                            {project.description}
-                          </p>
-                          
-                          {/* Tags */}
-                          <div className="flex flex-wrap gap-1 mb-2">
-                            {project.tags.map((tag) => (
-                              <span key={tag} className="px-2 py-0.5 bg-background text-foreground text-[10px] font-medium border border-border">
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-
-                          {/* Link Button */}
-                          <div>
-                            {project.link ? (
-                              <span className="inline-flex items-center gap-1.5 text-tech-yellow text-xs font-semibold">
-                                View Project <ExternalLink className="w-3 h-3" />
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1.5 text-white/60 text-xs font-medium">
-                                Coming Soon
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Graphics Design - Compact Grid */}
-          {(selectedCategory === 'all' || selectedCategory === 'graphics') && (
-            <div className="mb-12">
-              <div className="flex items-center gap-3 mb-6">
-                <Palette className="w-5 h-5 text-purple-600" />
-                <h2 className="text-xl font-bold text-foreground font-poppins">Graphics Design</h2>
-                <div className="h-px flex-1 bg-purple-600/20"></div>
-              </div>
-              
-              {/* Compact Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                {graphicsProjects.map((project, index) => (
-                  <div
+              {/* Professional Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {webProjects.map((project, index) => (
+                  <article
                     key={project.id}
-                    className="group relative overflow-hidden bg-card cursor-pointer transition-all duration-300 hover:shadow-lg scroll-reveal"
-                    style={{ animationDelay: `${index * 30}ms` }}
+                    className="group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 scroll-reveal"
+                    style={{ animationDelay: `${index * 80}ms` }}
                   >
                     {/* Image */}
-                    <div className={`relative overflow-hidden ${project.type === 'cv' ? 'aspect-[3/4]' : project.type === 'card' ? 'aspect-[16/10]' : 'aspect-square'}`}>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
-                      
-                      {/* Always Visible Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-3">
-                        <span className={`inline-flex self-start items-center px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider mb-1 ${project.categoryColor}`}>
+                      {/* Category Badge */}
+                      <div className="absolute top-4 left-4">
+                        <span className="px-3 py-1 bg-tech-navy text-white text-xs font-semibold uppercase tracking-wide">
                           {project.category}
                         </span>
-                        <h3 className="text-white text-sm font-semibold leading-tight">{project.title}</h3>
-                        <p className="text-white/70 text-[10px] mt-0.5">{project.description}</p>
                       </div>
                     </div>
-                  </div>
+                    
+                    {/* Content */}
+                    <div className="p-6">
+                      <h3 className="text-xl font-bold text-foreground font-poppins mb-3 group-hover:text-tech-navy transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                        {project.description}
+                      </p>
+                      
+                      {/* Tags */}
+                      <div className="flex flex-wrap gap-2 mb-5">
+                        {project.tags.map((tag) => (
+                          <span 
+                            key={tag} 
+                            className="px-2.5 py-1 bg-muted text-muted-foreground text-xs font-medium"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Link Button */}
+                      <button
+                        onClick={() => handleProjectLink(project.link)}
+                        className="inline-flex items-center gap-2 text-tech-navy font-semibold text-sm group/btn hover:gap-3 transition-all duration-200"
+                      >
+                        View Project
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      </button>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
           )}
 
+          {/* Graphics Design Projects */}
+          {(selectedCategory === 'all' || selectedCategory === 'graphics') && (
+            <div>
+              {selectedCategory === 'all' && (
+                <div className="mb-10">
+                  <h2 className="text-2xl md:text-3xl font-bold text-foreground font-poppins mb-2">
+                    Graphics Design
+                  </h2>
+                  <div className="w-16 h-1 bg-tech-yellow"></div>
+                </div>
+              )}
+              
+              {/* Masonry-style Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {graphicsProjects.map((project, index) => (
+                  <article
+                    key={project.id}
+                    className="group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-lg scroll-reveal"
+                    style={{ animationDelay: `${index * 50}ms` }}
+                  >
+                    {/* Image */}
+                    <div className={`relative overflow-hidden bg-muted ${
+                      project.type === 'cv' ? 'aspect-[3/4]' : 
+                      project.type === 'card' ? 'aspect-[16/10]' : 'aspect-square'
+                    }`}>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-tech-navy/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span className="text-tech-yellow text-[10px] font-bold uppercase tracking-wider mb-1">
+                          {project.category}
+                        </span>
+                        <h3 className="text-white text-sm font-bold leading-tight mb-1">
+                          {project.title}
+                        </h3>
+                        <p className="text-white/70 text-xs">
+                          {project.description}
+                        </p>
+                      </div>
+                    </div>
+                    
+                    {/* Title Bar */}
+                    <div className="p-3 border-t border-border">
+                      <h3 className="text-sm font-semibold text-foreground truncate">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground">
+                        {project.category}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
 
         </div>
       </main>
