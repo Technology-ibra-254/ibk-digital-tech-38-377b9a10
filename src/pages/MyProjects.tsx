@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, Camera, ShoppingCart, GraduationCap, Search, Palette, FileText, CreditCard, Megaphone, Gamepad2 } from "lucide-react";
+import { Code, Globe, ExternalLink, ArrowLeft, Grid3x3, Camera, ShoppingCart, GraduationCap, Search, Palette, FileText, CreditCard, Megaphone, Gamepad2, Building } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -77,6 +77,18 @@ const webProjects = [
     icon: Camera,
     tags: ['React', 'AI'],
     link: 'https://iblooksphotoeditor.vercel.app/',
+    size: 'normal'
+  },
+  {
+    id: 'rahisi-digital',
+    title: 'Rahisi Digital',
+    description: 'Quick government access resource platform',
+    image: '/lovable-uploads/rahisi-digital.jpg',
+    category: 'Government',
+    categoryColor: 'bg-green-700 text-white',
+    icon: Building,
+    tags: ['React', 'Services'],
+    link: 'https://rahisidigital.netlify.app/',
     size: 'normal'
   },
   {
