@@ -305,7 +305,7 @@ const SendMessage = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-sm">Location</p>
-                      <p className="text-muted-foreground text-sm">Nairobi, Kenya</p>
+                      <p className="text-muted-foreground text-sm">Coast, Kenya</p>
                     </div>
                   </div>
                 </div>
@@ -323,16 +323,12 @@ const SendMessage = () => {
                     </div>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Mon - Fri:</span>
-                        <span className="font-medium text-foreground">8:00 AM - 6:00 PM</span>
+                        <span className="text-muted-foreground">Availability:</span>
+                        <span className="font-medium text-foreground">24/7 Tech Support</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Saturday:</span>
-                        <span className="font-medium text-foreground">9:00 AM - 4:00 PM</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Sunday:</span>
-                        <span className="font-medium text-foreground">Closed</span>
+                        <span className="text-muted-foreground">Status:</span>
+                        <span className="font-medium text-green-600">Always Open</span>
                       </div>
                     </div>
                   </div>
@@ -342,7 +338,7 @@ const SendMessage = () => {
               {/* Quick Response Note */}
               <div className="bg-tech-navy/5 border-l-4 border-tech-navy p-4">
                 <p className="text-sm text-foreground font-medium">Fast Response Guaranteed</p>
-                <p className="text-xs text-muted-foreground mt-1">We typically respond within 2-4 hours during business hours.</p>
+                <p className="text-xs text-muted-foreground mt-1">I typically respond in less than 10 minutes.</p>
               </div>
             </div>
           </div>
