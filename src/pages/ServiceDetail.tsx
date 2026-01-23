@@ -267,7 +267,7 @@ const ServiceDetail = () => {
       <Navigation />
 
       {/* Hero Section with Service-Specific Background Image */}
-      <section className="pt-32 pb-16 relative overflow-hidden">
+      <section className="pt-32 pb-16 relative overflow-hidden scroll-zoom-in">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${service.heroImage})` }}
@@ -276,7 +276,7 @@ const ServiceDetail = () => {
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center scroll-reveal stagger-1">
+          <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
               {service.title}
             </h1>
@@ -288,7 +288,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* Content Section */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background scroll-zoom-in">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12">
@@ -385,7 +385,9 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      <SubpageFooter />
+      <section className="scroll-zoom-in">
+        <SubpageFooter />
+      </section>
     </div>
   );
 };

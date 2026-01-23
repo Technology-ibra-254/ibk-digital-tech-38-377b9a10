@@ -1,7 +1,8 @@
 import Navigation from "@/components/Navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import SubpageFooter from "@/components/SubpageFooter";
 import { ArrowRight } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 // Project data for web development
 const webProjects = [
@@ -172,16 +173,7 @@ const graphicsProjects = [
 
 const MyProjects = () => {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'web' | 'graphics'>('all');
-
-  // Re-animate elements when category changes
-  useEffect(() => {
-    const elements = document.querySelectorAll('.project-card');
-    elements.forEach((el, index) => {
-      el.classList.remove('animate-fade-in');
-      void (el as HTMLElement).offsetWidth; // Force reflow
-      el.classList.add('animate-fade-in');
-    });
-  }, [selectedCategory]);
+  useScrollReveal();
 
   const handleProjectLink = (url: string | null) => {
     if (url) {
@@ -200,7 +192,7 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-28 pb-16 bg-tech-navy relative overflow-hidden">
+      <section className="pt-28 pb-16 bg-tech-navy relative overflow-hidden scroll-zoom-in">
         {/* Subtle Pattern Overlay */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
@@ -251,12 +243,12 @@ const MyProjects = () => {
         </div>
       </section>
 
-      <main className="py-16 bg-muted/30">
+      <main className="py-16 bg-muted/30 scroll-zoom-in">
         <div className="container mx-auto px-4">
           
           {/* Web Development Projects */}
           {(selectedCategory === 'all' || selectedCategory === 'web') && (
-            <div className="mb-20">
+            <div className="mb-20 scroll-zoom-in">
               {selectedCategory === 'all' && (
                 <div className="mb-10">
                   <h2 className="text-2xl md:text-3xl font-bold text-foreground font-poppins mb-2">
@@ -271,8 +263,8 @@ const MyProjects = () => {
                 {webProjects.map((project, index) => (
                   <article
                     key={project.id}
-                    className="project-card group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in"
-                    style={{ animationDelay: `${index * 80}ms` }}
+                    className="group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 scroll-zoom-in"
+                    style={{ transitionDelay: `${index * 50}ms` }}
                   >
                     {/* Image */}
                     <div className="relative aspect-[16/10] overflow-hidden bg-muted">
@@ -328,7 +320,7 @@ const MyProjects = () => {
 
           {/* Graphics Design Projects */}
           {(selectedCategory === 'all' || selectedCategory === 'graphics') && (
-            <div>
+            <div className="scroll-zoom-in">
               {selectedCategory === 'all' && (
                 <div className="mb-10">
                   <h2 className="text-2xl md:text-3xl font-bold text-foreground font-poppins mb-2">
@@ -343,8 +335,8 @@ const MyProjects = () => {
                 {graphicsProjects.map((project, index) => (
                   <article
                     key={project.id}
-                    className="project-card group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-lg animate-fade-in"
-                    style={{ animationDelay: `${index * 50}ms` }}
+                    className="group bg-card border border-border overflow-hidden transition-all duration-300 hover:shadow-lg scroll-zoom-in"
+                    style={{ transitionDelay: `${index * 30}ms` }}
                   >
                     {/* Image */}
                     <div className={`relative overflow-hidden bg-muted ${
@@ -390,7 +382,9 @@ const MyProjects = () => {
         </div>
       </main>
 
-      <SubpageFooter />
+      <section className="scroll-zoom-in">
+        <SubpageFooter />
+      </section>
     </div>
   );
 };

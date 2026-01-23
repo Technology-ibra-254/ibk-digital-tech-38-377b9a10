@@ -4,14 +4,11 @@ import SubpageFooter from "@/components/SubpageFooter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
-import { useNavigate } from "react-router-dom";
 import { 
   Tv, 
   Film, 
   Globe, 
-  Wifi, 
   ArrowRight, 
-  ArrowLeft,
   Play,
   Star,
   Users,
@@ -20,7 +17,6 @@ import {
 } from "lucide-react";
 
 const Streaming = () => {
-  const navigate = useNavigate();
   useScrollReveal();
   
   const streamingServices = [
@@ -78,7 +74,7 @@ const Streaming = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-20 pb-16 relative overflow-hidden">
+      <section className="pt-20 pb-16 relative overflow-hidden scroll-zoom-in">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/streaming-hero-bg.jpg)' }}
@@ -87,7 +83,7 @@ const Streaming = () => {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto scroll-reveal stagger-1">
+          <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center space-x-2 text-tech-orange mb-6">
               <Play className="h-6 w-6" />
               <span className="text-sm font-medium tracking-wide uppercase font-nunito">Premium Streaming</span>
@@ -120,11 +116,9 @@ const Streaming = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 bg-transparent relative">
-        {/* Background Elements */}
-
+      <section className="py-20 bg-transparent relative scroll-zoom-in">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-12 scroll-reveal stagger-2">
+          <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
               <span className="dark:bg-gradient-to-r dark:from-white dark:via-white dark:to-white dark:bg-clip-text dark:text-transparent">Choose Your Streaming Package</span>
             </h2>
@@ -139,9 +133,10 @@ const Streaming = () => {
               const cardColors = ['bg-tech-navy', 'bg-tech-red', 'bg-black'];
               const cardColor = cardColors[index % cardColors.length];
               return (
-                  <div 
+                <div 
                   key={index}
-                  className={`${cardColor} border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 ${index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right'}`}
+                  className={`${cardColor} border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 scroll-zoom-in`}
+                  style={{ transitionDelay: `${index * 100}ms` }}
                 >
                   {/* Service Header */}
                   <div className={`streaming-card-header ${cardColor} text-white p-6 relative overflow-hidden border-b border-white/10`}>
@@ -204,11 +199,11 @@ const Streaming = () => {
           </div>
 
           {/* CTA Section */}
-          <div className="text-center mt-16 scroll-reveal-fade stagger-4">
+          <div className="text-center mt-16 scroll-zoom-in">
             <div className="p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300 bg-tech-navy">
-            <h2 className="text-3xl font-bold mb-4 text-white">
-              <span className="text-white">Ready to Get Started?</span>
-            </h2>
+              <h2 className="text-3xl font-bold mb-4 text-white">
+                <span className="text-white">Ready to Get Started?</span>
+              </h2>
               <p className="text-white mb-6 text-lg">
                 Subscribe now and enjoy unlimited access to all my premium streaming content.
               </p>
@@ -242,7 +237,9 @@ const Streaming = () => {
         </div>
       </section>
 
-      <SubpageFooter />
+      <section className="scroll-zoom-in">
+        <SubpageFooter />
+      </section>
     </div>
   );
 };

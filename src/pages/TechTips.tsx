@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Lightbulb, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Lightbulb, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const techTips = [
   { id: 1, image: "/lovable-uploads/tech-tip-1.png" },
@@ -38,32 +38,11 @@ const techTips = [
 const TechTips = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  useScrollReveal();
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const index = Number(entry.target.getAttribute('data-index'));
-          if (entry.isIntersecting) {
-            setVisibleCards((prev) => new Set([...prev, index]));
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '50px' }
-    );
-
-    cardRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
   }, []);
 
   const openLightbox = (index: number) => setSelectedIndex(index);
@@ -86,7 +65,7 @@ const TechTips = () => {
       <Navigation />
       
       {/* Hero Section with Full Visible Background Image */}
-      <section className="pt-16 relative overflow-hidden">
+      <section className="pt-16 relative overflow-hidden scroll-zoom-in">
         {/* Full visible background image */}
         <div className="relative w-full">
           <img 
@@ -96,7 +75,6 @@ const TechTips = () => {
           />
           {/* Bottom-only gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-          
           
           {/* Text content positioned at bottom with animations */}
           <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
@@ -137,22 +115,15 @@ const TechTips = () => {
         </div>
       </section>
 
-      {/* Tips Grid - Redesigned with scroll animations */}
-      <section className="py-12 md:py-16">
+      {/* Tips Grid */}
+      <section className="py-12 md:py-16 scroll-zoom-in">
         <div className="container mx-auto px-4">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {techTips.map((tip, index) => (
               <div 
                 key={tip.id}
-                ref={(el) => (cardRefs.current[index] = el)}
-                data-index={index}
                 onClick={() => openLightbox(index)}
-                className={`break-inside-avoid group overflow-hidden bg-card border border-border/30 transition-all duration-700 cursor-pointer relative
-                  ${visibleCards.has(index) 
-                    ? 'opacity-100 translate-y-0' 
-                    : 'opacity-0 translate-y-8'}
-                  ${index % 3 === 0 ? 'delay-0' : index % 3 === 1 ? 'delay-100' : 'delay-200'}
-                  hover:border-tech-yellow/50 hover:scale-[1.02]`}
+                className="break-inside-avoid group overflow-hidden bg-card border border-border/30 transition-all duration-300 cursor-pointer relative scroll-zoom-in hover:border-tech-yellow/50 hover:scale-[1.02]"
                 style={{ transitionDelay: `${(index % 6) * 50}ms` }}
               >
                 <div className="overflow-hidden">
@@ -227,7 +198,9 @@ const TechTips = () => {
         </div>
       )}
 
-      <SubpageFooter />
+      <section className="scroll-zoom-in">
+        <SubpageFooter />
+      </section>
     </div>
   );
 };
