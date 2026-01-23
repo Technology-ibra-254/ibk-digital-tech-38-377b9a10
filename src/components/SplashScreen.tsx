@@ -36,52 +36,45 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         isFadingOut ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Background Image - fully visible on mobile with mixed overlay */}
+      {/* Background Image with blue overlay */}
       <div 
-        className="absolute inset-0 bg-contain md:bg-cover bg-center bg-no-repeat"
-        style={{ 
-          backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)',
-          backgroundColor: 'hsl(var(--tech-navy))'
-        }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-tech-navy/70 via-black/60 to-tech-navy/80"></div>
+        <div className="absolute inset-0 bg-tech-navy/90"></div>
+      </div>
+      {/* Centered Logo with Zoom Animation */}
+      <div className="splash-logo-container">
+        <img
+          src={ibkLogo}
+          alt="IBK Digital Tech"
+          className="splash-logo w-48 h-48 md:w-72 md:h-72 lg:w-96 lg:h-96 object-contain"
+        />
       </div>
 
-      {/* Content container - above background */}
-      <div className="relative z-10 flex flex-col items-center justify-center">
-        {/* Centered Logo with Zoom Animation */}
-        <div className="splash-logo-container">
-          <img
-            src={ibkLogo}
-            alt="IBK Digital Tech"
-            className="splash-logo w-48 h-48 md:w-72 md:h-72 lg:w-96 lg:h-96 object-contain"
-          />
-        </div>
-
-        {/* Circular Spinning Dots Loader */}
-        <div className="spinning-dots-container mt-8">
-          <div className="relative w-12 h-12">
-            {[...Array(5)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-1.5 h-1.5 rounded-full bg-white"
-                style={{
-                  top: '50%',
-                  left: '50%',
-                  marginTop: '-3px',
-                  marginLeft: '-3px',
-                  animation: `windowsCircle 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
-                  animationDelay: `${-0.25 * (5 - i)}s`,
-                  transformOrigin: '3px 30px',
-                }}
-              />
-            ))}
-          </div>
+      {/* Circular Spinning Dots Loader - same style as PageLoader */}
+      <div className="spinning-dots-container mt-8">
+        <div className="relative w-12 h-12">
+          {[...Array(5)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1.5 h-1.5 rounded-full bg-white"
+              style={{
+                top: '50%',
+                left: '50%',
+                marginTop: '-3px',
+                marginLeft: '-3px',
+                animation: `windowsCircle 2.5s cubic-bezier(0.5, 0, 0.5, 1) infinite`,
+                animationDelay: `${-0.25 * (5 - i)}s`,
+                transformOrigin: '3px 30px',
+              }}
+            />
+          ))}
         </div>
       </div>
 
       {/* Watermark with entrance animation */}
-      <div className="watermark-container absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+      <div className="watermark-container absolute bottom-8 left-1/2 -translate-x-1/2">
         <p className="text-white/70 text-sm tracking-wide">
           <span className="watermark-text">Powered by</span>{' '}
           <span className="font-bold watermark-letters">

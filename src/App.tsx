@@ -36,10 +36,6 @@ const AppContent = () => {
   const location = useLocation();
   const splashKey = 'hasSeenSplash_v2';
 
-  // If user lands on a subpage directly (not '/'), don't keep content hidden.
-  // Splash is only meant for the first homepage visit.
-  const contentVisible = showContent || location.pathname !== '/';
-
   React.useEffect(() => {
     // Only show splash on first visit to homepage
     const seen = sessionStorage.getItem(splashKey);
@@ -77,7 +73,7 @@ const AppContent = () => {
       <ScrollToTop />
       <div 
         className={`transition-all duration-700 ease-out ${
-          contentVisible 
+          showContent 
             ? 'opacity-100 translate-y-0 scale-100' 
             : 'opacity-0 translate-y-8 scale-[0.98]'
         }`}
