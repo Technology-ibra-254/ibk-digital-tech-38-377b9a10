@@ -103,11 +103,12 @@ const SendMessage = () => {
         {/* Background Image */}
         <div className="absolute inset-0">
           <img 
-            src="/lovable-uploads/ibi-digital-tech-hero.jpg" 
+            src="/lovable-uploads/book-service-hero.jpg" 
             alt="Book a Service"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/80 to-tech-navy/40" />
+          {/* Subtle dark bottom overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
         </div>
         
         <div className="container mx-auto px-4 relative z-10 py-20 md:py-28">
