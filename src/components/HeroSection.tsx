@@ -37,9 +37,9 @@ const HeroSection = () => {
           alt="K. Ibrahim - Founder of iBk Digital Tech"
           className="w-full h-full object-cover object-center"
         />
-        {/* Professional dark overlay - solid black */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/95 to-black/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+        {/* Professional dark overlay - lighter at top */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20" />
       </div>
 
       {/* Decorative Elements */}
@@ -53,11 +53,6 @@ const HeroSection = () => {
           {/* Left Content */}
           <div className="space-y-8">
             
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-tech-navy border border-tech-yellow/30 px-4 py-2 rounded-full animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              <span className="w-2 h-2 bg-tech-yellow rounded-full animate-pulse" />
-              <span className="text-tech-yellow text-sm font-medium">Available for Projects</span>
-            </div>
 
             {/* Main Heading */}
             <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
