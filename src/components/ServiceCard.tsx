@@ -47,35 +47,40 @@ const ServiceCard = ({
         border: 'border-tech-red',
         bg: 'bg-tech-red',
         hoverBg: 'group-hover:bg-tech-red/10',
-        button: 'bg-tech-red hover:bg-tech-red/90 text-white'
+        button: 'bg-tech-red hover:bg-tech-red/90 text-white',
+        overlayFrom: 'from-tech-red/40'
       };
       case 'yellow': return {
         icon: 'text-tech-yellow',
         border: 'border-tech-yellow',
         bg: 'bg-tech-yellow',
         hoverBg: 'group-hover:bg-tech-yellow/10',
-        button: 'bg-tech-yellow hover:bg-tech-yellow/90 text-black'
+        button: 'bg-tech-yellow hover:bg-tech-yellow/90 text-black',
+        overlayFrom: 'from-tech-yellow/40'
       };
       case 'blue': return {
         icon: 'text-tech-blue',
         border: 'border-tech-blue',
         bg: 'bg-tech-blue',
         hoverBg: 'group-hover:bg-tech-blue/10',
-        button: 'bg-tech-blue hover:bg-tech-blue/90 text-white'
+        button: 'bg-tech-blue hover:bg-tech-blue/90 text-white',
+        overlayFrom: 'from-tech-blue/40'
       };
       case 'navy': return {
         icon: 'text-tech-navy',
         border: 'border-tech-navy',
         bg: 'bg-tech-navy',
         hoverBg: 'group-hover:bg-tech-navy/10',
-        button: 'bg-tech-navy hover:bg-tech-navy/90 text-white'
+        button: 'bg-tech-navy hover:bg-tech-navy/90 text-white',
+        overlayFrom: 'from-tech-navy/40'
       };
       default: return {
         icon: 'text-tech-red',
         border: 'border-tech-red',
         bg: 'bg-tech-red',
         hoverBg: 'group-hover:bg-tech-red/10',
-        button: 'bg-tech-red hover:bg-tech-red/90 text-white'
+        button: 'bg-tech-red hover:bg-tech-red/90 text-white',
+        overlayFrom: 'from-tech-red/40'
       };
     }
   };
@@ -148,7 +153,7 @@ const ServiceCard = ({
                 alt={title}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-60" />
+              <div className={`absolute inset-0 bg-gradient-to-t ${colors.overlayFrom} via-transparent to-transparent opacity-80`} />
             </>
           )}
           
