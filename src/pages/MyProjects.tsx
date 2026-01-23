@@ -88,7 +88,7 @@ const webProjects = [
     categoryColor: 'bg-green-700 text-white',
     icon: Building,
     tags: ['React', 'Services'],
-    link: 'https://rahisidigital.netlify.app/',
+    link: 'https://rahisidigital.vercel.app/',
     size: 'normal'
   },
   {
