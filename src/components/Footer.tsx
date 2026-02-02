@@ -1,4 +1,4 @@
-import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Linkedin, ArrowRight, Globe, Code, Palette, Smartphone } from "lucide-react";
+import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Linkedin, ArrowRight } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link } from "react-router-dom";
 import ibkLogo from "@/assets/ibk-logo-white.png";
@@ -13,10 +13,10 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   
   const services = [
-    { name: "Website Development", href: "/services/personal-brand-website", icon: Globe },
-    { name: "Mobile Apps", href: "/services/mobile-app-development", icon: Smartphone },
-    { name: "E-Commerce", href: "/services/e-commerce-solutions", icon: Code },
-    { name: "Graphics Design", href: "/services/business-logo-branding", icon: Palette },
+    { name: "Website Development", href: "/services/personal-brand-website" },
+    { name: "Mobile Apps", href: "/services/mobile-app-development" },
+    { name: "E-Commerce", href: "/services/e-commerce-solutions" },
+    { name: "Graphics Design", href: "/services/business-logo-branding" },
   ];
 
   const quickLinks = [
@@ -78,10 +78,10 @@ const Footer = () => {
                   <li key={service.name}>
                     <Link 
                       to={service.href}
-                      className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-all duration-300 group"
+                      className="flex items-center gap-2 text-white hover:text-tech-yellow transition-all duration-300 group"
                     >
-                      <service.icon className="h-4 w-4 text-tech-yellow/60 group-hover:text-tech-yellow transition-colors" />
-                      <span className="text-sm font-nunito group-hover:translate-x-1 transition-transform">{service.name}</span>
+                      <ArrowRight className="h-3 w-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-tech-yellow" />
+                      <span className="text-sm font-bold font-poppins group-hover:translate-x-1 transition-transform">{service.name}</span>
                     </Link>
                   </li>
                 ))}

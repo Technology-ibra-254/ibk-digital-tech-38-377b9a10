@@ -55,20 +55,20 @@ const Services = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-28 pb-16 bg-tech-navy relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,193,7,0.1),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(33,150,243,0.1),transparent_50%)]" />
+      <section className="pt-28 pb-20 bg-tech-navy relative overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,193,7,0.08)_0%,transparent_50%,rgba(33,150,243,0.08)_100%)]" />
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-block px-4 py-2 bg-tech-yellow/20 text-tech-yellow text-sm font-bold uppercase tracking-widest rounded-full mb-6">
-              PROFESSIONAL SERVICES
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-tech-yellow/10 border border-tech-yellow/30 text-tech-yellow text-sm font-bold uppercase tracking-widest rounded-full mb-8">
+              <span className="w-2 h-2 rounded-full bg-tech-yellow animate-pulse" />
+              Professional Services
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight font-poppins">
               Digital Solutions
-              <span className="block text-tech-yellow">That Deliver Results</span>
+              <span className="block text-tech-yellow mt-2">That Deliver Results</span>
             </h1>
-            <p className="text-lg text-white/70 max-w-2xl mx-auto">
+            <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
               From web development to graphics design, I offer comprehensive digital services 
               tailored to help your business grow and succeed online.
             </p>
@@ -79,33 +79,41 @@ const Services = () => {
       {/* Main Services Grid */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
             {services.map((service, index) => {
               const IconComponent = service.icon;
+              const colorMap: Record<string, { bg: string; text: string; border: string }> = {
+                "tech-yellow": { bg: "bg-tech-yellow", text: "text-tech-navy", border: "border-tech-yellow" },
+                "tech-blue": { bg: "bg-tech-blue", text: "text-white", border: "border-tech-blue" },
+                "tech-red": { bg: "bg-tech-red", text: "text-white", border: "border-tech-red" },
+                "tech-orange": { bg: "bg-orange-500", text: "text-white", border: "border-orange-500" },
+              };
+              const colors = colorMap[service.accent] || colorMap["tech-yellow"];
+              
               return (
                 <div 
                   key={index}
-                  className="group bg-card border border-border rounded-xl overflow-hidden hover:border-tech-yellow/50 transition-all duration-300 hover:shadow-lg scroll-zoom-in"
+                  className="group bg-card border-2 border-border rounded-2xl overflow-hidden hover:border-tech-yellow transition-all duration-500 hover:shadow-2xl scroll-zoom-in"
                 >
-                  {/* Card Header */}
-                  <div className={`p-6 border-b border-border bg-gradient-to-r from-${service.accent}/10 to-transparent`}>
-                    <div className="flex items-start gap-4">
-                      <div className={`w-14 h-14 rounded-xl bg-${service.accent}/20 flex items-center justify-center flex-shrink-0`}>
-                        <IconComponent className={`w-7 h-7 text-${service.accent}`} />
+                  {/* Card Header with Icon */}
+                  <div className="p-8 border-b border-border">
+                    <div className="flex items-start gap-5">
+                      <div className={`w-16 h-16 rounded-2xl ${colors.bg} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                        <IconComponent className={`w-8 h-8 ${colors.text}`} />
                       </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-foreground mb-2">{service.title}</h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed">{service.description}</p>
+                      <div className="flex-1">
+                        <h3 className="text-2xl font-bold text-foreground mb-3 font-poppins">{service.title}</h3>
+                        <p className="text-muted-foreground leading-relaxed">{service.description}</p>
                       </div>
                     </div>
                   </div>
                   
                   {/* Features */}
-                  <div className="p-6">
-                    <div className="grid grid-cols-2 gap-3 mb-6">
+                  <div className="p-8 bg-muted/30">
+                    <div className="grid grid-cols-2 gap-4 mb-8">
                       {service.features.map((feature, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-sm text-foreground/80">
-                          <span className={`w-1.5 h-1.5 rounded-full bg-${service.accent}`} />
+                        <div key={idx} className="flex items-center gap-3 text-sm font-medium text-foreground">
+                          <span className={`w-2 h-2 rounded-full ${colors.bg}`} />
                           {feature}
                         </div>
                       ))}
@@ -113,11 +121,10 @@ const Services = () => {
                     
                     <Link to={service.href}>
                       <Button 
-                        variant="outline" 
-                        className="w-full group-hover:bg-tech-yellow group-hover:text-tech-navy group-hover:border-tech-yellow transition-all duration-300 font-semibold"
+                        className={`w-full ${colors.bg} ${colors.text} hover:opacity-90 transition-all duration-300 font-bold text-base py-6 rounded-xl`}
                       >
                         VIEW DETAILS
-                        <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </Link>
                   </div>
@@ -129,11 +136,11 @@ const Services = () => {
       </section>
 
       {/* Additional Services */}
-      <section className="py-16 bg-muted/50">
+      <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">ADDITIONAL SERVICES</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-poppins">Additional Services</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-lg">
               Beyond our core offerings, I provide specialized solutions to meet your unique needs.
             </p>
           </div>
@@ -144,13 +151,13 @@ const Services = () => {
               return (
                 <div 
                   key={index}
-                  className="bg-card border border-border rounded-lg p-6 text-center hover:border-tech-yellow/50 transition-all duration-300 hover:shadow-md scroll-zoom-in"
+                  className="bg-card border-2 border-border rounded-2xl p-8 text-center hover:border-tech-yellow hover:shadow-xl transition-all duration-300 group scroll-zoom-in"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-tech-navy/10 dark:bg-white/10 flex items-center justify-center mx-auto mb-4">
-                    <IconComponent className="w-6 h-6 text-tech-navy dark:text-tech-yellow" />
+                  <div className="w-16 h-16 rounded-2xl bg-tech-navy dark:bg-tech-yellow/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+                    <IconComponent className="w-8 h-8 text-white dark:text-tech-yellow" />
                   </div>
-                  <h3 className="font-bold text-foreground mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                  <h3 className="font-bold text-lg text-foreground mb-2 font-poppins">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.description}</p>
                 </div>
               );
             })}
