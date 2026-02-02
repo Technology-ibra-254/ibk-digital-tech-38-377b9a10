@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { X, Send, ArrowLeft } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import chatbotAvatar from '@/assets/chatbot-avatar.png';
+const chatbotAvatar = '/lovable-uploads/chatbot-avatar.jpg';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
