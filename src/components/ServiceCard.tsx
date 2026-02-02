@@ -144,6 +144,11 @@ const ServiceCard = ({
           className={`absolute top-0 left-0 right-0 h-1 ${colors.bg} transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}
         />
         
+        {/* Icon Badge - Top of card */}
+        <div className="absolute top-4 left-4 z-10 w-12 h-12 rounded-lg bg-card/90 dark:bg-background/90 shadow-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+          <IconComponent className={`h-6 w-6 ${colors.icon}`} />
+        </div>
+        
         {/* Image Section */}
         <div className="relative h-48 overflow-hidden bg-muted dark:bg-transparent">
           {images.length > 0 && (
@@ -153,11 +158,6 @@ const ServiceCard = ({
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             />
           )}
-          
-          {/* Icon Badge - No background */}
-          <div className="absolute bottom-4 left-4 w-12 h-12 rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
-            <IconComponent className={`h-7 w-7 ${colors.icon} drop-shadow-lg`} />
-          </div>
         </div>
         
         {/* Content Section */}
