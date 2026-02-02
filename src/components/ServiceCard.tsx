@@ -147,14 +147,11 @@ const ServiceCard = ({
         {/* Image Section */}
         <div className="relative h-48 overflow-hidden bg-muted dark:bg-transparent">
           {images.length > 0 && (
-            <>
-              <img 
-                src={images[1] || images[0]} 
-                alt={title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className={`absolute inset-0 bg-gradient-to-t ${colors.overlayFrom} via-transparent to-transparent opacity-80`} />
-            </>
+            <img 
+              src={images[1] || images[0]} 
+              alt={title}
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
           )}
           
           {/* Icon Badge - No background */}
