@@ -46,7 +46,7 @@ const Footer = () => {
               <Link to="/" className="inline-block mb-6">
                 <img src={ibkLogo} alt="iBK Digital Tech" className="h-16 w-auto" />
               </Link>
-              <p className="text-white/70 text-sm leading-relaxed mb-6 font-nunito">
+              <p className="text-white/70 text-sm leading-relaxed mb-6 font-bold">
                 Transforming ideas into digital reality. Professional web development, creative design, and reliable tech solutions for businesses and individuals.
               </p>
               
@@ -54,15 +54,15 @@ const Footer = () => {
               <div className="space-y-3">
                 <a href="mailto:ibrahktech@gmail.com" className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-colors group">
                   <Mail className="h-5 w-5 text-tech-red" />
-                  <span className="text-sm font-nunito">ibrahktech@gmail.com</span>
+                  <span className="text-sm font-bold">ibrahktech@gmail.com</span>
                 </a>
                 <a href="tel:+254757033657" className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-colors group">
                   <Phone className="h-5 w-5 text-[#25D366]" />
-                  <span className="text-sm font-nunito">+254 757 033 657</span>
+                  <span className="text-sm font-bold">+254 757 033 657</span>
                 </a>
                 <div className="flex items-center gap-3 text-white/70">
                   <MapPin className="h-5 w-5 text-tech-yellow" />
-                  <span className="text-sm font-nunito">Coast, Kenya</span>
+                  <span className="text-sm font-bold">Coast, Kenya</span>
                 </div>
               </div>
             </div>
@@ -81,7 +81,7 @@ const Footer = () => {
                       className="flex items-center gap-2 text-white hover:text-tech-yellow transition-all duration-300 group"
                     >
                       <ArrowRight className="h-3 w-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-tech-yellow" />
-                      <span className="text-sm font-bold font-poppins group-hover:translate-x-1 transition-transform">{service.name}</span>
+                      <span className="text-sm font-bold group-hover:translate-x-1 transition-transform">{service.name}</span>
                     </Link>
                   </li>
                 ))}
@@ -102,7 +102,7 @@ const Footer = () => {
                       className="flex items-center gap-2 text-white/70 hover:text-tech-yellow transition-all duration-300 group"
                     >
                       <ArrowRight className="h-3 w-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-tech-yellow" />
-                      <span className="text-sm font-nunito">{link.name}</span>
+                      <span className="text-sm font-bold">{link.name}</span>
                     </Link>
                   </li>
                 ))}
@@ -120,13 +120,13 @@ const Footer = () => {
               <div className="flex items-start gap-3 mb-6">
                 <Clock className="h-5 w-5 text-tech-blue flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white text-sm font-semibold font-poppins">24/7 Tech Support</p>
-                  <p className="text-white/60 text-xs font-nunito">Always Open</p>
+                  <p className="text-white text-sm font-bold">24/7 Tech Support</p>
+                  <p className="text-white/60 text-xs font-bold">Always Open</p>
                 </div>
               </div>
 
               {/* Social Links - Original colored icons */}
-              <p className="text-white/70 text-sm mb-4 font-nunito">Follow me on social media</p>
+              <p className="text-white/70 text-sm mb-4 font-bold">Follow me on social media</p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="https://wa.me/254757033657"
@@ -191,11 +191,11 @@ const Footer = () => {
         <div className="border-t border-white/10">
           <div className="container mx-auto px-4 py-6">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-white/60 text-sm font-nunito text-center md:text-left">
-                © {currentYear} <span className="text-white font-semibold">iBK Digital Tech</span>. All rights reserved.
+              <p className="text-white/60 text-sm font-bold text-center md:text-left">
+                © {currentYear} <span className="text-white font-bold">iBK Digital Tech</span>. All rights reserved.
               </p>
               
-              <div className="flex items-center gap-6 text-sm font-nunito">
+              <div className="flex items-center gap-6 text-sm font-bold">
                 <Link to="/privacy-policy" className="text-white/60 hover:text-tech-yellow transition-colors">
                   Privacy Policy
                 </Link>

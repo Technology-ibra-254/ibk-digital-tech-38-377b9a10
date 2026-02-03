@@ -37,7 +37,7 @@ const HeroSection = () => {
       </div>
       
       {/* Main Content */}
-      <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 min-h-screen flex items-end pb-24 lg:pb-32">
+      <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 min-h-screen flex items-start pt-28 md:pt-32">
         <div className="w-full max-w-3xl">
           
           {/* Welcome Text */}

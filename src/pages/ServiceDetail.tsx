@@ -280,9 +280,31 @@ const ServiceDetail = () => {
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
               {service.title}
             </h1>
-            <p className="text-xl md:text-2xl mb-8 font-nunito" style={{ color: accentColor }}>
-              {service.price}
-            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section - Below Hero */}
+      <section className="py-10 md:py-14 scroll-zoom-in" style={{ backgroundColor: accentColor }}>
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+              <div>
+                <p className="text-white/80 text-sm uppercase tracking-widest mb-2 font-bold">Starting From</p>
+                <p className="text-3xl md:text-4xl font-bold text-white font-poppins">
+                  {service.price}
+                </p>
+              </div>
+              <div className="hidden md:block w-px h-16 bg-white/30" />
+              <div className="text-left max-w-md">
+                <p className="text-white/90 text-sm leading-relaxed mb-2">
+                  <strong>Flexible Payment Options:</strong> Pay via M-Pesa, bank transfer, or card. Deposits accepted to start your project.
+                </p>
+                <p className="text-white/70 text-xs">
+                  Contact us for custom quotes and payment plans tailored to your needs.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
