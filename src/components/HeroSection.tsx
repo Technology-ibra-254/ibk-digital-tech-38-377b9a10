@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown, Play } from "lucide-react";
+import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
@@ -41,22 +41,24 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
       </div>
-
-      {/* Decorative Elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-tech-yellow/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-tech-yellow/5 rounded-full blur-3xl" />
       
       {/* Main Content */}
       <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 min-h-screen flex items-center">
         <div className="grid lg:grid-cols-2 gap-12 items-center w-full py-20">
           
           {/* Left Content */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             
+            {/* Pre-heading */}
+            <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              <span className="text-tech-yellow text-sm md:text-base font-bold uppercase tracking-[0.2em]">
+                Welcome to iBk Digital Tech
+              </span>
+            </div>
 
             {/* Main Heading */}
-            <div className="space-y-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
+            <div className="space-y-2 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1]">
                 Creative
                 <span className="block text-tech-yellow">Digital Solutions</span>
                 <span className="block text-white/90">That Drive Results</span>
@@ -65,121 +67,112 @@ const HeroSection = () => {
 
             {/* Role with typing effect */}
             <div className="flex items-center gap-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-              <div className="w-16 h-1 bg-tech-yellow" />
-              <span className="text-white text-lg md:text-xl font-medium">
+              <div className="w-12 h-[3px] bg-tech-yellow" />
+              <span className="text-white text-base md:text-lg font-semibold tracking-wide">
                 {typedRole}
-                <span className="text-tech-yellow ml-1">|</span>
+                <span className="text-tech-yellow ml-1 animate-pulse">|</span>
               </span>
             </div>
 
             {/* Description */}
-            <p className="text-white/70 text-lg md:text-xl leading-relaxed max-w-xl animate-fade-in" style={{ animationDelay: '0.4s' }}>
-              I'm <span className="text-white font-semibold">K. Ibrahim</span>, founder of iBk Digital Tech. 
+            <p className="text-white/80 text-base md:text-lg leading-relaxed max-w-lg animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              I'm <span className="text-white font-bold">K. Ibrahim</span>, founder of iBk Digital Tech. 
               I craft stunning websites, mobile apps, and digital solutions that elevate your brand 
               and drive real business results.
             </p>
 
-
             {/* Location */}
-            <div className="flex items-center gap-2 text-white/60 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+            <div className="flex items-center gap-3 text-white/70 animate-fade-in" style={{ animationDelay: '0.5s' }}>
               <MapPin className="w-5 h-5 text-tech-yellow" />
-              <span className="text-base">Based in Kenya • Working Worldwide</span>
+              <span className="text-sm font-medium">Based in Kenya • Working Worldwide</span>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+            <div className="flex flex-wrap items-center gap-4 pt-2 animate-fade-in" style={{ animationDelay: '0.6s' }}>
               <Button 
                 onClick={() => navigate('/send-message')}
                 size="lg"
-                className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold py-7 px-10 text-base uppercase tracking-wide transition-all duration-300 group shadow-lg shadow-tech-yellow/20"
+                className="bg-tech-yellow text-tech-navy hover:bg-white font-bold py-6 px-8 text-sm uppercase tracking-wider transition-all duration-300 group"
               >
                 Start a Project
-                <ArrowRight className="ml-3 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
               
               <Button 
                 onClick={() => navigate('/my-projects')}
                 variant="outline"
                 size="lg"
-                className="bg-transparent text-white hover:text-tech-navy hover:bg-white font-bold py-7 px-10 text-base uppercase tracking-wide transition-all duration-300 border-2 border-white"
+                className="bg-transparent text-white hover:text-tech-navy hover:bg-white font-bold py-6 px-8 text-sm uppercase tracking-wider transition-all duration-300 border-2 border-white/80 hover:border-white"
               >
-                <Play className="mr-2 w-5 h-5" />
                 View Work
               </Button>
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-6 pt-4 animate-fade-in" style={{ animationDelay: '0.8s' }}>
-              <span className="text-white/40 text-sm uppercase tracking-wider">Follow Me</span>
-              <div className="w-8 h-px bg-white/20" />
-              <div className="flex items-center gap-4">
+            <div className="flex items-center gap-5 pt-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+              <span className="text-white/50 text-xs font-semibold uppercase tracking-widest">Connect</span>
+              <div className="w-6 h-px bg-white/30" />
+              <div className="flex items-center gap-3">
                 {socialLinks.map((social) => (
                   <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`text-white/60 ${social.color} transition-all duration-300 hover:scale-110`}
+                    className={`w-9 h-9 flex items-center justify-center border border-white/20 text-white/70 ${social.color} transition-all duration-300 hover:border-white/50 hover:scale-105`}
                     aria-label={social.name}
                   >
-                    <social.icon className="w-5 h-5" />
+                    <social.icon className="w-4 h-4" />
                   </a>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right Content - Decorative Frame (Hidden on smaller screens, visible on lg+) */}
-          <div className="hidden lg:flex justify-center items-center animate-fade-in" style={{ animationDelay: '0.5s' }}>
+          {/* Right Content - Services Preview */}
+          <div className="hidden lg:block animate-fade-in" style={{ animationDelay: '0.5s' }}>
             <div className="relative">
-              {/* Decorative frame */}
-              <div className="absolute -inset-4 border-2 border-tech-yellow/30 rounded-lg" />
-              <div className="absolute -inset-8 border border-white/10 rounded-lg" />
-              
-              {/* Floating accent elements */}
-              <div className="absolute -top-6 -right-6 w-12 h-12 bg-tech-yellow rounded-lg flex items-center justify-center">
-                <span className="text-tech-navy font-bold text-xl">5+</span>
-              </div>
-              <div className="absolute -bottom-6 -left-6 bg-tech-navy border border-white/20 px-4 py-2 rounded-lg">
-                <span className="text-white text-sm font-medium">iBk Digital Tech</span>
-              </div>
-              
-              {/* Content card */}
-              <div className="bg-tech-navy/80 border border-white/10 p-8 rounded-lg space-y-6 w-80">
-                <div className="space-y-2">
-                  <h3 className="text-white text-xl font-bold">Let's Work Together</h3>
-                  <p className="text-white/60 text-sm">Transform your ideas into digital reality</p>
+              {/* Main Card */}
+              <div className="bg-tech-navy border-2 border-white/10 p-8 space-y-6">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-1 bg-tech-yellow" />
+                    <span className="text-tech-yellow text-xs font-bold uppercase tracking-widest">What I Do</span>
+                  </div>
+                  <h3 className="text-white text-2xl font-bold">Let's Work Together</h3>
+                  <p className="text-white/60 text-sm leading-relaxed">Transform your ideas into powerful digital solutions that deliver real results.</p>
                 </div>
                 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-tech-yellow/20 rounded-full flex items-center justify-center">
-                      <span className="text-tech-yellow text-lg">✓</span>
-                    </div>
-                    <span className="text-white/80 text-sm">Custom Web Development</span>
+                <div className="space-y-4 pt-2">
+                  <div className="flex items-center gap-4 p-3 bg-white/5 border border-white/10 transition-all duration-300 hover:bg-white/10">
+                    <div className="w-3 h-3 bg-tech-yellow" />
+                    <span className="text-white font-medium text-sm">Custom Web Development</span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-tech-yellow/20 rounded-full flex items-center justify-center">
-                      <span className="text-tech-yellow text-lg">✓</span>
-                    </div>
-                    <span className="text-white/80 text-sm">Mobile App Solutions</span>
+                  <div className="flex items-center gap-4 p-3 bg-white/5 border border-white/10 transition-all duration-300 hover:bg-white/10">
+                    <div className="w-3 h-3 bg-tech-yellow" />
+                    <span className="text-white font-medium text-sm">Mobile App Solutions</span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-tech-yellow/20 rounded-full flex items-center justify-center">
-                      <span className="text-tech-yellow text-lg">✓</span>
-                    </div>
-                    <span className="text-white/80 text-sm">Brand Identity Design</span>
+                  <div className="flex items-center gap-4 p-3 bg-white/5 border border-white/10 transition-all duration-300 hover:bg-white/10">
+                    <div className="w-3 h-3 bg-tech-yellow" />
+                    <span className="text-white font-medium text-sm">Brand Identity Design</span>
                   </div>
                 </div>
 
                 <Button 
                   onClick={() => navigate('/services')}
-                  variant="ghost"
-                  className="w-full text-tech-yellow hover:text-tech-navy hover:bg-tech-yellow font-semibold py-3 border border-tech-yellow/50 transition-all duration-300"
+                  className="w-full bg-tech-yellow text-tech-navy hover:bg-white font-bold py-5 text-sm uppercase tracking-wider transition-all duration-300"
                 >
                   Explore Services
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
+              </div>
+
+              {/* Decorative Elements */}
+              <div className="absolute -top-4 -right-4 w-16 h-16 bg-tech-yellow flex items-center justify-center">
+                <span className="text-tech-navy font-bold text-xl">5+</span>
+              </div>
+              <div className="absolute -bottom-4 -left-4 bg-tech-navy border-2 border-tech-yellow px-5 py-2">
+                <span className="text-white text-sm font-bold">iBk Digital Tech</span>
               </div>
             </div>
           </div>
@@ -192,7 +185,7 @@ const HeroSection = () => {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/50 hover:text-tech-yellow transition-colors group"
         aria-label="Scroll to next section"
       >
-        <span className="text-xs uppercase tracking-widest">Scroll</span>
+        <span className="text-xs font-semibold uppercase tracking-widest">Scroll</span>
         <ChevronDown className="w-5 h-5 animate-bounce" />
       </button>
 
