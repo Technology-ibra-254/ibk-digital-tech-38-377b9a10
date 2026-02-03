@@ -64,7 +64,7 @@ const TechCard = ({ title, description, techId, heroImage, index, buttonText = '
         <div className="relative z-10">
           {/* Logo Icon */}
           {heroImage && (
-            <div className="mb-4 w-16 h-16 rounded-lg overflow-hidden border border-border/30 bg-background">
+            <div className="mb-4 w-16 h-16 rounded-xl overflow-hidden border border-border/30 bg-background">
               <img 
                 src={heroImage} 
                 alt={`${title} logo`}

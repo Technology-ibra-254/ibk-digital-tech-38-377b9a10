@@ -140,7 +140,7 @@ const Navigation = () => {
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-12 h-12 flex flex-col items-center justify-center rounded-md bg-[#0a1628] hover:bg-[#0d1e36] transition-all duration-200 shadow-lg"
+                className="w-12 h-12 flex flex-col items-center justify-center rounded-xl bg-[#0a1628] hover:bg-[#0d1e36] transition-all duration-200 shadow-lg"
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
@@ -161,9 +161,9 @@ const Navigation = () => {
       {/* Mobile Menu Overlay - WordPress Style Professional Dark Blue */}
       {isMenuOpen && (
         <>
-          {/* Backdrop */}
+          {/* Backdrop with matching animation background */}
           <div 
-            className="md:hidden fixed inset-0 bg-black/70 z-[400]"
+            className="md:hidden fixed inset-0 bg-[#0a1628]/90 z-[400] animate-in fade-in duration-300"
             onClick={() => setIsMenuOpen(false)}
           />
           
