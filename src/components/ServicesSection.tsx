@@ -78,6 +78,7 @@ const ServicesSection = () => {
       description: "Get hired faster with ATS-friendly resumes that showcase your unique value and expertise.",
       buttonText: "Discover More",
       images: [
+        "/lovable-uploads/resume-design-display.jpg",
         "/lovable-uploads/721bab05-c6ae-46f3-aed4-b89160a83a06.png",
         "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
         "/lovable-uploads/604c1831-5f7c-4ae1-ba49-9079deb00b55.png",
