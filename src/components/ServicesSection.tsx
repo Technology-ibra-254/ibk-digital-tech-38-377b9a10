@@ -118,10 +118,11 @@ const ServicesSection = () => {
     },
     {
       icon: Shield,
-      title: "Online IT Services",
+      title: "Online Services",
       description: "Fast, reliable government services: KRA PIN, eCitizen, company registration, AGPO, NCA licenses & tax compliance.",
       buttonText: "Get Started",
       images: [
+        "/lovable-uploads/online-services-display.jpg",
         "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
         "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
         "/lovable-uploads/4e378a88-a7ad-4d84-970e-ee2ba1425519.png",
@@ -146,7 +147,7 @@ const ServicesSection = () => {
     "Professional Resume Design": "KES 500",
     "Business Logo & Branding": "KES 1,000 – 1,500",
     "Marketing Materials": "KES 1,000",
-    "Online IT Services": "KES 500 – 1,000",
+    "Online Services": "KES 500 – 1,000",
   };
 
   return (
