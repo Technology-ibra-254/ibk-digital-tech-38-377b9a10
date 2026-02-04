@@ -38,8 +38,8 @@ const ServicesSection = () => {
       description: "Build your digital presence with stunning, mobile-first websites that convert visitors into clients.",
       buttonText: "View Details",
       images: [
-        "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png",
         "/lovable-uploads/personal-brand-website-display.jpg",
+        "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png",
         "/lovable-uploads/52fd1f69-c460-4ae0-8992-4897140e601d.png",
         "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png"
       ]
