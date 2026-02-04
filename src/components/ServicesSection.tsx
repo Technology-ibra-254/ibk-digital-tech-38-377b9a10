@@ -91,6 +91,7 @@ const ServicesSection = () => {
       description: "Create a lasting impression with unique logos and cohesive brand identity that stands out.",
       buttonText: "Check It Out",
       images: [
+        "/lovable-uploads/logo-branding-display.jpg",
         "/lovable-uploads/ebd6cf4c-ad01-468a-abd0-eee2743f305c.png",
         "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
         "/lovable-uploads/2f1227ec-d7bf-4149-b2cc-484019dca876.png",
