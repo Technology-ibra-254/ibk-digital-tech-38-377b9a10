@@ -63,7 +63,7 @@ const ServicesSection = () => {
       description: "Launch your online store with secure payment integration and seamless customer experience.",
       buttonText: "See Details",
       images: [
-        "/lovable-uploads/shein-ecommerce-new.jpg",
+        "/lovable-uploads/ecommerce-display.jpg",
         "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
         "/lovable-uploads/d8e09b11-25a4-4584-b585-d778a1c8bf9e.png",
         "/lovable-uploads/638b1116-4fd1-471a-b9dd-dce5ef49ac33.png",
