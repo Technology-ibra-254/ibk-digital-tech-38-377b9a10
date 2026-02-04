@@ -153,7 +153,7 @@ const ServiceCard = ({
         <div className="relative h-48 overflow-hidden bg-muted dark:bg-transparent">
           {images.length > 0 && (
             <img 
-              src={images[1] || images[0]} 
+              src={images[0]} 
               alt={title}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             />
