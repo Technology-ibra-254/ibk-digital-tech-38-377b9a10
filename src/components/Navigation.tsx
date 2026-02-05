@@ -168,7 +168,7 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer - Professional WordPress-style Dark Blue */}
-          <div className="md:hidden fixed top-0 right-0 bottom-0 w-[85%] max-w-[360px] z-[450] overflow-hidden shadow-2xl bg-[#0a1628]">
+          <div className="md:hidden fixed top-0 right-0 h-[70vh] max-h-[600px] w-[85%] max-w-[360px] z-[450] overflow-hidden shadow-2xl bg-[#0a1628] rounded-bl-2xl">
             
             {/* Animated Container */}
             <div className="h-full flex flex-col animate-in slide-in-from-right duration-300">

@@ -195,6 +195,31 @@ const serviceData: Record<string, ServiceInfo> = {
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?"
   },
+  "online-services": {
+    title: "Online Services",
+    fullDescription: "Simplify your business registration and compliance needs with my comprehensive online IT services. I handle all government digital services including KRA registration, company formation, and various licensing requirements. I ensure fast, accurate processing of your documentation with professional guidance throughout the process. I understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
+    features: [
+      "KRA PIN registration and certificates",
+      "Complete eCitizen services assistance",
+      "24-hour company registration",
+      "Business name registration and search",
+      "Tax compliance certificates",
+      "AGPO registration for government tenders",
+      "NCA contractor licenses application",
+      "Cyber cafe documentation services",
+      "Professional guidance throughout",
+      "Fast processing and delivery"
+    ],
+    price: "KES 500 – 1,000",
+    images: [
+      "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
+      "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
+      "/lovable-uploads/4e378a88-a7ad-4d84-970e-ee2ba1425519.png",
+      "/lovable-uploads/d29274fe-9308-460f-95d7-37deb7bdd5f9.png"
+    ],
+    heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
+    whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?"
+  },
   "online-stream-service": {
     title: "Online Stream Service",
     fullDescription: "Access premium sports channels and entertainment content with my comprehensive streaming platform. Enjoy high-quality streaming across multiple devices with 24/7 availability. My service provides reliable access to live sports events, matches, and entertainment content, ensuring you never miss your favorite games and shows. I offer flexible subscription plans to match your viewing needs and budget.",
@@ -234,6 +259,7 @@ const ServiceDetail = () => {
     "business-logo-branding": "#8B0000", // tech-red
     "marketing-materials": "#1E3A8A", // tech-blue
     "online-it-services": "#B8860B", // tech-yellow
+    "online-services": "#B8860B", // tech-yellow
     "online-stream-service": "#8B0000", // tech-red (special)
   };
 

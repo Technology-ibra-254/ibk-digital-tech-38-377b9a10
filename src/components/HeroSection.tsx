@@ -41,21 +41,21 @@ const HeroSection = () => {
         <div className="w-full max-w-3xl">
           
           {/* Welcome Text */}
-          <div className="mb-4 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+          <div className="mb-4 hero-zoom-in" style={{ animationDelay: '0.1s' }}>
             <span className="text-white/60 text-sm md:text-base uppercase tracking-widest">
               Welcome to my portfolio
             </span>
           </div>
 
           {/* Name Introduction */}
-          <div className="mb-2 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+          <div className="mb-2 hero-zoom-in" style={{ animationDelay: '0.25s' }}>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white">
               I'm <span className="text-tech-yellow">K. Ibrahim</span>
             </h2>
           </div>
 
           {/* Role with typing effect */}
-          <div className="mb-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+          <div className="mb-4 hero-zoom-in" style={{ animationDelay: '0.4s' }}>
             <div className="flex items-center gap-2">
               <span className="text-white/80 text-lg md:text-xl">
                 {typedRole}
@@ -65,7 +65,7 @@ const HeroSection = () => {
           </div>
 
           {/* Main Heading */}
-          <div className="mb-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+          <div className="mb-6 hero-zoom-in" style={{ animationDelay: '0.55s' }}>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
               I Build Digital Experiences
               <span className="block text-tech-yellow">That Drive Results</span>
@@ -73,19 +73,19 @@ const HeroSection = () => {
           </div>
 
           {/* Description */}
-          <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-6 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+          <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-6 hero-zoom-in" style={{ animationDelay: '0.7s' }}>
             A passionate developer and creative designer crafting stunning websites, 
             mobile applications, and brand identities that help businesses thrive in the digital world.
           </p>
 
           {/* Location */}
-          <div className="flex items-center gap-2 text-white/60 mb-8 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+          <div className="flex items-center gap-2 text-white/60 mb-8 hero-zoom-in" style={{ animationDelay: '0.85s' }}>
             <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
             <span className="text-sm">Based in Kenya • Available Worldwide</span>
           </div>
 
           {/* CTA Buttons - Blue and Red tabs */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 hero-zoom-in" style={{ animationDelay: '1s' }}>
             <button 
               onClick={() => navigate('/send-message')}
               className="group flex items-center gap-1.5 bg-tech-blue hover:bg-tech-blue/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
@@ -104,7 +104,7 @@ const HeroSection = () => {
           </div>
 
           {/* Stats Row with Counting Animation */}
-          <div className="flex items-center gap-8 mt-12 pt-8 border-t border-white/10 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+          <div className="flex items-center gap-8 mt-12 pt-8 border-t border-white/10 hero-zoom-in" style={{ animationDelay: '1.15s' }}>
             <div>
               <span className="block text-3xl md:text-4xl font-bold text-white">
                 {yearsCount}+
