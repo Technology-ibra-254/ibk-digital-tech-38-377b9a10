@@ -85,21 +85,21 @@ const HeroSection = () => {
           </div>
 
           {/* CTA Buttons - Blue and Red tabs */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 animate-fade-in" style={{ animationDelay: '0.7s' }}>
             <button 
               onClick={() => navigate('/send-message')}
-              className="group flex items-center gap-2 bg-tech-blue hover:bg-tech-blue/90 text-white font-semibold text-base px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
+              className="group flex items-center gap-1.5 bg-tech-blue hover:bg-tech-blue/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
             >
               <span>Start a Project</span>
-              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
             
             <button 
               onClick={() => navigate('/my-projects')}
-              className="group flex items-center gap-2 bg-tech-red hover:bg-tech-red/90 text-white font-semibold text-base px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
+              className="group flex items-center gap-1.5 bg-tech-red hover:bg-tech-red/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
             >
               <span>View My Work</span>
-              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
