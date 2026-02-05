@@ -84,26 +84,22 @@ const HeroSection = () => {
             <span className="text-sm">Based in Kenya • Available Worldwide</span>
           </div>
 
-          {/* CTA Links - Underlined with arrows */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+          {/* CTA Buttons - Blue and Red tabs */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 animate-fade-in" style={{ animationDelay: '0.7s' }}>
             <button 
               onClick={() => navigate('/send-message')}
-              className="group flex items-center gap-2 text-white font-semibold text-base hover:text-tech-yellow transition-colors"
+              className="group flex items-center gap-2 bg-tech-blue hover:bg-tech-blue/90 text-white font-semibold text-base px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
             >
-              <ArrowRight className="w-5 h-5 text-tech-yellow transition-transform group-hover:translate-x-1" />
-              <span className="border-b-2 border-white group-hover:border-tech-yellow transition-colors">
-                Start a Project
-              </span>
+              <span>Start a Project</span>
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </button>
             
             <button 
               onClick={() => navigate('/my-projects')}
-              className="group flex items-center gap-2 text-white font-semibold text-base hover:text-tech-yellow transition-colors"
+              className="group flex items-center gap-2 bg-tech-red hover:bg-tech-red/90 text-white font-semibold text-base px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
             >
-              <ArrowRight className="w-5 h-5 text-tech-yellow transition-transform group-hover:translate-x-1" />
-              <span className="border-b-2 border-white group-hover:border-tech-yellow transition-colors">
-                View My Work
-              </span>
+              <span>View My Work</span>
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
