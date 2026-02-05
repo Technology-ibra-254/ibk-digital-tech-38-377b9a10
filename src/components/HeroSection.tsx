@@ -80,7 +80,7 @@ const HeroSection = () => {
 
           {/* Location */}
           <div className="flex items-center gap-2 text-white/60 mb-8 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-            <MapPin className="w-4 h-4 text-tech-yellow" />
+            <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
             <span className="text-sm">Based in Kenya • Available Worldwide</span>
           </div>
 
