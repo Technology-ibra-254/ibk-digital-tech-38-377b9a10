@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
-import WaterAnimation from "./WaterAnimation";
 
 const HeroSection = () => {
   const navigate = useNavigate();
@@ -25,8 +24,6 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="min-h-screen relative overflow-hidden bg-black">
-      {/* Water Animation Overlay */}
-      <WaterAnimation />
       {/* Background Image */}
       <div className="absolute inset-0">
         <img 
