@@ -109,6 +109,24 @@ All colors MUST be HSL.
 .scroll-reveal-stagger > *:nth-child(5) { transition-delay: 0.5s; }
 .scroll-reveal-stagger > *:nth-child(6) { transition-delay: 0.6s; }
 
+/* Hero zoom-in animation - text zooms in from deep background */
+.hero-zoom-in {
+  opacity: 0;
+  transform: scale(0.3) translateZ(-100px);
+  animation: heroZoomIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateZ(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
 @layer base {
   :root {
     /* Default light mode colors - Enhanced */

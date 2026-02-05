@@ -36,12 +36,12 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
         isFadingOut ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Background Image with blue overlay */}
+      {/* Background Image with dark blue overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
       >
-        <div className="absolute inset-0 bg-tech-navy/95"></div>
+        <div className="absolute inset-0 bg-[#050c14]/95"></div>
       </div>
       {/* Centered Logo with Zoom Animation */}
       <div className="splash-logo-container">
