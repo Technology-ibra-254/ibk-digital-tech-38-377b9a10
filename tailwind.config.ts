@@ -137,6 +137,65 @@ export default {
 				'fade-in': {
 					'0%': { opacity: '0' },
 					'100%': { opacity: '1' }
+				},
+				'water-drop': {
+					'0%': { 
+						transform: 'translateY(0) scaleY(1)',
+						opacity: '0.8'
+					},
+					'70%': { 
+						transform: 'translateY(100vh) scaleY(1.3)',
+						opacity: '0.6'
+					},
+					'100%': { 
+						transform: 'translateY(100vh) scaleY(0.5)',
+						opacity: '0'
+					}
+				},
+				'water-stream': {
+					'0%': { 
+						transform: 'translateY(-100%) scaleY(0)',
+						opacity: '0'
+					},
+					'20%': { 
+						opacity: '0.6'
+					},
+					'50%': { 
+						transform: 'translateY(0) scaleY(1)',
+						opacity: '0.4'
+					},
+					'100%': { 
+						transform: 'translateY(100%) scaleY(0.5)',
+						opacity: '0'
+					}
+				},
+				'water-splash': {
+					'0%': { 
+						transform: 'scale(0) translateY(0)',
+						opacity: '0'
+					},
+					'50%': { 
+						transform: 'scale(1.5) translateY(-10px)',
+						opacity: '0.6'
+					},
+					'100%': { 
+						transform: 'scale(2) translateY(-20px)',
+						opacity: '0'
+					}
+				},
+				'water-wave': {
+					'0%': { 
+						transform: 'translateY(100%)',
+						opacity: '0'
+					},
+					'30%': { 
+						transform: 'translateY(0)',
+						opacity: '0.5'
+					},
+					'100%': { 
+						transform: 'translateY(0)',
+						opacity: '0'
+					}
 				}
 			},
 			animation: {
@@ -145,7 +204,11 @@ export default {
 				'float': 'float 3s ease-in-out infinite',
 				'glow': 'glow 2s ease-in-out infinite',
 				'slide-in': 'slide-in 0.6s ease-out',
-				'fade-in': 'fade-in 0.5s ease-out'
+				'fade-in': 'fade-in 0.5s ease-out',
+				'water-drop': 'water-drop 1.5s ease-in forwards',
+				'water-stream': 'water-stream 2s ease-out forwards',
+				'water-splash': 'water-splash 0.8s ease-out forwards',
+				'water-wave': 'water-wave 2.5s ease-out forwards'
 			}
 		}
 	},
