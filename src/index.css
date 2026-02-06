@@ -2,6 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Menu book page opening animation */
+@keyframes menuBookOpen {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.menu-book-open {
+  animation: menuBookOpen 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: right center;
+}
+
+/* Menu overlay fade */
+@keyframes menuOverlayFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.menu-overlay-fade {
+  animation: menuOverlayFade 0.3s ease-out forwards;
+}
+
+/* Number slide up animation */
+@keyframes numberSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.number-slide-up {
+  animation: numberSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Browser native progress bar will be used instead of NProgress */
 
 /* Smooth Scrolling */
