@@ -127,6 +127,24 @@ All colors MUST be HSL.
   }
 }
 
+/* Mobile menu item slide animation */
+.menu-item-slide {
+  opacity: 0;
+  transform: translateX(30px);
+  animation: menuItemSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes menuItemSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @layer base {
   :root {
     /* Default light mode colors - Enhanced */
