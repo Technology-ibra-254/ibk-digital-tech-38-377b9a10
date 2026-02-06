@@ -168,7 +168,7 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer - Modern Sleek Design */}
-          <div className="md:hidden fixed top-0 right-0 h-[65vh] max-h-[550px] w-[80%] max-w-[320px] z-[450] overflow-hidden shadow-2xl rounded-bl-3xl">
+          <div className="md:hidden fixed top-0 right-0 h-[85vh] max-h-[720px] w-[82%] max-w-[340px] z-[450] overflow-hidden shadow-2xl rounded-bl-3xl">
             
             {/* Gradient Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0d1e36] to-[#071018]" />
