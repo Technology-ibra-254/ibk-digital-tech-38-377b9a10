@@ -26,16 +26,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative overflow-hidden">
-      {/* Background Image with overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/lovable-uploads/ibi-digital-tech-hero.jpg)' }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-tech-navy/95 via-black/90 to-black"></div>
-      </div>
+    <footer className="relative overflow-hidden bg-[#0a1628]">
 
-      
       <div className="relative z-10">
         {/* Main Footer Content */}
         <div className="container mx-auto px-4 py-16">

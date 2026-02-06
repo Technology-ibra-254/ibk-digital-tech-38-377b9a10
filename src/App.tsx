@@ -9,6 +9,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import FloatingChatbot from "./components/FloatingChatbot";
 import SplashScreen from "./components/SplashScreen";
 import LazyPage from "./components/LazyPage";
+import CookiesBanner from "./components/CookiesBanner";
 
 import { NProgressProvider } from "./hooks/useNProgress";
 
@@ -99,6 +100,7 @@ const AppContent = () => {
         </React.Suspense>
       </div>
       <FloatingChatbot />
+      <CookiesBanner />
     </NProgressProvider>
   );
 };

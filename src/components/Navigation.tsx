@@ -158,17 +158,17 @@ const Navigation = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay - Modern Glass Style */}
+      {/* Mobile Menu Overlay - Book Page Style */}
       {isMenuOpen && (
         <>
-          {/* Backdrop with blur effect */}
+          {/* Dark overlay covering entire website */}
           <div 
-            className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[400]"
+            className="md:hidden fixed inset-0 bg-black/80 z-[400] menu-overlay-fade"
             onClick={() => setIsMenuOpen(false)}
           />
           
-          {/* Menu Drawer - Modern Sleek Design */}
-          <div className="md:hidden fixed top-0 right-0 h-[85vh] max-h-[720px] w-[82%] max-w-[340px] z-[450] overflow-hidden shadow-2xl rounded-bl-3xl">
+          {/* Menu Drawer - Book Page Opening Style, Full Width, Sharp Corners */}
+          <div className="md:hidden fixed inset-0 z-[450] overflow-hidden menu-book-open">
             
             {/* Gradient Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0d1e36] to-[#071018]" />
@@ -177,45 +177,45 @@ const Navigation = () => {
             <div className="relative h-full flex flex-col">
               
               {/* Header with close button */}
-              <div className="px-5 py-4 flex items-center justify-between border-b border-white/5">
+              <div className="px-6 py-5 flex items-center justify-between border-b border-white/5">
                 <img 
                   src="/lovable-uploads/ibk-logo-header.png" 
                   alt="IBK Digital Tech" 
-                  className="h-10 w-auto object-contain menu-item-slide"
-                  style={{ animationDelay: '0.05s' }}
+                  className="h-12 w-auto object-contain menu-item-slide"
+                  style={{ animationDelay: '0.1s' }}
                 />
                 <button 
                   onClick={() => setIsMenuOpen(false)}
-                  className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-tech-red hover:text-white transition-all duration-300 hover:rotate-90"
+                  className="w-10 h-10 flex items-center justify-center text-white/70 hover:bg-tech-red hover:text-white transition-all duration-300"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Navigation Items with staggered animations */}
-              <div className="flex-1 overflow-y-auto py-3 px-2">
+              <div className="flex-1 overflow-y-auto py-6 px-4">
                 {menuItems.map((item, index) => (
                   <div 
                     key={index}
                     className="menu-item-slide"
-                    style={{ animationDelay: `${0.1 + index * 0.08}s` }}
+                    style={{ animationDelay: `${0.15 + index * 0.1}s` }}
                   >
                     {item.dropdown ? (
-                      <div className="mb-1">
+                      <div className="mb-2">
                         {/* Dropdown Parent */}
                         <button
                           onClick={() => toggleDropdown(item.label)}
-                          className="flex items-center justify-between w-full px-4 py-3 text-left group rounded-xl hover:bg-white/5 transition-all duration-300"
+                          className="flex items-center justify-between w-full px-4 py-4 text-left group transition-all duration-300"
                         >
-                          <span className="text-sm font-bold text-white/90 uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
+                          <span className="text-base font-bold text-white uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
                             {item.label}
                           </span>
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-500 ${
+                          <div className={`w-7 h-7 flex items-center justify-center transition-all duration-500 ${
                             openDropdown === item.label 
-                              ? 'bg-tech-yellow text-[#0a1628] rotate-180 scale-110' 
+                              ? 'bg-tech-yellow text-[#0a1628] rotate-180' 
                               : 'bg-white/10 text-white/60'
                           }`}>
-                            <ChevronDown className="h-3 w-3" />
+                            <ChevronDown className="h-4 w-4" />
                           </div>
                         </button>
                         
@@ -227,12 +227,12 @@ const Navigation = () => {
                               : 'max-h-0 opacity-0'
                           }`}
                         >
-                          <div className="ml-3 pl-3 border-l border-tech-yellow/30 space-y-1 py-2">
+                          <div className="ml-4 pl-4 border-l-2 border-tech-yellow/50 space-y-1 py-2">
                             {item.dropdown.map((subItem, subIndex) => (
                               <button
                                 key={subIndex}
                                 onClick={subItem.action}
-                                className="block w-full px-3 py-2 text-left text-xs font-semibold text-white/60 hover:text-white hover:bg-tech-yellow/10 rounded-lg transition-all duration-300 uppercase tracking-wide hover:translate-x-1"
+                                className="block w-full px-4 py-3 text-left text-sm font-bold text-white/60 hover:text-white hover:bg-tech-yellow/10 transition-all duration-300 uppercase tracking-wide"
                               >
                                 {subItem.label}
                               </button>
@@ -243,43 +243,41 @@ const Navigation = () => {
                     ) : (
                       <button
                         onClick={item.action}
-                        className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-white/90 uppercase tracking-wider hover:text-tech-yellow hover:bg-white/5 rounded-xl transition-all duration-300 hover:translate-x-1 mb-1"
+                        className="flex items-center w-full px-4 py-4 text-left text-base font-bold text-white uppercase tracking-wider hover:text-tech-yellow hover:bg-white/5 transition-all duration-300 mb-2"
                       >
-                        <span className="relative">
-                          {item.label}
-                          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-tech-yellow transition-all duration-300 group-hover:w-full" />
-                        </span>
+                        {item.label}
                       </button>
                     )}
                   </div>
                 ))}
               </div>
 
-              {/* Contact Section - Compact */}
-              <div className="px-5 py-4 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.5s' }}>
-                <div className="flex items-center justify-between gap-3">
+              {/* Contact Section */}
+              <div className="px-6 py-5 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.55s' }}>
+                <div className="flex items-center justify-between gap-4">
                   <a
                     href="https://wa.me/254757033657"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-[#25D366] transition-colors"
+                    className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-[#25D366] transition-colors number-slide-up"
+                    style={{ animationDelay: '0.6s' }}
                   >
-                    <Phone className="h-3.5 w-3.5" />
+                    <Phone className="h-4 w-4" />
                     <span>+254 757 033657</span>
                   </a>
                   <a
                     href="mailto:ibrahktech@gmail.com"
-                    className="flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-tech-yellow transition-colors"
+                    className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-tech-yellow transition-colors"
                   >
-                    <Mail className="h-3.5 w-3.5" />
+                    <Mail className="h-4 w-4" />
                     <span>Email</span>
                   </a>
                 </div>
               </div>
 
-              {/* Social Media - Compact Row */}
-              <div className="px-5 py-4 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.6s' }}>
-                <div className="flex items-center justify-center gap-2">
+              {/* Social Media Row */}
+              <div className="px-6 py-5 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.65s' }}>
+                <div className="flex items-center justify-center gap-3">
                   {[
                     { icon: SiWhatsapp, href: 'https://wa.me/254757033657', color: 'hover:bg-[#25D366]', label: 'WhatsApp' },
                     { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'hover:bg-[#1877F2]', label: 'Facebook' },
@@ -293,11 +291,10 @@ const Navigation = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-8 h-8 rounded-full bg-white/10 ${social.color} flex items-center justify-center transition-all duration-300 hover:scale-110`}
+                      className={`w-9 h-9 bg-white/10 ${social.color} flex items-center justify-center transition-all duration-300 hover:scale-110`}
                       aria-label={social.label}
-                      style={{ animationDelay: `${0.65 + idx * 0.05}s` }}
                     >
-                      <social.icon className="h-3.5 w-3.5 text-white" />
+                      <social.icon className="h-4 w-4 text-white" />
                     </a>
                   ))}
                 </div>

@@ -170,10 +170,10 @@ const ServiceCard = ({
             {description}
           </p>
           
-          {/* Price Tag */}
+          {/* Price Tag - Sharp corners and bold */}
           {price && (
             <div className="mb-4">
-              <span className={`inline-block px-3 py-1 text-xs font-semibold ${colors.bg} text-white rounded-full`}>
+              <span className={`inline-block px-3 py-1.5 text-xs font-bold ${colors.bg} text-white`}>
                 {price}
               </span>
             </div>
