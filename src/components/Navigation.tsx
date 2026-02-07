@@ -185,8 +185,8 @@ const Navigation = () => {
             onClick={() => setIsMenuOpen(false)}
           />
           
-          {/* Menu Drawer - Book Page Opening Style, Full Width, Sharp Corners */}
-          <div className="md:hidden fixed inset-0 z-[450] overflow-hidden menu-book-open">
+          {/* Menu Drawer - Book Page Opening Style, Shorter Height */}
+          <div className="md:hidden fixed top-0 left-0 right-0 z-[450] overflow-hidden menu-book-open" style={{ maxHeight: '85vh' }}>
             
             {/* Gradient Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0d1e36] to-[#071018]" />
