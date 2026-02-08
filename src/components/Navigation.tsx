@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Menu, X, Phone, Mail, ChevronDown, Facebook, Instagram, Linkedin } from "lucide-react";
+import { X, Phone, Mail, ChevronDown, Facebook, Instagram, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
@@ -153,21 +153,22 @@ const Navigation = () => {
               <ThemeToggle />
             </div>
 
-            {/* Mobile Menu Toggle - Dark Blue Professional Style */}
+            {/* Mobile Menu Toggle - Windows Grid Style */}
             <div className="flex items-center space-x-3 md:hidden">
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-12 h-12 flex flex-col items-center justify-center rounded-xl bg-[#0a1628] hover:bg-[#0d1e36] transition-all duration-200 shadow-lg"
+                className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0a1628] hover:bg-[#0d1e36] transition-all duration-200 shadow-lg"
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
                   <X className="h-6 w-6 text-white" />
                 ) : (
-                  <div className="flex flex-col items-center justify-center space-y-1.5">
-                    <span className="block w-6 h-0.5 bg-white rounded-full" />
-                    <span className="block w-4 h-0.5 bg-tech-yellow rounded-full" />
-                    <span className="block w-6 h-0.5 bg-white rounded-full" />
+                  <div className="grid grid-cols-2 gap-1">
+                    <span className="block w-2.5 h-2.5 bg-white" />
+                    <span className="block w-2.5 h-2.5 bg-tech-yellow" />
+                    <span className="block w-2.5 h-2.5 bg-tech-yellow" />
+                    <span className="block w-2.5 h-2.5 bg-white" />
                   </div>
                 )}
               </button>
@@ -293,26 +294,26 @@ const Navigation = () => {
                 </div>
               </div>
 
-              {/* Social Media Row */}
+              {/* Social Media Row - Colored icons, no background */}
               <div className="px-6 py-5 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.65s' }}>
-                <div className="flex items-center justify-center gap-3">
+                <div className="flex items-center justify-center gap-4">
                   {[
-                    { icon: SiWhatsapp, href: 'https://wa.me/254757033657', color: 'hover:bg-[#25D366]', label: 'WhatsApp' },
-                    { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', color: 'hover:bg-[#1877F2]', label: 'Facebook' },
-                    { icon: Instagram, href: 'https://www.instagram.com/officialahim11.ke', color: 'hover:bg-[#E4405F]', label: 'Instagram' },
-                    { icon: SiX, href: 'https://x.com/ibrahim11_tech', color: 'hover:bg-white/30', label: 'X' },
-                    { icon: Linkedin, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', color: 'hover:bg-[#0A66C2]', label: 'LinkedIn' },
-                    { icon: SiTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', color: 'hover:bg-white/30', label: 'TikTok' },
-                  ].map((social, idx) => (
+                    { icon: SiWhatsapp, href: 'https://wa.me/254757033657', iconColor: 'text-[#25D366]', label: 'WhatsApp' },
+                    { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', iconColor: 'text-[#1877F2]', label: 'Facebook' },
+                    { icon: Instagram, href: 'https://www.instagram.com/officialahim11.ke', iconColor: 'text-[#E4405F]', label: 'Instagram' },
+                    { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-white', label: 'X' },
+                    { icon: Linkedin, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', iconColor: 'text-[#0A66C2]', label: 'LinkedIn' },
+                    { icon: SiTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', iconColor: 'text-[#ff0050]', label: 'TikTok' },
+                  ].map((social) => (
                     <a
                       key={social.label}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-9 h-9 bg-white/10 ${social.color} flex items-center justify-center transition-all duration-300 hover:scale-110`}
+                      className="hover:scale-125 transition-all duration-300"
                       aria-label={social.label}
                     >
-                      <social.icon className="h-4 w-4 text-white" />
+                      <social.icon className={`h-6 w-6 ${social.iconColor}`} />
                     </a>
                   ))}
                 </div>

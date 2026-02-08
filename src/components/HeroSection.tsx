@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 
@@ -84,27 +84,8 @@ const HeroSection = () => {
             <span className="text-sm">Based in Kenya • Available Worldwide</span>
           </div>
 
-          {/* CTA Buttons - Blue and Red tabs */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 hero-zoom-in" style={{ animationDelay: '1s' }}>
-            <button 
-              onClick={() => navigate('/send-message')}
-              className="group flex items-center gap-1.5 bg-tech-blue hover:bg-tech-blue/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
-            >
-              <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            
-            <button 
-              onClick={() => navigate('/my-projects')}
-              className="group flex items-center gap-1.5 bg-tech-red hover:bg-tech-red/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
-            >
-              <span>View My Work</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
-
           {/* Stats Row with Counting Animation */}
-          <div className="flex items-center gap-8 mt-12 pt-8 border-t border-white/10 hero-zoom-in" style={{ animationDelay: '1.15s' }}>
+          <div className="flex items-center gap-8 mt-8 pt-6 border-t border-white/10 hero-zoom-in" style={{ animationDelay: '1s' }}>
             <div>
               <span className="block text-3xl md:text-4xl font-bold text-white">
                 {yearsCount}+
@@ -126,18 +107,35 @@ const HeroSection = () => {
               <span className="text-white/50 text-xs uppercase tracking-wider">Client Satisfaction</span>
             </div>
           </div>
+
+          {/* CTA Buttons - Below Stats */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-8 hero-zoom-in" style={{ animationDelay: '1.15s' }}>
+            <button 
+              onClick={() => navigate('/send-message')}
+              className="group flex items-center gap-1.5 bg-tech-blue hover:bg-tech-blue/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
+            >
+              <span>Start a Project</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+            
+            <button 
+              onClick={() => navigate('/my-projects')}
+              className="group flex items-center gap-1.5 bg-tech-red hover:bg-tech-red/90 text-white font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
+            >
+              <span>View My Work</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+            
+            <button 
+              onClick={scrollToNext}
+              className="group flex items-center gap-1.5 bg-white hover:bg-white/90 text-black font-medium text-sm px-4 py-2 rounded-md transition-all duration-300 hover:scale-105 shadow-md"
+            >
+              <span>View Services</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <button 
-        onClick={scrollToNext}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-white/40 hover:text-tech-yellow transition-colors"
-        aria-label="Scroll to next section"
-      >
-        <span className="text-[10px] font-medium uppercase tracking-widest">Scroll</span>
-        <ChevronDown className="w-4 h-4 animate-bounce" />
-      </button>
 
     </section>
   );
