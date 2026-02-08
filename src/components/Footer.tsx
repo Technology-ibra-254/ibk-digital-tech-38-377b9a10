@@ -13,16 +13,16 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   
   const services = [
-    { name: "Website Development", href: "/services/personal-brand-website" },
-    { name: "Mobile Apps", href: "/services/mobile-app-development" },
-    { name: "E-Commerce", href: "/services/e-commerce-solutions" },
-    { name: "Graphics Design", href: "/services/business-logo-branding" },
+    { name: "WEBSITE DEVELOPMENT", href: "/services/personal-brand-website" },
+    { name: "MOBILE APPS", href: "/services/mobile-app-development" },
+    { name: "E-COMMERCE", href: "/services/e-commerce-solutions" },
+    { name: "GRAPHICS DESIGN", href: "/services/business-logo-branding" },
   ];
 
   const quickLinks = [
-    { name: "My Projects", href: "/my-projects" },
-    { name: "Tech Tips", href: "/tech-tips" },
-    { name: "Book a Service", href: "/send-message" },
+    { name: "MY PROJECTS", href: "/my-projects" },
+    { name: "TECH TIPS", href: "/tech-tips" },
+    { name: "BOOK A SERVICE", href: "/send-message" },
   ];
 
   return (
@@ -38,15 +38,15 @@ const Footer = () => {
               <Link to="/" className="inline-block mb-6">
                 <img src={ibkLogo} alt="iBK Digital Tech" className="h-16 w-auto" />
               </Link>
-              <p className="text-white/70 text-sm leading-relaxed mb-6 font-bold">
-                Transforming ideas into digital reality. Professional web development, creative design, and reliable tech solutions for businesses and individuals.
+              <p className="text-white/70 text-sm leading-relaxed mb-6 font-bold uppercase">
+                TRANSFORMING IDEAS INTO DIGITAL REALITY. PROFESSIONAL WEB DEVELOPMENT, CREATIVE DESIGN, AND RELIABLE TECH SOLUTIONS FOR BUSINESSES AND INDIVIDUALS.
               </p>
               
               {/* Contact Info */}
               <div className="space-y-3">
                 <a href="mailto:ibrahktech@gmail.com" className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-colors group">
                   <Mail className="h-5 w-5 text-tech-red" />
-                  <span className="text-sm font-bold">ibrahktech@gmail.com</span>
+                  <span className="text-sm font-bold uppercase">IBRAHKTECH@GMAIL.COM</span>
                 </a>
                 <a href="tel:+254757033657" className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-colors group">
                   <Phone className="h-5 w-5 text-[#25D366]" />
@@ -54,16 +54,16 @@ const Footer = () => {
                 </a>
                 <div className="flex items-center gap-3 text-white/70">
                   <MapPin className="h-5 w-5 text-tech-yellow" />
-                  <span className="text-sm font-bold">Coast, Kenya</span>
+                  <span className="text-sm font-bold uppercase">COAST, KENYA</span>
                 </div>
               </div>
             </div>
 
             {/* Services Column */}
             <div>
-              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2">
+              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2 uppercase">
                 <span className="w-8 h-0.5 bg-tech-yellow"></span>
-                Services
+                SERVICES
               </h4>
               <ul className="space-y-3">
                 {services.map((service) => (
@@ -82,9 +82,9 @@ const Footer = () => {
 
             {/* Quick Links Column */}
             <div>
-              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2">
+              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2 uppercase">
                 <span className="w-8 h-0.5 bg-tech-yellow"></span>
-                Quick Links
+                QUICK LINKS
               </h4>
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
@@ -103,22 +103,22 @@ const Footer = () => {
 
             {/* Connect Column */}
             <div>
-              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2">
+              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2 uppercase">
                 <span className="w-8 h-0.5 bg-tech-yellow"></span>
-                Stay Connected
+                STAY CONNECTED
               </h4>
               
               {/* Working Hours */}
               <div className="flex items-start gap-3 mb-6">
                 <Clock className="h-5 w-5 text-tech-blue flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white text-sm font-bold">24/7 Tech Support</p>
-                  <p className="text-white/60 text-xs font-bold">Always Open</p>
+                  <p className="text-white text-sm font-bold uppercase">24/7 TECH SUPPORT</p>
+                  <p className="text-white/60 text-xs font-bold uppercase">ALWAYS OPEN</p>
                 </div>
               </div>
 
               {/* Social Links - Original colored icons */}
-              <p className="text-white/70 text-sm mb-4 font-bold">Follow me on social media</p>
+              <p className="text-white/70 text-sm mb-4 font-bold uppercase">FOLLOW ME ON SOCIAL MEDIA</p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="https://wa.me/254757033657"
@@ -183,17 +183,17 @@ const Footer = () => {
         <div className="border-t border-white/10">
           <div className="container mx-auto px-4 py-6">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-white/60 text-sm font-bold text-center md:text-left">
-                © {currentYear} <span className="text-white font-bold">iBK Digital Tech</span>. All rights reserved.
+              <p className="text-white/60 text-sm font-bold text-center md:text-left uppercase">
+                © {currentYear} <span className="text-white font-bold">IBK DIGITAL TECH</span>. ALL RIGHTS RESERVED.
               </p>
               
               <div className="flex items-center gap-6 text-sm font-bold">
-                <Link to="/privacy-policy" className="text-white/60 hover:text-tech-yellow transition-colors">
-                  Privacy Policy
+                <Link to="/privacy-policy" className="text-white/60 hover:text-tech-yellow transition-colors uppercase">
+                  PRIVACY POLICY
                 </Link>
                 <span className="text-white/30 hidden sm:inline">•</span>
-                <Link to="/terms-of-service" className="text-white/60 hover:text-tech-yellow transition-colors">
-                  Terms of Service
+                <Link to="/terms-of-service" className="text-white/60 hover:text-tech-yellow transition-colors uppercase">
+                  TERMS OF SERVICE
                 </Link>
               </div>
 

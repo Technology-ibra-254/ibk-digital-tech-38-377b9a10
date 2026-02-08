@@ -137,8 +137,8 @@ const ServiceCard = ({
   }
 
   return (
-    <div className={`w-full ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
-      <div className="group relative bg-card border border-border/50 dark:border-transparent dark:bg-transparent overflow-hidden transition-all duration-500 hover:shadow-xl dark:hover:shadow-none hover:border-transparent hover:-translate-y-1">
+    <Link to={`/services/${serviceId}`} className={`block w-full ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
+      <div className="group relative bg-card border border-border/50 dark:border-transparent dark:bg-transparent overflow-hidden transition-all duration-500 hover:shadow-xl dark:hover:shadow-none hover:border-transparent hover:-translate-y-1 cursor-pointer">
         {/* Accent top border */}
         <div 
           className={`absolute top-0 left-0 right-0 h-1 ${colors.bg} transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}
@@ -147,6 +147,16 @@ const ServiceCard = ({
         {/* Icon Badge - Top of card with round corners */}
         <div className="absolute top-4 left-4 z-10 w-12 h-12 rounded-full bg-card dark:bg-background shadow-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
           <IconComponent className={`h-6 w-6 ${colors.icon}`} />
+        </div>
+        
+        {/* Title & Description Overlay - Top of image */}
+        <div className="absolute top-4 right-4 left-20 z-10 bg-black/70 p-3">
+          <h3 className="text-sm font-bold text-white mb-1 font-poppins uppercase tracking-wide">
+            {title}
+          </h3>
+          <p className="text-white/80 text-xs font-nunito leading-relaxed line-clamp-2">
+            {description}
+          </p>
         </div>
         
         {/* Image Section */}
@@ -170,26 +180,25 @@ const ServiceCard = ({
             {description}
           </p>
           
-          {/* Price Tag - Sharp corners and bold */}
+          {/* Price Tag - Cookie Banner Style */}
           {price && (
             <div className="mb-4">
-              <span className={`inline-block px-3 py-1.5 text-xs font-bold ${colors.bg} text-white`}>
+              <span className="inline-block px-4 py-2 text-xs font-bold border-2 border-gray-900 dark:border-white bg-white dark:bg-transparent text-gray-900 dark:text-white uppercase tracking-wide">
                 {price}
               </span>
             </div>
           )}
           
           {/* Action Button */}
-          <Link 
-            to={`/services/${serviceId}`}
+          <span 
             className={`inline-flex items-center gap-2 text-sm font-semibold ${colors.icon} hover:gap-3 transition-all duration-300 font-nunito`}
           >
             {buttonText}
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
