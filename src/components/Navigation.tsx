@@ -93,12 +93,12 @@ const Navigation = () => {
             {/* Logo */}
             <div className="flex items-center relative h-20">
               <img 
-                src="/lovable-uploads/ibk-logo-light-mode.png" 
+                src="/lovable-uploads/ibk-logo-light.png" 
                 alt="IBK Digital Tech" 
                 className="h-20 w-auto object-contain dark:hidden"
               />
               <img 
-                src="/lovable-uploads/ibk-logo-header.png" 
+                src="/lovable-uploads/ibk-logo-dark.png" 
                 alt="IBK Digital Tech" 
                 className="h-20 w-auto object-contain hidden dark:block"
               />
@@ -198,7 +198,7 @@ const Navigation = () => {
               {/* Header with close button */}
               <div className="px-6 py-5 flex items-center justify-between border-b border-white/5">
                 <img 
-                  src="/lovable-uploads/ibk-logo-header.png" 
+                  src="/lovable-uploads/ibk-logo-dark.png" 
                   alt="IBK Digital Tech" 
                   className="h-12 w-auto object-contain menu-item-slide"
                   style={{ animationDelay: '0.1s' }}
