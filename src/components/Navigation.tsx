@@ -166,8 +166,8 @@ const Navigation = () => {
                 ) : (
                   <div className="grid grid-cols-2 gap-1">
                     <span className="block w-2.5 h-2.5 bg-foreground" />
-                    <span className="block w-2.5 h-2.5 bg-tech-yellow" />
-                    <span className="block w-2.5 h-2.5 bg-tech-yellow" />
+                    <span className="block w-2.5 h-2.5 bg-tech-red" />
+                    <span className="block w-2.5 h-2.5 bg-tech-red" />
                     <span className="block w-2.5 h-2.5 bg-foreground" />
                   </div>
                 )}

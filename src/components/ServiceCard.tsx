@@ -30,57 +30,42 @@ const ServiceCard = ({
   const serviceId = title.toLowerCase().replace(/&/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
   const scrollClass = 'scroll-zoom-in';
   
-  const getAccentColor = () => {
-    switch (buttonColor) {
-      case 'red': return 'hsl(var(--tech-red))';
-      case 'yellow': return 'hsl(var(--tech-yellow))';
-      case 'blue': return 'hsl(var(--tech-blue))';
-      case 'navy': return 'hsl(var(--tech-navy))';
-      default: return 'hsl(var(--tech-red))';
-    }
-  };
-
   const getColorClasses = () => {
     switch (buttonColor) {
       case 'red': return {
         icon: 'text-tech-red',
         border: 'border-tech-red',
         bg: 'bg-tech-red',
-        hoverBg: 'group-hover:bg-tech-red/10',
         button: 'bg-tech-red hover:bg-tech-red/90 text-white',
-        overlayFrom: 'from-tech-red/40'
+        accent: 'bg-tech-red',
       };
       case 'yellow': return {
         icon: 'text-tech-yellow',
         border: 'border-tech-yellow',
         bg: 'bg-tech-yellow',
-        hoverBg: 'group-hover:bg-tech-yellow/10',
         button: 'bg-tech-yellow hover:bg-tech-yellow/90 text-black',
-        overlayFrom: 'from-tech-yellow/40'
+        accent: 'bg-tech-yellow',
       };
       case 'blue': return {
         icon: 'text-tech-blue',
         border: 'border-tech-blue',
         bg: 'bg-tech-blue',
-        hoverBg: 'group-hover:bg-tech-blue/10',
         button: 'bg-tech-blue hover:bg-tech-blue/90 text-white',
-        overlayFrom: 'from-tech-blue/40'
+        accent: 'bg-tech-blue',
       };
       case 'navy': return {
         icon: 'text-tech-navy',
         border: 'border-tech-navy',
         bg: 'bg-tech-navy',
-        hoverBg: 'group-hover:bg-tech-navy/10',
         button: 'bg-tech-navy hover:bg-tech-navy/90 text-white',
-        overlayFrom: 'from-tech-navy/40'
+        accent: 'bg-tech-navy',
       };
       default: return {
         icon: 'text-tech-red',
         border: 'border-tech-red',
         bg: 'bg-tech-red',
-        hoverBg: 'group-hover:bg-tech-red/10',
         button: 'bg-tech-red hover:bg-tech-red/90 text-white',
-        overlayFrom: 'from-tech-red/40'
+        accent: 'bg-tech-red',
       };
     }
   };
@@ -91,7 +76,6 @@ const ServiceCard = ({
     return (
       <div className={`w-full md:col-span-2 lg:col-span-3 ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
         <div className="group relative overflow-hidden bg-black h-64 md:h-72 transition-all duration-500 hover:shadow-2xl">
-          {/* Background Image */}
           {backgroundImage && (
             <div className="absolute inset-0">
               <img 
@@ -103,7 +87,6 @@ const ServiceCard = ({
             </div>
           )}
           
-          {/* Content */}
           <div className="relative z-10 h-full flex flex-col justify-center p-8 md:p-12 max-w-xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-full bg-tech-yellow/20 flex items-center justify-center">
@@ -138,60 +121,51 @@ const ServiceCard = ({
 
   return (
     <Link to={`/services/${serviceId}`} className={`block w-full ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
-      <div className="group relative bg-card border border-border/50 dark:border-transparent dark:bg-transparent overflow-hidden transition-all duration-500 hover:shadow-xl dark:hover:shadow-none hover:border-transparent hover:-translate-y-1 cursor-pointer">
-        {/* Accent top border */}
-        <div 
-          className={`absolute top-0 left-0 right-0 h-1 ${colors.bg} transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}
-        />
+      <div className="group relative bg-card border border-border overflow-hidden transition-all duration-400 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
         
-        {/* Icon Badge - Top of card with round corners */}
-        <div className="absolute top-4 left-4 z-10 w-12 h-12 rounded-full bg-card dark:bg-background shadow-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
-          <IconComponent className={`h-6 w-6 ${colors.icon}`} />
-        </div>
-        
-        {/* Title & Description Overlay - Top of image */}
-        <div className="absolute top-4 right-4 left-20 z-10 bg-black/70 p-3">
-          <h3 className="text-sm font-bold text-white mb-1 font-poppins uppercase tracking-wide">
-            {title}
-          </h3>
-          <p className="text-white/80 text-xs font-nunito leading-relaxed line-clamp-2">
-            {description}
-          </p>
-        </div>
-        
-        {/* Image Section */}
-        <div className="relative h-48 overflow-hidden bg-muted dark:bg-transparent">
+        {/* Image Section with overlay */}
+        <div className="relative h-52 overflow-hidden">
           {images.length > 0 && (
             <img 
               src={images[0]} 
               alt={title}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           )}
-        </div>
-        
-        {/* Content Section */}
-        <div className="p-6">
-          <h3 className="text-lg font-bold text-foreground mb-2 font-poppins group-hover:text-tech-navy dark:group-hover:text-tech-yellow transition-colors duration-300">
-            {title}
-          </h3>
+          {/* Bottom gradient fade */}
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-card to-transparent" />
           
-          <p className="text-muted-foreground text-sm mb-4 font-nunito leading-relaxed line-clamp-3">
-            {description}
-          </p>
-          
-          {/* Price Tag - Cookie Banner Style */}
+          {/* Icon badge */}
+          <div className={`absolute top-3 left-3 w-10 h-10 ${colors.bg} flex items-center justify-center`}>
+            <IconComponent className="h-5 w-5 text-white" />
+          </div>
+
+          {/* Price tag */}
           {price && (
-            <div className="mb-4">
-              <span className="inline-block px-4 py-2 text-xs font-bold border-2 border-gray-900 dark:border-white bg-white dark:bg-transparent text-gray-900 dark:text-white uppercase tracking-wide">
+            <div className="absolute top-3 right-3">
+              <span className="inline-block px-3 py-1.5 text-xs font-bold bg-background text-foreground border border-border">
                 {price}
               </span>
             </div>
           )}
+        </div>
+        
+        {/* Content Section */}
+        <div className="p-5">
+          {/* Accent line */}
+          <div className={`w-10 h-0.5 ${colors.bg} mb-3 group-hover:w-16 transition-all duration-300`} />
           
-          {/* Action Button */}
+          <h3 className="text-base font-bold text-foreground mb-2 font-poppins line-clamp-1">
+            {title}
+          </h3>
+          
+          <p className="text-muted-foreground text-sm mb-4 font-nunito leading-relaxed line-clamp-2">
+            {description}
+          </p>
+          
+          {/* Action link */}
           <span 
-            className={`inline-flex items-center gap-2 text-sm font-semibold ${colors.icon} hover:gap-3 transition-all duration-300 font-nunito`}
+            className={`inline-flex items-center gap-2 text-sm font-semibold ${colors.icon} group-hover:gap-3 transition-all duration-300 font-nunito`}
           >
             {buttonText}
             <ArrowRight className="h-4 w-4" />
