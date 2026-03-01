@@ -158,17 +158,17 @@ const Navigation = () => {
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0a1628] hover:bg-[#0d1e36] transition-all duration-200 shadow-lg"
+                className="w-12 h-12 flex items-center justify-center transition-all duration-200"
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
-                  <X className="h-6 w-6 text-white" />
+                  <X className="h-6 w-6 text-foreground" />
                 ) : (
                   <div className="grid grid-cols-2 gap-1">
-                    <span className="block w-2.5 h-2.5 bg-white" />
+                    <span className="block w-2.5 h-2.5 bg-foreground" />
                     <span className="block w-2.5 h-2.5 bg-tech-yellow" />
                     <span className="block w-2.5 h-2.5 bg-tech-yellow" />
-                    <span className="block w-2.5 h-2.5 bg-white" />
+                    <span className="block w-2.5 h-2.5 bg-foreground" />
                   </div>
                 )}
               </button>
