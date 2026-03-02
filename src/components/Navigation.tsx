@@ -165,10 +165,10 @@ const Navigation = () => {
                   <X className="h-6 w-6 text-foreground" />
                 ) : (
                   <div className="grid grid-cols-2 gap-1">
-                    <span className="block w-2.5 h-2.5 bg-foreground" />
+                    <span className="block w-2.5 h-2.5 bg-black dark:bg-white" />
                     <span className="block w-2.5 h-2.5 bg-tech-red" />
                     <span className="block w-2.5 h-2.5 bg-tech-red" />
-                    <span className="block w-2.5 h-2.5 bg-foreground" />
+                    <span className="block w-2.5 h-2.5 bg-black dark:bg-white" />
                   </div>
                 )}
               </button>
@@ -196,14 +196,8 @@ const Navigation = () => {
             <div className="relative h-full flex flex-col">
               
               {/* Header with close button */}
-              <div className="px-6 py-5 flex items-center justify-between border-b border-white/5">
-                <img 
-                  src="/lovable-uploads/ibk-logo-dark.png" 
-                  alt="IBK Digital Tech" 
-                  className="h-12 w-auto object-contain menu-item-slide"
-                  style={{ animationDelay: '0.1s' }}
-                />
-                <button 
+              <div className="px-6 py-5 flex items-center justify-end border-b border-white/5">
+                <button
                   onClick={() => setIsMenuOpen(false)}
                   className="w-10 h-10 flex items-center justify-center text-white/70 hover:bg-tech-red hover:text-white transition-all duration-300"
                 >
