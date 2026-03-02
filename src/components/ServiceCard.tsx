@@ -140,14 +140,6 @@ const ServiceCard = ({
             <IconComponent className="h-5 w-5 text-white" />
           </div>
 
-          {/* Price tag */}
-          {price && (
-            <div className="absolute top-3 right-3">
-              <span className="inline-block px-3 py-1.5 text-xs font-bold bg-background text-foreground border border-border">
-                {price}
-              </span>
-            </div>
-          )}
         </div>
         
         {/* Content Section */}
@@ -163,13 +155,22 @@ const ServiceCard = ({
             {description}
           </p>
           
-          {/* Action link */}
-          <span 
-            className={`inline-flex items-center gap-2 text-sm font-semibold ${colors.icon} group-hover:gap-3 transition-all duration-300 font-nunito`}
-          >
-            {buttonText}
-            <ArrowRight className="h-4 w-4" />
-          </span>
+          <div className="flex items-center justify-between gap-3">
+            {/* Action button box */}
+            <span 
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border-2 ${colors.border} ${colors.icon} group-hover:${colors.bg} group-hover:text-white transition-all duration-300 font-nunito`}
+            >
+              {buttonText}
+              <ArrowRight className="h-4 w-4" />
+            </span>
+
+            {/* Price box */}
+            {price && (
+              <span className={`inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-muted text-foreground`}>
+                {price}
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </Link>
