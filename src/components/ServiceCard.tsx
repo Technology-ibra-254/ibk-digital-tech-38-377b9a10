@@ -166,7 +166,7 @@ const ServiceCard = ({
 
             {/* Price box */}
             {price && (
-              <span className={`inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-muted text-foreground`}>
+              <span className="inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-transparent text-foreground">
                 {price}
               </span>
             )}
