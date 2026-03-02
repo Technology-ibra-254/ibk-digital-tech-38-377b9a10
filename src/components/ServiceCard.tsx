@@ -156,6 +156,13 @@ const ServiceCard = ({
           </p>
           
           <div className="flex items-center justify-between gap-3">
+            {/* Price box */}
+            {price && (
+              <span className="inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-transparent text-foreground">
+                {price}
+              </span>
+            )}
+
             {/* Action button box */}
             <span 
               className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border-2 ${colors.border} ${colors.icon} group-hover:${colors.bg} group-hover:text-white transition-all duration-300 font-nunito`}
@@ -163,13 +170,6 @@ const ServiceCard = ({
               {buttonText}
               <ArrowRight className="h-4 w-4" />
             </span>
-
-            {/* Price box */}
-            {price && (
-              <span className="inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-transparent text-foreground">
-                {price}
-              </span>
-            )}
           </div>
         </div>
       </div>
