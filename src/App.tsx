@@ -7,7 +7,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingChatbot from "./components/FloatingChatbot";
-import SplashScreen from "./components/SplashScreen";
+
 import LazyPage from "./components/LazyPage";
 import CookiesBanner from "./components/CookiesBanner";
 
@@ -31,54 +31,12 @@ const TechTips = React.lazy(() => import("./pages/TechTips"));
 const queryClient = new QueryClient();
 
 const AppContent = () => {
-  const [showSplash, setShowSplash] = React.useState(true);
-  const [hasSeenSplash, setHasSeenSplash] = React.useState(false);
-  const [showContent, setShowContent] = React.useState(false);
-  const location = useLocation();
-  const splashKey = 'hasSeenSplash_v2';
-
-  React.useEffect(() => {
-    // Only show splash on first visit to homepage
-    const seen = sessionStorage.getItem(splashKey);
-    if (seen) {
-      setShowSplash(false);
-      setHasSeenSplash(true);
-      setShowContent(true);
-    }
-  }, [splashKey]);
-
-  // Preload Index page during splash screen
-  React.useEffect(() => {
-    if (showSplash && location.pathname === '/') {
-      import("./pages/Index");
-    }
-  }, [showSplash, location.pathname]);
-
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-    setHasSeenSplash(true);
-    sessionStorage.setItem(splashKey, 'true');
-    // Trigger content animation after a tiny delay
-    setTimeout(() => setShowContent(true), 50);
-  };
-
-  // Show splash only on homepage and first visit
-  if (showSplash && location.pathname === '/' && !hasSeenSplash) {
-    return <SplashScreen isVisible={true} onComplete={handleSplashComplete} />;
-  }
-
   return (
     <NProgressProvider>
       <Toaster />
       <Sonner />
       <ScrollToTop />
-      <div 
-        className={`transition-all duration-700 ease-out ${
-          showContent 
-            ? 'opacity-100 translate-y-0 scale-100' 
-            : 'opacity-0 translate-y-8 scale-[0.98]'
-        }`}
-      >
+      <div>
         <React.Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<LazyPage><Index /></LazyPage>} />
