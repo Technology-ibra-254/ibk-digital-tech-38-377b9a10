@@ -132,8 +132,7 @@ const ServiceCard = ({
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           )}
-          {/* Bottom gradient fade */}
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-card to-transparent" />
+          
           
           {/* Icon badge */}
           <div className={`absolute top-3 left-3 w-10 h-10 ${colors.bg} flex items-center justify-center`}>
