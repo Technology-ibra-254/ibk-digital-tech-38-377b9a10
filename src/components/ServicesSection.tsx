@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import promoBanner from "@/assets/promo-banner-website.jpg";
 import {
   Globe,
   Server,
@@ -22,7 +23,8 @@ const ServicesSection = () => {
     "/lovable-uploads/website-development-hero.jpg",
     "/lovable-uploads/ecommerce-development-hero.jpg",
     "/lovable-uploads/graphic-design-hero-new.jpg",
-    "/lovable-uploads/technical-support-hero.jpg"
+    "/lovable-uploads/technical-support-hero.jpg",
+    promoBanner
   ];
 
   useEffect(() => {
