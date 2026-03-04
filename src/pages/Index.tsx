@@ -5,22 +5,20 @@ import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import HomeProjectsSection from "@/components/HomeProjectsSection";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 
 const Index = () => {
-  // Initialize scroll reveal animations
   useScrollReveal();
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
       
-      {/* Fixed header */}
       <div className="fixed top-0 left-0 right-0 z-[100]">
         <Navigation />
       </div>
       
-      {/* Main content with top padding for fixed header */}
       <main className="pt-20">
         <HeroSection />
         
@@ -30,6 +28,10 @@ const Index = () => {
         
         <section id="tools" className="scroll-zoom-in">
           <ToolsSection />
+        </section>
+        
+        <section className="scroll-zoom-in">
+          <HomeProjectsSection />
         </section>
         
         <section className="scroll-zoom-in">

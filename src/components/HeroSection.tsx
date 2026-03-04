@@ -24,7 +24,7 @@ const HeroSection = () => {
   React.useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImg((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
+    }, 6000);
     return () => clearInterval(interval);
   }, []);
 
@@ -79,7 +79,7 @@ const HeroSection = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8 hero-zoom-in" style={{ animationDelay: '0.85s' }}>
+            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 mb-8 hero-zoom-in" style={{ animationDelay: '0.85s' }}>
               <button 
                 onClick={() => navigate('/send-message')}
                 className="group flex items-center gap-1.5 bg-tech-yellow hover:bg-tech-yellow/90 text-tech-navy font-bold text-sm px-5 py-2.5 transition-all duration-300 hover:scale-105 shadow-lg"
@@ -121,7 +121,7 @@ const HeroSection = () => {
                   key={i}
                   src={img}
                   alt={`K. Ibrahim - iBK Digital Tech ${i + 1}`}
-                  className="absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-in-out"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-all duration-[1500ms] ease-in-out"
                   style={{
                     transform: i === currentImg ? 'translateX(0)' : i < currentImg || (currentImg === 0 && i === heroImages.length - 1 && i !== 0) ? 'translateX(-100%)' : 'translateX(100%)',
                     opacity: i === currentImg ? 1 : 0,
