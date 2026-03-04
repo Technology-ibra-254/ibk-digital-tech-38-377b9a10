@@ -45,14 +45,6 @@ const HeroSection = () => {
           {/* Left Column - Text Content */}
           <div className="order-2 lg:order-1">
             
-            {/* Company Name - solid, no glass */}
-            <div className="mb-5 hero-zoom-in" style={{ animationDelay: '0.1s' }}>
-              <span className="inline-flex items-center gap-2 text-tech-yellow text-xs font-bold uppercase tracking-widest">
-                <span className="w-2 h-2 rounded-full bg-tech-yellow animate-pulse" />
-                iBK Digital Tech — Innovation & Technology
-              </span>
-            </div>
-
             {/* Welcome Heading */}
             <div className="mb-3 hero-zoom-in" style={{ animationDelay: '0.25s' }}>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-white leading-[1.1] tracking-tight font-poppins">
@@ -113,23 +105,6 @@ const HeroSection = () => {
               </button>
             </div>
 
-            {/* Stats Row */}
-            <div className="flex items-center gap-6 md:gap-8 pt-6 border-t border-white/10 hero-zoom-in" style={{ animationDelay: '1s' }}>
-              <div>
-                <span className="block text-2xl md:text-3xl font-bold text-white">{yearsCount}+</span>
-                <span className="text-white/50 text-xs uppercase tracking-wider">Years</span>
-              </div>
-              <div className="w-px h-10 bg-white/20" />
-              <div>
-                <span className="block text-2xl md:text-3xl font-bold text-white">{projectsCount}+</span>
-                <span className="text-white/50 text-xs uppercase tracking-wider">Projects</span>
-              </div>
-              <div className="w-px h-10 bg-white/20" />
-              <div>
-                <span className="block text-2xl md:text-3xl font-bold text-white">{satisfactionCount}%</span>
-                <span className="text-white/50 text-xs uppercase tracking-wider">Satisfaction</span>
-              </div>
-            </div>
           </div>
 
           {/* Right Column - Sliding Images, edge-to-edge, no frame */}
