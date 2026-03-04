@@ -70,10 +70,10 @@ const Footer = () => {
                   <li key={service.name}>
                     <Link 
                       to={service.href}
-                      className="flex items-center gap-2 text-white hover:text-tech-yellow transition-all duration-300 group"
+                      className="flex items-center gap-2 text-white/70 hover:text-tech-yellow transition-all duration-300 group"
                     >
                       <ArrowRight className="h-3 w-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-tech-yellow" />
-                      <span className="text-sm group-hover:translate-x-1 transition-transform">{service.name}</span>
+                      <span className="text-sm">{service.name}</span>
                     </Link>
                   </li>
                 ))}
@@ -101,102 +101,26 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Connect Column */}
-            <div>
-              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2">
-                <span className="w-8 h-0.5 bg-tech-yellow"></span>
-                Stay Connected
-              </h4>
-              
-              {/* Working Hours */}
-              <div className="flex items-start gap-3 mb-6">
-                <Clock className="h-5 w-5 text-tech-blue flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-white text-sm font-semibold">24/7 Tech Support</p>
-                  <p className="text-white/60 text-xs">Always Open</p>
-                </div>
-              </div>
-
-              {/* Social Links */}
-              <p className="text-white/70 text-sm mb-4">Follow me on social media</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="https://wa.me/254757033657"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-125 transition-transform duration-300"
-                  aria-label="WhatsApp"
-                >
-                  <SiWhatsapp className="h-6 w-6 text-[#25D366]" />
-                </a>
-                <a
-                  href="https://www.facebook.com/share/1GGrTYQqWE/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-125 transition-transform duration-300"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="h-6 w-6 text-[#1877F2]" />
-                </a>
-                <a
-                  href="https://www.instagram.com/officialahim11.ke?igsh=MXdhNjZ2aWNtdW5jYQ=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-125 transition-transform duration-300"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-6 w-6 text-[#E4405F]" />
-                </a>
-                <a
-                  href="https://x.com/ibrahim11_tech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-125 transition-transform duration-300"
-                  aria-label="X"
-                >
-                  <SiX className="h-5 w-5 text-white" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/ibrah-k-tech-aa6866258"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-125 transition-transform duration-300"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="h-6 w-6 text-[#0A66C2]" />
-                </a>
-                <a
-                  href="https://www.tiktok.com/@ibkdigitaltech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:scale-125 transition-transform duration-300"
-                  aria-label="TikTok"
-                >
-                  <TikTokIcon className="h-6 w-6 text-[#ff0050]" />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-white/10">
-          <div className="container mx-auto px-4 py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-white/60 text-sm text-center md:text-left">
-                © {currentYear} <span className="text-white font-semibold">iBK Digital Tech</span>. All rights reserved.
+        {/* Bottom Bar - Hero Blue */}
+        <div className="bg-tech-blue">
+          <div className="container mx-auto px-4 py-5">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-3">
+              <p className="text-white text-sm text-center md:text-left font-semibold">
+                © {currentYear} <span className="text-white">iBK Digital Tech</span>. All rights reserved.
               </p>
               
               <div className="flex items-center gap-6 text-sm">
-                <Link to="/privacy-policy" className="text-white/60 hover:text-tech-yellow transition-colors">
+                <Link to="/privacy-policy" className="text-white/80 hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
-                <span className="text-white/30 hidden sm:inline">•</span>
-                <Link to="/terms-of-service" className="text-white/60 hover:text-tech-yellow transition-colors">
+                <span className="text-white/40 hidden sm:inline">•</span>
+                <Link to="/terms-of-service" className="text-white/80 hover:text-white transition-colors">
                   Terms of Service
                 </Link>
               </div>
-
             </div>
           </div>
         </div>

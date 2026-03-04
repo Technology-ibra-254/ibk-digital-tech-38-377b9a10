@@ -165,10 +165,10 @@ const Navigation = () => {
                   <X className="h-6 w-6 text-foreground" />
                 ) : (
                   <div className="grid grid-cols-2 gap-1">
-                    <span className="block w-2.5 h-2.5 bg-black dark:bg-white" />
-                    <span className="block w-2.5 h-2.5 bg-tech-red" />
-                    <span className="block w-2.5 h-2.5 bg-tech-red" />
-                    <span className="block w-2.5 h-2.5 bg-black dark:bg-white" />
+                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
+                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
+                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
+                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
                   </div>
                 )}
               </button>
@@ -187,7 +187,7 @@ const Navigation = () => {
           />
           
           {/* Menu Drawer - Book Page Opening Style, Shorter Height */}
-          <div className="md:hidden fixed top-0 left-0 right-0 z-[450] overflow-hidden menu-book-open" style={{ maxHeight: '85vh' }}>
+          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[85vw] max-w-sm z-[450] overflow-hidden animate-slide-in-left" style={{}}>
             
             {/* Gradient Background */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0d1e36] to-[#071018]" />
