@@ -134,9 +134,12 @@ const HeroSection = () => {
 
           {/* Right Column - Sliding Images, edge-to-edge, no frame */}
           <div className="order-1 lg:order-2 -mx-6 md:-mx-8 lg:mx-0 hero-zoom-in" style={{ animationDelay: '0.3s' }}>
-            <p className="text-white/80 text-sm md:text-base text-center lg:text-left px-6 md:px-8 lg:px-0 mb-3 font-nunito">
-              Welcome to <strong className="text-tech-yellow">iBK Digital Tech!</strong> You're about to transform your business and achieve <strong className="text-tech-blue">10x growth</strong> with our expert digital solutions.
-            </p>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-center lg:text-left px-6 md:px-8 lg:px-0 mb-4 font-poppins leading-tight">
+              Welcome to <span className="text-tech-yellow">iBK Digital Tech!</span>
+              <span className="block text-base sm:text-lg md:text-xl font-medium text-white/80 mt-2 font-nunito">
+                You're about to transform your business and achieve <span className="text-tech-blue font-bold">10x growth</span> with our expert digital solutions.
+              </span>
+            </h2>
             <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
               {heroImages.map((img, i) => (
                 <img
