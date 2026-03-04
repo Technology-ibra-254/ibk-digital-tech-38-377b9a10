@@ -155,11 +155,11 @@ const ServicesSection = () => {
   return (
     <section id="services" className="pt-0 pb-8 bg-transparent relative overflow-hidden">
       {/* Title above carousel - left aligned */}
-      <div className="container mx-auto px-4 py-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground text-left">
+      <div className="container mx-auto px-4 py-8 text-center">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           What I Offer
         </h2>
-        <p className="text-foreground/70 mt-2 text-left text-base md:text-lg">
+        <p className="text-foreground/70 mt-2 text-base md:text-lg">
           Digital solutions crafted to elevate your brand and grow your business
         </p>
       </div>
@@ -187,15 +187,15 @@ const ServicesSection = () => {
       </div>
 
       {/* Description below carousel */}
-      <div className="container mx-auto px-4 mb-12">
-        <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl">
+      <div className="container mx-auto px-4 mb-12 text-center">
+        <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl mx-auto">
           From custom websites and mobile apps to stunning logos, professional resumes, and seamless online government services — I deliver end-to-end digital solutions tailored to your unique needs. My goal is to transform your ideas into reality while ensuring quality, affordability, and timely delivery.
         </p>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
           {services.filter(s => !s.isSpecial).map((service, index) => {
             const price = priceByTitle[service.title as keyof typeof priceByTitle];
             const colors = ['red', 'yellow', 'blue', 'navy', 'red', 'blue', 'yellow'];
