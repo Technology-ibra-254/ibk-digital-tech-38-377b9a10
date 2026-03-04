@@ -134,7 +134,7 @@ const HeroSection = () => {
 
           {/* Right Column - Sliding Images, edge-to-edge, no frame */}
           <div className="order-1 lg:order-2 -mx-6 md:-mx-8 lg:mx-0 hero-zoom-in" style={{ animationDelay: '0.3s' }}>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-center lg:text-left px-6 md:px-8 lg:px-0 mb-4 font-poppins leading-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-left px-2 sm:px-4 md:px-8 lg:px-0 mb-4 font-poppins leading-tight">
               Welcome to <span className="text-tech-yellow">iBK Digital Tech!</span>
               <span className="block text-base sm:text-lg md:text-xl font-medium text-white/80 mt-2 font-nunito">
                 You're about to transform your business and achieve <span className="text-tech-blue font-bold">10x growth</span> with our expert digital solutions.
