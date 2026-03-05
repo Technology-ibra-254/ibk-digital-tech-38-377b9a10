@@ -24,7 +24,7 @@ const MobileQuickLinks = () => {
   };
 
   return (
-    <div className="md:hidden fixed top-20 left-0 right-0 z-[290] bg-tech-blue">
+    <div className="md:hidden fixed top-20 left-0 right-0 z-[290] bg-tech-red">
       <div className="flex items-center justify-center gap-1 px-2 py-2 overflow-x-auto scrollbar-hide">
         {links.map((link) => (
           <button
