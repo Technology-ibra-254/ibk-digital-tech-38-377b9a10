@@ -3,12 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
-import companyHero from "@/assets/ibk-company-hero.jpg";
-import heroImg2 from "@/assets/ibk-hero-2.jpg";
-import heroImg3 from "@/assets/ibk-hero-3.jpg";
-import heroImg4 from "@/assets/ibk-hero-4.jpg";
+import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
+import heroNew2 from "@/assets/ibk-hero-new-2.jpg";
+import heroNew3 from "@/assets/ibk-hero-new-3.jpg";
+import heroNew4 from "@/assets/ibk-hero-new-4.jpg";
+import heroNew5 from "@/assets/ibk-hero-new-5.jpg";
 
-const heroImages = [companyHero, heroImg2, heroImg3, heroImg4];
+const heroImages = [heroNew1, heroNew2, heroNew3, heroNew4, heroNew5];
 
 const HeroSection = () => {
   const navigate = useNavigate();

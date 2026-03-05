@@ -12,9 +12,9 @@ const SubpageFooter: React.FC = () => {
           Online services <span className="px-2">•</span> Secure payments <span className="px-2">•</span> Premium quality
         </p>
         <nav className="text-xs md:text-sm text-white/80">
-          <a className="hover:text-tech-orange transition-colors" href="/privacy">Privacy Policy</a>
+          <a className="hover:text-tech-orange transition-colors" href="/privacy-policy">Privacy Policy</a>
           <span className="px-2">•</span>
-          <a className="hover:text-tech-orange transition-colors" href="/terms">Terms of Service</a>
+          <a className="hover:text-tech-orange transition-colors" href="/terms-of-service">Terms of Service</a>
           <span className="px-2">•</span>
           <a className="hover:text-tech-orange transition-colors" href="/support">Support</a>
         </nav>
