@@ -78,32 +78,7 @@ const HeroSection = () => {
               <span className="text-sm">Nairobi, Kenya • Serving Clients Worldwide</span>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 mb-8 hero-zoom-in" style={{ animationDelay: '0.85s' }}>
-              <button 
-                onClick={() => navigate('/send-message')}
-                className="group flex items-center gap-1.5 bg-tech-yellow hover:bg-tech-yellow/90 text-tech-navy font-bold text-sm px-5 py-2.5 transition-all duration-300 hover:scale-105 shadow-lg"
-              >
-                <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-              
-              <button 
-                onClick={() => navigate('/my-projects')}
-                className="group flex items-center gap-1.5 bg-tech-red hover:bg-tech-red/90 text-white font-bold text-sm px-5 py-2.5 transition-all duration-300 hover:scale-105 shadow-lg"
-              >
-                <span>View My Work</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-              
-              <button 
-                onClick={scrollToNext}
-                className="group flex items-center gap-1.5 bg-white/10 border border-white/20 hover:bg-white/20 text-white font-medium text-sm px-5 py-2.5 transition-all duration-300 hover:scale-105"
-              >
-                <span>Our Services</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </div>
+
 
           </div>
 
