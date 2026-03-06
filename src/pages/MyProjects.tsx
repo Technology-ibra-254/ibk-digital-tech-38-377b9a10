@@ -69,6 +69,33 @@ const webProjects = [
     tags: ['React', 'Services'],
     link: 'https://rahisidigital.vercel.app/',
   },
+  {
+    id: 'vidownloader',
+    title: 'ViDownloader',
+    description: 'Paste link, download video. A fast and intuitive video downloading platform.',
+    image: '/lovable-uploads/vidownloader-project.jpg',
+    category: 'Tool',
+    tags: ['React', 'API', 'Utility'],
+    link: 'https://vidownloader.ibkdigitaltech.com',
+  },
+  {
+    id: 'radiotech',
+    title: 'Radio Tech',
+    description: 'Online radio streaming platform – listen to your favorite stations online.',
+    image: '/lovable-uploads/radiotech-project.jpg',
+    category: 'Streaming',
+    tags: ['React', 'Audio', 'Streaming'],
+    link: 'https://www.radiotech.ibkdigitaltech.com/',
+  },
+  {
+    id: 'icube',
+    title: 'iCube',
+    description: 'Interactive 3D Rubik\'s cube puzzle application.',
+    image: '/lovable-uploads/icube-project.jpg',
+    category: 'Game',
+    tags: ['React', '3D', 'Interactive'],
+    link: 'https://icube.ibkdigitaltech.com/',
+  },
 ];
 
 // Graphics design projects

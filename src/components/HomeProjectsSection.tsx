@@ -34,6 +34,30 @@ const featuredProjects = [
     category: 'Government',
     link: 'https://rahisidigital.vercel.app/',
   },
+  {
+    id: 'vidownloader',
+    title: 'ViDownloader',
+    description: 'Fast video downloading platform.',
+    image: '/lovable-uploads/vidownloader-project.jpg',
+    category: 'Tool',
+    link: 'https://vidownloader.ibkdigitaltech.com',
+  },
+  {
+    id: 'radiotech',
+    title: 'Radio Tech',
+    description: 'Online radio streaming platform.',
+    image: '/lovable-uploads/radiotech-project.jpg',
+    category: 'Streaming',
+    link: 'https://www.radiotech.ibkdigitaltech.com/',
+  },
+  {
+    id: 'icube',
+    title: 'iCube',
+    description: 'Interactive 3D Rubik\'s cube puzzle.',
+    image: '/lovable-uploads/icube-project.jpg',
+    category: 'Game',
+    link: 'https://icube.ibkdigitaltech.com/',
+  },
 ];
 
 const HomeProjectsSection = () => {

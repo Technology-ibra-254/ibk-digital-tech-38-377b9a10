@@ -159,6 +159,18 @@ const ServiceCard = ({
             {price && (
               <span className="inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-transparent text-foreground">
                 {price}
+                {(() => {
+                  const match = price.match(/KES\s*([\d,]+)(?:\s*[–-]\s*([\d,]+))?/);
+                  if (!match) return null;
+                  const rate = 130;
+                  const low = Math.round(parseInt(match[1].replace(/,/g, '')) / rate);
+                  const high = match[2] ? Math.round(parseInt(match[2].replace(/,/g, '')) / rate) : null;
+                  return (
+                    <span className="block text-xs text-muted-foreground mt-0.5">
+                      ≈ ${high ? `$${low} – $${high}` : `$${low}`} USD
+                    </span>
+                  );
+                })()}
               </span>
             )}
 

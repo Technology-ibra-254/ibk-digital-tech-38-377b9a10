@@ -190,7 +190,7 @@ const Navigation = () => {
           <div className="md:hidden fixed top-0 left-0 bottom-0 w-[85vw] max-w-sm z-[450] overflow-hidden animate-slide-in-left" style={{}}>
             
             {/* Gradient Background */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0d1e36] to-[#071018]" />
+            <div className="absolute inset-0 bg-tech-blue" />
             
             {/* Animated Container */}
             <div className="relative h-full flex flex-col">
