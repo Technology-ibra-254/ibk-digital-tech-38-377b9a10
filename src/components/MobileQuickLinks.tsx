@@ -9,7 +9,7 @@ const MobileQuickLinks = () => {
     { label: "Projects", path: "/my-projects" },
     { label: "Booking", path: "/send-message" },
     { label: "FAQs", path: "/faq", scrollId: "faq" },
-    { label: "Contact", path: "/send-message" },
+    { label: "Terms", path: "/terms-of-service" },
   ];
 
   const handleClick = (link: typeof links[0]) => {
