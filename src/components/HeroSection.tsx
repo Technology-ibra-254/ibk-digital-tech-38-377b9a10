@@ -87,12 +87,19 @@ const HeroSection = () => {
             </p>
 
             {/* Location */}
-            <div className="flex items-center gap-2 text-white/60 mb-6 hero-zoom-in" style={{ animationDelay: '0.7s' }}>
+            <div className="flex items-center gap-2 text-white/60 mb-5 hero-zoom-in" style={{ animationDelay: '0.7s' }}>
               <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
               <span className="text-sm">Nairobi, Kenya • Serving Clients Worldwide</span>
             </div>
 
-
+            {/* Developer Journey Quote */}
+            <div className="hero-zoom-in mb-4" style={{ animationDelay: '0.85s' }}>
+              <div className="border-l-2 border-tech-yellow/50 pl-4 py-1">
+                <p className="text-white/50 text-sm italic leading-relaxed font-nunito">
+                  "My journey into software development started with curiosity about how modern web applications work behind the scenes. Over time, that curiosity turned into a passion for building real-world applications."
+                </p>
+              </div>
+            </div>
 
           </div>
 

@@ -1,7 +1,7 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle, Zap, Shield, Star, Clock, Target, Layers, Users, Palette, Monitor } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
@@ -15,11 +15,18 @@ interface ServiceInfo {
   images: string[];
   heroImage: string;
   whatsappMessage: string;
+  aboutTitle: string;
+  featuresTitle: string;
+  layoutStyle: 'default' | 'steps' | 'cards' | 'timeline' | 'split' | 'highlight' | 'checklist' | 'grid' | 'process';
+  extraContent?: string;
 }
 
 const serviceData: Record<string, ServiceInfo> = {
   "personal-brand-website": {
     title: "Personal Brand Website",
+    aboutTitle: "Build Your Digital Identity",
+    featuresTitle: "Everything You Get",
+    layoutStyle: "steps",
     fullDescription: "Create a stunning personal brand website that showcases your unique identity and professional presence. My custom websites feature modern, responsive designs that adapt seamlessly across all devices, ensuring your brand looks perfect everywhere. I incorporate SEO optimization to boost your online visibility, integrated content management for easy updates, and professional layouts that highlight your skills and achievements. Each website includes domain setup, hosting configuration, and ongoing support to ensure your digital presence remains strong.",
     features: [
       "Modern responsive design that works on all devices",
@@ -41,22 +48,26 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/52fd1f69-c460-4ae0-8992-4897140e601d.png"
     ],
     heroImage: "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
-    whatsappMessage: "Hi! I'm interested in the Personal Brand Website service. Can you provide more details and a custom quote?"
+    whatsappMessage: "Hi! I'm interested in the Personal Brand Website service. Can you provide more details and a custom quote?",
+    extraContent: "Your website is your 24/7 salesperson. I make sure it represents you at your best — with fast load times, clean design, and clear messaging that converts visitors into clients."
   },
   "mobile-app-development": {
     title: "Mobile App Development",
+    aboutTitle: "From Concept to App Store",
+    featuresTitle: "The Development Process",
+    layoutStyle: "timeline",
     fullDescription: "Transform your ideas into powerful mobile applications that engage users and drive results. My mobile app development services cover both iOS and Android platforms using cutting-edge cross-platform technologies. I focus on creating intuitive, user-friendly interfaces combined with robust backend systems to deliver exceptional mobile experiences. From concept to deployment, I handle every aspect of your app development journey, including design, development, testing, and app store submission.",
     features: [
-      "iOS and Android app development",
-      "Cross-platform development for cost efficiency",
-      "Modern, intuitive UI/UX design",
-      "Secure backend integration and APIs",
-      "User authentication and data management",
-      "Push notifications and real-time features",
-      "Payment gateway integration",
-      "App store deployment assistance",
-      "Performance optimization",
-      "Ongoing maintenance and support"
+      "Discovery & Planning — Understanding your vision and goals",
+      "UI/UX Design — Crafting intuitive, beautiful interfaces",
+      "Cross-Platform Development — iOS and Android from one codebase",
+      "Backend Integration — Secure APIs and cloud services",
+      "User Authentication — Login, registration, and profiles",
+      "Push Notifications — Keep users engaged in real-time",
+      "Payment Integration — Seamless in-app transactions",
+      "Quality Testing — Thorough testing across devices",
+      "App Store Submission — Guided deployment to stores",
+      "Ongoing Support — Maintenance and feature updates"
     ],
     price: "KES 35,000 – 50,000",
     images: [
@@ -67,10 +78,14 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/2b147351-496c-4dcf-b302-f4025f81a4a7.png"
     ],
     heroImage: "/lovable-uploads/mobile-app-food-ui-new.png",
-    whatsappMessage: "Hi! I'm interested in Mobile App Development services. Can you provide more details and a custom quote?"
+    whatsappMessage: "Hi! I'm interested in Mobile App Development services. Can you provide more details and a custom quote?",
+    extraContent: "I build apps that users love — fast, reliable, and designed for real-world use. Every app goes through rigorous testing before launch."
   },
   "e-commerce-solutions": {
     title: "E-Commerce Solutions",
+    aboutTitle: "Your Online Store, Built to Sell",
+    featuresTitle: "Platform Capabilities",
+    layoutStyle: "cards",
     fullDescription: "Launch your online store with my comprehensive e-commerce solutions designed to maximize sales and enhance customer experience. I build fully-featured online stores with secure payment processing, inventory management, and customer relationship tools. My e-commerce platforms are optimized for conversions, mobile-friendly, and equipped with all the features you need to run a successful online business. From product catalogs to order fulfillment, I've got you covered.",
     features: [
       "Complete product catalog management",
@@ -97,6 +112,9 @@ const serviceData: Record<string, ServiceInfo> = {
   },
   "professional-resume-design": {
     title: "Professional Resume Design",
+    aboutTitle: "Stand Out from the Crowd",
+    featuresTitle: "What's in Your Package",
+    layoutStyle: "checklist",
     fullDescription: "Stand out from the competition with professionally designed resumes that showcase your skills and experience effectively. My resume designs are ATS-friendly, ensuring they pass through applicant tracking systems while maintaining visual appeal. I offer modern templates tailored to your industry, with unlimited revisions to ensure your complete satisfaction. Whether you're a fresh graduate or an experienced professional, I'll create a resume that opens doors to opportunities.",
     features: [
       "Modern, professional templates",
@@ -118,10 +136,14 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/bfcce9bf-ed8a-45d4-b783-cbe096192286.png"
     ],
     heroImage: "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
-    whatsappMessage: "Hi! I'm interested in Professional Resume Design. Can you provide more details?"
+    whatsappMessage: "Hi! I'm interested in Professional Resume Design. Can you provide more details?",
+    extraContent: "A great resume gets you interviews. I design resumes that pass ATS filters AND impress human recruiters — the best of both worlds."
   },
   "business-logo-branding": {
     title: "Business Logo & Branding",
+    aboutTitle: "Crafting Your Brand Story",
+    featuresTitle: "Deliverables",
+    layoutStyle: "highlight",
     fullDescription: "Create a memorable and impactful brand identity that resonates with your target audience. My branding services go beyond just logo design – I develop comprehensive brand guidelines that ensure consistency across all your marketing materials. From color palettes to typography, I craft every element to reflect your brand's personality and values. My designs are versatile, scalable, and timeless, ensuring your brand stands out in today's competitive market.",
     features: [
       "Custom logo design with multiple concepts",
@@ -143,10 +165,14 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/a623589c-f6d8-4b6f-889b-f5c3974209cb.png"
     ],
     heroImage: "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
-    whatsappMessage: "Hi! I'm interested in Business Logo & Branding services. Can you provide more details?"
+    whatsappMessage: "Hi! I'm interested in Business Logo & Branding services. Can you provide more details?",
+    extraContent: "Your logo is the face of your business. I design logos that are memorable, scalable, and tell your brand's story at a glance."
   },
   "marketing-materials": {
     title: "Marketing Materials",
+    aboutTitle: "Designs That Drive Action",
+    featuresTitle: "What I Create for You",
+    layoutStyle: "grid",
     fullDescription: "Promote your business effectively with professionally designed marketing materials that capture attention and drive action. From business cards to large-format banners, I create print-ready designs that maintain brand consistency while achieving your marketing goals. My designs are optimized for both digital and print use, ensuring versatility across all your promotional channels. I understand the importance of first impressions and create materials that leave lasting impact.",
     features: [
       "Business card design and printing coordination",
@@ -172,6 +198,9 @@ const serviceData: Record<string, ServiceInfo> = {
   },
   "online-it-services": {
     title: "Online IT Services",
+    aboutTitle: "Hassle-Free Government Services",
+    featuresTitle: "Services I Handle",
+    layoutStyle: "process",
     fullDescription: "Simplify your business registration and compliance needs with my comprehensive online IT services. I handle all government digital services including KRA registration, company formation, and various licensing requirements. I ensure fast, accurate processing of your documentation with professional guidance throughout the process. I understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
     features: [
       "KRA PIN registration and certificates",
@@ -193,10 +222,14 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/d29274fe-9308-460f-95d7-37deb7bdd5f9.png"
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
-    whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?"
+    whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?",
+    extraContent: "Don't waste hours navigating government portals. I handle the entire process — from application to delivery — so you can focus on running your business."
   },
   "online-services": {
     title: "Online Services",
+    aboutTitle: "Hassle-Free Government Services",
+    featuresTitle: "Services I Handle",
+    layoutStyle: "process",
     fullDescription: "Simplify your business registration and compliance needs with my comprehensive online IT services. I handle all government digital services including KRA registration, company formation, and various licensing requirements. I ensure fast, accurate processing of your documentation with professional guidance throughout the process. I understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
     features: [
       "KRA PIN registration and certificates",
@@ -218,10 +251,14 @@ const serviceData: Record<string, ServiceInfo> = {
       "/lovable-uploads/d29274fe-9308-460f-95d7-37deb7bdd5f9.png"
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
-    whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?"
+    whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?",
+    extraContent: "Don't waste hours navigating government portals. I handle the entire process — from application to delivery — so you can focus on running your business."
   },
   "online-stream-service": {
     title: "Online Stream Service",
+    aboutTitle: "Premium Entertainment Access",
+    featuresTitle: "What You Enjoy",
+    layoutStyle: "split",
     fullDescription: "Access premium sports channels and entertainment content with my comprehensive streaming platform. Enjoy high-quality streaming across multiple devices with 24/7 availability. My service provides reliable access to live sports events, matches, and entertainment content, ensuring you never miss your favorite games and shows. I offer flexible subscription plans to match your viewing needs and budget.",
     features: [
       "Premium sports channels access",
@@ -245,27 +282,160 @@ const serviceData: Record<string, ServiceInfo> = {
   }
 };
 
+// Unique feature rendering per layout style
+const renderFeatures = (service: ServiceInfo, accentColor: string, layoutStyle: string) => {
+  switch (layoutStyle) {
+    case 'steps':
+      return (
+        <div className="space-y-4">
+          {service.features.map((feature, index) => (
+            <div key={index} className="flex items-start gap-4">
+              <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center font-bold text-white font-poppins" style={{ backgroundColor: accentColor }}>
+                {index + 1}
+              </div>
+              <div className="pt-2">
+                <span className="text-foreground/80 font-nunito">{feature}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'timeline':
+      return (
+        <div className="relative pl-8 border-l-2" style={{ borderColor: accentColor }}>
+          {service.features.map((feature, index) => {
+            const parts = feature.split(' — ');
+            return (
+              <div key={index} className="mb-6 relative">
+                <div className="absolute -left-[2.55rem] top-1 w-4 h-4 rounded-full border-2 bg-background" style={{ borderColor: accentColor }} />
+                {parts.length > 1 ? (
+                  <>
+                    <h4 className="font-bold text-foreground font-poppins text-sm">{parts[0]}</h4>
+                    <p className="text-foreground/70 font-nunito text-sm mt-1">{parts[1]}</p>
+                  </>
+                ) : (
+                  <span className="text-foreground/80 font-nunito">{feature}</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      );
+
+    case 'cards':
+      return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {service.features.map((feature, index) => (
+            <div key={index} className="p-4 border border-border/30 bg-background hover:shadow-md transition-shadow">
+              <div className="flex items-start gap-3">
+                <Zap className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
+                <span className="text-foreground/80 font-nunito text-sm">{feature}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'checklist':
+      return (
+        <div className="space-y-3">
+          {service.features.map((feature, index) => (
+            <div key={index} className="flex items-center gap-3 p-3 bg-background border-b border-border/10">
+              <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: accentColor }} />
+              <span className="text-foreground/80 font-nunito">{feature}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'highlight':
+      return (
+        <div className="space-y-3">
+          {service.features.map((feature, index) => (
+            <div key={index} className="flex items-start gap-3 p-3 border-l-3" style={{ borderLeftWidth: '3px', borderColor: index % 2 === 0 ? accentColor : `${accentColor}80`, backgroundColor: index % 2 === 0 ? `${accentColor}08` : 'transparent' }}>
+              <Star className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
+              <span className="text-foreground/80 font-nunito">{feature}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'grid':
+      return (
+        <div className="grid grid-cols-2 gap-4">
+          {service.features.map((feature, index) => (
+            <div key={index} className="text-center p-4 border border-border/20">
+              <div className="w-8 h-8 mx-auto mb-2 flex items-center justify-center font-bold text-xs text-white" style={{ backgroundColor: accentColor }}>
+                {String.fromCharCode(65 + index)}
+              </div>
+              <span className="text-foreground/80 font-nunito text-sm">{feature}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'process':
+      return (
+        <div className="space-y-4">
+          {service.features.map((feature, index) => (
+            <div key={index} className="flex items-start gap-4 p-3" style={{ backgroundColor: index % 2 === 0 ? `${accentColor}08` : 'transparent' }}>
+              <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: accentColor }}>
+                {index + 1}
+              </div>
+              <div className="pt-1.5">
+                <span className="text-foreground/80 font-nunito">{feature}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'split':
+      return (
+        <div className="space-y-2">
+          {service.features.map((feature, index) => (
+            <div key={index} className="flex items-center gap-3 p-3 border border-border/10">
+              <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: accentColor }} />
+              <span className="text-foreground/80 font-nunito">{feature}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    default:
+      return (
+        <ul className="space-y-3">
+          {service.features.map((feature, index) => (
+            <li key={index} className="flex items-start">
+              <div className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0" style={{ backgroundColor: accentColor }} />
+              <span className="text-foreground/80 font-nunito">{feature}</span>
+            </li>
+          ))}
+        </ul>
+      );
+  }
+};
+
 const ServiceDetail = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const navigate = useNavigate();
   useScrollReveal();
 
-  // Service color mapping based on the arrow colors in ServicesSection
   const serviceColors: Record<string, string> = {
-    "personal-brand-website": "#8B0000", // tech-red
-    "mobile-app-development": "#B8860B", // tech-yellow
-    "e-commerce-solutions": "#1E3A8A", // tech-blue
-    "professional-resume-design": "rgba(0, 31, 63, 0.95)", // tech-navy
-    "business-logo-branding": "#8B0000", // tech-red
-    "marketing-materials": "#1E3A8A", // tech-blue
-    "online-it-services": "#B8860B", // tech-yellow
-    "online-services": "#B8860B", // tech-yellow
-    "online-stream-service": "#8B0000", // tech-red (special)
+    "personal-brand-website": "#8B0000",
+    "mobile-app-development": "#B8860B",
+    "e-commerce-solutions": "#1E3A8A",
+    "professional-resume-design": "rgba(0, 31, 63, 0.95)",
+    "business-logo-branding": "#8B0000",
+    "marketing-materials": "#1E3A8A",
+    "online-it-services": "#B8860B",
+    "online-services": "#B8860B",
+    "online-stream-service": "#8B0000",
   };
 
   const accentColor = serviceId ? serviceColors[serviceId] || "#8B0000" : "#8B0000";
 
-  // Scroll to top when page loads or serviceId changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [serviceId]);
@@ -292,8 +462,8 @@ const ServiceDetail = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Section with Service-Specific Background Image */}
-      <section className="pt-32 pb-16 relative overflow-hidden scroll-zoom-in">
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 relative overflow-hidden scroll-reveal-up">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${service.heroImage})` }}
@@ -310,8 +480,8 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      {/* Pricing Section - Below Hero */}
-      <section className="py-10 md:py-14 scroll-zoom-in" style={{ backgroundColor: accentColor }}>
+      {/* Pricing Section */}
+      <section className="py-10 md:py-14 scroll-reveal-up" style={{ backgroundColor: accentColor }}>
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
@@ -336,7 +506,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* Content Section */}
-      <section className="py-20 bg-background scroll-zoom-in">
+      <section className="py-20 bg-background scroll-reveal-up">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12">
@@ -355,40 +525,27 @@ const ServiceDetail = () => {
 
               {/* Description & Features */}
               <div className="scroll-reveal stagger-3">
-                <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">About This Service</h2>
+                <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">{service.aboutTitle}</h2>
                 <p className="text-lg text-foreground/80 mb-8 leading-relaxed font-nunito">
                   {service.fullDescription}
                 </p>
 
-                <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">What's Included</h3>
-                <ul className="space-y-3 mb-8">
-                  {service.features.map((feature, index) => (
-                    <li key={index} className="flex items-start">
-                      <div 
-                        className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0"
-                        style={{ backgroundColor: accentColor }}
-                      ></div>
-                      <span className="text-foreground/80 font-nunito">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                {service.extraContent && (
+                  <div className="p-4 mb-8 border-l-4 bg-muted/30" style={{ borderColor: accentColor }}>
+                    <p className="text-foreground/70 font-nunito italic text-sm">{service.extraContent}</p>
+                  </div>
+                )}
 
-                <div 
-                  className="p-6 border-2"
-                  style={{ 
-                    backgroundColor: accentColor,
-                    borderColor: `${accentColor}80`
-                  }}
-                >
+                <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">{service.featuresTitle}</h3>
+                {renderFeatures(service, accentColor, service.layoutStyle)}
+
+                <div className="mt-8 p-6 border-2" style={{ backgroundColor: accentColor, borderColor: `${accentColor}80` }}>
                   {serviceId === 'online-stream-service' ? (
                     <div className="space-y-3">
                       <Button 
                         size="lg"
                         className="w-full text-white font-bold font-poppins"
-                        style={{ 
-                          backgroundColor: accentColor,
-                          filter: 'brightness(1.2)'
-                        }}
+                        style={{ backgroundColor: accentColor, filter: 'brightness(1.2)' }}
                         asChild
                       >
                         <Link to="/streaming">
@@ -416,10 +573,7 @@ const ServiceDetail = () => {
                     <Button 
                       size="lg"
                       className="w-full text-white font-bold font-poppins"
-                      style={{ 
-                        backgroundColor: accentColor,
-                        filter: 'brightness(1.1)'
-                      }}
+                      style={{ backgroundColor: accentColor, filter: 'brightness(1.1)' }}
                       onClick={() => navigate('/send-message')}
                     >
                       Book This Service
@@ -433,7 +587,7 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      <section className="scroll-zoom-in">
+      <section className="scroll-reveal-up">
         <SubpageFooter />
       </section>
     </div>

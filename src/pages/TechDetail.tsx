@@ -1,6 +1,6 @@
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,6 +27,7 @@ interface TechInfo {
   heroImage?: string;
   ctaTitle: string;
   ctaDescription: string;
+  layoutStyle?: 'overview-grid' | 'sidebar' | 'stacked' | 'magazine' | 'compact' | 'full-width';
 }
 
 // Color mapping for each technology
@@ -808,7 +809,7 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 relative overflow-hidden scroll-zoom-in">
+      <section className="pt-32 pb-16 relative overflow-hidden scroll-reveal-up">
         {/* Background Image */}
         {tech.heroImage && (
           <div 
@@ -845,51 +846,152 @@ const TechDetail = () => {
         </div>
       </section>
 
-      {/* Content Section */}
-      <section className="py-20 bg-background scroll-zoom-in">
+      {/* Content Section - Unique layout per tech category */}
+      <section className="py-20 bg-background scroll-reveal-up">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="max-w-5xl mx-auto space-y-12">
             
-            {/* Overview */}
+            {/* Overview - varies by category */}
             <div className="scroll-reveal stagger-2">
-              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Overview</h2>
-              <p className="text-lg text-foreground/80 leading-relaxed font-nunito">
-                {tech.detailedDescription}
-              </p>
+              {tech.category.includes('Framework') || tech.category.includes('Library') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Why {tech.title}?</h2>
+                  <div className="p-6 border-l-4" style={{ borderColor: accentColor, backgroundColor: `${accentColor}08` }}>
+                    <p className="text-lg text-foreground/80 leading-relaxed font-nunito">
+                      {tech.detailedDescription}
+                    </p>
+                  </div>
+                </>
+              ) : tech.category.includes('Design') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">About {tech.title}</h2>
+                  <p className="text-lg text-foreground/80 leading-relaxed font-nunito mb-4">
+                    {tech.detailedDescription}
+                  </p>
+                  <div className="h-1 w-20" style={{ backgroundColor: accentColor }} />
+                </>
+              ) : tech.category.includes('Language') || tech.category.includes('Runtime') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Deep Dive into {tech.title}</h2>
+                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                    <div className="md:col-span-2">
+                      <p className="text-lg text-foreground/80 leading-relaxed font-nunito">{tech.detailedDescription}</p>
+                    </div>
+                    <div className="p-4 border" style={{ borderColor: `${accentColor}40`, backgroundColor: `${accentColor}08` }}>
+                      <p className="text-sm font-bold text-foreground font-poppins mb-1">Category</p>
+                      <p className="text-foreground/70 font-nunito text-sm">{tech.category}</p>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Overview</h2>
+                  <p className="text-lg text-foreground/80 leading-relaxed font-nunito">{tech.detailedDescription}</p>
+                </>
+              )}
             </div>
 
-            {/* Use Cases */}
+            {/* Use Cases - varies */}
             <div className="scroll-reveal stagger-3">
-              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Common Use Cases</h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {tech.useCases.map((useCase, index) => (
-                  <div key={index} className="flex items-start bg-background border border-border/20 rounded-lg p-4 transition-all duration-300" style={{ borderColor: `${accentColor}80` }}>
-                    <div className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0" style={{ backgroundColor: accentColor }}></div>
-                    <span className="text-foreground/80 font-nunito">{useCase}</span>
+              {tech.category.includes('Framework') || tech.category.includes('Library') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">What I Build With It</h2>
+                  <div className="space-y-3">
+                    {tech.useCases.map((useCase, index) => (
+                      <div key={index} className="flex items-start gap-4 p-3" style={{ backgroundColor: index % 2 === 0 ? `${accentColor}08` : 'transparent' }}>
+                        <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: accentColor }}>
+                          {index + 1}
+                        </div>
+                        <span className="text-foreground/80 font-nunito pt-1.5">{useCase}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </>
+              ) : tech.category.includes('Design') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Where I Use {tech.title}</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {tech.useCases.map((useCase, index) => (
+                      <div key={index} className="p-4 text-center border border-border/20 hover:shadow-md transition-shadow">
+                        <span className="text-foreground/80 font-nunito text-sm">{useCase}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : tech.category.includes('Language') || tech.category.includes('Runtime') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Real-World Applications</h2>
+                  <div className="relative pl-8 border-l-2" style={{ borderColor: accentColor }}>
+                    {tech.useCases.map((useCase, index) => (
+                      <div key={index} className="mb-5 relative">
+                        <div className="absolute -left-[2.55rem] top-1 w-4 h-4 rounded-full border-2 bg-background" style={{ borderColor: accentColor }} />
+                        <span className="text-foreground/80 font-nunito">{useCase}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Common Use Cases</h2>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {tech.useCases.map((useCase, index) => (
+                      <div key={index} className="flex items-start bg-background border border-border/20 p-4" style={{ borderColor: `${accentColor}80` }}>
+                        <div className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0" style={{ backgroundColor: accentColor }}></div>
+                        <span className="text-foreground/80 font-nunito">{useCase}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
-            {/* Advantages */}
+            {/* Advantages - varies */}
             <div className="scroll-reveal stagger-4">
-              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Key Advantages</h2>
-              <div className="space-y-3">
-                {tech.advantages.map((advantage, index) => (
-                  <div key={index} className="flex items-start bg-gradient-to-r rounded-r-lg p-4 border-l-4" style={{ 
-                    backgroundImage: `linear-gradient(to right, ${accentColor}1A, transparent)`,
-                    borderColor: accentColor
-                  }}>
-                    <span className="text-foreground/80 font-nunito">{advantage}</span>
+              {tech.category.includes('Framework') || tech.category.includes('Library') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Core Strengths</h2>
+                  <div className="grid md:grid-cols-2 gap-3">
+                    {tech.advantages.map((advantage, index) => (
+                      <div key={index} className="flex items-start gap-3 p-4 border border-border/20">
+                        <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: accentColor }}>✓</div>
+                        <span className="text-foreground/80 font-nunito">{advantage}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </>
+              ) : tech.category.includes('Design') ? (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Why I Recommend It</h2>
+                  <div className="space-y-2">
+                    {tech.advantages.map((advantage, index) => (
+                      <div key={index} className="flex items-center gap-3 p-3 border-b border-border/10">
+                        <div className="w-1.5 h-8" style={{ backgroundColor: accentColor }} />
+                        <span className="text-foreground/80 font-nunito">{advantage}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Key Advantages</h2>
+                  <div className="space-y-3">
+                    {tech.advantages.map((advantage, index) => (
+                      <div key={index} className="flex items-start p-4 border-l-4" style={{ 
+                        backgroundImage: `linear-gradient(to right, ${accentColor}1A, transparent)`,
+                        borderColor: accentColor
+                      }}>
+                        <span className="text-foreground/80 font-nunito">{advantage}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
             {/* My Experience */}
             <div className="scroll-reveal stagger-5">
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">My Experience</h2>
-              <div className="border rounded-xl p-6" style={{ 
+              <div className="border p-6" style={{ 
                 backgroundColor: `${accentColor}0D`,
                 borderColor: `${accentColor}33`
               }}>
@@ -904,9 +1006,9 @@ const TechDetail = () => {
               <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Projects Using {tech.title}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {tech.projects.map((project, index) => (
-                  <div key={index} className="bg-background border border-border/20 rounded-lg p-5 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${accentColor}80` }}>
+                  <div key={index} className="bg-background border border-border/20 p-5 hover:shadow-lg transition-shadow" style={{ borderColor: `${accentColor}80` }}>
                     <div className="flex items-start">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center mr-3 flex-shrink-0" style={{ backgroundColor: `${accentColor}33` }}>
+                      <div className="w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0" style={{ backgroundColor: `${accentColor}33` }}>
                         <span className="font-bold font-poppins" style={{ color: accentColor }}>{index + 1}</span>
                       </div>
                       <span className="text-foreground/80 font-nunito">{project}</span>
@@ -974,7 +1076,7 @@ const TechDetail = () => {
         </div>
       </section>
 
-      <section className="scroll-zoom-in">
+      <section className="scroll-reveal-up">
         <SubpageFooter />
       </section>
     </div>

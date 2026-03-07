@@ -24,27 +24,27 @@ const Index = () => {
       <main className="pt-[7.5rem] md:pt-20">
         <HeroSection />
         
-        <section id="services" className="scroll-zoom-in">
+        <section id="services" className="scroll-reveal-up">
           <ServicesSection />
         </section>
         
-        <section id="tools" className="scroll-zoom-in">
+        <section id="tools" className="scroll-reveal-up">
           <ToolsSection />
         </section>
         
-        <section className="scroll-zoom-in">
+        <section className="scroll-reveal-up">
           <HomeProjectsSection />
         </section>
         
-        <section className="scroll-zoom-in">
+        <section className="scroll-reveal-up">
           <TestimonialsSection />
         </section>
         
-        <section id="faq" className="scroll-zoom-in">
+        <section id="faq" className="scroll-reveal-up">
           <FAQSection />
         </section>
         
-        <section id="contact" className="scroll-zoom-in">
+        <section id="contact" className="scroll-reveal-up">
           <Footer />
         </section>
       </main>
