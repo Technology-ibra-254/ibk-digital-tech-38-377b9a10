@@ -27,6 +27,7 @@ interface TechInfo {
   heroImage?: string;
   ctaTitle: string;
   ctaDescription: string;
+  layoutStyle?: 'overview-grid' | 'sidebar' | 'stacked' | 'magazine' | 'compact' | 'full-width';
 }
 
 // Color mapping for each technology
