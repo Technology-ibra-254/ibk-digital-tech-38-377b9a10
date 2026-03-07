@@ -1076,7 +1076,7 @@ const TechDetail = () => {
         </div>
       </section>
 
-      <section className="scroll-zoom-in">
+      <section className="scroll-reveal-up">
         <SubpageFooter />
       </section>
     </div>
