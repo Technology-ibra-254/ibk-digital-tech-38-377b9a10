@@ -105,7 +105,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar - Hero Blue */}
-        <div className="bg-tech-blue">
+        <div className="bg-tech-navy">
           <div className="container mx-auto px-4 py-5">
             <div className="flex flex-col md:flex-row justify-between items-center gap-3">
               <p className="text-white text-sm text-center md:text-left font-semibold">
