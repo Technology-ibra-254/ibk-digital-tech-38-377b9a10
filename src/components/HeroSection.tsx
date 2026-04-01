@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, Code, Lightbulb, Users } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
@@ -116,14 +116,11 @@ const HeroSection = () => {
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-tech-navy/70 to-transparent" />
               </div>
               
-              {/* Floating accent dots */}
-              <div className="absolute -top-3 -right-3 w-6 h-6 bg-tech-yellow rounded-full animate-pulse opacity-70" />
-              <div className="absolute -bottom-2 -left-2 w-4 h-4 bg-tech-blue rounded-full animate-pulse opacity-60" />
             </div>
           </div>
 
           {/* Right - About Text */}
-          <div className="space-y-5 hero-zoom-in" style={{ animationDelay: '0.4s' }}>
+          <div className="space-y-5 text-left hero-zoom-in" style={{ animationDelay: '0.4s' }}>
             <div>
               <span className="text-tech-yellow text-sm uppercase tracking-widest font-semibold mb-2 block font-nunito">Meet the Founder</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-poppins leading-tight">
@@ -150,30 +147,6 @@ const HeroSection = () => {
               </p>
             </div>
 
-            {/* Highlight cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <Code className="w-5 h-5 text-tech-blue shrink-0" />
-                <div>
-                  <p className="text-white text-sm font-semibold">Technical Expertise</p>
-                  <p className="text-white/50 text-xs">Modern web technologies</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <Lightbulb className="w-5 h-5 text-tech-yellow shrink-0" />
-                <div>
-                  <p className="text-white text-sm font-semibold">Creative Innovation</p>
-                  <p className="text-white/50 text-xs">Unique brand designs</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <Users className="w-5 h-5 text-tech-blue shrink-0" />
-                <div>
-                  <p className="text-white text-sm font-semibold">Client-Focused</p>
-                  <p className="text-white/50 text-xs">Exceptional results</p>
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
