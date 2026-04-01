@@ -13,9 +13,6 @@ const heroImages = [heroNew1, heroNew2, heroNew3, heroNew4, heroNew5];
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  const [currentImg, setCurrentImg] = React.useState(0);
-  const [prevImg, setPrevImg] = React.useState<number | null>(null);
-  const [isTransitioning, setIsTransitioning] = React.useState(false);
 
   const roles = ['Web Development', 'Mobile Apps', 'Brand Identity', 'Digital Services'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
@@ -23,24 +20,6 @@ const HeroSection = () => {
   const yearsCount = useCountingAnimation(5, 2000);
   const projectsCount = useCountingAnimation(50, 2000);
   const satisfactionCount = useCountingAnimation(100, 2000);
-
-  const goToImage = React.useCallback((nextIndex: number) => {
-    if (isTransitioning || nextIndex === currentImg) return;
-    setIsTransitioning(true);
-    setPrevImg(currentImg);
-    setCurrentImg(nextIndex);
-    setTimeout(() => {
-      setPrevImg(null);
-      setIsTransitioning(false);
-    }, 1500);
-  }, [currentImg, isTransitioning]);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      goToImage((currentImg + 1) % heroImages.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [currentImg, goToImage]);
 
   const scrollToNext = () => {
     const nextSection = document.getElementById('services');
@@ -112,41 +91,12 @@ const HeroSection = () => {
               </span>
             </h2>
             <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
-              {heroImages.map((img, i) => {
-                const isActive = i === currentImg;
-                const isPrev = i === prevImg;
-                const isVisible = isActive || isPrev;
-
-                return (
-                  <img
-                    key={i}
-                    src={img}
-                    alt={`K. Ibrahim - iBK Digital Tech ${i + 1}`}
-                    className="absolute inset-0 w-full h-full object-cover object-top"
-                    style={{
-                      transform: isActive ? 'translateX(0)' : isPrev ? 'translateX(-100%)' : 'translateX(100%)',
-                      opacity: isVisible ? 1 : 0,
-                      transition: isVisible ? 'transform 1.5s ease-in-out, opacity 1.5s ease-in-out' : 'none',
-                      zIndex: isActive ? 2 : isPrev ? 1 : 0,
-                    }}
-                  />
-                );
-              })}
-              {/* Subtle bottom gradient for depth */}
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-tech-navy/60 to-transparent z-10" />
-              
-              {/* Image indicator dots */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-                {heroImages.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => goToImage(i)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      i === currentImg ? 'bg-tech-yellow w-6' : 'bg-white/50 hover:bg-white/80'
-                    }`}
-                  />
-                ))}
-              </div>
+              <img
+                src={heroNew1}
+                alt="K. Ibrahim - iBK Digital Tech"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-tech-navy/60 to-transparent" />
             </div>
           </div>
 
