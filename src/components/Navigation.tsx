@@ -11,22 +11,13 @@ const Navigation = () => {
   const { isChatbotOpen } = useChatbot();
   const navigate = useNavigate();
 
-  // Lock body scroll when menu is open
+  // Close menu on scroll
   React.useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-    } else {
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
+    const handleScroll = () => {
+      if (isMenuOpen) setIsMenuOpen(false);
     };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [isMenuOpen]);
 
   if (isChatbotOpen) {
