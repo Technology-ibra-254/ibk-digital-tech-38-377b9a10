@@ -177,145 +177,115 @@ const Navigation = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay - Book Page Style */}
-      {isMenuOpen && (
-        <>
-          {/* Dark overlay covering entire website */}
-          <div 
-            className="md:hidden fixed inset-0 bg-black/80 z-[400] menu-overlay-fade"
-            onClick={() => setIsMenuOpen(false)}
-          />
-          
-          {/* Menu Drawer - Book Page Opening Style, Shorter Height */}
-          <div className="md:hidden fixed top-0 left-0 bottom-0 w-[85vw] max-w-sm z-[450] overflow-hidden animate-slide-in-left" style={{}}>
-            
-            {/* Gradient Background */}
-            <div className="absolute inset-0 bg-tech-navy" />
-            
-            {/* Animated Container */}
-            <div className="relative h-full flex flex-col">
-              
-              {/* Header with close button */}
-              <div className="px-6 py-5 flex items-center justify-end border-b border-white/5">
-                <button
-                  onClick={() => setIsMenuOpen(false)}
-                  className="w-10 h-10 flex items-center justify-center text-white/70 hover:bg-tech-red hover:text-white transition-all duration-300"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              {/* Navigation Items with staggered animations */}
-              <div className="flex-1 overflow-y-auto py-6 px-4">
-                {menuItems.map((item, index) => (
-                  <div 
-                    key={index}
-                    className="menu-item-slide"
-                    style={{ animationDelay: `${0.15 + index * 0.1}s` }}
-                  >
-                    {item.dropdown ? (
-                      <div className="mb-2">
-                        {/* Dropdown Parent */}
-                        <button
-                          onClick={() => toggleDropdown(item.label)}
-                          className="flex items-center justify-between w-full px-4 py-4 text-left group transition-all duration-300"
-                        >
-                          <span className="text-base font-bold text-white uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
-                            {item.label}
-                          </span>
-                          <div className={`w-7 h-7 flex items-center justify-center transition-all duration-500 ${
-                            openDropdown === item.label 
-                              ? 'bg-tech-yellow text-[#0a1628] rotate-180' 
-                              : 'bg-white/10 text-white/60'
-                          }`}>
-                            <ChevronDown className="h-4 w-4" />
-                          </div>
-                        </button>
-                        
-                        {/* Dropdown Items with slide animation */}
-                        <div 
-                          className={`overflow-hidden transition-all duration-500 ease-out ${
-                            openDropdown === item.label 
-                              ? 'max-h-60 opacity-100' 
-                              : 'max-h-0 opacity-0'
-                          }`}
-                        >
-                          <div className="ml-4 pl-4 border-l-2 border-tech-yellow/50 space-y-1 py-2">
-                            {item.dropdown.map((subItem, subIndex) => (
-                              <button
-                                key={subIndex}
-                                onClick={subItem.action}
-                                className="block w-full px-4 py-3 text-left text-sm font-bold text-white/60 hover:text-white hover:bg-tech-yellow/10 transition-all duration-300 uppercase tracking-wide"
-                              >
-                                {subItem.label}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={item.action}
-                        className="flex items-center w-full px-4 py-4 text-left text-base font-bold text-white uppercase tracking-wider hover:text-tech-yellow hover:bg-white/5 transition-all duration-300 mb-2"
-                      >
-                        {item.label}
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {/* Contact Section */}
-              <div className="px-6 py-5 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.55s' }}>
-                <div className="flex items-center justify-between gap-4">
-                  <a
-                    href="https://wa.me/254757033657"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-[#25D366] transition-colors number-slide-up"
-                    style={{ animationDelay: '0.6s' }}
-                  >
-                    <Phone className="h-4 w-4" />
-                    <span>+254 757 033657</span>
-                  </a>
-                  <a
-                    href="mailto:ibrahktech@gmail.com"
-                    className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-tech-yellow transition-colors"
-                  >
-                    <Mail className="h-4 w-4" />
-                    <span>Email</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Social Media Row - Colored icons, no background */}
-              <div className="px-6 py-5 border-t border-white/5 menu-item-slide" style={{ animationDelay: '0.65s' }}>
-                <div className="flex items-center justify-center gap-4">
-                  {[
-                    { icon: SiWhatsapp, href: 'https://wa.me/254757033657', iconColor: 'text-[#25D366]', label: 'WhatsApp' },
-                    { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', iconColor: 'text-[#1877F2]', label: 'Facebook' },
-                    { icon: Instagram, href: 'https://www.instagram.com/officialahim11.ke', iconColor: 'text-[#E4405F]', label: 'Instagram' },
-                    { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-white', label: 'X' },
-                    { icon: Linkedin, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', iconColor: 'text-[#0A66C2]', label: 'LinkedIn' },
-                    { icon: SiTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', iconColor: 'text-[#ff0050]', label: 'TikTok' },
-                  ].map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:scale-125 transition-all duration-300"
-                      aria-label={social.label}
+      {/* Mobile Menu Dropdown - Pushes content down */}
+      <div 
+        className={`md:hidden fixed top-20 left-0 right-0 z-[250] bg-tech-navy overflow-hidden transition-all duration-500 ease-out ${
+          isMenuOpen ? 'max-h-[60vh] opacity-100 shadow-2xl' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="overflow-y-auto max-h-[60vh]">
+          {/* Navigation Items */}
+          <div className="py-3 px-4">
+            {menuItems.map((item, index) => (
+              <div 
+                key={index}
+                className={`transition-all duration-300 ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[-10px]'}`}
+                style={{ transitionDelay: isMenuOpen ? `${index * 0.07}s` : '0s' }}
+              >
+                {item.dropdown ? (
+                  <div className="mb-1">
+                    <button
+                      onClick={() => toggleDropdown(item.label)}
+                      className="flex items-center justify-between w-full px-4 py-3 text-left group transition-all duration-300"
                     >
-                      <social.icon className={`h-6 w-6 ${social.iconColor}`} />
-                    </a>
-                  ))}
-                </div>
+                      <span className="text-sm font-bold text-white uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
+                        {item.label}
+                      </span>
+                      <div className={`w-6 h-6 flex items-center justify-center transition-all duration-500 ${
+                        openDropdown === item.label 
+                          ? 'bg-tech-yellow text-[#0a1628] rotate-180' 
+                          : 'bg-white/10 text-white/60'
+                      }`}>
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </div>
+                    </button>
+                    
+                    <div 
+                      className={`overflow-hidden transition-all duration-500 ease-out ${
+                        openDropdown === item.label 
+                          ? 'max-h-60 opacity-100' 
+                          : 'max-h-0 opacity-0'
+                      }`}
+                    >
+                      <div className="ml-4 pl-4 border-l-2 border-tech-yellow/50 space-y-1 py-1">
+                        {item.dropdown.map((subItem, subIndex) => (
+                          <button
+                            key={subIndex}
+                            onClick={subItem.action}
+                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-white/60 hover:text-white hover:bg-tech-yellow/10 transition-all duration-300 uppercase tracking-wide"
+                          >
+                            {subItem.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    onClick={item.action}
+                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-white uppercase tracking-wider hover:text-tech-yellow hover:bg-white/5 transition-all duration-300 mb-1"
+                  >
+                    {item.label}
+                  </button>
+                )}
               </div>
+            ))}
+          </div>
+
+          {/* Contact & Social Row */}
+          <div className="px-6 py-3 border-t border-white/10">
+            <div className="flex items-center justify-between gap-4 mb-3">
+              <a
+                href="https://wa.me/254757033657"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-[#25D366] transition-colors"
+              >
+                <Phone className="h-4 w-4" />
+                <span>+254 757 033657</span>
+              </a>
+              <a
+                href="mailto:ibrahktech@gmail.com"
+                className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-tech-yellow transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Email</span>
+              </a>
+            </div>
+            <div className="flex items-center justify-center gap-4">
+              {[
+                { icon: SiWhatsapp, href: 'https://wa.me/254757033657', iconColor: 'text-[#25D366]', label: 'WhatsApp' },
+                { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', iconColor: 'text-[#1877F2]', label: 'Facebook' },
+                { icon: Instagram, href: 'https://www.instagram.com/officialahim11.ke', iconColor: 'text-[#E4405F]', label: 'Instagram' },
+                { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-white', label: 'X' },
+                { icon: Linkedin, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', iconColor: 'text-[#0A66C2]', label: 'LinkedIn' },
+                { icon: SiTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', iconColor: 'text-[#ff0050]', label: 'TikTok' },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:scale-125 transition-all duration-300"
+                  aria-label={social.label}
+                >
+                  <social.icon className={`h-5 w-5 ${social.iconColor}`} />
+                </a>
+              ))}
             </div>
           </div>
-        </>
-      )}
+        </div>
+      </div>
     </>
   );
 };
