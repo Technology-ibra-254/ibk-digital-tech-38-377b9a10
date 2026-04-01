@@ -13,9 +13,6 @@ const heroImages = [heroNew1, heroNew2, heroNew3, heroNew4, heroNew5];
 
 const HeroSection = () => {
   const navigate = useNavigate();
-  const [currentImg, setCurrentImg] = React.useState(0);
-  const [prevImg, setPrevImg] = React.useState<number | null>(null);
-  const [isTransitioning, setIsTransitioning] = React.useState(false);
 
   const roles = ['Web Development', 'Mobile Apps', 'Brand Identity', 'Digital Services'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
@@ -23,24 +20,6 @@ const HeroSection = () => {
   const yearsCount = useCountingAnimation(5, 2000);
   const projectsCount = useCountingAnimation(50, 2000);
   const satisfactionCount = useCountingAnimation(100, 2000);
-
-  const goToImage = React.useCallback((nextIndex: number) => {
-    if (isTransitioning || nextIndex === currentImg) return;
-    setIsTransitioning(true);
-    setPrevImg(currentImg);
-    setCurrentImg(nextIndex);
-    setTimeout(() => {
-      setPrevImg(null);
-      setIsTransitioning(false);
-    }, 1500);
-  }, [currentImg, isTransitioning]);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      goToImage((currentImg + 1) % heroImages.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [currentImg, goToImage]);
 
   const scrollToNext = () => {
     const nextSection = document.getElementById('services');
