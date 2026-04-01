@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useNavigate } from "react-router-dom";
-import { MapPin, ArrowRight, Code, Lightbulb, Users } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
