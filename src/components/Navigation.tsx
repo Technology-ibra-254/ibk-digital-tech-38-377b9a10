@@ -1,5 +1,5 @@
 import * as React from "react";
-import { X, Phone, Mail, ChevronDown, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Phone, Mail, ChevronDown, ChevronUp, Facebook, Instagram, Linkedin } from "lucide-react";
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
