@@ -116,9 +116,6 @@ const HeroSection = () => {
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-tech-navy/70 to-transparent" />
               </div>
               
-              {/* Floating accent dots */}
-              <div className="absolute -top-3 -right-3 w-6 h-6 bg-tech-yellow rounded-full animate-pulse opacity-70" />
-              <div className="absolute -bottom-2 -left-2 w-4 h-4 bg-tech-blue rounded-full animate-pulse opacity-60" />
             </div>
           </div>
 
