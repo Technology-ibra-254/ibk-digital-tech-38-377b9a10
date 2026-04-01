@@ -120,7 +120,7 @@ const HeroSection = () => {
           </div>
 
           {/* Right - About Text */}
-          <div className="space-y-5 hero-zoom-in" style={{ animationDelay: '0.4s' }}>
+          <div className="space-y-5 text-left hero-zoom-in" style={{ animationDelay: '0.4s' }}>
             <div>
               <span className="text-tech-yellow text-sm uppercase tracking-widest font-semibold mb-2 block font-nunito">Meet the Founder</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-poppins leading-tight">
