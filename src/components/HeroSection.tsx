@@ -147,30 +147,6 @@ const HeroSection = () => {
               </p>
             </div>
 
-            {/* Highlight cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <Code className="w-5 h-5 text-tech-blue shrink-0" />
-                <div>
-                  <p className="text-white text-sm font-semibold">Technical Expertise</p>
-                  <p className="text-white/50 text-xs">Modern web technologies</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <Lightbulb className="w-5 h-5 text-tech-yellow shrink-0" />
-                <div>
-                  <p className="text-white text-sm font-semibold">Creative Innovation</p>
-                  <p className="text-white/50 text-xs">Unique brand designs</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
-                <Users className="w-5 h-5 text-tech-blue shrink-0" />
-                <div>
-                  <p className="text-white text-sm font-semibold">Client-Focused</p>
-                  <p className="text-white/50 text-xs">Exceptional results</p>
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
