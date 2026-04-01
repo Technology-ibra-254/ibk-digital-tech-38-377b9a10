@@ -153,7 +153,7 @@ const Navigation = () => {
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
-                  <X className="h-6 w-6 text-foreground" />
+                  <ChevronUp className="h-6 w-6 text-foreground" />
                 ) : (
                   <div className="grid grid-cols-2 gap-1">
                     <span className="block w-2.5 h-2.5 bg-tech-blue" />
