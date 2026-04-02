@@ -1,105 +1,57 @@
-// Use timestamp-based versioning to ensure fresh cache on every deployment
-const CACHE_VERSION = Date.now();
-const CACHE_NAME = `ibk-digital-tech-v${CACHE_VERSION}`;
-const STATIC_CACHE = `static-${CACHE_VERSION}`;
-const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
+// Cache version is busted by the build timestamp injected into main.tsx
+const CACHE_NAME = 'ibk-digital-tech-v1';
 
-// Core assets that should be cached on install
 const CORE_ASSETS = [
   '/',
   '/manifest.json'
 ];
 
-// Install event - cache core assets
+// Install — cache core assets and skip waiting immediately
 self.addEventListener('install', (event) => {
-  console.log('Service Worker: Installing with cache version', CACHE_VERSION);
+  console.log('Service Worker: Installing');
   event.waitUntil(
-    caches.open(STATIC_CACHE)
-      .then((cache) => {
-        console.log('Service Worker: Caching core assets');
-        return cache.addAll(CORE_ASSETS);
-      })
-      .then(() => self.skipWaiting()) // Activate immediately
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
-// Activate event - clean up old caches
+// Activate — delete ALL old caches and claim clients immediately
 self.addEventListener('activate', (event) => {
-  console.log('Service Worker: Activating and cleaning old caches');
+  console.log('Service Worker: Activating');
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          // Delete all caches that don't match current version
-          if (!cacheName.includes(CACHE_VERSION.toString())) {
-            console.log('Service Worker: Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim()) // Take control immediately
+    caches.keys()
+      .then((names) => Promise.all(
+        names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))
+      ))
+      .then(() => self.clients.claim())
+      .then(() => {
+        // Notify all clients to reload with fresh content
+        self.clients.matchAll({ type: 'window' }).then((clients) => {
+          clients.forEach((client) => client.postMessage({ type: 'SW_UPDATED' }));
+        });
+      })
   );
 });
 
-// Fetch event - network first for HTML, cache first for assets
+// Fetch — ALWAYS network-first for everything; cache is only a fallback
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  const url = new URL(request.url);
+  if (new URL(request.url).origin !== location.origin) return;
 
-  // Skip cross-origin requests
-  if (url.origin !== location.origin) {
-    return;
-  }
-
-  // Network-first strategy for HTML pages (always get fresh content)
-  if (request.headers.get('accept').includes('text/html')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Clone and cache the response
-          const responseClone = response.clone();
-          caches.open(DYNAMIC_CACHE).then((cache) => {
-            cache.put(request, responseClone);
-          });
-          return response;
-        })
-        .catch(() => {
-          // Fallback to cache if network fails
-          return caches.match(request);
-        })
-    );
-    return;
-  }
-
-  // Cache-first strategy for static assets (JS, CSS, images)
   event.respondWith(
-    caches.match(request)
-      .then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        
-        // Not in cache, fetch from network
-        return fetch(request)
-          .then((response) => {
-            // Don't cache if not successful
-            if (!response || response.status !== 200 || response.type === 'error') {
-              return response;
-            }
-            
-            // Clone and cache the response
-            const responseClone = response.clone();
-            caches.open(DYNAMIC_CACHE).then((cache) => {
-              cache.put(request, responseClone);
-            });
-            
-            return response;
-          });
+    fetch(request)
+      .then((response) => {
+        // Cache a clone for offline fallback
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        return response;
       })
+      .catch(() => caches.match(request))
   );
 });
 
-// Listen for messages from clients to force update
+// Listen for skip-waiting message
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
