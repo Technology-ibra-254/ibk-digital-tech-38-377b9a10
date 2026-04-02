@@ -104,7 +104,17 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ===== SEPARATOR ===== */}
+      {/* ===== SCROLLING TECH ICONS ===== */}
+      <div className="relative z-10 py-6 overflow-hidden">
+        <div className="flex animate-[scroll-left_30s_linear_infinite] w-max gap-8 md:gap-12">
+          {[...techIcons, ...techIcons].map((item, i) => (
+            <div key={i} className="flex flex-col items-center gap-1.5 min-w-[60px]">
+              <item.Icon className="w-7 h-7 md:w-8 md:h-8 opacity-60 hover:opacity-100 transition-opacity" style={{ color: item.color }} />
+              <span className="text-white/40 text-[10px] font-nunito">{item.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="relative z-10 py-6">
         <div className="container mx-auto px-6 md:px-8 lg:px-16">
           <div className="flex items-center gap-4">
