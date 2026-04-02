@@ -129,15 +129,10 @@ const HeroSection = () => {
             </div>
 
             <p className="text-white/70 text-base md:text-lg leading-relaxed font-nunito">
-              Driven by passion for digital transformation, I bring technical expertise 
-              with a creative edge — crafting innovative solutions for startups, brands, and 
-              businesses alike.
-            </p>
-
-            <p className="text-white/70 text-base md:text-lg leading-relaxed font-nunito">
-              With a focus on modern technology and user-centric design, I help businesses 
-              establish a strong digital presence and achieve their goals through cutting-edge 
-              web solutions and creative services.
+              I'm a versatile Full-stack Software Engineer specializing in high-performance 
+              web and mobile ecosystems. I bridge the gap between robust back-end architecture 
+              and intuitive Human-Computer Interaction (HCI) to build scalable, reliable digital 
+              solutions that drive business transformation.
             </p>
 
             {/* Developer Journey Quote */}
