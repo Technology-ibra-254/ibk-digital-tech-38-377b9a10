@@ -1,10 +1,33 @@
 import * as React from 'react';
 import { useNavigate } from "react-router-dom";
 import { MapPin } from "lucide-react";
+import { 
+  SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiNodedotjs, 
+  SiPython, SiFlutter, SiFigma, SiSupabase, SiFirebase,
+  SiPostgresql, SiDocker, SiGit, SiWordpress, SiShopify
+} from "react-icons/si";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
 import profileAbout from "@/assets/ibk-profile-about.png";
+
+const techIcons = [
+  { Icon: SiReact, name: "React", color: "#61DAFB" },
+  { Icon: SiNextdotjs, name: "Next.js", color: "#ffffff" },
+  { Icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
+  { Icon: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
+  { Icon: SiNodedotjs, name: "Node.js", color: "#339933" },
+  { Icon: SiPython, name: "Python", color: "#3776AB" },
+  { Icon: SiFlutter, name: "Flutter", color: "#02569B" },
+  { Icon: SiFigma, name: "Figma", color: "#F24E1E" },
+  { Icon: SiSupabase, name: "Supabase", color: "#3FCF8E" },
+  { Icon: SiFirebase, name: "Firebase", color: "#FFCA28" },
+  { Icon: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
+  { Icon: SiDocker, name: "Docker", color: "#2496ED" },
+  { Icon: SiGit, name: "Git", color: "#F05032" },
+  { Icon: SiWordpress, name: "WordPress", color: "#21759B" },
+  { Icon: SiShopify, name: "Shopify", color: "#7AB55C" },
+];
 
 const HeroSection = () => {
   const navigate = useNavigate();
