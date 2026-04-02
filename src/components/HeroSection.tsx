@@ -94,14 +94,26 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ===== SCROLLING TECH ICONS ===== */}
+      {/* ===== SCROLLING PROJECTS ===== */}
       <div className="relative z-10 py-6 overflow-hidden">
-        <div className="flex animate-[scroll-left_30s_linear_infinite] w-max gap-8 md:gap-12">
-          {[...techIcons, ...techIcons].map((item, i) => (
-            <div key={i} className="flex flex-col items-center gap-1.5 min-w-[60px]">
-              <item.Icon className="w-7 h-7 md:w-8 md:h-8 opacity-60 hover:opacity-100 transition-opacity" style={{ color: item.color }} />
-              <span className="text-white/40 text-[10px] font-nunito">{item.name}</span>
-            </div>
+        <div className="flex animate-scroll-left w-max gap-6">
+          {[...scrollingProjects, ...scrollingProjects].map((project, i) => (
+            <a
+              key={i}
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-shrink-0 group"
+            >
+              <div className="w-[200px] md:w-[240px] overflow-hidden rounded-lg border border-white/10">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-[120px] md:h-[140px] object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <p className="text-white/50 text-xs text-center mt-2 font-nunito group-hover:text-tech-yellow transition-colors">{project.title}</p>
+            </a>
           ))}
         </div>
       </div>
