@@ -5,7 +5,7 @@ const SubpageFooter: React.FC = () => {
   return (
     <footer aria-label="Subpage footer" className="bg-tech-navy border-t border-white/10" style={{ backgroundColor: 'rgba(0, 15, 35, 0.98)' }}>
       <div className="container mx-auto px-4 py-8 text-center space-y-3">
-        <p className="text-sm md:text-base font-semibold text-white">
+        <p className="text-sm md:text-base font-extrabold text-white">
           © {year} IBK DIGITAL TECH. All rights reserved.
         </p>
         <p className="text-xs md:text-sm text-white/90">
