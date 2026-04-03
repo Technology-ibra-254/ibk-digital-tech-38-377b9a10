@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
+import { toast } from "sonner";
 import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
 import profileAbout from "@/assets/ibk-profile-about.png";
 
@@ -17,11 +18,11 @@ const scrollingProjects = [
   { title: 'ViDownloader', image: '/lovable-uploads/vidownloader-project.jpg', link: 'https://vidownloader.ibkdigitaltech.com' },
   { title: 'Radio Tech', image: '/lovable-uploads/radiotech-project.jpg', link: 'https://www.radiotech.ibkdigitaltech.com/' },
   { title: 'iCube', image: '/lovable-uploads/icube-project.jpg', link: 'https://icube.ibkdigitaltech.com/' },
-  { title: 'BazePlay', image: '/lovable-uploads/bazeplay-project.png', link: '#' },
-  { title: 'Chamayetu', image: '/lovable-uploads/chamayetu-project.png', link: '#' },
-  { title: 'iBlix Movie Streams', image: '/lovable-uploads/iblix-project.png', link: '#' },
-  { title: 'MediCare ERP', image: '/lovable-uploads/medicare-project.png', link: '#' },
-  { title: 'Noor Qur\'an Audio', image: '/lovable-uploads/noorquran-project.jpg', link: '#' },
+  { title: 'BazePlay', image: '/lovable-uploads/bazeplay-project.png', link: '#dev' },
+  { title: 'Chamayetu', image: '/lovable-uploads/chamayetu-project.png', link: '#dev' },
+  { title: 'iBlix Movie Streams', image: '/lovable-uploads/iblix-project.png', link: '#dev' },
+  { title: 'MediCare ERP', image: '/lovable-uploads/medicare-project.png', link: '#dev' },
+  { title: 'Noor Qur\'an Audio', image: '/lovable-uploads/noorquran-project.jpg', link: '#dev' },
 ];
 
 const HeroSection = () => {
@@ -33,6 +34,15 @@ const HeroSection = () => {
   const yearsCount = useCountingAnimation(5, 2000);
   const projectsCount = useCountingAnimation(50, 2000);
   const satisfactionCount = useCountingAnimation(100, 2000);
+
+  const handleProjectClick = (e: React.MouseEvent, project: typeof scrollingProjects[0]) => {
+    if (project.link === '#dev') {
+      e.preventDefault();
+      toast.info(`🚧 ${project.title} is currently under development. Stay tuned!`, {
+        duration: 3000,
+      });
+    }
+  };
 
   return (
     <section id="home" className="relative overflow-hidden bg-tech-navy">
@@ -46,17 +56,17 @@ const HeroSection = () => {
           <div className="order-2 lg:order-1">
             
             <div className="mb-3 hero-zoom-in" style={{ animationDelay: '0.25s' }}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-white leading-[1.1] tracking-tight font-poppins">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white leading-[1.1] tracking-tight font-poppins">
                 Your Vision,
-                <span className="block text-tech-yellow mt-1">Our Expertise.</span>
+                <span className="block text-tech-yellow mt-1 font-extrabold">Our Expertise.</span>
               </h1>
             </div>
 
             {/* Typed Services */}
             <div className="mb-5 hero-zoom-in" style={{ animationDelay: '0.4s' }}>
               <div className="flex items-center gap-2">
-                <span className="text-white/40 text-sm uppercase tracking-wider">Specializing in</span>
-                <span className="text-tech-blue text-lg md:text-xl font-semibold">
+                <span className="text-white/40 text-sm uppercase tracking-wider font-bold">Specializing in</span>
+                <span className="text-tech-blue text-lg md:text-xl font-bold">
                   {typedRole}
                   <span className="text-tech-yellow ml-0.5 animate-pulse">|</span>
                 </span>
@@ -64,8 +74,8 @@ const HeroSection = () => {
             </div>
 
             {/* Company Description */}
-            <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-5 hero-zoom-in font-nunito" style={{ animationDelay: '0.55s' }}>
-              At <strong className="text-white">iBK Digital Tech</strong>, we help businesses 
+            <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-5 hero-zoom-in font-nunito font-medium" style={{ animationDelay: '0.55s' }}>
+              At <strong className="text-white font-bold">iBK Digital Tech</strong>, we help businesses 
               and individuals build powerful digital solutions — from custom websites and mobile 
               apps to professional branding and online services. Let's bring your ideas to life.
             </p>
@@ -73,26 +83,29 @@ const HeroSection = () => {
             {/* Location */}
             <div className="flex items-center gap-2 text-white/60 mb-5 hero-zoom-in" style={{ animationDelay: '0.7s' }}>
               <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
-              <span className="text-sm">Nairobi, Kenya • Serving Clients Worldwide</span>
+              <span className="text-sm font-semibold">Coast, Kenya • Serving Clients Worldwide</span>
             </div>
 
           </div>
 
           {/* Right Column - Hero Image */}
           <div className="order-1 lg:order-2 -mx-6 md:-mx-8 lg:mx-0 hero-zoom-in" style={{ animationDelay: '0.3s' }}>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-left px-2 sm:px-4 md:px-8 lg:px-0 mb-4 font-poppins leading-tight">
-              Welcome to <span className="text-tech-yellow">iBK Digital Tech!</span>
-              <span className="block text-base sm:text-lg md:text-xl font-medium text-white/80 mt-2 font-nunito">
-                You're about to transform your business and achieve <span className="text-tech-blue font-bold">10x growth</span> with our expert digital solutions.
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white text-left px-2 sm:px-4 md:px-8 lg:px-0 mb-4 font-poppins leading-tight">
+              Welcome to <span className="text-tech-yellow font-extrabold">iBK Digital Tech!</span>
+              <span className="block text-base sm:text-lg md:text-xl font-semibold text-white/80 mt-2 font-nunito">
+                You're about to transform your business and achieve <span className="text-tech-blue font-extrabold">10x growth</span> with our expert digital solutions.
               </span>
             </h2>
             <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
+              {/* Top overlay */}
+              <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-tech-navy/70 to-transparent z-10" />
               <img
                 src={heroNew1}
                 alt="iBK Digital Tech"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-tech-navy/60 to-transparent" />
+              {/* Bottom overlay */}
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-tech-navy/80 to-transparent z-10" />
             </div>
           </div>
 
@@ -101,16 +114,17 @@ const HeroSection = () => {
 
       {/* ===== SCROLLING PROJECTS ===== */}
       <div className="relative z-10 pt-4 pb-6 overflow-hidden">
-        <p className="text-tech-yellow/70 text-[11px] uppercase tracking-[0.2em] text-center mb-2 font-nunito font-semibold">Our Projects</p>
+        <p className="text-tech-yellow/70 text-[11px] uppercase tracking-[0.2em] text-center mb-2 font-nunito font-bold">Our Projects</p>
         <p className="text-white/50 text-xs md:text-sm text-center mb-5 font-nunito max-w-lg mx-auto leading-relaxed">Crafting digital experiences that empower brands — from sleek websites to full-scale platforms.</p>
         <div className="flex animate-scroll-left w-max gap-5">
           {[...scrollingProjects, ...scrollingProjects].map((project, i) => (
             <a
               key={i}
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 group relative"
+              href={project.link === '#dev' ? undefined : project.link}
+              target={project.link === '#dev' ? undefined : "_blank"}
+              rel={project.link === '#dev' ? undefined : "noopener noreferrer"}
+              onClick={(e) => handleProjectClick(e, project)}
+              className="flex-shrink-0 group relative cursor-pointer"
             >
               <div className="w-[130px] h-[130px] md:w-[160px] md:h-[160px] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow-lg shadow-black/20 group-hover:border-tech-yellow/30 transition-all duration-500">
                 <img
@@ -120,7 +134,7 @@ const HeroSection = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-xl" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent pt-6 pb-2 px-1 rounded-b-xl">
-                  <span className="text-white text-[9px] md:text-[11px] font-semibold text-center block truncate font-nunito drop-shadow-md">
+                  <span className="text-white text-[9px] md:text-[11px] font-bold text-center block truncate font-nunito drop-shadow-md">
                     {project.title}
                   </span>
                 </div>
@@ -169,16 +183,16 @@ const HeroSection = () => {
           {/* Right - About Text */}
           <div className="space-y-5 text-left hero-zoom-in" style={{ animationDelay: '0.4s' }}>
             <div>
-              <span className="text-tech-yellow text-sm uppercase tracking-widest font-semibold mb-2 block font-nunito">Meet the Founder</span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-poppins leading-tight">
-                I'm <span className="text-tech-yellow">K. Ibrahim</span>
+              <span className="text-tech-yellow text-sm uppercase tracking-widest font-bold mb-2 block font-nunito">Meet the Founder</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white font-poppins leading-tight">
+                I'm <span className="text-tech-yellow font-extrabold">K. Ibrahim</span>
               </h2>
             </div>
 
-            <p className="text-white/70 text-base md:text-lg leading-relaxed font-nunito">
-              I'm a versatile Full-stack Software Engineer specializing in high-performance 
+            <p className="text-white/70 text-base md:text-lg leading-relaxed font-nunito font-medium">
+              I'm a versatile <strong className="text-white">Full-stack Software Engineer</strong> specializing in high-performance 
               web and mobile ecosystems. I bridge the gap between robust back-end architecture 
-              and intuitive Human-Computer Interaction (HCI) to build scalable, reliable digital 
+              and intuitive <strong className="text-white">Human-Computer Interaction (HCI)</strong> to build scalable, reliable digital 
               solutions that drive business transformation.
             </p>
 

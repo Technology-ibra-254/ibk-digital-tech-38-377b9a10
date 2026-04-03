@@ -86,12 +86,12 @@ const Navigation = () => {
               <img 
                 src="/lovable-uploads/ibk-logo-light.png" 
                 alt="IBK Digital Tech" 
-                className="h-20 w-auto object-contain dark:hidden"
+                className="h-24 w-auto object-contain dark:hidden"
               />
               <img 
                 src="/lovable-uploads/ibk-logo-dark.png" 
                 alt="IBK Digital Tech" 
-                className="h-20 w-auto object-contain hidden dark:block"
+                className="h-24 w-auto object-contain hidden dark:block"
               />
             </div>
 

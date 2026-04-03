@@ -1,6 +1,7 @@
-import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Linkedin, ArrowRight } from "lucide-react";
+import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Linkedin, ArrowRight, Send } from "lucide-react";
 import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import ibkLogo from "@/assets/ibk-logo-white.png";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -11,6 +12,8 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [message, setMessage] = useState("");
+  const [sendVia, setSendVia] = useState<"whatsapp" | "email">("whatsapp");
   
   const services = [
     { name: "Website Development", href: "/services/personal-brand-website" },
@@ -25,6 +28,18 @@ const Footer = () => {
     { name: "Book a Service", href: "/send-message" },
   ];
 
+  const handleSendMessage = () => {
+    if (!message.trim()) return;
+    if (sendVia === "whatsapp") {
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/254757033657?text=${encoded}`, '_blank');
+    } else {
+      const encoded = encodeURIComponent(message);
+      window.open(`mailto:ibrahktech@gmail.com?subject=Message from Website&body=${encoded}`, '_blank');
+    }
+    setMessage("");
+  };
+
   return (
     <footer className="relative overflow-hidden bg-[#0a1628]">
 
@@ -38,7 +53,7 @@ const Footer = () => {
               <Link to="/" className="inline-block mb-6">
                 <img src={ibkLogo} alt="iBK Digital Tech" className="h-16 w-auto" />
               </Link>
-              <p className="text-white/70 text-sm leading-relaxed mb-6">
+              <p className="text-white/70 text-sm leading-relaxed mb-6 font-medium">
                 Transforming ideas into digital reality. Professional web development, creative design, and reliable tech solutions for businesses and individuals.
               </p>
               
@@ -46,22 +61,22 @@ const Footer = () => {
               <div className="space-y-3">
                 <a href="mailto:ibrahktech@gmail.com" className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-colors group">
                   <Mail className="h-5 w-5 text-tech-red" />
-                  <span className="text-sm">ibrahktech@gmail.com</span>
+                  <span className="text-sm font-semibold">ibrahktech@gmail.com</span>
                 </a>
                 <a href="tel:+254757033657" className="flex items-center gap-3 text-white/70 hover:text-tech-yellow transition-colors group">
                   <Phone className="h-5 w-5 text-[#25D366]" />
-                  <span className="text-sm">+254 757 033 657</span>
+                  <span className="text-sm font-semibold">+254 757 033 657</span>
                 </a>
                 <div className="flex items-center gap-3 text-white/70">
                   <MapPin className="h-5 w-5 text-tech-yellow" />
-                  <span className="text-sm">Coast, Kenya</span>
+                  <span className="text-sm font-semibold">Coast, Kenya</span>
                 </div>
               </div>
             </div>
 
             {/* Services Column */}
             <div>
-              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2">
+              <h4 className="text-white font-extrabold text-lg mb-6 font-poppins flex items-center gap-2">
                 <span className="w-8 h-0.5 bg-tech-yellow"></span>
                 Services
               </h4>
@@ -73,7 +88,7 @@ const Footer = () => {
                       className="flex items-center gap-2 text-white/70 hover:text-tech-yellow transition-all duration-300 group"
                     >
                       <ArrowRight className="h-3 w-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-tech-yellow" />
-                      <span className="text-sm">{service.name}</span>
+                      <span className="text-sm font-semibold">{service.name}</span>
                     </Link>
                   </li>
                 ))}
@@ -82,7 +97,7 @@ const Footer = () => {
 
             {/* Quick Links Column */}
             <div>
-              <h4 className="text-white font-bold text-lg mb-6 font-poppins flex items-center gap-2">
+              <h4 className="text-white font-extrabold text-lg mb-6 font-poppins flex items-center gap-2">
                 <span className="w-8 h-0.5 bg-tech-yellow"></span>
                 Quick Links
               </h4>
@@ -94,30 +109,81 @@ const Footer = () => {
                       className="flex items-center gap-2 text-white/70 hover:text-tech-yellow transition-all duration-300 group"
                     >
                       <ArrowRight className="h-3 w-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-tech-yellow" />
-                      <span className="text-sm">{link.name}</span>
+                      <span className="text-sm font-semibold">{link.name}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
+            {/* Send a Message Column */}
+            <div>
+              <h4 className="text-white font-extrabold text-lg mb-6 font-poppins flex items-center gap-2">
+                <span className="w-8 h-0.5 bg-tech-yellow"></span>
+                Send a Message
+              </h4>
+              <p className="text-white/60 text-sm mb-4 font-medium">
+                Have a question or project idea? Send us a quick message!
+              </p>
+              <div className="space-y-3">
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Type your message..."
+                  className="w-full bg-white/10 border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-tech-yellow/50 resize-none h-20 font-medium"
+                />
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setSendVia("whatsapp")}
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                      sendVia === "whatsapp"
+                        ? "bg-[#25D366] text-white"
+                        : "bg-white/10 text-white/60 hover:bg-white/15"
+                    }`}
+                  >
+                    <SiWhatsapp className="h-3.5 w-3.5" />
+                    WhatsApp
+                  </button>
+                  <button
+                    onClick={() => setSendVia("email")}
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                      sendVia === "email"
+                        ? "bg-tech-blue text-white"
+                        : "bg-white/10 text-white/60 hover:bg-white/15"
+                    }`}
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Email
+                  </button>
+                </div>
+                <button
+                  onClick={handleSendMessage}
+                  disabled={!message.trim()}
+                  className="w-full flex items-center justify-center gap-2 bg-tech-yellow text-tech-navy font-extrabold text-sm py-2.5 rounded-lg hover:bg-tech-yellow/90 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <Send className="h-4 w-4" />
+                  Send Message
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
 
-        {/* Bottom Bar - Hero Blue */}
+        {/* Bottom Bar */}
         <div className="bg-tech-navy">
           <div className="container mx-auto px-4 py-5">
             <div className="flex flex-col md:flex-row justify-between items-center gap-3">
-              <p className="text-white text-sm text-center md:text-left font-semibold">
+              <p className="text-white text-sm text-center md:text-left font-extrabold">
                 © {currentYear} <span className="text-white">iBK Digital Tech</span>. All rights reserved.
               </p>
               
               <div className="flex items-center gap-6 text-sm">
-                <Link to="/privacy-policy" className="text-white/80 hover:text-white transition-colors">
+                <Link to="/privacy-policy" className="text-white/80 hover:text-white transition-colors font-bold">
                   Privacy Policy
                 </Link>
                 <span className="text-white/40 hidden sm:inline">•</span>
-                <Link to="/terms-of-service" className="text-white/80 hover:text-white transition-colors">
+                <Link to="/terms-of-service" className="text-white/80 hover:text-white transition-colors font-bold">
                   Terms of Service
                 </Link>
               </div>
