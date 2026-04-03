@@ -95,25 +95,28 @@ const HeroSection = () => {
       </div>
 
       {/* ===== SCROLLING PROJECTS ===== */}
-      <div className="relative z-10 pt-2 pb-6 overflow-hidden">
-        <p className="text-white/40 text-xs uppercase tracking-widest text-center mb-4 font-nunito">Our Projects</p>
-        <div className="flex animate-scroll-left w-max gap-6">
+      <div className="relative z-10 pt-4 pb-6 overflow-hidden">
+        <p className="text-tech-yellow/70 text-[11px] uppercase tracking-[0.2em] text-center mb-5 font-nunito font-semibold">Our Projects</p>
+        <div className="flex animate-scroll-left w-max gap-5">
           {[...scrollingProjects, ...scrollingProjects].map((project, i) => (
             <a
               key={i}
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-shrink-0 group"
+              className="flex-shrink-0 group relative"
             >
-              <div className="w-[200px] md:w-[240px] overflow-hidden rounded-lg border border-white/10">
+              <div className="w-[130px] h-[130px] md:w-[160px] md:h-[160px] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow-lg shadow-black/20 group-hover:border-tech-yellow/30 transition-all duration-500">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-[120px] md:h-[140px] object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-xl" />
+                <span className="absolute bottom-2 left-0 right-0 text-white text-[10px] md:text-xs font-semibold text-center opacity-0 group-hover:opacity-100 transition-opacity duration-400 font-nunito drop-shadow-md px-1 truncate">
+                  {project.title}
+                </span>
               </div>
-              <p className="text-white/50 text-xs text-center mt-2 font-nunito group-hover:text-tech-yellow transition-colors">{project.title}</p>
             </a>
           ))}
         </div>
