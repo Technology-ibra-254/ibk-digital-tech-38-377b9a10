@@ -58,6 +58,46 @@ const featuredProjects = [
     category: 'Game',
     link: 'https://icube.ibkdigitaltech.com/',
   },
+  {
+    id: 'bazeplay',
+    title: 'BazePlay',
+    description: 'Video streaming & entertainment platform.',
+    image: '/lovable-uploads/bazeplay-project.png',
+    category: 'Streaming',
+    link: '#',
+  },
+  {
+    id: 'chamayetu',
+    title: 'Chamayetu',
+    description: 'Community savings & investment platform.',
+    image: '/lovable-uploads/chamayetu-project.png',
+    category: 'Fintech',
+    link: '#',
+  },
+  {
+    id: 'iblix',
+    title: 'iBlix Movie Streams',
+    description: 'Movie streaming & discovery platform.',
+    image: '/lovable-uploads/iblix-project.png',
+    category: 'Streaming',
+    link: '#',
+  },
+  {
+    id: 'medicare',
+    title: 'MediCare ERP',
+    description: 'Hospital management & ERP solution.',
+    image: '/lovable-uploads/medicare-project.png',
+    category: 'Healthcare',
+    link: '#',
+  },
+  {
+    id: 'noorquran',
+    title: 'Noor Qur\'an Audio',
+    description: 'Qur\'an audio recitation platform.',
+    image: '/lovable-uploads/noorquran-project.jpg',
+    category: 'Audio',
+    link: '#',
+  },
 ];
 
 const HomeProjectsSection = () => {
