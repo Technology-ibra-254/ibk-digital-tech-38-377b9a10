@@ -113,9 +113,11 @@ const HeroSection = () => {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-xl" />
-                <span className="absolute bottom-2 left-0 right-0 text-white text-[10px] md:text-xs font-semibold text-center opacity-0 group-hover:opacity-100 transition-opacity duration-400 font-nunito drop-shadow-md px-1 truncate">
-                  {project.title}
-                </span>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent pt-6 pb-2 px-1 rounded-b-xl">
+                  <span className="text-white text-[9px] md:text-[11px] font-semibold text-center block truncate font-nunito drop-shadow-md">
+                    {project.title}
+                  </span>
+                </div>
               </div>
             </a>
           ))}
