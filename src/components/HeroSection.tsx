@@ -95,7 +95,8 @@ const HeroSection = () => {
       </div>
 
       {/* ===== SCROLLING PROJECTS ===== */}
-      <div className="relative z-10 py-6 overflow-hidden">
+      <div className="relative z-10 pt-2 pb-6 overflow-hidden">
+        <p className="text-white/40 text-xs uppercase tracking-widest text-center mb-4 font-nunito">Our Projects</p>
         <div className="flex animate-scroll-left w-max gap-6">
           {[...scrollingProjects, ...scrollingProjects].map((project, i) => (
             <a
