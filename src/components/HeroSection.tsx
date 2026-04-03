@@ -17,6 +17,11 @@ const scrollingProjects = [
   { title: 'ViDownloader', image: '/lovable-uploads/vidownloader-project.jpg', link: 'https://vidownloader.ibkdigitaltech.com' },
   { title: 'Radio Tech', image: '/lovable-uploads/radiotech-project.jpg', link: 'https://www.radiotech.ibkdigitaltech.com/' },
   { title: 'iCube', image: '/lovable-uploads/icube-project.jpg', link: 'https://icube.ibkdigitaltech.com/' },
+  { title: 'BazePlay', image: '/lovable-uploads/bazeplay-project.png', link: '#' },
+  { title: 'Chamayetu', image: '/lovable-uploads/chamayetu-project.png', link: '#' },
+  { title: 'iBlix Movie Streams', image: '/lovable-uploads/iblix-project.png', link: '#' },
+  { title: 'MediCare ERP', image: '/lovable-uploads/medicare-project.png', link: '#' },
+  { title: 'Noor Qur\'an Audio', image: '/lovable-uploads/noorquran-project.jpg', link: '#' },
 ];
 
 const HeroSection = () => {
