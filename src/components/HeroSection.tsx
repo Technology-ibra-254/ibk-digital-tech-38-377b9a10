@@ -17,6 +17,11 @@ const scrollingProjects = [
   { title: 'ViDownloader', image: '/lovable-uploads/vidownloader-project.jpg', link: 'https://vidownloader.ibkdigitaltech.com' },
   { title: 'Radio Tech', image: '/lovable-uploads/radiotech-project.jpg', link: 'https://www.radiotech.ibkdigitaltech.com/' },
   { title: 'iCube', image: '/lovable-uploads/icube-project.jpg', link: 'https://icube.ibkdigitaltech.com/' },
+  { title: 'BazePlay', image: '/lovable-uploads/bazeplay-project.png', link: '#' },
+  { title: 'Chamayetu', image: '/lovable-uploads/chamayetu-project.png', link: '#' },
+  { title: 'iBlix Movie Streams', image: '/lovable-uploads/iblix-project.png', link: '#' },
+  { title: 'MediCare ERP', image: '/lovable-uploads/medicare-project.png', link: '#' },
+  { title: 'Noor Qur\'an Audio', image: '/lovable-uploads/noorquran-project.jpg', link: '#' },
 ];
 
 const HeroSection = () => {
@@ -96,7 +101,8 @@ const HeroSection = () => {
 
       {/* ===== SCROLLING PROJECTS ===== */}
       <div className="relative z-10 pt-4 pb-6 overflow-hidden">
-        <p className="text-tech-yellow/70 text-[11px] uppercase tracking-[0.2em] text-center mb-5 font-nunito font-semibold">Our Projects</p>
+        <p className="text-tech-yellow/70 text-[11px] uppercase tracking-[0.2em] text-center mb-2 font-nunito font-semibold">Our Projects</p>
+        <p className="text-white/50 text-xs md:text-sm text-center mb-5 font-nunito max-w-lg mx-auto leading-relaxed">Crafting digital experiences that empower brands — from sleek websites to full-scale platforms.</p>
         <div className="flex animate-scroll-left w-max gap-5">
           {[...scrollingProjects, ...scrollingProjects].map((project, i) => (
             <a
