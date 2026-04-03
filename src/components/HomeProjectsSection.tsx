@@ -120,7 +120,13 @@ const HomeProjectsSection = () => {
           {featuredProjects.map((project) => (
             <article
               key={project.id}
-              onClick={() => window.open(project.link, '_blank', 'noopener,noreferrer')}
+              onClick={() => {
+                if (project.link === '#') {
+                  toast.info(`🚧 ${project.title} is currently under development. Stay tuned!`, { duration: 3000 });
+                } else {
+                  window.open(project.link, '_blank', 'noopener,noreferrer');
+                }
+              }}
               className="group bg-card border border-border overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-muted">
