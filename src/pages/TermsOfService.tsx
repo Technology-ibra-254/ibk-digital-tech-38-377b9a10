@@ -60,7 +60,7 @@ const TermsOfService = () => {
             <h2 className="text-xl font-bold text-white mb-3">9. Contact</h2>
             <p>For questions regarding these Terms of Service, please contact:</p>
             <p className="mt-2 text-tech-blue font-semibold">iBK Digital Tech</p>
-            <p className="text-white/70">Nairobi, Kenya</p>
+            <p className="text-white/70">Coast, Kenya</p>
             <p className="text-white/70">Email: info@ibkdigitaltech.com</p>
           </section>
         </div>

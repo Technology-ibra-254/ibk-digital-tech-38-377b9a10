@@ -52,7 +52,7 @@ const PrivacyPolicy = () => {
             <h2 className="text-xl font-bold text-white mb-3">7. Contact Us</h2>
             <p>If you have any questions about this Privacy Policy, please contact us at:</p>
             <p className="mt-2 text-tech-blue font-semibold">iBK Digital Tech</p>
-            <p className="text-white/70">Nairobi, Kenya</p>
+            <p className="text-white/70">Coast, Kenya</p>
             <p className="text-white/70">Email: info@ibkdigitaltech.com</p>
           </section>
         </div>
