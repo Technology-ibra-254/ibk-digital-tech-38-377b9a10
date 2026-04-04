@@ -170,7 +170,7 @@ const Navigation = () => {
 
       {/* Mobile Menu Dropdown - Pushes content down */}
       <div 
-        className={`md:hidden fixed top-24 left-0 right-0 z-[250] bg-tech-navy overflow-hidden transition-all duration-500 ease-out ${
+        className={`md:hidden fixed top-24 left-0 right-0 z-[295] bg-white dark:bg-gray-900 overflow-hidden transition-all duration-500 ease-out ${
           isMenuOpen ? 'max-h-[60vh] opacity-100 shadow-2xl' : 'max-h-0 opacity-0'
         }`}
       >

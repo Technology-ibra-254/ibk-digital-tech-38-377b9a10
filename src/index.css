@@ -156,21 +156,21 @@ All colors MUST be HSL.
 .scroll-reveal-stagger > *:nth-child(5) { transition-delay: 0.5s; }
 .scroll-reveal-stagger > *:nth-child(6) { transition-delay: 0.6s; }
 
-/* Hero slide-up animation - elements slide up one by one */
+/* Hero zoom-in animation - elements zoom in on launch */
 .hero-zoom-in {
   opacity: 0;
-  transform: translateY(40px);
-  animation: heroSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform: scale(0.7);
+  animation: heroZoomIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes heroSlideUp {
+@keyframes heroZoomIn {
   0% {
     opacity: 0;
-    transform: translateY(40px);
+    transform: scale(0.7);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
   }
 }
 
