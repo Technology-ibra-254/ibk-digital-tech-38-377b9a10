@@ -258,7 +258,7 @@ const Navigation = () => {
                 { icon: SiWhatsapp, href: 'https://wa.me/254757033657', iconColor: 'text-[#25D366]', label: 'WhatsApp' },
                 { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', iconColor: 'text-[#1877F2]', label: 'Facebook' },
                 { icon: Instagram, href: 'https://www.instagram.com/officialahim11.ke', iconColor: 'text-[#E4405F]', label: 'Instagram' },
-                { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-white', label: 'X' },
+                { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-gray-800', label: 'X' },
                 { icon: Linkedin, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', iconColor: 'text-[#0A66C2]', label: 'LinkedIn' },
                 { icon: SiTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', iconColor: 'text-[#ff0050]', label: 'TikTok' },
               ].map((social) => (
