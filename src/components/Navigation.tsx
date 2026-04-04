@@ -5,10 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import ThemeToggle from "./ThemeToggle";
 import MobileQuickLinks from "./MobileQuickLinks";
-import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
-import { useNavigate } from "react-router-dom";
-import { useChatbot } from "@/contexts/ChatbotContext";
-import ThemeToggle from "./ThemeToggle";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
