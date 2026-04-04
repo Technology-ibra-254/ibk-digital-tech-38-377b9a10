@@ -224,7 +224,7 @@ const Navigation = () => {
                 ) : (
                   <button
                     onClick={item.action}
-                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-white uppercase tracking-wider hover:text-tech-yellow hover:bg-white/5 transition-all duration-300 mb-1"
+                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-tech-blue uppercase tracking-wider hover:text-tech-orange hover:bg-tech-blue/5 transition-all duration-300 mb-1"
                   >
                     {item.label}
                   </button>
