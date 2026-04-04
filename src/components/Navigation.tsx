@@ -213,7 +213,7 @@ const Navigation = () => {
                           <button
                             key={subIndex}
                             onClick={subItem.action}
-                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-white/60 hover:text-white hover:bg-tech-yellow/10 transition-all duration-300 uppercase tracking-wide"
+                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-tech-blue/60 hover:text-tech-blue hover:bg-tech-blue/10 transition-all duration-300 uppercase tracking-wide"
                           >
                             {subItem.label}
                           </button>
