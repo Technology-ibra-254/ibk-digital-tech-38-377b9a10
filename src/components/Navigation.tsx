@@ -208,7 +208,7 @@ const Navigation = () => {
                           : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <div className="ml-4 pl-4 border-l-2 border-tech-yellow/50 space-y-1 py-1">
+                      <div className="ml-4 pl-4 border-l-2 border-tech-blue/50 space-y-1 py-1">
                         {item.dropdown.map((subItem, subIndex) => (
                           <button
                             key={subIndex}
