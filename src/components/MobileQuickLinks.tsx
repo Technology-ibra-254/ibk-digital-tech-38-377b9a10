@@ -1,6 +1,10 @@
 import { useNavigate, useLocation } from "react-router-dom";
 
-const MobileQuickLinks = () => {
+interface MobileQuickLinksProps {
+  inline?: boolean;
+}
+
+const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -24,7 +28,11 @@ const MobileQuickLinks = () => {
   };
 
   return (
-    <div className="md:hidden fixed top-24 left-0 right-0 z-[290] bg-tech-red">
+    <div 
+      className={`md:hidden bg-tech-red ${
+        inline ? '' : 'fixed top-24 left-0 right-0 z-[290]'
+      }`}
+    >
       <div className="flex items-center justify-center gap-1 px-2 py-2 overflow-x-auto scrollbar-hide">
         {links.map((link) => (
           <button

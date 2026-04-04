@@ -4,6 +4,7 @@ import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import ThemeToggle from "./ThemeToggle";
+import MobileQuickLinks from "./MobileQuickLinks";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -170,7 +171,7 @@ const Navigation = () => {
 
       {/* Mobile Menu Dropdown - Pushes content down */}
       <div 
-        className={`md:hidden fixed top-24 left-0 right-0 z-[250] bg-tech-navy overflow-hidden transition-all duration-500 ease-out ${
+        className={`md:hidden fixed top-24 left-0 right-0 z-[295] bg-white dark:bg-gray-900 overflow-hidden transition-all duration-500 ease-out ${
           isMenuOpen ? 'max-h-[60vh] opacity-100 shadow-2xl' : 'max-h-0 opacity-0'
         }`}
       >
@@ -189,13 +190,13 @@ const Navigation = () => {
                       onClick={() => toggleDropdown(item.label)}
                       className="flex items-center justify-between w-full px-4 py-3 text-left group transition-all duration-300"
                     >
-                      <span className="text-sm font-bold text-white uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
+                      <span className="text-sm font-bold text-tech-blue uppercase tracking-wider group-hover:text-tech-orange transition-colors">
                         {item.label}
                       </span>
                       <div className={`w-6 h-6 flex items-center justify-center transition-all duration-500 ${
                         openDropdown === item.label 
-                          ? 'bg-tech-yellow text-[#0a1628] rotate-180' 
-                          : 'bg-white/10 text-white/60'
+                          ? 'bg-tech-blue text-white rotate-180' 
+                          : 'bg-gray-200 text-gray-500'
                       }`}>
                         <ChevronDown className="h-3.5 w-3.5" />
                       </div>
@@ -208,12 +209,12 @@ const Navigation = () => {
                           : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <div className="ml-4 pl-4 border-l-2 border-tech-yellow/50 space-y-1 py-1">
+                      <div className="ml-4 pl-4 border-l-2 border-tech-blue/50 space-y-1 py-1">
                         {item.dropdown.map((subItem, subIndex) => (
                           <button
                             key={subIndex}
                             onClick={subItem.action}
-                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-white/60 hover:text-white hover:bg-tech-yellow/10 transition-all duration-300 uppercase tracking-wide"
+                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-tech-blue/60 hover:text-tech-blue hover:bg-tech-blue/10 transition-all duration-300 uppercase tracking-wide"
                           >
                             {subItem.label}
                           </button>
@@ -224,7 +225,7 @@ const Navigation = () => {
                 ) : (
                   <button
                     onClick={item.action}
-                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-white uppercase tracking-wider hover:text-tech-yellow hover:bg-white/5 transition-all duration-300 mb-1"
+                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-tech-blue uppercase tracking-wider hover:text-tech-orange hover:bg-tech-blue/5 transition-all duration-300 mb-1"
                   >
                     {item.label}
                   </button>
@@ -234,20 +235,20 @@ const Navigation = () => {
           </div>
 
           {/* Contact & Social Row */}
-          <div className="px-6 py-3 border-t border-white/10">
+          <div className="px-6 py-3 border-t border-gray-200">
             <div className="flex items-center justify-between gap-4 mb-3">
               <a
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-[#25D366] transition-colors"
+                className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-[#25D366] transition-colors"
               >
                 <Phone className="h-4 w-4" />
                 <span>+254 757 033657</span>
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-tech-yellow transition-colors"
+                className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-tech-blue transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email</span>
@@ -258,7 +259,7 @@ const Navigation = () => {
                 { icon: SiWhatsapp, href: 'https://wa.me/254757033657', iconColor: 'text-[#25D366]', label: 'WhatsApp' },
                 { icon: Facebook, href: 'https://www.facebook.com/share/1GGrTYQqWE/', iconColor: 'text-[#1877F2]', label: 'Facebook' },
                 { icon: Instagram, href: 'https://www.instagram.com/officialahim11.ke', iconColor: 'text-[#E4405F]', label: 'Instagram' },
-                { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-white', label: 'X' },
+                { icon: SiX, href: 'https://x.com/ibrahim11_tech', iconColor: 'text-gray-800', label: 'X' },
                 { icon: Linkedin, href: 'https://www.linkedin.com/in/ibrah-k-tech-aa6866258', iconColor: 'text-[#0A66C2]', label: 'LinkedIn' },
                 { icon: SiTiktok, href: 'https://www.tiktok.com/@ibkdigitaltech', iconColor: 'text-[#ff0050]', label: 'TikTok' },
               ].map((social) => (
@@ -275,8 +276,14 @@ const Navigation = () => {
               ))}
             </div>
           </div>
+
+          {/* Red quick links bar inside dropdown */}
+          <MobileQuickLinks inline />
         </div>
       </div>
+
+      {/* Mobile Quick Links - fixed position when menu is closed */}
+      {!isMenuOpen && <MobileQuickLinks />}
     </>
   );
 };

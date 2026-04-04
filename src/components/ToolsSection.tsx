@@ -306,7 +306,7 @@ const ToolsSection = () => {
     <section className="pt-8 pb-20 bg-transparent relative overflow-hidden">
       {/* Header above image */}
       <div className="container mx-auto px-4 mb-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground font-poppins text-left">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground font-poppins text-left md:text-center">
           Tech Stack & Skills
         </h2>
       </div>
@@ -332,7 +332,7 @@ const ToolsSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Description below image */}
-        <div className="text-left mb-12">
+        <div className="text-left md:text-center mb-12">
           <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-nunito">
             Mastering industry-leading tools and programming languages to deliver 
             exceptional digital solutions tailored to your needs.

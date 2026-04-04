@@ -154,8 +154,8 @@ const ServicesSection = () => {
 
   return (
     <section id="services" className="pt-0 pb-8 bg-transparent relative overflow-hidden">
-      {/* Title above carousel - left aligned */}
-      <div className="container mx-auto px-4 py-8 text-center">
+      {/* Title above carousel */}
+      <div className="container mx-auto px-4 py-8 text-left md:text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           What I Offer
         </h2>
@@ -187,7 +187,7 @@ const ServicesSection = () => {
       </div>
 
       {/* Description below carousel */}
-      <div className="container mx-auto px-4 mb-12 text-center">
+      <div className="container mx-auto px-4 mb-12 text-left md:text-center">
         <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl mx-auto">
           From custom websites and mobile apps to stunning logos, professional resumes, and seamless online government services — I deliver end-to-end digital solutions tailored to your unique needs. My goal is to transform your ideas into reality while ensuring quality, affordability, and timely delivery.
         </p>

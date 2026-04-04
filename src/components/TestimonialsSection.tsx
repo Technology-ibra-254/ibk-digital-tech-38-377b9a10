@@ -77,7 +77,7 @@ const TestimonialsSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <div className="text-left mb-16 animate-fade-in">
+        <div className="text-left md:text-center mb-16 animate-fade-in">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
             What clients say
           </h2>

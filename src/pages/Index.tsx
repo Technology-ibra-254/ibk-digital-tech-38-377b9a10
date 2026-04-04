@@ -1,5 +1,4 @@
 import Navigation from "@/components/Navigation";
-import MobileQuickLinks from "@/components/MobileQuickLinks";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
@@ -17,7 +16,6 @@ const Index = () => {
       
       <div className="fixed top-0 left-0 right-0 z-[100]">
         <Navigation />
-        <MobileQuickLinks />
       </div>
       
       <main className="pt-[8.5rem] md:pt-24">
