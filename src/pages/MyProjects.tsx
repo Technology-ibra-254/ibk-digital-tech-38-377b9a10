@@ -219,7 +219,7 @@ const MyProjects = () => {
       <Navigation />
       
       {/* Hero Section with Background Image */}
-      <section className="pt-20 relative overflow-hidden scroll-zoom-in min-h-[50vh] md:min-h-[60vh] flex items-end">
+      <section className="pt-24 relative overflow-hidden scroll-zoom-in min-h-[50vh] md:min-h-[60vh] flex items-end">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img 

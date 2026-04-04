@@ -55,7 +55,7 @@ const Services = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-28 pb-20 bg-tech-navy relative overflow-hidden">
+      <section className="pt-32 pb-20 bg-tech-navy relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,193,7,0.08)_0%,transparent_50%,rgba(33,150,243,0.08)_100%)]" />
         
         <div className="container mx-auto px-4 relative z-10">
