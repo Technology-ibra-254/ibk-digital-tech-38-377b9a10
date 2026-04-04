@@ -277,8 +277,8 @@ const Navigation = () => {
             </div>
           </div>
 
-          {/* Red quick links bar - shown at bottom of dropdown when menu is open */}
-          <MobileQuickLinks />
+          {/* Red quick links bar inside dropdown */}
+          <MobileQuickLinks inline />
         </div>
       </div>
 
