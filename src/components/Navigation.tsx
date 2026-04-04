@@ -194,8 +194,8 @@ const Navigation = () => {
                       </span>
                       <div className={`w-6 h-6 flex items-center justify-center transition-all duration-500 ${
                         openDropdown === item.label 
-                          ? 'bg-tech-yellow text-[#0a1628] rotate-180' 
-                          : 'bg-white/10 text-white/60'
+                          ? 'bg-tech-blue text-white rotate-180' 
+                          : 'bg-gray-200 text-gray-500'
                       }`}>
                         <ChevronDown className="h-3.5 w-3.5" />
                       </div>
