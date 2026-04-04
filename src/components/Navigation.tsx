@@ -234,20 +234,20 @@ const Navigation = () => {
           </div>
 
           {/* Contact & Social Row */}
-          <div className="px-6 py-3 border-t border-white/10">
+          <div className="px-6 py-3 border-t border-gray-200">
             <div className="flex items-center justify-between gap-4 mb-3">
               <a
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-[#25D366] transition-colors"
+                className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-[#25D366] transition-colors"
               >
                 <Phone className="h-4 w-4" />
                 <span>+254 757 033657</span>
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="flex items-center gap-2 text-sm font-bold text-white/70 hover:text-tech-yellow transition-colors"
+                className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-tech-blue transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email</span>
