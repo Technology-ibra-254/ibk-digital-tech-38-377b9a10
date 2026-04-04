@@ -1,10 +1,10 @@
 import { useNavigate, useLocation } from "react-router-dom";
 
 interface MobileQuickLinksProps {
-  isMenuOpen?: boolean;
+  inline?: boolean;
 }
 
-const MobileQuickLinks = ({ isMenuOpen = false }: MobileQuickLinksProps) => {
+const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -29,8 +29,9 @@ const MobileQuickLinks = ({ isMenuOpen = false }: MobileQuickLinksProps) => {
 
   return (
     <div 
-      className="md:hidden fixed left-0 right-0 z-[290] bg-tech-red transition-all duration-500 ease-out"
-      style={{ top: isMenuOpen ? 'auto' : '6rem' }}
+      className={`md:hidden bg-tech-red ${
+        inline ? '' : 'fixed top-24 left-0 right-0 z-[290]'
+      }`}
     >
       <div className="flex items-center justify-center gap-1 px-2 py-2 overflow-x-auto scrollbar-hide">
         {links.map((link) => (
