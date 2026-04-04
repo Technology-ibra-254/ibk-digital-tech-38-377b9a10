@@ -189,7 +189,7 @@ const Navigation = () => {
                       onClick={() => toggleDropdown(item.label)}
                       className="flex items-center justify-between w-full px-4 py-3 text-left group transition-all duration-300"
                     >
-                      <span className="text-sm font-bold text-white uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
+                      <span className="text-sm font-bold text-tech-blue uppercase tracking-wider group-hover:text-tech-orange transition-colors">
                         {item.label}
                       </span>
                       <div className={`w-6 h-6 flex items-center justify-center transition-all duration-500 ${
