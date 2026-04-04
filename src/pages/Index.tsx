@@ -20,7 +20,7 @@ const Index = () => {
         <MobileQuickLinks />
       </div>
       
-      <main className="pt-[7.5rem] md:pt-20">
+      <main className="pt-[8.5rem] md:pt-24">
         <HeroSection />
         
         <section id="services" className="scroll-reveal-up">
