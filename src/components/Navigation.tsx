@@ -282,6 +282,9 @@ const Navigation = () => {
           </div>
         </div>
       </div>
+
+      {/* Mobile Quick Links - pushed below menu when open */}
+      <MobileQuickLinks isMenuOpen={isMenuOpen} />
     </>
   );
 };
