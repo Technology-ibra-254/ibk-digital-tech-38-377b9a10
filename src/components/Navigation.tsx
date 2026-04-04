@@ -276,11 +276,14 @@ const Navigation = () => {
               ))}
             </div>
           </div>
+
+          {/* Red quick links bar - shown at bottom of dropdown when menu is open */}
+          <MobileQuickLinks />
         </div>
       </div>
 
-      {/* Mobile Quick Links - pushed below menu when open */}
-      <MobileQuickLinks isMenuOpen={isMenuOpen} />
+      {/* Mobile Quick Links - fixed position when menu is closed */}
+      {!isMenuOpen && <MobileQuickLinks />}
     </>
   );
 };
