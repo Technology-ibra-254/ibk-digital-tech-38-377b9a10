@@ -40,7 +40,7 @@ const FAQSection = () => {
     <section className="py-20 bg-transparent relative overflow-hidden">
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16 animate-slide-in">
+        <div className="text-left md:text-center mb-16 animate-slide-in">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             <span className="text-foreground dark:bg-gradient-to-r dark:from-primary dark:via-tech-accent dark:to-tech-violet dark:bg-clip-text dark:text-transparent">
               Frequently Asked Questions
