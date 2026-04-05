@@ -108,11 +108,16 @@ const HeroSection = () => {
             <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
               {/* Top overlay */}
               <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-tech-navy/70 to-transparent z-10" />
-              <img
-                src={heroNew1}
-                alt="iBK Digital Tech"
-                className="w-full h-full object-cover object-top"
-              />
+              {heroImages.map((img, i) => (
+                <img
+                  key={i}
+                  src={img}
+                  alt="iBK Digital Tech"
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-[2000ms] ease-in-out ${
+                    i === activeSlide ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
               {/* Bottom overlay */}
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-tech-navy/80 to-transparent z-10" />
             </div>
