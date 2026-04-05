@@ -28,7 +28,15 @@ const scrollingProjects = [
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = React.useState(0);
+  const heroImages = [heroNew1, heroOriginal];
 
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
   const roles = ['Web Development', 'Mobile Apps', 'Brand Identity', 'Digital Services'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
 
