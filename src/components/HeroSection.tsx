@@ -5,6 +5,7 @@ import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import { toast } from "sonner";
 import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
+import heroOriginal from "@/assets/ibk-hero-original.jpg";
 import profileAbout from "@/assets/ibk-profile-about.jpg";
 
 const scrollingProjects = [
