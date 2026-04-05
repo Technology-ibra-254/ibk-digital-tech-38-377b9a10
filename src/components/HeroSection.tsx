@@ -5,7 +5,7 @@ import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import { toast } from "sonner";
 import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
-import profileAbout from "@/assets/ibk-profile-about.png";
+import profileAbout from "@/assets/ibk-profile-about.jpg";
 
 const scrollingProjects = [
   { title: 'LECQAY VENTURES', image: '/lovable-uploads/lecqay-construction-new.jpg', link: 'https://lecqayventures.netlify.app/' },
