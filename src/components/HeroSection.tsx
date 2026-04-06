@@ -184,12 +184,6 @@ const HeroSection = () => {
               solutions that drive business transformation.
             </p>
 
-            {/* Developer Journey Quote */}
-            <div className="border-l-2 border-tech-yellow/50 pl-4 py-2">
-              <p className="text-white/50 text-sm italic leading-relaxed font-nunito">
-                "My journey into software development started with curiosity about how modern web applications work behind the scenes. Over time, that curiosity turned into a passion for building real-world applications."
-              </p>
-            </div>
 
           </div>
 
