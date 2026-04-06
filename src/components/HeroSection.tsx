@@ -1,11 +1,8 @@
 import * as React from 'react';
-import { useNavigate } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
-import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import { toast } from "sonner";
-import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
-import heroOriginal from "@/assets/ibk-hero-original.jpg";
+import heroBg from "@/assets/ibk-hero-bg.png";
 import profileAbout from "@/assets/ibk-profile-about.jpg";
 
 const scrollingProjects = [
@@ -27,22 +24,8 @@ const scrollingProjects = [
 ];
 
 const HeroSection = () => {
-  const navigate = useNavigate();
-  const [activeSlide, setActiveSlide] = React.useState(0);
-  const heroImages = [heroNew1, heroOriginal];
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroImages.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
   const roles = ['Web Development', 'Mobile Apps', 'Brand Identity', 'Digital Services'];
   const typedRole = useTypingAnimation(roles, 80, 40, 2000);
-
-  const yearsCount = useCountingAnimation(5, 2000);
-  const projectsCount = useCountingAnimation(50, 2000);
-  const satisfactionCount = useCountingAnimation(100, 2000);
 
   const handleProjectClick = (e: React.MouseEvent, project: typeof scrollingProjects[0]) => {
     if (project.link === '#dev') {
@@ -108,16 +91,11 @@ const HeroSection = () => {
             <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
               {/* Top overlay */}
               <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-tech-navy/70 to-transparent z-10" />
-              {heroImages.map((img, i) => (
-                <img
-                  key={i}
-                  src={img}
-                  alt="iBK Digital Tech"
-                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-[2000ms] ease-in-out ${
-                    i === activeSlide ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
-              ))}
+              <img
+                src={heroBg}
+                alt="iBK Digital Tech Office"
+                className="absolute inset-0 w-full h-full object-cover object-top"
+              />
               {/* Bottom overlay */}
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-tech-navy/80 to-transparent z-10" />
             </div>
