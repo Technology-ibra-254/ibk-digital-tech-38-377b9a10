@@ -2,7 +2,7 @@ import * as React from 'react';
 import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { toast } from "sonner";
-import heroBg from "@/assets/ibk-hero-bg.png";
+import heroBg from "@/assets/ibk-hero-bg.jpg";
 import profileAbout from "@/assets/ibk-profile-about.jpg";
 
 const scrollingProjects = [
