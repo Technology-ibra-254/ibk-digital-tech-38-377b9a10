@@ -89,15 +89,11 @@ const HeroSection = () => {
               </span>
             </h2>
             <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
-              {/* Top overlay */}
-              <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-tech-navy/70 to-transparent z-10" />
               <img
                 src={heroBg}
                 alt="iBK Digital Tech Office"
                 className="absolute inset-0 w-full h-full object-cover object-top"
               />
-              {/* Bottom overlay */}
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-tech-navy/80 to-transparent z-10" />
             </div>
           </div>
 
