@@ -4,8 +4,7 @@ import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCountingAnimation } from "@/hooks/useCountingAnimation";
 import { toast } from "sonner";
-import heroNew1 from "@/assets/ibk-hero-new-1.jpg";
-import heroOriginal from "@/assets/ibk-hero-original.jpg";
+import heroBg from "@/assets/ibk-hero-bg.png";
 import profileAbout from "@/assets/ibk-profile-about.jpg";
 
 const scrollingProjects = [
