@@ -38,25 +38,47 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="relative overflow-hidden bg-tech-navy">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,193,7,0.04)_0%,transparent_40%,rgba(33,150,243,0.04)_100%)]" />
       
-      {/* ===== COMPANY WELCOME SECTION ===== */}
-      <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 min-h-screen flex items-center pt-20 md:pt-24">
-        <div className="w-full grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column - Company Text */}
-          <div className="order-2 lg:order-1">
-            
-            <div className="mb-3 hero-zoom-in" style={{ animationDelay: '0.25s' }}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white leading-[1.1] tracking-tight font-poppins">
+      {/* ===== HERO WITH FULL BACKGROUND ===== */}
+      <div className="relative min-h-screen flex items-center">
+        {/* Background Image */}
+        <img
+          src={heroBg}
+          alt="iBK Digital Tech Office"
+          className="absolute inset-0 w-full h-full object-cover object-top"
+        />
+        {/* Blue Hard Overlay */}
+        <div className="absolute inset-0 bg-tech-navy/85" />
+
+        {/* Hero Content */}
+        <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 pt-24 md:pt-28 pb-16">
+          <div className="max-w-3xl mx-auto lg:mx-0 space-y-6">
+
+            {/* Welcome Badge */}
+            <div className="hero-zoom-in" style={{ animationDelay: '0.15s' }}>
+              <span className="inline-block text-tech-yellow text-xs uppercase tracking-[0.25em] font-bold font-nunito border border-tech-yellow/30 px-4 py-1.5">
+                Welcome to iBK Digital Tech
+              </span>
+            </div>
+
+            {/* Main Heading */}
+            <div className="hero-zoom-in" style={{ animationDelay: '0.3s' }}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.05] tracking-tight font-poppins">
                 Your Vision,
-                <span className="block text-tech-yellow mt-1 font-extrabold">Our Expertise.</span>
+                <span className="block text-tech-yellow mt-2">Our Expertise.</span>
               </h1>
             </div>
 
+            {/* Sub-headline */}
+            <div className="hero-zoom-in" style={{ animationDelay: '0.45s' }}>
+              <p className="text-white/80 text-lg sm:text-xl md:text-2xl font-semibold font-nunito leading-snug max-w-2xl">
+                Transform your business and achieve <span className="text-tech-blue font-extrabold">10x growth</span> with our expert digital solutions.
+              </p>
+            </div>
+
             {/* Typed Services */}
-            <div className="mb-5 hero-zoom-in" style={{ animationDelay: '0.4s' }}>
-              <div className="flex items-center gap-2">
+            <div className="hero-zoom-in" style={{ animationDelay: '0.55s' }}>
+              <div className="flex items-center gap-3">
                 <span className="text-white/40 text-sm uppercase tracking-wider font-bold">Specializing in</span>
                 <span className="text-tech-blue text-lg md:text-xl font-bold">
                   {typedRole}
@@ -66,37 +88,19 @@ const HeroSection = () => {
             </div>
 
             {/* Company Description */}
-            <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-5 hero-zoom-in font-nunito font-medium" style={{ animationDelay: '0.55s' }}>
+            <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-xl font-nunito font-medium hero-zoom-in" style={{ animationDelay: '0.65s' }}>
               At <strong className="text-white font-bold">iBK Digital Tech</strong>, we help businesses 
               and individuals build powerful digital solutions — from custom websites and mobile 
-              apps to professional branding and online services. Let's bring your ideas to life.
+              apps to professional branding and online services.
             </p>
 
             {/* Location */}
-            <div className="flex items-center gap-2 text-white/60 mb-5 hero-zoom-in" style={{ animationDelay: '0.7s' }}>
+            <div className="flex items-center gap-2 text-white/50 hero-zoom-in" style={{ animationDelay: '0.75s' }}>
               <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
               <span className="text-sm font-semibold">Coast, Kenya • Serving Clients Worldwide</span>
             </div>
 
           </div>
-
-          {/* Right Column - Hero Image */}
-          <div className="order-1 lg:order-2 -mx-6 md:-mx-8 lg:mx-0 hero-zoom-in" style={{ animationDelay: '0.3s' }}>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white text-left px-2 sm:px-4 md:px-8 lg:px-0 mb-4 font-poppins leading-tight">
-              Welcome to <span className="text-tech-yellow font-extrabold">iBK Digital Tech!</span>
-              <span className="block text-base sm:text-lg md:text-xl font-semibold text-white/80 mt-2 font-nunito">
-                You're about to transform your business and achieve <span className="text-tech-blue font-extrabold">10x growth</span> with our expert digital solutions.
-              </span>
-            </h2>
-            <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[3/4] overflow-hidden">
-              <img
-                src={heroBg}
-                alt="iBK Digital Tech Office"
-                className="absolute inset-0 w-full h-full object-cover object-top"
-              />
-            </div>
-          </div>
-
         </div>
       </div>
 
