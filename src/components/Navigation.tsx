@@ -190,13 +190,13 @@ const Navigation = () => {
                       onClick={() => toggleDropdown(item.label)}
                       className="flex items-center justify-between w-full px-4 py-3 text-left group transition-all duration-300"
                     >
-                      <span className="text-sm font-bold text-tech-blue uppercase tracking-wider group-hover:text-tech-orange transition-colors">
+                      <span className="text-sm font-bold text-white uppercase tracking-wider group-hover:text-tech-yellow transition-colors">
                         {item.label}
                       </span>
                       <div className={`w-6 h-6 flex items-center justify-center transition-all duration-500 ${
                         openDropdown === item.label 
-                          ? 'bg-tech-blue text-white rotate-180' 
-                          : 'bg-gray-200 text-gray-500'
+                          ? 'bg-tech-yellow text-tech-navy rotate-180' 
+                          : 'bg-white/20 text-white'
                       }`}>
                         <ChevronDown className="h-3.5 w-3.5" />
                       </div>
@@ -209,12 +209,12 @@ const Navigation = () => {
                           : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <div className="ml-4 pl-4 border-l-2 border-tech-blue/50 space-y-1 py-1">
+                      <div className="ml-4 pl-4 border-l-2 border-white/30 space-y-1 py-1">
                         {item.dropdown.map((subItem, subIndex) => (
                           <button
                             key={subIndex}
                             onClick={subItem.action}
-                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-tech-blue/60 hover:text-tech-blue hover:bg-tech-blue/10 transition-all duration-300 uppercase tracking-wide"
+                            className="block w-full px-4 py-2.5 text-left text-xs font-bold text-white/70 hover:text-tech-yellow hover:bg-white/10 transition-all duration-300 uppercase tracking-wide"
                           >
                             {subItem.label}
                           </button>
@@ -225,7 +225,7 @@ const Navigation = () => {
                 ) : (
                   <button
                     onClick={item.action}
-                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-tech-blue uppercase tracking-wider hover:text-tech-orange hover:bg-tech-blue/5 transition-all duration-300 mb-1"
+                    className="flex items-center w-full px-4 py-3 text-left text-sm font-bold text-white uppercase tracking-wider hover:text-tech-yellow hover:bg-white/10 transition-all duration-300 mb-1"
                   >
                     {item.label}
                   </button>
@@ -235,20 +235,20 @@ const Navigation = () => {
           </div>
 
           {/* Contact & Social Row */}
-          <div className="px-6 py-3 border-t border-gray-200">
+          <div className="px-6 py-3 border-t border-white/20">
             <div className="flex items-center justify-between gap-4 mb-3">
               <a
                 href="https://wa.me/254757033657"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-[#25D366] transition-colors"
+                className="flex items-center gap-2 text-sm font-bold text-white/80 hover:text-[#25D366] transition-colors"
               >
                 <Phone className="h-4 w-4" />
                 <span>+254 757 033657</span>
               </a>
               <a
                 href="mailto:ibrahktech@gmail.com"
-                className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-tech-blue transition-colors"
+                className="flex items-center gap-2 text-sm font-bold text-white/80 hover:text-tech-yellow transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email</span>
