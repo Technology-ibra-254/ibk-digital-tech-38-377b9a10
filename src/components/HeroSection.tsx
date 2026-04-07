@@ -2,7 +2,7 @@ import * as React from 'react';
 import { MapPin } from "lucide-react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { toast } from "sonner";
-import heroBg from "@/assets/ibk-hero-bg.jpg";
+import heroBg from "@/assets/ibk-hero-bg-office.png";
 import profileAbout from "@/assets/ibk-profile-about.jpg";
 
 const scrollingProjects = [
@@ -56,7 +56,7 @@ const HeroSection = () => {
 
             {/* Welcome Badge */}
             <div className="hero-zoom-in" style={{ animationDelay: '0.15s' }}>
-              <span className="inline-block text-tech-yellow text-xs uppercase tracking-[0.25em] font-bold font-nunito border border-tech-yellow/30 px-4 py-1.5">
+              <span className="inline-block text-tech-yellow text-sm md:text-base uppercase tracking-[0.25em] font-extrabold font-poppins border-2 border-tech-yellow/40 px-5 py-2">
                 Welcome to iBK Digital Tech
               </span>
             </div>

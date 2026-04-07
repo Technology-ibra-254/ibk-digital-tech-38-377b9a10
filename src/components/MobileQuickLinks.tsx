@@ -29,7 +29,7 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
 
   return (
     <div 
-      className={`md:hidden bg-tech-red ${
+      className={`bg-tech-red ${
         inline ? '' : 'fixed top-24 left-0 right-0 z-[290]'
       }`}
     >
