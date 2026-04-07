@@ -38,6 +38,7 @@ const ServiceCard = ({
         bg: 'bg-tech-red',
         button: 'bg-tech-red hover:bg-tech-red/90 text-white',
         accent: 'bg-tech-red',
+        iconBg: 'bg-tech-red/10',
       };
       case 'yellow': return {
         icon: 'text-tech-yellow',
@@ -45,6 +46,7 @@ const ServiceCard = ({
         bg: 'bg-tech-yellow',
         button: 'bg-tech-yellow hover:bg-tech-yellow/90 text-black',
         accent: 'bg-tech-yellow',
+        iconBg: 'bg-tech-yellow/10',
       };
       case 'blue': return {
         icon: 'text-tech-blue',
@@ -52,6 +54,7 @@ const ServiceCard = ({
         bg: 'bg-tech-blue',
         button: 'bg-tech-blue hover:bg-tech-blue/90 text-white',
         accent: 'bg-tech-blue',
+        iconBg: 'bg-tech-blue/10',
       };
       case 'navy': return {
         icon: 'text-tech-navy',
@@ -59,6 +62,7 @@ const ServiceCard = ({
         bg: 'bg-tech-navy',
         button: 'bg-tech-navy hover:bg-tech-navy/90 text-white',
         accent: 'bg-tech-navy',
+        iconBg: 'bg-tech-navy/10',
       };
       default: return {
         icon: 'text-tech-red',
@@ -66,6 +70,7 @@ const ServiceCard = ({
         bg: 'bg-tech-red',
         button: 'bg-tech-red hover:bg-tech-red/90 text-white',
         accent: 'bg-tech-red',
+        iconBg: 'bg-tech-red/10',
       };
     }
   };
@@ -89,7 +94,7 @@ const ServiceCard = ({
           
           <div className="relative z-10 h-full flex flex-col justify-center p-8 md:p-12 max-w-xl">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-tech-yellow/20 flex items-center justify-center">
+              <div className="w-12 h-12 bg-tech-yellow/20 flex items-center justify-center">
                 <IconComponent className="h-6 w-6 text-tech-yellow" />
               </div>
               <span className="text-tech-yellow text-sm font-semibold tracking-wider uppercase">Featured</span>
@@ -121,68 +126,71 @@ const ServiceCard = ({
 
   return (
     <Link to={`/services/${serviceId}`} className={`block w-full ${scrollClass}`} style={{ transitionDelay: `${index * 0.1}s` }}>
-      <div className="group relative bg-card border border-border overflow-hidden transition-all duration-400 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+      <div className="group relative bg-card border border-border overflow-hidden transition-all duration-400 hover:shadow-2xl hover:-translate-y-2 cursor-pointer">
         
-        {/* Image Section with overlay */}
-        <div className="relative h-52 overflow-hidden">
+        {/* Image Section */}
+        <div className="relative h-48 overflow-hidden">
           {images.length > 0 && (
             <img 
               src={images[0]} 
               alt={title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
             />
           )}
+          {/* Dark gradient at bottom of image */}
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent" />
           
-          
-          {/* Icon badge */}
-          <div className={`absolute top-3 left-3 w-10 h-10 ${colors.bg} flex items-center justify-center`}>
-            <IconComponent className="h-5 w-5 text-white" />
-          </div>
-
+          {/* Price tag on image */}
+          {price && (
+            <div className="absolute bottom-3 right-3 bg-white dark:bg-card px-3 py-1.5 shadow-lg">
+              <span className="text-sm font-extrabold text-foreground font-poppins">{price}</span>
+              {(() => {
+                const match = price.match(/KES\s*([\d,]+)(?:\s*[–-]\s*([\d,]+))?/);
+                if (!match) return null;
+                const rate = 130;
+                const low = Math.round(parseInt(match[1].replace(/,/g, '')) / rate);
+                const high = match[2] ? Math.round(parseInt(match[2].replace(/,/g, '')) / rate) : null;
+                return (
+                  <span className="block text-[10px] text-muted-foreground font-semibold">
+                    ≈ ${high ? `$${low} – $${high}` : `$${low}`} USD
+                  </span>
+                );
+              })()}
+            </div>
+          )}
         </div>
         
         {/* Content Section */}
-        <div className="p-5">
-          {/* Accent line */}
-          <div className={`w-10 h-0.5 ${colors.bg} mb-3 group-hover:w-16 transition-all duration-300`} />
+        <div className="p-5 relative">
+          {/* Icon + Title row */}
+          <div className="flex items-start gap-3 mb-3">
+            <div className={`w-10 h-10 ${colors.iconBg} flex items-center justify-center flex-shrink-0`}>
+              <IconComponent className={`h-5 w-5 ${colors.icon}`} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-base font-bold text-foreground font-poppins line-clamp-1">
+                {title}
+              </h3>
+              {/* Accent line under title */}
+              <div className={`w-8 h-0.5 ${colors.bg} mt-1.5 group-hover:w-full transition-all duration-500`} />
+            </div>
+          </div>
           
-          <h3 className="text-base font-bold text-foreground mb-2 font-poppins line-clamp-1">
-            {title}
-          </h3>
-          
-          <p className="text-muted-foreground text-sm mb-4 font-nunito leading-relaxed line-clamp-2">
+          <p className="text-muted-foreground text-sm mb-5 font-nunito leading-relaxed line-clamp-2">
             {description}
           </p>
           
-          <div className="flex items-center justify-between gap-3">
-            {/* Price box */}
-            {price && (
-              <span className="inline-block px-4 py-2 text-sm font-bold border-2 border-border bg-transparent text-foreground">
-                {price}
-                {(() => {
-                  const match = price.match(/KES\s*([\d,]+)(?:\s*[–-]\s*([\d,]+))?/);
-                  if (!match) return null;
-                  const rate = 130;
-                  const low = Math.round(parseInt(match[1].replace(/,/g, '')) / rate);
-                  const high = match[2] ? Math.round(parseInt(match[2].replace(/,/g, '')) / rate) : null;
-                  return (
-                    <span className="block text-xs text-muted-foreground mt-0.5">
-                      ≈ ${high ? `$${low} – $${high}` : `$${low}`} USD
-                    </span>
-                  );
-                })()}
-              </span>
-            )}
-
-            {/* Action button box */}
-            <span 
-              className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border-2 ${colors.border} ${colors.icon} group-hover:${colors.bg} group-hover:text-white transition-all duration-300 font-nunito`}
-            >
-              {buttonText}
-              <ArrowRight className="h-4 w-4" />
-            </span>
+          {/* Action button - full width */}
+          <div 
+            className={`flex items-center justify-center gap-2 w-full py-2.5 text-sm font-bold ${colors.button} transition-all duration-300 font-nunito`}
+          >
+            {buttonText}
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
           </div>
         </div>
+
+        {/* Left accent bar */}
+        <div className={`absolute top-0 left-0 w-1 h-0 ${colors.bg} group-hover:h-full transition-all duration-500`} />
       </div>
     </Link>
   );
