@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { MapPin } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { toast } from "sonner";
 import heroBg from "@/assets/ibk-hero-bg-office.png";
@@ -94,8 +95,26 @@ const HeroSection = () => {
               apps to professional branding and online services.
             </p>
 
+            {/* Primary CTA — bold solid button mirroring reference layout */}
+            <div className="hero-zoom-in flex flex-col sm:flex-row gap-3 pt-2" style={{ animationDelay: '0.7s' }}>
+              <Link
+                to="/booking"
+                className="inline-flex items-center justify-center gap-2 bg-tech-red hover:bg-tech-red/90 text-white px-8 py-4 font-bold font-poppins uppercase tracking-wider text-sm transition-colors"
+              >
+                Book a Service
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/my-projects"
+                className="inline-flex items-center justify-center gap-2 bg-tech-yellow hover:bg-tech-yellow/90 text-tech-navy px-8 py-4 font-bold font-poppins uppercase tracking-wider text-sm transition-colors"
+              >
+                Start a Project
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
             {/* Location */}
-            <div className="flex items-center gap-2 text-white/50 hero-zoom-in" style={{ animationDelay: '0.75s' }}>
+            <div className="flex items-center gap-2 text-white/50 hero-zoom-in" style={{ animationDelay: '0.8s' }}>
               <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
               <span className="text-sm font-semibold">Coast, Kenya • Serving Clients Worldwide</span>
             </div>
