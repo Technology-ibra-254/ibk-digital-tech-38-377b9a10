@@ -5,6 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import HelpBandSection from "@/components/HelpBandSection";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 
@@ -32,7 +33,11 @@ const Index = () => {
         <section className="scroll-reveal-up">
           <TestimonialsSection />
         </section>
-        
+
+        <section className="scroll-reveal-up">
+          <HelpBandSection />
+        </section>
+
         <section id="faq" className="scroll-reveal-up">
           <FAQSection />
         </section>
