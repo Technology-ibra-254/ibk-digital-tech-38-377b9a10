@@ -38,7 +38,10 @@ const Index = () => {
           <ToolsSection />
         </section>
 
-        {/* Testimonials — accent stripe top */}
+        {/* Project Store */}
+        <section id="store">
+          <HomeStoreSection />
+        </section>
         <section className="relative bg-tech-navy/[0.03] dark:bg-white/[0.02] border-y border-border/40">
           <TestimonialsSection />
         </section>
