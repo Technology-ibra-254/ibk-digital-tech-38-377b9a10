@@ -102,14 +102,22 @@ const HeroSection = () => {
         {/* ===== Image area ===== */}
         <div className="relative w-full h-[42vh] sm:h-[48vh] md:h-[58vh] overflow-hidden bg-tech-navy">
           {slides.map((s, i) => (
-            <img
+            <div
               key={i}
-              src={s.image}
-              alt={s.title}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                i === active ? "opacity-100" : "opacity-0"
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                i === active ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
-            />
+            >
+              {s.custom ? (
+                s.custom
+              ) : (
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  className="w-full h-full object-cover"
+                />
+              )}
+            </div>
           ))}
         </div>
 
