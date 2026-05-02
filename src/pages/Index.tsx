@@ -5,6 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import HomeStoreSection from "@/components/HomeStoreSection";
 
 const Index = () => {
   return (
