@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImg1 from "@/assets/ibk-hero-bg-office.png";
-import heroImg2 from "@/assets/ibk-company-hero.jpg";
-import heroImg3 from "@/assets/ibk-hero-new-3.jpg";
+import heroImg1 from "@/assets/ibk-hero-shot-1.png";
+import heroImg2 from "@/assets/ibk-hero-shot-2.png";
+import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
 
 type Slide = {
@@ -111,11 +111,16 @@ const HeroSection = () => {
               {s.custom ? (
                 s.custom
               ) : (
-                <img
-                  src={s.image}
-                  alt={s.title}
-                  className="w-full h-full object-cover"
-                />
+                <>
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: 'center top' }}
+                  />
+                  {/* Bottom gradient overlay for smooth blend into panel */}
+                  <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
+                </>
               )}
             </div>
           ))}
