@@ -1,196 +1,197 @@
 import * as React from 'react';
-import { MapPin } from "lucide-react";
-import { useTypingAnimation } from "@/hooks/useTypingAnimation";
-import { toast } from "sonner";
-import heroBg from "@/assets/ibk-hero-bg-office.png";
-import profileAbout from "@/assets/ibk-profile-about.jpg";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { Link } from "react-router-dom";
+import heroImg1 from "@/assets/ibk-hero-bg-office.png";
+import heroImg2 from "@/assets/ibk-company-hero.jpg";
+import heroImg3 from "@/assets/ibk-hero-new-3.jpg";
 
-const scrollingProjects = [
-  { title: 'LECQAY VENTURES', image: '/lovable-uploads/lecqay-construction-new.jpg', link: 'https://lecqayventures.netlify.app/' },
-  { title: 'YB PRINTING', image: '/lovable-uploads/yb-printing-latest.jpg', link: 'https://ybprintingsolutions.netlify.app/' },
-  { title: 'Pokoloko Photography', image: '/lovable-uploads/pokoloko-photography-new.jpg', link: 'https://pokolokophotography.netlify.app/' },
-  { title: 'Kirewe Senior School', image: '/lovable-uploads/9f243561-9cd1-4491-b0e8-a708161f04f4.png', link: 'https://kirewesecondaryschool.netlify.app/' },
-  { title: 'IBsearchAI', image: '/lovable-uploads/ibsearchai-logo.png', link: 'https://ibsearchai.vercel.app' },
-  { title: 'IBlooks Photo Editor', image: '/lovable-uploads/iblooks-photo-editor.jpg', link: 'https://iblooksphotoeditor.vercel.app/' },
-  { title: 'Rahisi Digital', image: '/lovable-uploads/rahisi-digital.jpg', link: 'https://rahisidigital.vercel.app/' },
-  { title: 'ViDownloader', image: '/lovable-uploads/vidownloader-project.jpg', link: 'https://vidownloader.ibkdigitaltech.com' },
-  { title: 'Radio Tech', image: '/lovable-uploads/radiotech-project.jpg', link: 'https://www.radiotech.ibkdigitaltech.com/' },
-  { title: 'iCube', image: '/lovable-uploads/icube-project.jpg', link: 'https://icube.ibkdigitaltech.com/' },
-  { title: 'BazePlay', image: '/lovable-uploads/bazeplay-project.png', link: '#dev' },
-  { title: 'Chamayetu', image: '/lovable-uploads/chamayetu-project.png', link: '#dev' },
-  { title: 'iBlix Movie Streams', image: '/lovable-uploads/iblix-project.png', link: '#dev' },
-  { title: 'MediCare ERP', image: '/lovable-uploads/medicare-project.png', link: '#dev' },
-  { title: 'Noor Qur\'an Audio', image: '/lovable-uploads/noorquran-project.jpg', link: '#dev' },
+type Slide = {
+  image: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  cta: { label: string; to: string };
+  panelClass: string; // bottom panel background
+  textClass: string; // text color on panel
+  ctaClass: string;
+};
+
+const slides: Slide[] = [
+  {
+    image: heroImg1,
+    eyebrow: "iBK Digital Tech",
+    title: "Build a brand that performs from day one",
+    description:
+      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
+    cta: { label: "Explore services", to: "/services" },
+    panelClass: "bg-[#dbe6f3] text-tech-navy",
+    textClass: "text-tech-navy",
+    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
+  },
+  {
+    image: heroImg2,
+    eyebrow: "Start a project",
+    title: "Up to 30% off your first website build",
+    description:
+      "Launch a fast, modern, SEO-ready website with our starter package. Includes hosting setup, custom design, and 1 month of free support.",
+    cta: { label: "Start a project", to: "/booking" },
+    panelClass: "bg-tech-navy text-white",
+    textClass: "text-white",
+    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
+  },
+  {
+    image: heroImg3,
+    eyebrow: "24/7 Tech Support",
+    title: "Real engineers. Under 10 minute response.",
+    description:
+      "From debugging to deployment, our team is on standby around the clock. Get expert hands on your stack whenever you need them.",
+    cta: { label: "Get support", to: "/contact" },
+    panelClass: "bg-[#0a1628] text-white",
+    textClass: "text-white",
+    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
+  },
 ];
 
-const HeroSection = () => {
-  const roles = ['Web Development', 'Mobile Apps', 'Brand Identity', 'Digital Services'];
-  const typedRole = useTypingAnimation(roles, 80, 40, 2000);
+const SLIDE_DURATION = 6000;
 
-  const handleProjectClick = (e: React.MouseEvent, project: typeof scrollingProjects[0]) => {
-    if (project.link === '#dev') {
-      e.preventDefault();
-      toast.info(`🚧 ${project.title} is currently under development. Stay tuned!`, {
-        duration: 3000,
-      });
-    }
+const HeroSection = () => {
+  const [active, setActive] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const [progress, setProgress] = React.useState(0);
+
+  React.useEffect(() => {
+    if (paused) return;
+    setProgress(0);
+    const start = Date.now();
+    const tick = setInterval(() => {
+      const elapsed = Date.now() - start;
+      const p = Math.min(elapsed / SLIDE_DURATION, 1);
+      setProgress(p);
+      if (p >= 1) {
+        setActive((a) => (a + 1) % slides.length);
+      }
+    }, 50);
+    return () => clearInterval(tick);
+  }, [active, paused]);
+
+  const goPrev = () => {
+    setActive((a) => (a - 1 + slides.length) % slides.length);
+  };
+  const goNext = () => {
+    setActive((a) => (a + 1) % slides.length);
   };
 
+  const slide = slides[active];
+
   return (
-    <section id="home" className="relative overflow-hidden bg-tech-navy">
-      
-      {/* ===== HERO WITH FULL BACKGROUND ===== */}
-      <div className="relative min-h-screen flex items-center">
-        {/* Background Image */}
-        <img
-          src={heroBg}
-          alt="iBK Digital Tech Office"
-          className="absolute inset-0 w-full h-full object-cover object-top"
-        />
-        {/* Blue Hard Overlay */}
-        <div className="absolute inset-0 bg-tech-navy/85" />
+    <section id="home" className="relative bg-white dark:bg-background">
+      <div className="relative">
+        {/* ===== Image area ===== */}
+        <div className="relative w-full h-[42vh] sm:h-[48vh] md:h-[58vh] overflow-hidden bg-tech-navy">
+          {slides.map((s, i) => (
+            <img
+              key={i}
+              src={s.image}
+              alt={s.title}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                i === active ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
+        </div>
 
-        {/* Hero Content */}
-        <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 pt-24 md:pt-28 pb-16">
-          <div className="max-w-3xl mx-auto lg:mx-0 space-y-6">
-
-            {/* Welcome Badge */}
-            <div className="hero-zoom-in" style={{ animationDelay: '0.15s' }}>
-              <span className="inline-block text-tech-yellow text-sm md:text-base uppercase tracking-[0.25em] font-extrabold font-poppins border-2 border-tech-yellow/40 px-5 py-2">
-                Welcome to iBK Digital Tech
+        {/* ===== Bottom panel ===== */}
+        <div className={`relative ${slide.panelClass} transition-colors duration-500`}>
+          <div className="container mx-auto px-6 md:px-10 lg:px-16 py-10 md:py-14 lg:py-16 max-w-5xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : 'bg-tech-red'}`} aria-hidden />
+              <span className={`text-sm md:text-base font-bold uppercase tracking-wider font-poppins ${slide.textClass}`}>
+                {slide.eyebrow}
               </span>
             </div>
 
-            {/* Main Heading */}
-            <div className="hero-zoom-in" style={{ animationDelay: '0.3s' }}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.05] tracking-tight font-poppins">
-                Your Vision,
-                <span className="block text-tech-yellow mt-2">Our Expertise.</span>
-              </h1>
-            </div>
+            <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight font-poppins mb-5 ${slide.textClass}`}>
+              {slide.title}
+            </h1>
 
-            {/* Sub-headline */}
-            <div className="hero-zoom-in" style={{ animationDelay: '0.45s' }}>
-              <p className="text-white/80 text-lg sm:text-xl md:text-2xl font-semibold font-nunito leading-snug max-w-2xl">
-                Transform your business and achieve <span className="text-tech-blue font-extrabold">10x growth</span> with our expert digital solutions.
-              </p>
-            </div>
-
-            {/* Typed Services */}
-            <div className="hero-zoom-in" style={{ animationDelay: '0.55s' }}>
-              <div className="flex items-center gap-3">
-                <span className="text-white/40 text-sm uppercase tracking-wider font-bold">Specializing in</span>
-                <span className="text-tech-blue text-lg md:text-xl font-bold">
-                  {typedRole}
-                  <span className="text-tech-yellow ml-0.5 animate-pulse">|</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Company Description */}
-            <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-xl font-nunito font-medium hero-zoom-in" style={{ animationDelay: '0.65s' }}>
-              At <strong className="text-white font-bold">iBK Digital Tech</strong>, we help businesses 
-              and individuals build powerful digital solutions — from custom websites and mobile 
-              apps to professional branding and online services.
+            <p className={`text-base md:text-lg lg:text-xl leading-relaxed font-nunito font-medium mb-8 max-w-3xl ${slide.textClass} opacity-90`}>
+              {slide.description}
             </p>
 
-            {/* Location */}
-            <div className="flex items-center gap-2 text-white/50 hero-zoom-in" style={{ animationDelay: '0.75s' }}>
-              <MapPin className="w-4 h-4 text-tech-yellow" fill="currentColor" />
-              <span className="text-sm font-semibold">Coast, Kenya • Serving Clients Worldwide</span>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      {/* ===== SCROLLING PROJECTS ===== */}
-      <div className="relative z-10 pt-4 pb-6 overflow-hidden">
-        <p className="text-tech-yellow/70 text-[11px] uppercase tracking-[0.2em] text-center mb-2 font-nunito font-bold">Our Projects</p>
-        <p className="text-white/50 text-xs md:text-sm text-center mb-5 font-nunito max-w-lg mx-auto leading-relaxed">Crafting digital experiences that empower brands — from sleek websites to full-scale platforms.</p>
-        <div className="flex animate-scroll-left w-max gap-5">
-          {[...scrollingProjects, ...scrollingProjects].map((project, i) => (
-            <a
-              key={i}
-              href={project.link === '#dev' ? undefined : project.link}
-              target={project.link === '#dev' ? undefined : "_blank"}
-              rel={project.link === '#dev' ? undefined : "noopener noreferrer"}
-              onClick={(e) => handleProjectClick(e, project)}
-              className="flex-shrink-0 group relative cursor-pointer"
+            <Link
+              to={slide.cta.to}
+              className={`inline-flex items-center justify-center w-full md:w-auto md:min-w-[280px] px-8 py-4 text-base md:text-lg font-bold font-poppins transition-colors ${slide.ctaClass}`}
             >
-              <div className="w-[130px] h-[130px] md:w-[160px] md:h-[160px] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow-lg shadow-black/20 group-hover:border-tech-yellow/30 transition-all duration-500">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-xl" />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent pt-6 pb-2 px-1 rounded-b-xl">
-                  <span className="text-white text-[9px] md:text-[11px] font-bold text-center block truncate font-nunito drop-shadow-md">
-                    {project.title}
-                  </span>
-                </div>
+              {slide.cta.label}
+            </Link>
+          </div>
+
+          {/* ===== Carousel controls ===== */}
+          <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl pb-8">
+            <div className="flex items-center justify-between gap-4">
+              <button
+                onClick={goPrev}
+                aria-label="Previous slide"
+                className={`w-11 h-11 rounded-full border-2 flex items-center justify-center transition-colors ${
+                  slide.panelClass.includes('navy') || slide.panelClass.includes('0a1628')
+                    ? 'border-white/40 text-white hover:bg-white/10'
+                    : 'border-tech-navy/40 text-tech-navy hover:bg-tech-navy/10'
+                }`}
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              {/* Progress segments */}
+              <div className="flex-1 flex items-center justify-center gap-2 max-w-xs">
+                {slides.map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-[3px] flex-1 max-w-[60px] overflow-hidden ${
+                      slide.panelClass.includes('navy') || slide.panelClass.includes('0a1628')
+                        ? 'bg-white/20'
+                        : 'bg-tech-navy/20'
+                    }`}
+                  >
+                    <div
+                      className={`h-full transition-all ${
+                        slide.panelClass.includes('navy') || slide.panelClass.includes('0a1628')
+                          ? 'bg-white'
+                          : 'bg-tech-navy'
+                      }`}
+                      style={{
+                        width:
+                          i < active ? '100%' : i === active ? `${progress * 100}%` : '0%',
+                      }}
+                    />
+                  </div>
+                ))}
+
+                <button
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+                  className={`ml-2 w-10 h-10 border-2 flex items-center justify-center transition-colors ${
+                    slide.panelClass.includes('navy') || slide.panelClass.includes('0a1628')
+                      ? 'border-white/40 text-white hover:bg-white/10'
+                      : 'border-tech-navy/40 text-tech-navy hover:bg-tech-navy/10'
+                  }`}
+                >
+                  {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                </button>
               </div>
-            </a>
-          ))}
-        </div>
-      </div>
-      <div className="relative z-10 py-6">
-        <div className="container mx-auto px-6 md:px-8 lg:px-16">
-          <div className="flex items-center gap-4">
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-tech-yellow/40 to-transparent" />
-            <div className="flex gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-tech-yellow/60" />
-              <span className="w-2 h-2 rounded-full bg-tech-blue/60" />
-              <span className="w-2 h-2 rounded-full bg-tech-yellow/60" />
-            </div>
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-tech-yellow/40 to-transparent" />
-          </div>
-        </div>
-      </div>
 
-      {/* ===== ABOUT ME / FOUNDER SECTION ===== */}
-      <div className="container mx-auto px-6 md:px-8 lg:px-16 relative z-10 pb-16 md:pb-20">
-        <div className="w-full grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          
-          {/* Left - Profile Image */}
-          <div className="relative hero-zoom-in" style={{ animationDelay: '0.2s' }}>
-            <div className="relative max-w-md mx-auto lg:mx-0">
-              {/* Glow behind image */}
-              <div className="absolute -inset-2 bg-gradient-to-br from-tech-yellow/20 via-tech-blue/10 to-transparent rounded-2xl blur-xl" />
-              
-              <div className="relative rounded-2xl overflow-hidden border border-white/10">
-                <img
-                  src={profileAbout}
-                  alt="K. Ibrahim - Founder of iBK Digital Tech"
-                  className="w-full h-auto object-cover"
-                />
-                {/* Subtle overlay */}
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-tech-navy/70 to-transparent" />
-              </div>
-              
+              <button
+                onClick={goNext}
+                aria-label="Next slide"
+                className={`w-11 h-11 rounded-full border-2 flex items-center justify-center transition-colors ${
+                  slide.panelClass.includes('navy') || slide.panelClass.includes('0a1628')
+                    ? 'border-white/40 text-white hover:bg-white/10'
+                    : 'border-tech-navy/40 text-tech-navy hover:bg-tech-navy/10'
+                }`}
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
-
-          {/* Right - About Text */}
-          <div className="space-y-5 text-left hero-zoom-in" style={{ animationDelay: '0.4s' }}>
-            <div>
-              <span className="text-tech-yellow text-sm uppercase tracking-widest font-bold mb-2 block font-nunito">Meet the Founder</span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white font-poppins leading-tight">
-                I'm <span className="text-tech-yellow font-extrabold">K. Ibrahim</span>
-              </h2>
-            </div>
-
-            <p className="text-white/70 text-base md:text-lg leading-relaxed font-nunito font-medium">
-              I'm a versatile <strong className="text-white">Full-stack Software Engineer</strong> specializing in high-performance 
-              web and mobile ecosystems. I bridge the gap between robust back-end architecture 
-              and intuitive <strong className="text-white">Human-Computer Interaction (HCI)</strong> to build scalable, reliable digital 
-              solutions that drive business transformation.
-            </p>
-
-
-          </div>
-
         </div>
       </div>
     </section>
