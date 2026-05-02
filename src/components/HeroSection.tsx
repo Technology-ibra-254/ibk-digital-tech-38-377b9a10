@@ -4,9 +4,11 @@ import { Link } from "react-router-dom";
 import heroImg1 from "@/assets/ibk-hero-bg-office.png";
 import heroImg2 from "@/assets/ibk-company-hero.jpg";
 import heroImg3 from "@/assets/ibk-hero-new-3.jpg";
+import HeroProjectsCollage from "./HeroProjectsCollage";
 
 type Slide = {
-  image: string;
+  image?: string;
+  custom?: React.ReactNode;
   eyebrow: string;
   title: string;
   description: string;
