@@ -125,7 +125,7 @@ const HeroSection = () => {
         <div className={`relative ${slide.panelClass} transition-colors duration-500`}>
           <div className="container mx-auto px-6 md:px-10 lg:px-16 py-10 md:py-14 lg:py-16 max-w-5xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : 'bg-tech-red'}`} aria-hidden />
+              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : active === 2 ? 'bg-tech-red' : 'bg-tech-yellow'}`} aria-hidden />
               <span className={`text-sm md:text-base font-bold uppercase tracking-wider font-poppins ${slide.textClass}`}>
                 {slide.eyebrow}
               </span>
