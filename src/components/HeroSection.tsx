@@ -136,7 +136,7 @@ const HeroSection = () => {
               </span>
             </div>
 
-            <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight font-poppins mb-5 ${slide.textClass}`}>
+            <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight font-syne mb-5 ${slide.textClass}`}>
               {slide.title}
             </h1>
 
