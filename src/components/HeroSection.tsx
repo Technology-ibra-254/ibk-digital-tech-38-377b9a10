@@ -52,6 +52,17 @@ const slides: Slide[] = [
     textClass: "text-white",
     ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
   },
+  {
+    custom: <HeroProjectsCollage />,
+    eyebrow: "Our Portfolio",
+    title: "12+ projects shipped across industries",
+    description:
+      "From construction and e-commerce to streaming, fintech and healthcare — explore the full collection of work we've delivered.",
+    cta: { label: "View all projects", to: "/my-projects" },
+    panelClass: "bg-tech-red text-white",
+    textClass: "text-white",
+    ctaClass: "bg-white text-tech-red hover:bg-tech-yellow hover:text-tech-navy",
+  },
 ];
 
 const SLIDE_DURATION = 6000;
