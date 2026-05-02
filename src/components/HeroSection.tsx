@@ -4,9 +4,11 @@ import { Link } from "react-router-dom";
 import heroImg1 from "@/assets/ibk-hero-bg-office.png";
 import heroImg2 from "@/assets/ibk-company-hero.jpg";
 import heroImg3 from "@/assets/ibk-hero-new-3.jpg";
+import HeroProjectsCollage from "./HeroProjectsCollage";
 
 type Slide = {
-  image: string;
+  image?: string;
+  custom?: React.ReactNode;
   eyebrow: string;
   title: string;
   description: string;
@@ -50,6 +52,17 @@ const slides: Slide[] = [
     textClass: "text-white",
     ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
   },
+  {
+    custom: <HeroProjectsCollage />,
+    eyebrow: "Our Portfolio",
+    title: "12+ projects shipped across industries",
+    description:
+      "From construction and e-commerce to streaming, fintech and healthcare — explore the full collection of work we've delivered.",
+    cta: { label: "View all projects", to: "/my-projects" },
+    panelClass: "bg-tech-red text-white",
+    textClass: "text-white",
+    ctaClass: "bg-white text-tech-red hover:bg-tech-yellow hover:text-tech-navy",
+  },
 ];
 
 const SLIDE_DURATION = 6000;
@@ -89,14 +102,22 @@ const HeroSection = () => {
         {/* ===== Image area ===== */}
         <div className="relative w-full h-[42vh] sm:h-[48vh] md:h-[58vh] overflow-hidden bg-tech-navy">
           {slides.map((s, i) => (
-            <img
+            <div
               key={i}
-              src={s.image}
-              alt={s.title}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                i === active ? "opacity-100" : "opacity-0"
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                i === active ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
-            />
+            >
+              {s.custom ? (
+                s.custom
+              ) : (
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  className="w-full h-full object-cover"
+                />
+              )}
+            </div>
           ))}
         </div>
 
@@ -104,7 +125,7 @@ const HeroSection = () => {
         <div className={`relative ${slide.panelClass} transition-colors duration-500`}>
           <div className="container mx-auto px-6 md:px-10 lg:px-16 py-10 md:py-14 lg:py-16 max-w-5xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : 'bg-tech-red'}`} aria-hidden />
+              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : active === 2 ? 'bg-tech-red' : 'bg-tech-yellow'}`} aria-hidden />
               <span className={`text-sm md:text-base font-bold uppercase tracking-wider font-poppins ${slide.textClass}`}>
                 {slide.eyebrow}
               </span>
