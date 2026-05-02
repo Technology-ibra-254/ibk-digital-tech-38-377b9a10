@@ -5,12 +5,9 @@ import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
+import HomeStoreSection from "@/components/HomeStoreSection";
 
 const Index = () => {
-  useScrollReveal();
-
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
       
@@ -20,24 +17,48 @@ const Index = () => {
       
       <main className="pt-[8.5rem] md:pt-24">
         <HeroSection />
-        
-        <section id="services" className="scroll-reveal-up">
+
+        {/* Services — soft warm canvas */}
+        <section
+          id="services"
+          className="relative bg-[#f5f1ea] dark:bg-[#0d1017]"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 0% 0%, hsl(var(--tech-yellow) / 0.08), transparent 40%), radial-gradient(circle at 100% 100%, hsl(var(--tech-blue) / 0.08), transparent 40%)',
+          }}
+        >
           <ServicesSection />
         </section>
-        
-        <section id="tools" className="scroll-reveal-up">
+
+        {/* Tools — diagonal navy band */}
+        <section
+          id="tools"
+          className="relative bg-gradient-to-br from-[#eef2f7] via-white to-[#e6ecf3] dark:from-[#0a1220] dark:via-[#0d1626] dark:to-[#0a1220]"
+        >
           <ToolsSection />
         </section>
-        
-        <section className="scroll-reveal-up">
+
+        {/* Project Store */}
+        <section id="store">
+          <HomeStoreSection />
+        </section>
+        <section className="relative bg-tech-navy/[0.03] dark:bg-white/[0.02] border-y border-border/40">
           <TestimonialsSection />
         </section>
-        
-        <section id="faq" className="scroll-reveal-up">
+
+        {/* FAQ — clean paper */}
+        <section
+          id="faq"
+          className="relative bg-[#fafaf7] dark:bg-[#0b0d12]"
+          style={{
+            backgroundImage:
+              'linear-gradient(180deg, transparent, hsl(var(--tech-red) / 0.04))',
+          }}
+        >
           <FAQSection />
         </section>
-        
-        <section id="contact" className="scroll-reveal-up">
+
+        <section id="contact">
           <Footer />
         </section>
       </main>

@@ -156,10 +156,10 @@ const ServicesSection = () => {
     <section id="services" className="pt-0 pb-8 bg-transparent relative overflow-hidden">
       {/* Title above carousel */}
       <div className="container mx-auto px-4 py-8 text-left md:text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+        <h2 className="text-3xl md:text-5xl font-black text-foreground font-archivo uppercase tracking-tight">
           What I Offer
         </h2>
-        <p className="text-foreground/70 mt-2 text-base md:text-lg">
+        <p className="text-foreground/70 mt-2 text-base md:text-lg font-cormorant italic text-xl md:text-2xl">
           Digital solutions crafted to elevate your brand and grow your business
         </p>
       </div>

@@ -72,9 +72,9 @@ const TechCard = ({ title, description, techId, heroImage, index, buttonText = '
               />
             </div>
           )}
-          <h3 className="text-xl font-bold text-foreground mb-3 font-poppins group-hover:text-tech-navy transition-colors">{title}</h3>
-          <p className="text-foreground/70 leading-relaxed font-nunito">{description}</p>
-          <div className={`mt-4 ${accentColor} text-base font-bold flex items-center gap-2 font-nunito`}>
+          <h3 className="text-xl font-bold text-foreground mb-3 font-space group-hover:text-tech-navy transition-colors">{title}</h3>
+          <p className="text-foreground/70 leading-relaxed font-manrope">{description}</p>
+          <div className={`mt-4 ${accentColor} text-base font-bold flex items-center gap-2 font-mono uppercase tracking-wide`}>
             {buttonText}
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </div>
@@ -306,8 +306,8 @@ const ToolsSection = () => {
     <section className="pt-8 pb-20 bg-transparent relative overflow-hidden">
       {/* Header above image */}
       <div className="container mx-auto px-4 mb-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground font-poppins text-left md:text-center">
-          Tech Stack & Skills
+        <h2 className="text-3xl md:text-5xl font-bold text-foreground font-bebas tracking-wide text-left md:text-center uppercase">
+          Tech Stack &amp; Skills
         </h2>
       </div>
 
@@ -333,7 +333,7 @@ const ToolsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Description below image */}
         <div className="text-left md:text-center mb-12">
-          <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-nunito">
+          <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-manrope">
             Mastering industry-leading tools and programming languages to deliver 
             exceptional digital solutions tailored to your needs.
           </p>
@@ -357,7 +357,7 @@ const ToolsSection = () => {
               {category.heroImages && category.heroImages.length > 0 && (
                 <CategoryCarousel images={category.heroImages} categoryName={category.category} />
               )}
-              <h3 className={`text-2xl md:text-3xl font-bold ${category.categoryColor} mb-8 text-left font-poppins`}>
+              <h3 className={`text-2xl md:text-3xl font-bold ${category.categoryColor} mb-8 text-left font-dmserif`}>
                 {category.category}
               </h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

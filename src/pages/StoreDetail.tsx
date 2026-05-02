@@ -1,0 +1,157 @@
+import { useParams, Link } from "react-router-dom";
+import { Star, Download, ExternalLink, Share2, Check, ChevronLeft } from "lucide-react";
+import { toast } from "sonner";
+import Navigation from "@/components/Navigation";
+import SubpageFooter from "@/components/SubpageFooter";
+import { storeProjects } from "@/data/storeProjects";
+
+const StoreDetail = () => {
+  const { projectId } = useParams();
+  const project = storeProjects.find((p) => p.id === projectId);
+
+  if (!project) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="fixed top-0 left-0 right-0 z-[100]">
+          <Navigation />
+        </div>
+        <main className="pt-[8.5rem] md:pt-24 container mx-auto px-4 py-20 text-center">
+          <h1 className="font-archivo text-3xl uppercase mb-4">Project not found</h1>
+          <Link to="/store" className="text-tech-blue font-bold underline">Back to store</Link>
+        </main>
+      </div>
+    );
+  }
+
+  const handleAction = () => {
+    if (project.link === '#') {
+      toast.info(`🚧 ${project.title} is currently in development. Stay tuned!`, { duration: 3000 });
+      return;
+    }
+    window.open(project.link, '_blank', 'noopener,noreferrer');
+  };
+
+  const isApp = project.type === 'app';
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="fixed top-0 left-0 right-0 z-[100]">
+        <Navigation />
+      </div>
+
+      <main className="pt-[8.5rem] md:pt-24">
+        {/* ===== Banner ===== */}
+        <section className="relative h-48 md:h-64 overflow-hidden bg-tech-navy">
+          <img src={project.banner} alt="" className="w-full h-full object-cover opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
+        </section>
+
+        {/* ===== Header card ===== */}
+        <section className="container mx-auto px-4 -mt-16 relative z-10">
+          <Link to="/store" className="inline-flex items-center gap-1 text-sm font-bold text-foreground/70 hover:text-tech-blue mb-4 font-mono">
+            <ChevronLeft className="w-4 h-4" /> STORE
+          </Link>
+
+          <div className="flex flex-col md:flex-row gap-6 items-start">
+            {/* Icon */}
+            <div className={`w-28 h-28 md:w-36 md:h-36 ${project.iconBg} overflow-hidden flex-shrink-0 shadow-xl`}>
+              <img src={project.icon} alt={project.title} className="w-full h-full object-cover" />
+            </div>
+
+            {/* Title block */}
+            <div className="flex-1 min-w-0">
+              <h1 className="font-archivo text-3xl md:text-5xl uppercase tracking-tight leading-none text-foreground mb-2">
+                {project.title}
+              </h1>
+              <p className="font-outfit text-tech-blue font-bold text-sm mb-4">{project.developer}</p>
+
+              {/* Stats row */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground/70 font-mono">
+                <span className="flex items-center gap-1">
+                  <Star className="w-4 h-4 fill-tech-yellow text-tech-yellow" />
+                  <strong className="text-foreground">{project.rating}</strong>
+                  <span className="text-xs">({project.reviews})</span>
+                </span>
+                <span><strong className="text-foreground">{project.category}</strong></span>
+                <span className="px-2 py-0.5 bg-muted text-foreground text-xs uppercase">{project.size}</span>
+              </div>
+
+              {/* Action buttons */}
+              <div className="flex flex-wrap gap-3 mt-5">
+                <button
+                  onClick={handleAction}
+                  className="inline-flex items-center gap-2 px-8 py-3 bg-tech-blue text-white font-bold font-poppins hover:bg-tech-blue/90 transition-colors"
+                >
+                  {isApp ? (
+                    <>
+                      <Download className="w-4 h-4" />
+                      {project.link === '#' ? 'Coming Soon' : 'Install'}
+                    </>
+                  ) : (
+                    <>
+                      <ExternalLink className="w-4 h-4" />
+                      {project.link === '#' ? 'Coming Soon' : 'Open Live'}
+                    </>
+                  )}
+                </button>
+                <button
+                  onClick={() => {
+                    navigator.clipboard?.writeText(window.location.href);
+                    toast.success('Link copied');
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-3 border-2 border-foreground/20 text-foreground font-bold font-poppins hover:border-tech-blue hover:text-tech-blue transition-colors"
+                >
+                  <Share2 className="w-4 h-4" /> Share
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== About + Features ===== */}
+        <section className="container mx-auto px-4 py-12">
+          <div className="grid md:grid-cols-3 gap-10">
+            <div className="md:col-span-2">
+              <h2 className="font-bebas text-2xl tracking-wide text-foreground mb-3">ABOUT THIS {isApp ? 'APP' : 'PROJECT'}</h2>
+              <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8">{project.description}</p>
+
+              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">SCREENSHOT</h3>
+              <div className="overflow-hidden border border-border">
+                <img src={project.banner} alt={project.title} className="w-full h-auto object-cover" />
+              </div>
+            </div>
+
+            <aside>
+              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">FEATURES</h3>
+              <ul className="space-y-2 mb-8">
+                {project.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 font-outfit text-sm text-foreground/80">
+                    <Check className="w-4 h-4 text-tech-blue mt-0.5 flex-shrink-0" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">TAGS</h3>
+              <div className="flex flex-wrap gap-2 mb-8">
+                {project.tags.map((t) => (
+                  <span key={t} className="px-2.5 py-1 bg-muted text-foreground text-xs font-mono uppercase">{t}</span>
+                ))}
+              </div>
+
+              <div className="bg-muted p-4 border-l-4 border-tech-blue">
+                <p className="text-xs font-mono uppercase text-muted-foreground mb-1">Developer</p>
+                <p className="font-poppins font-bold text-foreground">{project.developer}</p>
+                <p className="text-xs text-muted-foreground mt-1">Coast, Kenya</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <SubpageFooter />
+      </main>
+    </div>
+  );
+};
+
+export default StoreDetail;

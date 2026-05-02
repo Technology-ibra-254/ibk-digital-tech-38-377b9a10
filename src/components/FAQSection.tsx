@@ -41,12 +41,12 @@ const FAQSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-left md:text-center mb-16 animate-slide-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 font-anton uppercase tracking-wide">
             <span className="text-foreground dark:bg-gradient-to-r dark:from-primary dark:via-tech-accent dark:to-tech-violet dark:bg-clip-text dark:text-transparent">
               Frequently Asked Questions
             </span>
           </h2>
-          <p className="text-xl text-foreground/70 max-w-2xl mx-auto">
+          <p className="text-xl text-foreground/70 max-w-2xl mx-auto font-sora">
             Get answers to common questions about my services and processes.
           </p>
         </div>
