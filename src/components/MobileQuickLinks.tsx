@@ -9,18 +9,28 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
   const location = useLocation();
 
   const links = [
-    { label: "Services", path: "/services", scrollId: "services" },
+    { label: "Services", path: "/", scrollId: "services" },
     { label: "Projects", path: "/store" },
+    { label: "Profile", path: "/profile" },
     { label: "Booking", path: "/send-message" },
     { label: "FAQs", path: "/faq", scrollId: "faq" },
     { label: "Terms", path: "/terms-of-service" },
   ];
 
   const handleClick = (link: typeof links[0]) => {
-    if (link.scrollId && location.pathname === "/") {
-      const el = document.getElementById(link.scrollId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+    if (link.scrollId) {
+      if (location.pathname === "/") {
+        const el = document.getElementById(link.scrollId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      } else {
+        navigate("/");
+        setTimeout(() => {
+          const el = document.getElementById(link.scrollId!);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 150);
         return;
       }
     }
@@ -30,7 +40,7 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
   return (
     <div 
       className={`bg-tech-red ${
-        inline ? '' : 'fixed top-24 left-0 right-0 z-[290]'
+        inline ? '' : 'fixed top-16 left-0 right-0 z-[290]'
       }`}
     >
       <div className="flex items-center justify-center gap-1 px-2 py-2 overflow-x-auto scrollbar-hide">

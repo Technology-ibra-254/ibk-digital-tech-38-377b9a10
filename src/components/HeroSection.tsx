@@ -63,9 +63,35 @@ const slides: Slide[] = [
     textClass: "text-white",
     ctaClass: "bg-white text-tech-red hover:bg-tech-yellow hover:text-tech-navy",
   },
+  {
+    custom: (
+      <div className="relative w-full h-full bg-gradient-to-br from-tech-navy via-[#0a1628] to-tech-blue overflow-hidden">
+        <div className="absolute inset-0 opacity-20"
+          style={{ backgroundImage: 'radial-gradient(circle at 20% 30%, hsl(var(--tech-yellow)), transparent 45%), radial-gradient(circle at 80% 70%, hsl(var(--tech-red)), transparent 45%)' }}
+        />
+        <div className="relative h-full flex items-center justify-center px-6">
+          <div className="text-center max-w-2xl">
+            <img src="/lovable-uploads/051699b6-abfd-4bab-9db9-29644e06a8af.png" alt="K. Ibrahim, Founder"
+              className="w-28 h-28 md:w-36 md:h-36 mx-auto rounded-2xl object-cover ring-4 ring-tech-yellow shadow-2xl mb-4" />
+            <div className="font-poppins text-xs md:text-sm uppercase tracking-[0.3em] text-tech-yellow mb-2">The Foundation</div>
+            <div className="font-syne text-2xl md:text-4xl font-black text-white leading-tight">K. Ibrahim</div>
+            <div className="font-nunito text-sm md:text-base text-white/80 mt-1">Founder · iBK Digital Tech</div>
+          </div>
+        </div>
+      </div>
+    ),
+    eyebrow: "Meet the Founder",
+    title: "The vision behind iBK Digital Tech",
+    description:
+      "Engineered by K. Ibrahim — a full-stack engineer and HCI specialist building digital products from the coast of Kenya to the world.",
+    cta: { label: "View founder profile", to: "/profile" },
+    panelClass: "bg-tech-yellow text-tech-navy",
+    textClass: "text-tech-navy",
+    ctaClass: "bg-tech-navy text-white hover:bg-tech-red",
+  },
 ];
 
-const SLIDE_DURATION = 6000;
+const SLIDE_DURATION = 8000;
 
 const HeroSection = () => {
   const [active, setActive] = React.useState(0);
@@ -130,7 +156,7 @@ const HeroSection = () => {
         <div className={`relative ${slide.panelClass} transition-colors duration-500`}>
           <div className="container mx-auto px-6 md:px-10 lg:px-16 py-10 md:py-14 lg:py-16 max-w-5xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : active === 2 ? 'bg-tech-red' : 'bg-tech-yellow'}`} aria-hidden />
+              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : active === 2 ? 'bg-tech-red' : active === 3 ? 'bg-tech-yellow' : 'bg-tech-red'}`} aria-hidden />
               <span className={`text-sm md:text-base font-bold uppercase tracking-wider font-poppins ${slide.textClass}`}>
                 {slide.eyebrow}
               </span>

@@ -31,6 +31,7 @@ const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = React.lazy(() => import("./pages/TermsOfService"));
 const Store = React.lazy(() => import("./pages/Store"));
 const StoreDetail = React.lazy(() => import("./pages/StoreDetail"));
+const Profile = React.lazy(() => import("./pages/Profile"));
 const queryClient = new QueryClient();
 
 const AppContent = () => {
@@ -59,6 +60,7 @@ const AppContent = () => {
             <Route path="/terms-of-service" element={<LazyPage><TermsOfService /></LazyPage>} />
             <Route path="/store" element={<LazyPage><Store /></LazyPage>} />
             <Route path="/store/:projectId" element={<LazyPage><StoreDetail /></LazyPage>} />
+            <Route path="/profile" element={<LazyPage><Profile /></LazyPage>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<LazyPage><NotFound /></LazyPage>} />
           </Routes>
