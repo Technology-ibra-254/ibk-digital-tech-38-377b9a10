@@ -79,20 +79,15 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[300] shadow-lg bg-white dark:bg-black">
+      <nav className="fixed top-0 w-full z-[300] shadow-md bg-white">
         <div className="container mx-auto px-4 relative">
-          <div className="flex items-center justify-between h-24">
+          <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <div className="flex items-center relative h-24">
+            <div className="flex items-center relative h-16">
               <img 
                 src="/lovable-uploads/ibk-logo-light.png" 
                 alt="IBK Digital Tech" 
-                className="h-20 w-auto object-contain dark:hidden -mt-1"
-              />
-              <img 
-                src="/lovable-uploads/ibk-logo-dark.png" 
-                alt="IBK Digital Tech" 
-                className="h-20 w-auto object-contain hidden dark:block -mt-1"
+                className="h-10 md:h-12 w-auto object-contain"
               />
             </div>
 
