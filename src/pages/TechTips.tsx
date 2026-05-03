@@ -116,7 +116,7 @@ const TechTips = () => {
       </section>
 
       {/* Tips Grid */}
-      <section className="py-12 md:py-16 scroll-zoom-in">
+      <section className="pt-[6.5rem] md:pt-20 pb-10 scroll-zoom-in">
         <div className="container mx-auto px-4">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {techTips.map((tip, index) => (
