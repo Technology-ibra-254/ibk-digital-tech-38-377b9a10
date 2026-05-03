@@ -60,8 +60,19 @@ html {
 All colors MUST be HSL.
 */
 
-/* Scroll Reveal Animations - Smooth entrance effects */
-.scroll-reveal {
+/* Scroll Reveal Animations - DISABLED (content always visible) */
+.scroll-reveal,
+.scroll-reveal-left,
+.scroll-reveal-right,
+.scroll-reveal-scale,
+.scroll-reveal-up,
+.scroll-reveal-fade,
+.scroll-zoom-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.scroll-reveal-legacy {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
