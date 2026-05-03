@@ -14,7 +14,7 @@ const CategoryTabs = () => {
     services: "/services",
     booking: "/booking",
     faq: "/faq",
-    projects: "/my-projects",
+    projects: "/store",
     message: "/send-message",
   };
 
