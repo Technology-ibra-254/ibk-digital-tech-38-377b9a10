@@ -10,7 +10,7 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
 
   const links = [
     { label: "Services", path: "/services", scrollId: "services" },
-    { label: "Projects", path: "/my-projects" },
+    { label: "Projects", path: "/store" },
     { label: "Booking", path: "/send-message" },
     { label: "FAQs", path: "/faq", scrollId: "faq" },
     { label: "Terms", path: "/terms-of-service" },

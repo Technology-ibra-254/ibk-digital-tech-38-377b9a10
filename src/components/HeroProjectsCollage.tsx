@@ -53,7 +53,7 @@ const HeroProjectsCollage = () => {
               Construction, e-commerce, streaming, fintech, healthcare, government — see what we've built.
             </p>
             <Link
-              to="/my-projects"
+              to="/store"
               className="inline-flex items-center gap-2 bg-tech-yellow text-tech-navy hover:bg-white px-5 py-2.5 text-sm md:text-base font-bold font-poppins transition-colors"
             >
               View all projects <ArrowRight className="w-4 h-4" />

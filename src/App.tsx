@@ -23,7 +23,7 @@ const Services = React.lazy(() => import("./pages/Services"));
 const Booking = React.lazy(() => import("./pages/Booking"));
 const FAQ = React.lazy(() => import("./pages/FAQ"));
 const Contact = React.lazy(() => import("./pages/Contact"));
-const MyProjects = React.lazy(() => import("./pages/MyProjects"));
+
 const ServiceDetail = React.lazy(() => import("./pages/ServiceDetail"));
 const TechDetail = React.lazy(() => import("./pages/TechDetail"));
 const TechTips = React.lazy(() => import("./pages/TechTips"));
@@ -51,7 +51,7 @@ const AppContent = () => {
             <Route path="/booking" element={<LazyPage><Booking /></LazyPage>} />
             <Route path="/faq" element={<LazyPage><FAQ /></LazyPage>} />
             <Route path="/contact" element={<LazyPage><Contact /></LazyPage>} />
-            <Route path="/my-projects" element={<LazyPage><MyProjects /></LazyPage>} />
+            
             <Route path="/tech-tips" element={<LazyPage><TechTips /></LazyPage>} />
             <Route path="/streaming" element={<LazyPage><Streaming /></LazyPage>} />
             <Route path="/send-message" element={<LazyPage><SendMessage /></LazyPage>} />

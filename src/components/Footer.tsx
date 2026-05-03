@@ -23,7 +23,7 @@ const Footer = () => {
   ];
 
   const quickLinks = [
-    { name: "My Projects", href: "/my-projects" },
+    { name: "Project Store", href: "/store" },
     { name: "Tech Tips", href: "/tech-tips" },
     { name: "Book a Service", href: "/send-message" },
   ];

@@ -58,7 +58,7 @@ const slides: Slide[] = [
     title: "12+ projects shipped across industries",
     description:
       "From construction and e-commerce to streaming, fintech and healthcare — explore the full collection of work we've delivered.",
-    cta: { label: "View all projects", to: "/my-projects" },
+    cta: { label: "View all projects", to: "/store" },
     panelClass: "bg-tech-red text-white",
     textClass: "text-white",
     ctaClass: "bg-white text-tech-red hover:bg-tech-yellow hover:text-tech-navy",

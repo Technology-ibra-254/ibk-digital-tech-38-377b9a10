@@ -69,7 +69,7 @@ const Navigation = () => {
       label: "EXPLORE",
       dropdown: [
         { label: "STREAMING HUB", action: () => handleNavigation('/streaming') },
-        { label: "MY LIVE PROJECTS", action: () => handleNavigation('/my-projects') },
+        { label: "PROJECT STORE", action: () => handleNavigation('/store') },
         { label: "TECH TIPS", action: () => handleNavigation('/tech-tips') },
         { label: "TECH STACK", action: () => scrollToSection('tools') },
       ]
@@ -117,7 +117,7 @@ const Navigation = () => {
                 STREAMING HUB
               </button>
               <button
-                onClick={() => window.location.href = '/my-projects'}
+                onClick={() => window.location.href = '/store'}
                 className="text-black dark:text-white hover:text-tech-orange transition-colors font-bold text-sm uppercase tracking-wider"
               >
                 PROJECTS
