@@ -94,29 +94,26 @@ const Store = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 md:gap-4">
               {filtered.map((p) => (
                 <Link
                   key={p.id}
                   to={`/store/${p.id}`}
                   className="group flex flex-col items-center text-center"
                 >
-                  <div className={`relative w-full aspect-square overflow-hidden ${p.iconBg} mb-2 transition-transform duration-200 group-active:scale-95`}>
+                  <div className={`relative w-full aspect-square overflow-hidden rounded-2xl ${p.iconBg} mb-2 transition-transform duration-200 group-active:scale-95 shadow-md`}>
                     <img
                       src={p.icon}
                       alt={p.title}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
-                    <span className="absolute top-1 right-1 px-1.5 py-0.5 bg-black/70 text-white text-[9px] font-mono uppercase">
-                      {p.size}
-                    </span>
                   </div>
-                  <h3 className="font-poppins text-sm font-semibold text-foreground line-clamp-1 w-full">
+                  <h3 className="font-poppins text-xs font-semibold text-foreground line-clamp-1 w-full">
                     {p.title}
                   </h3>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground font-mono">
-                    <Star className="w-3 h-3 fill-tech-yellow text-tech-yellow" />
+                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground font-mono">
+                    <Star className="w-2.5 h-2.5 fill-tech-yellow text-tech-yellow" />
                     {p.rating}
                   </div>
                 </Link>
