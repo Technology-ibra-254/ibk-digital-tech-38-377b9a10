@@ -27,7 +27,9 @@ const Index = () => {
               'radial-gradient(circle at 0% 0%, hsl(var(--tech-yellow) / 0.08), transparent 40%), radial-gradient(circle at 100% 100%, hsl(var(--tech-blue) / 0.08), transparent 40%)',
           }}
         >
-          <ServicesSection />
+          <div className="animate-fade-in [animation-duration:700ms] [animation-delay:100ms] [animation-fill-mode:both]">
+            <ServicesSection />
+          </div>
         </section>
 
         {/* Tools — diagonal navy band */}
@@ -35,7 +37,9 @@ const Index = () => {
           id="tools"
           className="relative bg-gradient-to-br from-[#eef2f7] via-white to-[#e6ecf3] dark:from-[#0a1220] dark:via-[#0d1626] dark:to-[#0a1220]"
         >
-          <ToolsSection />
+          <div className="animate-fade-in [animation-duration:700ms] [animation-delay:250ms] [animation-fill-mode:both]">
+            <ToolsSection />
+          </div>
         </section>
 
         {/* Project Store */}
@@ -43,7 +47,9 @@ const Index = () => {
           <HomeStoreSection />
         </section>
         <section className="relative bg-tech-navy/[0.03] dark:bg-white/[0.02] border-y border-border/40">
-          <TestimonialsSection />
+          <div className="animate-fade-in [animation-duration:700ms] [animation-delay:400ms] [animation-fill-mode:both]">
+            <TestimonialsSection />
+          </div>
         </section>
 
         {/* FAQ — clean paper */}
