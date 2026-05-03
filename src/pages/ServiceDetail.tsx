@@ -463,7 +463,7 @@ const ServiceDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-36 pb-16 relative overflow-hidden scroll-reveal-up">
+      <section className="pt-24 pb-16 relative overflow-hidden scroll-reveal-up">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${service.heroImage})` }}

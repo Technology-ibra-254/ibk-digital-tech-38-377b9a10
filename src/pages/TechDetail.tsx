@@ -809,7 +809,7 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-36 pb-16 relative overflow-hidden scroll-reveal-up">
+      <section className="pt-24 pb-16 relative overflow-hidden scroll-reveal-up">
         {/* Background Image */}
         {tech.heroImage && (
           <div 
