@@ -6,9 +6,17 @@ import heroImg2 from "@/assets/ibk-hero-shot-2.png";
 import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
 
+type ImageOverlay = {
+  kicker: string;
+  heading: string;
+  sub: string;
+  fontClass?: string;
+};
+
 type Slide = {
   image?: string;
   custom?: React.ReactNode;
+  imageOverlay?: ImageOverlay;
   eyebrow: string;
   title: string;
   description: string;
@@ -20,15 +28,21 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: heroImg1,
-    eyebrow: "iBK Digital Tech",
-    title: "Build a brand that performs from day one",
+    image: heroImg3,
+    imageOverlay: {
+      kicker: "Always On · Coast, Kenya",
+      heading: "Engineering you can call at 3 AM.",
+      sub: "Real engineers, real response times — under 10 minutes, day or night.",
+      fontClass: "font-syne",
+    },
+    eyebrow: "24/7 Tech Support",
+    title: "Real engineers. Under 10 minute response.",
     description:
-      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
-    cta: { label: "Explore services", to: "/services" },
-    panelClass: "bg-[#dbe6f3] text-tech-navy",
-    textClass: "text-tech-navy",
-    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
+      "From debugging to deployment, our team is on standby around the clock. Get expert hands on your stack whenever you need them.",
+    cta: { label: "Get support", to: "/contact" },
+    panelClass: "bg-[#0a1628] text-white",
+    textClass: "text-white",
+    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
   },
   {
     image: heroImg2,
@@ -42,15 +56,21 @@ const slides: Slide[] = [
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
-    image: heroImg3,
-    eyebrow: "24/7 Tech Support",
-    title: "Real engineers. Under 10 minute response.",
+    image: heroImg1,
+    imageOverlay: {
+      kicker: "Karibu · Welcome",
+      heading: "Hello, we're iBK Digital Tech.",
+      sub: "Brands, websites and apps engineered to perform — from Coast, Kenya to the world.",
+      fontClass: "font-syne",
+    },
+    eyebrow: "iBK Digital Tech",
+    title: "Build a brand that performs from day one",
     description:
-      "From debugging to deployment, our team is on standby around the clock. Get expert hands on your stack whenever you need them.",
-    cta: { label: "Get support", to: "/contact" },
-    panelClass: "bg-[#0a1628] text-white",
-    textClass: "text-white",
-    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
+      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
+    cta: { label: "Explore services", to: "/services" },
+    panelClass: "bg-[#dbe6f3] text-tech-navy",
+    textClass: "text-tech-navy",
+    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
     custom: <HeroProjectsCollage />,
@@ -146,6 +166,27 @@ const HeroSection = () => {
                   />
                   {/* Bottom gradient overlay for smooth blend into panel */}
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
+                  {/* Left-to-center text overlay */}
+                  {s.imageOverlay && (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
+                          <div className="max-w-xl text-left text-white">
+                            <div className="font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3">
+                              {s.imageOverlay.kicker}
+                            </div>
+                            <h2 className={`${s.imageOverlay.fontClass ?? 'font-syne'} text-2xl sm:text-3xl md:text-5xl font-black leading-[1.05] drop-shadow-lg`}>
+                              {s.imageOverlay.heading}
+                            </h2>
+                            <p className="font-nunito text-sm md:text-base mt-3 text-white/90 max-w-md drop-shadow">
+                              {s.imageOverlay.sub}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </>
               )}
             </div>
