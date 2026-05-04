@@ -31,19 +31,19 @@ const slides: Slide[] = [
   {
     image: heroFounder,
     imageOverlay: {
-      kicker: "Meet the Founder · K. Ibrahim",
-      heading: "Heads down. Code up.",
-      sub: "Full-stack engineer & HCI specialist building software that performs — from Coast, Kenya.",
+      kicker: "Karibu · Welcome",
+      heading: "Hello, we're iBK Digital Tech.",
+      sub: "Brands, websites and apps engineered to perform — from Coast, Kenya to the world.",
       fontClass: "font-syne",
     },
-    eyebrow: "The Founder",
-    title: "K. Ibrahim — Full-stack Engineer",
+    eyebrow: "iBK Digital Tech",
+    title: "Build a brand that performs from day one",
     description:
-      "Founder of iBK Digital Tech. Crafting brands, websites and apps with a relentless focus on performance and human-centered design.",
-    cta: { label: "View profile", to: "/profile" },
-    panelClass: "bg-[#0a1628] text-white",
-    textClass: "text-white",
-    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
+      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
+    cta: { label: "Explore services", to: "/services" },
+    panelClass: "bg-[#dbe6f3] text-tech-navy",
+    textClass: "text-tech-navy",
+    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
     image: heroImg3,
@@ -75,16 +75,10 @@ const slides: Slide[] = [
   },
   {
     image: heroImg1,
-    imageOverlay: {
-      kicker: "Karibu · Welcome",
-      heading: "Hello, we're iBK Digital Tech.",
-      sub: "Brands, websites and apps engineered to perform — from Coast, Kenya to the world.",
-      fontClass: "font-syne",
-    },
     eyebrow: "iBK Digital Tech",
-    title: "Build a brand that performs from day one",
+    title: "Brands engineered to perform",
     description:
-      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
+      "Custom websites, mobile apps, and brand identity — designed in Coast, Kenya, delivered worldwide.",
     cta: { label: "Explore services", to: "/services" },
     panelClass: "bg-[#dbe6f3] text-tech-navy",
     textClass: "text-tech-navy",
