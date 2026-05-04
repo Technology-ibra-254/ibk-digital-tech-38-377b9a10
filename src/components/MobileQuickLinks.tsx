@@ -40,7 +40,7 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
   return (
     <div 
       className={`bg-tech-red ${
-        inline ? '' : 'fixed top-16 left-0 right-0 z-[290]'
+        inline ? '' : 'fixed top-20 left-0 right-0 z-[290]'
       }`}
     >
       <div className="flex items-center justify-center gap-1 px-2 py-2 overflow-x-auto scrollbar-hide">
