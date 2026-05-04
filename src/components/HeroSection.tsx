@@ -166,6 +166,27 @@ const HeroSection = () => {
                   />
                   {/* Bottom gradient overlay for smooth blend into panel */}
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
+                  {/* Left-to-center text overlay */}
+                  {s.imageOverlay && (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
+                          <div className="max-w-xl text-left text-white">
+                            <div className="font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3">
+                              {s.imageOverlay.kicker}
+                            </div>
+                            <h2 className={`${s.imageOverlay.fontClass ?? 'font-syne'} text-2xl sm:text-3xl md:text-5xl font-black leading-[1.05] drop-shadow-lg`}>
+                              {s.imageOverlay.heading}
+                            </h2>
+                            <p className="font-nunito text-sm md:text-base mt-3 text-white/90 max-w-md drop-shadow">
+                              {s.imageOverlay.sub}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </>
               )}
             </div>
