@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import heroImg1 from "@/assets/ibk-hero-shot-1.png";
 import heroImg2 from "@/assets/ibk-hero-shot-2.png";
 import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
+import heroFounder from "@/assets/hero-founder.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
 
 type ImageOverlay = {
@@ -27,6 +28,23 @@ type Slide = {
 };
 
 const slides: Slide[] = [
+  {
+    image: heroFounder,
+    imageOverlay: {
+      kicker: "Meet the Founder · K. Ibrahim",
+      heading: "Heads down. Code up.",
+      sub: "Full-stack engineer & HCI specialist building software that performs — from Coast, Kenya.",
+      fontClass: "font-syne",
+    },
+    eyebrow: "The Founder",
+    title: "K. Ibrahim — Full-stack Engineer",
+    description:
+      "Founder of iBK Digital Tech. Crafting brands, websites and apps with a relentless focus on performance and human-centered design.",
+    cta: { label: "View profile", to: "/profile" },
+    panelClass: "bg-[#0a1628] text-white",
+    textClass: "text-white",
+    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
+  },
   {
     image: heroImg3,
     imageOverlay: {
