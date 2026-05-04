@@ -6,9 +6,17 @@ import heroImg2 from "@/assets/ibk-hero-shot-2.png";
 import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
 
+type ImageOverlay = {
+  kicker: string;
+  heading: string;
+  sub: string;
+  fontClass?: string;
+};
+
 type Slide = {
   image?: string;
   custom?: React.ReactNode;
+  imageOverlay?: ImageOverlay;
   eyebrow: string;
   title: string;
   description: string;
@@ -20,15 +28,21 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: heroImg1,
-    eyebrow: "iBK Digital Tech",
-    title: "Build a brand that performs from day one",
+    image: heroImg3,
+    imageOverlay: {
+      kicker: "Always On · Coast, Kenya",
+      heading: "Engineering you can call at 3 AM.",
+      sub: "Real engineers, real response times — under 10 minutes, day or night.",
+      fontClass: "font-syne",
+    },
+    eyebrow: "24/7 Tech Support",
+    title: "Real engineers. Under 10 minute response.",
     description:
-      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
-    cta: { label: "Explore services", to: "/services" },
-    panelClass: "bg-[#dbe6f3] text-tech-navy",
-    textClass: "text-tech-navy",
-    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
+      "From debugging to deployment, our team is on standby around the clock. Get expert hands on your stack whenever you need them.",
+    cta: { label: "Get support", to: "/contact" },
+    panelClass: "bg-[#0a1628] text-white",
+    textClass: "text-white",
+    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
   },
   {
     image: heroImg2,
@@ -42,15 +56,21 @@ const slides: Slide[] = [
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
-    image: heroImg3,
-    eyebrow: "24/7 Tech Support",
-    title: "Real engineers. Under 10 minute response.",
+    image: heroImg1,
+    imageOverlay: {
+      kicker: "Karibu · Welcome",
+      heading: "Hello, we're iBK Digital Tech.",
+      sub: "Brands, websites and apps engineered to perform — from Coast, Kenya to the world.",
+      fontClass: "font-syne",
+    },
+    eyebrow: "iBK Digital Tech",
+    title: "Build a brand that performs from day one",
     description:
-      "From debugging to deployment, our team is on standby around the clock. Get expert hands on your stack whenever you need them.",
-    cta: { label: "Get support", to: "/contact" },
-    panelClass: "bg-[#0a1628] text-white",
-    textClass: "text-white",
-    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
+      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
+    cta: { label: "Explore services", to: "/services" },
+    panelClass: "bg-[#dbe6f3] text-tech-navy",
+    textClass: "text-tech-navy",
+    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
     custom: <HeroProjectsCollage />,
