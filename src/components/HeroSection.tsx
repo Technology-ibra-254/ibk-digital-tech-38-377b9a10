@@ -46,23 +46,6 @@ const slides: Slide[] = [
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
-    image: heroImg3,
-    imageOverlay: {
-      kicker: "Always On · Coast, Kenya",
-      heading: "Engineering you can call at 3 AM.",
-      sub: "Real engineers, real response times — under 10 minutes, day or night.",
-      fontClass: "font-syne",
-    },
-    eyebrow: "24/7 Tech Support",
-    title: "Real engineers. Under 10 minute response.",
-    description:
-      "From debugging to deployment, our team is on standby around the clock. Get expert hands on your stack whenever you need them.",
-    cta: { label: "Get support", to: "/contact" },
-    panelClass: "bg-[#0a1628] text-white",
-    textClass: "text-white",
-    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90",
-  },
-  {
     image: heroImg2,
     eyebrow: "Start a project",
     title: "Up to 30% off your first website build",
@@ -71,17 +54,6 @@ const slides: Slide[] = [
     cta: { label: "Start a project", to: "/booking" },
     panelClass: "bg-tech-navy text-white",
     textClass: "text-white",
-    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
-  },
-  {
-    image: heroImg1,
-    eyebrow: "iBK Digital Tech",
-    title: "Brands engineered to perform",
-    description:
-      "Custom websites, mobile apps, and brand identity — designed in Coast, Kenya, delivered worldwide.",
-    cta: { label: "Explore services", to: "/services" },
-    panelClass: "bg-[#dbe6f3] text-tech-navy",
-    textClass: "text-tech-navy",
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
