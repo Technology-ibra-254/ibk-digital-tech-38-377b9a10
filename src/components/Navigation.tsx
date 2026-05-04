@@ -81,13 +81,13 @@ const Navigation = () => {
     <>
       <nav className="fixed top-0 w-full z-[300] shadow-md bg-white">
         <div className="container mx-auto px-4 relative">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <div className="flex items-center relative h-16">
+            <div className="flex items-center relative h-20">
               <img 
                 src="/lovable-uploads/ibk-logo-light.png" 
                 alt="IBK Digital Tech" 
-                className="h-10 md:h-12 w-auto object-contain"
+                className="h-14 md:h-16 w-auto object-contain"
               />
             </div>
 
@@ -164,7 +164,7 @@ const Navigation = () => {
 
       {/* Mobile Menu Dropdown - Pushes content down */}
       <div 
-        className={`md:hidden fixed top-16 left-0 right-0 z-[295] bg-[#0033cc] overflow-hidden transition-all duration-500 ease-out ${
+        className={`md:hidden fixed top-20 left-0 right-0 z-[295] bg-[#0E2748] overflow-hidden transition-all duration-500 ease-out ${
           isMenuOpen ? 'max-h-[60vh] opacity-100 shadow-2xl' : 'max-h-0 opacity-0'
         }`}
       >
