@@ -6,8 +6,11 @@ import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import HomeStoreSection from "@/components/HomeStoreSection";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const Index = () => {
+  useScrollReveal();
+
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
       
