@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { Star, Download, ExternalLink, Share2, Check, ChevronLeft } from "lucide-react";
+import { useState } from "react";
+import { Star, Download, ExternalLink, Share2, Check, ChevronLeft, X } from "lucide-react";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -8,6 +9,7 @@ import { storeProjects } from "@/data/storeProjects";
 const StoreDetail = () => {
   const { projectId } = useParams();
   const project = storeProjects.find((p) => p.id === projectId);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   if (!project) {
     return (
@@ -28,7 +30,7 @@ const StoreDetail = () => {
       toast.info(`🚧 ${project.title} is currently in development. Stay tuned!`, { duration: 3000 });
       return;
     }
-    window.open(project.link, '_blank', 'noopener,noreferrer');
+    setPreviewOpen(true);
   };
 
   const isApp = project.type === 'app';
