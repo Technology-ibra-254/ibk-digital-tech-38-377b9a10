@@ -47,12 +47,6 @@ const slides: Slide[] = [
   },
   {
     image: heroAgreement,
-    imageOverlay: {
-      kicker: "Service Agreement",
-      heading: "Built on trust & clear contracts.",
-      sub: "Every engagement starts with a transparent service agreement — scope, deliverables and timelines, signed and sealed.",
-      fontClass: "font-syne",
-    },
     eyebrow: "Start a project",
     title: "Up to 30% off your first website build",
     description:
