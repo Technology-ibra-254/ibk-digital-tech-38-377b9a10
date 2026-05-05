@@ -1,6 +1,9 @@
 import * as React from 'react';
+import { useLocation } from 'react-router-dom';
 
 export const useScrollReveal = () => {
+  const location = useLocation();
+
   React.useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -12,23 +15,26 @@ export const useScrollReveal = () => {
       },
       {
         threshold: 0.05,
-        rootMargin: '0px 0px -20px 0px'
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
-    // Small delay to ensure DOM is ready
-    const timeoutId = setTimeout(() => {
+    const observe = () => {
       const elements = document.querySelectorAll(
         '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-up, .scroll-reveal-fade, .scroll-zoom-in'
       );
       elements.forEach((el) => observer.observe(el));
-    }, 100);
+    };
+
+    const t1 = setTimeout(observe, 80);
+    const t2 = setTimeout(observe, 400);
 
     return () => {
-      clearTimeout(timeoutId);
+      clearTimeout(t1);
+      clearTimeout(t2);
       observer.disconnect();
     };
-  }, []);
+  }, [location.pathname]);
 };
 
 export default useScrollReveal;
