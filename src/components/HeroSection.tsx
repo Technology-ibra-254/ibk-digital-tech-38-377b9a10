@@ -30,6 +30,23 @@ type Slide = {
 
 const slides: Slide[] = [
   {
+    image: heroWelcomeIbk,
+    imageOverlay: {
+      kicker: "iBK Digital Tech",
+      heading: "Welcome",
+      sub: "Innovation & Technology — engineered from Coast, Kenya, delivered worldwide.",
+      fontClass: "font-syne",
+    },
+    eyebrow: "iBK Digital Tech",
+    title: "Innovation & Technology, built to perform",
+    description:
+      "We design and engineer digital products — websites, mobile apps, branding and tech support — for ambitious businesses across Africa and beyond.",
+    cta: { label: "Explore services", to: "/", scrollId: "services" },
+    panelClass: "bg-tech-navy text-white",
+    textClass: "text-white",
+    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-white",
+  },
+  {
     image: heroFounder,
     imageOverlay: {
       kicker: "iBK Digital Tech",
