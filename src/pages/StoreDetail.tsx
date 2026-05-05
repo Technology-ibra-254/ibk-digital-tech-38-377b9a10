@@ -152,6 +152,40 @@ const StoreDetail = () => {
 
         <SubpageFooter />
       </main>
+
+      {previewOpen && project.link !== '#' && (
+        <div className="fixed inset-0 z-[400] bg-black/90 flex flex-col">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 bg-tech-navy text-white">
+            <div className="min-w-0">
+              <p className="text-xs font-mono uppercase opacity-70">In-app preview</p>
+              <p className="text-sm font-bold truncate">{project.title}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> Open in new tab
+              </a>
+              <button
+                onClick={() => setPreviewOpen(false)}
+                aria-label="Close preview"
+                className="w-9 h-9 flex items-center justify-center bg-tech-red hover:bg-tech-red/80 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+          <iframe
+            src={project.link}
+            title={project.title}
+            className="flex-1 w-full bg-white"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+          />
+        </div>
+      )}
     </div>
   );
 };
