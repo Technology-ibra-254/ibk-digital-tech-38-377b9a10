@@ -47,12 +47,6 @@ const slides: Slide[] = [
   },
   {
     image: heroAgreement,
-    imageOverlay: {
-      kicker: "Service Agreement",
-      heading: "Built on trust & clear contracts.",
-      sub: "Every engagement starts with a transparent service agreement — scope, deliverables and timelines, signed and sealed.",
-      fontClass: "font-syne",
-    },
     eyebrow: "Start a project",
     title: "Up to 30% off your first website build",
     description:
@@ -64,12 +58,6 @@ const slides: Slide[] = [
   },
   {
     custom: <HeroProjectsCollage />,
-    imageOverlay: {
-      kicker: "Our Portfolio",
-      heading: "12+ shipped projects.",
-      sub: "Construction, e-commerce, streaming, fintech and healthcare — explore the full collection.",
-      fontClass: "font-syne",
-    },
     eyebrow: "Our Portfolio",
     title: "12+ projects shipped across industries",
     description:
@@ -96,12 +84,6 @@ const slides: Slide[] = [
         </div>
       </div>
     ),
-    imageOverlay: {
-      kicker: "Meet the Founder",
-      heading: "The vision behind iBK.",
-      sub: "K. Ibrahim — full-stack engineer & HCI specialist building from the coast of Kenya.",
-      fontClass: "font-syne",
-    },
     eyebrow: "Meet the Founder",
     title: "The vision behind iBK Digital Tech",
     description:
