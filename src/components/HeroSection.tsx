@@ -5,6 +5,7 @@ import heroImg1 from "@/assets/ibk-hero-shot-1.png";
 import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
 import heroFounder from "@/assets/hero-founder.jpg";
 import heroAgreement from "@/assets/hero-agreement.png";
+import heroWelcomeIbk from "@/assets/hero-welcome-ibk.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
 
 type ImageOverlay = {
