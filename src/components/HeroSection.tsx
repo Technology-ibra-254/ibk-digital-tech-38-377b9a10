@@ -226,7 +226,7 @@ const HeroSection = () => {
                       src={s.image}
                       alt={s.title}
                       className="w-full h-full object-cover"
-                      style={{ objectPosition: 'center center' }}
+                      style={{ objectPosition: 'center top' }}
                     />
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
                     {s.imageOverlay && (
