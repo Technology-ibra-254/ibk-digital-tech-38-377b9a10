@@ -84,12 +84,6 @@ const slides: Slide[] = [
         </div>
       </div>
     ),
-    imageOverlay: {
-      kicker: "Meet the Founder",
-      heading: "The vision behind iBK.",
-      sub: "K. Ibrahim — full-stack engineer & HCI specialist building from the coast of Kenya.",
-      fontClass: "font-syne",
-    },
     eyebrow: "Meet the Founder",
     title: "The vision behind iBK Digital Tech",
     description:
