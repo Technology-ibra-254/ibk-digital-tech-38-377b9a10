@@ -58,12 +58,6 @@ const slides: Slide[] = [
   },
   {
     custom: <HeroProjectsCollage />,
-    imageOverlay: {
-      kicker: "Our Portfolio",
-      heading: "12+ shipped projects.",
-      sub: "Construction, e-commerce, streaming, fintech and healthcare — explore the full collection.",
-      fontClass: "font-syne",
-    },
     eyebrow: "Our Portfolio",
     title: "12+ projects shipped across industries",
     description:
