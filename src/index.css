@@ -60,23 +60,20 @@ html {
 All colors MUST be HSL.
 */
 
-/* Scroll Reveal Animations - DISABLED (content always visible) */
+/* Scroll Reveal Animations */
 .scroll-reveal,
-.scroll-reveal-left,
-.scroll-reveal-right,
-.scroll-reveal-scale,
-.scroll-reveal-up,
-.scroll-reveal-fade,
-.scroll-zoom-in {
-  opacity: 1 !important;
-  transform: none !important;
+.scroll-reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
 }
 
-.scroll-reveal-legacy {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+.scroll-reveal.visible,
+.scroll-reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .scroll-reveal.visible {
