@@ -159,7 +159,12 @@ const HeroSection = () => {
             return (
               <div
                 key={i}
-                className={`absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
+                aria-hidden={!isActive}
+                className={`absolute inset-0 will-change-transform ${
+                  isActive || isPrev
+                    ? 'transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
+                    : 'transition-none'
+                } ${
                   isActive
                     ? 'translate-x-0 z-10'
                     : isPrev
