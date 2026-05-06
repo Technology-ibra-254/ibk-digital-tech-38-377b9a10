@@ -157,7 +157,6 @@ const StoreDetail = () => {
         <div className="fixed inset-0 z-[400] bg-black/90 flex flex-col">
           <div className="flex items-center justify-between gap-3 px-4 py-3 bg-tech-navy text-white">
             <div className="min-w-0">
-              <p className="text-xs font-mono uppercase opacity-70">In-app preview</p>
               <p className="text-sm font-bold truncate">{project.title}</p>
             </div>
             <div className="flex items-center gap-2">
