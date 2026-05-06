@@ -253,7 +253,7 @@ export const storeProjects: StoreProject[] = [
     shortDescription: "Qur'an audio recitation platform.",
     description:
       "Listen to high-quality Qur'an recitations by various reciters with chapter navigation and bookmarks. Currently in development.",
-    link: '#',
+    link: 'https://noorquraan.ibkdigitaltech.com',
     features: ['Multiple Reciters', 'Bookmarks', 'Background Audio'],
     screenshots: ['/lovable-uploads/noorquran-project.jpg'],
     tags: ['Audio', 'Spiritual'],
