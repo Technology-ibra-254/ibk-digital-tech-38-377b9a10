@@ -117,9 +117,23 @@ const StoreDetail = () => {
               <h2 className="font-bebas text-2xl tracking-wide text-foreground mb-3">ABOUT THIS {isApp ? 'APP' : 'PROJECT'}</h2>
               <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8">{project.description}</p>
 
-              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">SCREENSHOT</h3>
-              <div className="overflow-hidden border border-border">
-                <img src={project.banner} alt={project.title} className="w-full h-auto object-cover" />
+              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">
+                {project.screenshots && project.screenshots.length > 1 ? 'SCREENSHOTS' : 'SCREENSHOT'}
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {(project.screenshots && project.screenshots.length > 0
+                  ? project.screenshots
+                  : [project.banner]
+                ).map((src, i) => (
+                  <div key={src + i} className="overflow-hidden border border-border bg-muted">
+                    <img
+                      src={src}
+                      alt={`${project.title} screenshot ${i + 1}`}
+                      loading="lazy"
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 
