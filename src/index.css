@@ -51,10 +51,42 @@
 
 /* Browser native progress bar will be used instead of NProgress */
 
-/* Smooth Scrolling */
+/* Smooth Scrolling - magnetic / inertia style */
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
+
+/* Right-to-left marquee for screenshot carousel */
+@keyframes marqueeRtl {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-rtl {
+  animation: marqueeRtl 30s linear infinite;
+}
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Hero text "raining" entrance - drops in from top-left */
+@keyframes heroRainIn {
+  0% {
+    opacity: 0;
+    transform: translate(-40px, -60px) rotate(-4deg);
+    filter: blur(4px);
+  }
+  60% { opacity: 1; filter: blur(0); }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+    filter: blur(0);
+  }
+}
+.hero-rain-in { animation: heroRainIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-rain-in-delay-1 { animation-delay: 0.15s; }
+.hero-rain-in-delay-2 { animation-delay: 0.3s; }
+.hero-rain-in-delay-3 { animation-delay: 0.45s; }
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
