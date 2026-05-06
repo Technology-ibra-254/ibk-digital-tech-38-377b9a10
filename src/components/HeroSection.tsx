@@ -202,16 +202,16 @@ const HeroSection = () => {
                     {s.imageOverlay && (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent pointer-events-none" />
-                        <div className="absolute inset-0 flex items-center pointer-events-none">
+                        <div className="absolute inset-0 flex items-start pt-10 md:pt-16 pointer-events-none">
                           <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
-                            <div className="max-w-xl text-left text-white">
-                              <div className="font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3">
+                            <div key={`co-${active}-${i}`} className="max-w-xl text-left text-white">
+                              <div className={`hero-rain-in font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3 ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.kicker}
                               </div>
-                              <h2 className={`${s.imageOverlay.fontClass ?? 'font-syne'} text-2xl sm:text-3xl md:text-5xl font-black leading-[1.05] drop-shadow-lg`}>
+                              <h2 className={`hero-rain-in hero-rain-in-delay-1 ${s.imageOverlay.fontClass ?? 'font-syne'} text-2xl sm:text-3xl md:text-5xl font-black leading-[1.05] drop-shadow-lg ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.heading}
                               </h2>
-                              <p className="font-nunito text-sm md:text-base mt-3 text-white/90 max-w-md drop-shadow">
+                              <p className={`hero-rain-in hero-rain-in-delay-2 font-nunito text-sm md:text-base mt-3 text-white/90 max-w-md drop-shadow ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.sub}
                               </p>
                             </div>
@@ -232,16 +232,16 @@ const HeroSection = () => {
                     {s.imageOverlay && (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent pointer-events-none" />
-                        <div className="absolute inset-0 flex items-center">
+                        <div className="absolute inset-0 flex items-start pt-8 md:pt-14">
                           <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
-                            <div className="max-w-xl text-left text-white">
-                              <div className="font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3">
+                            <div key={`io-${active}-${i}`} className="max-w-xl text-left text-white">
+                              <div className={`hero-rain-in font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3 ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.kicker}
                               </div>
-                              <h2 className={`${s.imageOverlay.fontClass ?? 'font-syne'} text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] drop-shadow-lg`}>
+                              <h2 className={`hero-rain-in hero-rain-in-delay-1 ${s.imageOverlay.fontClass ?? 'font-syne'} text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black leading-[1.05] drop-shadow-lg ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.heading}
                               </h2>
-                              <p className="font-nunito text-sm md:text-base mt-3 text-white/90 max-w-md drop-shadow">
+                              <p className={`hero-rain-in hero-rain-in-delay-2 font-nunito text-sm md:text-base mt-3 text-white/90 max-w-md drop-shadow ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.sub}
                               </p>
                             </div>
