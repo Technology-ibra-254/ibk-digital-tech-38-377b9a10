@@ -120,21 +120,35 @@ const StoreDetail = () => {
               <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">
                 {project.screenshots && project.screenshots.length > 1 ? 'SCREENSHOTS' : 'SCREENSHOT'}
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {(project.screenshots && project.screenshots.length > 0
+              {(() => {
+                const shots = project.screenshots && project.screenshots.length > 0
                   ? project.screenshots
-                  : [project.banner]
-                ).map((src, i) => (
-                  <div key={src + i} className="overflow-hidden border border-border bg-muted">
-                    <img
-                      src={src}
-                      alt={`${project.title} screenshot ${i + 1}`}
-                      loading="lazy"
-                      className="w-full h-auto object-cover"
-                    />
+                  : [project.banner];
+                // Duplicate for seamless RTL marquee when more than 1
+                const loop = shots.length > 1 ? [...shots, ...shots] : shots;
+                return (
+                  <div className="relative overflow-hidden border border-border bg-muted">
+                    <div
+                      className={shots.length > 1 ? "flex gap-3 p-3 animate-marquee-rtl" : "flex gap-3 p-3"}
+                      style={shots.length > 1 ? { width: 'max-content' } : undefined}
+                    >
+                      {loop.map((src, i) => (
+                        <div
+                          key={src + i}
+                          className="flex-shrink-0 w-40 sm:w-48 md:w-56 aspect-[9/16] overflow-hidden border border-border bg-background"
+                        >
+                          <img
+                            src={src}
+                            alt={`${project.title} screenshot ${i + 1}`}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })()}
             </div>
 
             <aside>
