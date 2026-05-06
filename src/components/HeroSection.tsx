@@ -71,10 +71,10 @@ const slides: Slide[] = [
       sub: "Every engagement starts with transparent terms — so you know exactly what we deliver.",
       fontClass: "font-syne",
     },
-    eyebrow: "Start a project",
-    title: "Up to 30% off your first website build",
+    eyebrow: "Our Terms",
+    title: "Transparent terms for every engagement",
     description:
-      "Launch a fast, modern, SEO-ready website with our starter package. Includes hosting setup, custom design, and 1 month of free support.",
+      "Read the service agreement that governs every project — scope, timelines, deliverables, payment milestones and ownership rights, all in plain language.",
     cta: { label: "View our terms", to: "/terms-of-service" },
     panelClass: "bg-[#0a1628] text-white",
     textClass: "text-white",
