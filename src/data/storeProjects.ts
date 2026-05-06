@@ -213,7 +213,7 @@ export const storeProjects: StoreProject[] = [
     shortDescription: 'Movie streaming & discovery.',
     description:
       'Browse, search, and stream movies with rich metadata and recommendations. Currently in development.',
-    link: '#',
+    link: 'https://iblix.ibkdigitaltech.com',
     features: ['Search', 'Recommendations', 'Watchlist'],
     screenshots: ['/lovable-uploads/iblix-project.png'],
     tags: ['Streaming', 'Movies'],
@@ -253,7 +253,7 @@ export const storeProjects: StoreProject[] = [
     shortDescription: "Qur'an audio recitation platform.",
     description:
       "Listen to high-quality Qur'an recitations by various reciters with chapter navigation and bookmarks. Currently in development.",
-    link: '#',
+    link: 'https://noorquraan.ibkdigitaltech.com',
     features: ['Multiple Reciters', 'Bookmarks', 'Background Audio'],
     screenshots: ['/lovable-uploads/noorquran-project.jpg'],
     tags: ['Audio', 'Spiritual'],
