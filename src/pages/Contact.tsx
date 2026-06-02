@@ -9,7 +9,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="pt-[6.5rem] md:pt-20 pb-10 scroll-zoom-in">
+      <div className="pt-[8rem] md:pt-24 pb-10 scroll-zoom-in">
         <CategoryTabs />
       </div>
       <main id="contact" className="scroll-zoom-in">

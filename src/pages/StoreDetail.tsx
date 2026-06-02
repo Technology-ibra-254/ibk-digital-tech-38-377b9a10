@@ -17,7 +17,7 @@ const StoreDetail = () => {
         <div className="fixed top-0 left-0 right-0 z-[100]">
           <Navigation />
         </div>
-        <main className="pt-[8.5rem] md:pt-24 container mx-auto px-4 py-20 text-center">
+        <main className="pt-[8rem] md:pt-24 container mx-auto px-4 py-20 text-center">
           <h1 className="font-archivo text-3xl uppercase mb-4">Project not found</h1>
           <Link to="/store" className="text-tech-blue font-bold underline">Back to store</Link>
         </main>
@@ -41,7 +41,7 @@ const StoreDetail = () => {
         <Navigation />
       </div>
 
-      <main className="pt-[8.5rem] md:pt-24">
+      <main className="pt-[8rem] md:pt-24">
         {/* ===== Banner ===== */}
         <section className="relative h-48 md:h-64 overflow-hidden bg-tech-navy">
           <img src={project.banner} alt="" className="w-full h-full object-cover opacity-40" />

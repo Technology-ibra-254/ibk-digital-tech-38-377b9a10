@@ -6,7 +6,7 @@ const TermsOfService = () => {
   return (
     <div className="min-h-screen bg-tech-navy text-white">
       <Navigation />
-      <main className="container mx-auto px-6 md:px-8 lg:px-16 pt-24 pb-16">
+      <main className="container mx-auto px-6 md:px-8 lg:px-16 pt-[8rem] md:pt-28 pb-16">
         <h1 className="text-3xl md:text-4xl font-bold font-poppins mb-8 text-tech-yellow">Terms of Service</h1>
         <p className="text-white/60 text-sm mb-8">Last updated: March 5, 2026</p>
 
