@@ -53,7 +53,7 @@ const FAQSection = () => {
 
         <div className="max-w-4xl mx-auto space-y-4">
           {faqs.map((faq, index) => {
-            const scrollClass = 'scroll-zoom-in';
+            const scrollClass = 'scroll-reveal-up';
             return (
               <Card
                 key={index}
