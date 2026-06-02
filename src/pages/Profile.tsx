@@ -12,7 +12,7 @@ const Profile = () => {
         <Navigation />
       </div>
 
-      <main className="pt-[7rem] md:pt-[5.5rem]">
+      <main className="pt-[8rem] md:pt-24">
         {/* Hero */}
         <section className="relative bg-tech-navy text-white overflow-hidden">
           <div className="absolute inset-0 opacity-15"

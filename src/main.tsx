@@ -5,6 +5,26 @@ import { BrowserRouter } from "react-router-dom";
 import App from './App.tsx'
 import './index.css'
 
+// Lock site: disable right-click, copy, and keyboard shortcuts for copy/save/inspect
+if (typeof window !== 'undefined') {
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('copy', (e) => e.preventDefault());
+  document.addEventListener('cut', (e) => e.preventDefault());
+  document.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'u', 'p'].includes(k)) {
+      const t = e.target as HTMLElement;
+      if (!t || !['INPUT', 'TEXTAREA'].includes(t.tagName)) e.preventDefault();
+    }
+    if (k === 'f12') e.preventDefault();
+  });
+  // Prevent pinch-zoom gesture (iOS Safari)
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+  document.addEventListener('touchmove', (e) => {
+    if ((e as TouchEvent).touches.length > 1) e.preventDefault();
+  }, { passive: false });
+}
+
 // Service worker:
 // - Enable only in production builds (prevents stale caching / blank screens in dev/preview)
 // - In dev/preview, actively unregister any previously installed service worker

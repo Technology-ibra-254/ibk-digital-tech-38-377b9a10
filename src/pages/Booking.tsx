@@ -13,7 +13,7 @@ const Booking = () => {
         <Navigation />
       </div>
 
-      <main className="pt-[8.5rem] md:pt-24">
+      <main className="pt-[8rem] md:pt-24">
         {/* ===== Compact intro band (replaces old hero) ===== */}
         <section className="bg-tech-navy text-white border-b-4 border-tech-yellow">
           <div className="container mx-auto px-4 py-10 md:py-14 max-w-5xl">

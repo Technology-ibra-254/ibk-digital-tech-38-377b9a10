@@ -41,7 +41,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#0a1628]">
+    <footer className="footer-tarmac relative overflow-hidden bg-[#1a1a1a]">
 
       <div className="relative z-10">
         {/* Main Footer Content */}

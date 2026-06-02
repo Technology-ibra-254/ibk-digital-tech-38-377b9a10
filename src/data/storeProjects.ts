@@ -193,7 +193,7 @@ export const storeProjects: StoreProject[] = [
     shortDescription: 'Video streaming & entertainment.',
     description:
       'Video streaming & entertainment platform with curated playlists, profiles, and an immersive watch experience. Currently in development.',
-    link: '#',
+    link: 'https://bazeplay.ibkdigitaltech.com',
     features: ['Adaptive Playback', 'Watchlists', 'Profiles'],
     screenshots: ['/lovable-uploads/bazeplay-project.png'],
     tags: ['Streaming', 'Entertainment'],
