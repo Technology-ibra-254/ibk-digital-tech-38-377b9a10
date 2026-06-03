@@ -105,7 +105,7 @@ const ServiceCard = ({
           <div className="relative z-10 h-full flex flex-col justify-center p-8 md:p-12 max-w-xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 bg-tech-yellow/20 flex items-center justify-center">
-                <IconComponent className="h-6 w-6 text-tech-yellow" />
+                {renderIcon(icon, "h-6 w-6 text-tech-yellow")}
               </div>
               <span className="text-tech-yellow text-sm font-semibold tracking-wider uppercase">Featured</span>
             </div>
