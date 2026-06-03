@@ -119,7 +119,7 @@ const slides: Slide[] = [
   },
 ];
 
-const SLIDE_DURATION = 8000;
+const SLIDE_DURATION = 11000;
 
 const HeroSection = () => {
   const [active, setActive] = React.useState(0);
@@ -179,25 +179,18 @@ const HeroSection = () => {
         <div className="relative w-full h-[42vh] sm:h-[48vh] md:h-[70vh] lg:h-[78vh] overflow-hidden bg-tech-navy">
           {slides.map((s, i) => {
             const isActive = i === active;
-            const isPrev = i === prev && i !== active;
             return (
               <div
                 key={i}
                 aria-hidden={!isActive}
-                className={`absolute inset-0 will-change-transform ${
-                  isActive || isPrev
-                    ? 'transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
-                    : 'transition-none'
-                } ${
+                className={`absolute inset-0 transition-opacity ease-in-out ${
                   isActive
-                    ? 'translate-x-0 z-10'
-                    : isPrev
-                    ? '-translate-x-full z-0'
-                    : 'translate-x-full z-0 pointer-events-none'
+                    ? 'opacity-100 z-10 duration-[2200ms]'
+                    : 'opacity-0 z-0 pointer-events-none duration-[2200ms]'
                 }`}
               >
                 {s.custom ? (
-                  <div className="relative w-full h-full">
+                  <div className={`relative w-full h-full ${isActive ? 'hero-kenburns' : ''}`}>
                     {s.custom}
                     {s.imageOverlay && (
                       <>
@@ -225,7 +218,8 @@ const HeroSection = () => {
                     <img
                       src={s.image}
                       alt={s.title}
-                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      className={`w-full h-full object-cover ${isActive ? 'hero-kenburns' : ''}`}
                       style={{ objectPosition: 'center top' }}
                     />
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
