@@ -175,7 +175,7 @@ const ServiceCard = ({
           {/* Icon + Title row */}
           <div className="flex items-start gap-3 mb-3">
             <div className={`w-10 h-10 ${colors.iconBg} flex items-center justify-center flex-shrink-0`}>
-              <IconComponent className={`h-5 w-5 ${colors.icon}`} />
+              {renderIcon(icon, "h-5 w-5 " + colors.icon)}
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-bold text-foreground font-poppins line-clamp-1">
