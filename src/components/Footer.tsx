@@ -173,6 +173,28 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Payment Methods Strip */}
+        <div className="border-t border-white/10">
+          <div className="container mx-auto px-4 py-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-white/70 text-sm font-bold uppercase tracking-[0.2em] font-poppins">
+                Accepted Payments
+              </p>
+              <div className="flex items-center gap-3 md:gap-4">
+                <div className="bg-white rounded-lg px-3 py-2 flex items-center justify-center h-12 w-20 shadow-md">
+                  <img src={payMpesa} alt="M-PESA" className="h-full w-full object-contain" loading="lazy" />
+                </div>
+                <div className="bg-white rounded-lg px-3 py-2 flex items-center justify-center h-12 w-12 shadow-md">
+                  <img src={payBinance} alt="Binance" className="h-full w-full object-contain" loading="lazy" />
+                </div>
+                <div className="bg-white rounded-lg px-3 py-2 flex items-center justify-center h-12 w-24 shadow-md">
+                  <img src={payCard} alt="Visa & Mastercard" className="h-full w-full object-contain" loading="lazy" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
         <div className="bg-tech-navy">
           <div className="container mx-auto px-4 py-6">
