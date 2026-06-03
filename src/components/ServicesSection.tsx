@@ -1,16 +1,14 @@
 import { Button } from "@/components/ui/button";
 import promoBanner from "@/assets/promo-banner-website.jpg";
-import {
-  Globe,
-  Server,
-  ShoppingCart,
-  FileText,
-  Palette,
-  Layout,
-  Play,
-  Shield,
-  ArrowRight
-} from "lucide-react";
+import iconWebsite from "@/assets/svc-icon-website.png";
+import iconMobile from "@/assets/svc-icon-mobile.png";
+import iconEcommerce from "@/assets/svc-icon-ecommerce.png";
+import iconResume from "@/assets/svc-icon-resume.png";
+import iconBranding from "@/assets/svc-icon-branding.png";
+import iconMarketing from "@/assets/svc-icon-marketing.png";
+import iconGovt from "@/assets/svc-icon-govt.png";
+import iconStream from "@/assets/svc-icon-stream.png";
+import { ArrowRight } from "lucide-react";
 import ServiceCard from "@/components/ServiceCard";
 import { Link } from "react-router-dom";
 
@@ -35,7 +33,7 @@ const ServicesSection = () => {
   }, [heroImages.length]);
   const services = [
     {
-      icon: Globe,
+      icon: iconWebsite,
       title: "Personal Brand Website",
       description: "Build your digital presence with stunning, mobile-first websites that convert visitors into clients.",
       buttonText: "View Details",
@@ -47,7 +45,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: Server,
+      icon: iconMobile,
       title: "Mobile App Development",
       description: "Transform your ideas into powerful mobile apps with intuitive interfaces and smooth performance.",
       buttonText: "Explore More",
@@ -60,7 +58,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: ShoppingCart,
+      icon: iconEcommerce,
       title: "E-Commerce Solutions",
       description: "Launch your online store with secure payment integration and seamless customer experience.",
       buttonText: "See Details",
@@ -75,7 +73,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: FileText,
+      icon: iconResume,
       title: "Professional Resume Design",
       description: "Get hired faster with ATS-friendly resumes that showcase your unique value and expertise.",
       buttonText: "Discover More",
@@ -88,7 +86,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: Palette,
+      icon: iconBranding,
       title: "Business Logo & Branding",
       description: "Create a lasting impression with unique logos and cohesive brand identity that stands out.",
       buttonText: "Check It Out",
@@ -104,7 +102,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: Layout,
+      icon: iconMarketing,
       title: "Marketing Materials",
       description: "Elevate your brand with eye-catching posters, flyers, business cards and promotional designs.",
       buttonText: "View Samples",
@@ -119,7 +117,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: Shield,
+      icon: iconGovt,
       title: "Online Services",
       description: "Fast, reliable government services: KRA PIN, eCitizen, company registration, AGPO, NCA licenses & tax compliance.",
       buttonText: "Get Started",
@@ -133,7 +131,7 @@ const ServicesSection = () => {
       ]
     },
     {
-      icon: Play,
+      icon: iconStream,
       title: "Online Stream Service",
       description: "Enjoy premium sports and entertainment channels on my comprehensive streaming platform.",
       isSpecial: true,
