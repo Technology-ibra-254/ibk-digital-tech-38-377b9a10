@@ -2,8 +2,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
+type IconType = LucideIcon | string;
+
 interface ServiceCardProps {
-  icon: LucideIcon;
+  icon: IconType;
   title: string;
   description: string;
   images: string[];
@@ -15,8 +17,16 @@ interface ServiceCardProps {
   backgroundImage?: string;
 }
 
+const renderIcon = (icon: IconType, className: string) => {
+  if (typeof icon === 'string') {
+    return <img src={icon} alt="" className={className + ' object-contain'} loading="lazy" />;
+  }
+  const Cmp = icon;
+  return <Cmp className={className} />;
+};
+
 const ServiceCard = ({ 
-  icon: IconComponent, 
+  icon, 
   title, 
   description, 
   images, 
