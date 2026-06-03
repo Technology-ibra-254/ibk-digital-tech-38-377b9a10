@@ -2,8 +2,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
+type IconType = LucideIcon | string;
+
 interface ServiceCardProps {
-  icon: LucideIcon;
+  icon: IconType;
   title: string;
   description: string;
   images: string[];
@@ -15,8 +17,16 @@ interface ServiceCardProps {
   backgroundImage?: string;
 }
 
+const renderIcon = (icon: IconType, className: string) => {
+  if (typeof icon === 'string') {
+    return <img src={icon} alt="" className={className + ' object-contain'} loading="lazy" />;
+  }
+  const Cmp = icon;
+  return <Cmp className={className} />;
+};
+
 const ServiceCard = ({ 
-  icon: IconComponent, 
+  icon, 
   title, 
   description, 
   images, 
@@ -95,7 +105,7 @@ const ServiceCard = ({
           <div className="relative z-10 h-full flex flex-col justify-center p-8 md:p-12 max-w-xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 bg-tech-yellow/20 flex items-center justify-center">
-                <IconComponent className="h-6 w-6 text-tech-yellow" />
+                {renderIcon(icon, "h-6 w-6 text-tech-yellow")}
               </div>
               <span className="text-tech-yellow text-sm font-semibold tracking-wider uppercase">Featured</span>
             </div>
@@ -165,7 +175,7 @@ const ServiceCard = ({
           {/* Icon + Title row */}
           <div className="flex items-start gap-3 mb-3">
             <div className={`w-10 h-10 ${colors.iconBg} flex items-center justify-center flex-shrink-0`}>
-              <IconComponent className={`h-5 w-5 ${colors.icon}`} />
+              {renderIcon(icon, "h-5 w-5 " + colors.icon)}
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-bold text-foreground font-poppins line-clamp-1">

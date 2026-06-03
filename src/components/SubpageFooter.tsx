@@ -3,21 +3,22 @@ import React from "react";
 const SubpageFooter: React.FC = () => {
   const year = new Date().getFullYear();
   return (
-    <footer aria-label="Subpage footer" className="bg-tech-navy border-t border-white/10" style={{ backgroundColor: 'rgba(0, 15, 35, 0.98)' }}>
-      <div className="container mx-auto px-4 py-8 text-center space-y-3">
-        <p className="text-sm md:text-base font-extrabold text-white">
-          © {year} IBK DIGITAL TECH. All rights reserved.
-        </p>
-        <p className="text-xs md:text-sm text-white/90">
-          Online services <span className="px-2">•</span> Secure payments <span className="px-2">•</span> Premium quality
-        </p>
-        <nav className="text-xs md:text-sm text-white/80">
-          <a className="hover:text-tech-orange transition-colors" href="/privacy-policy">Privacy Policy</a>
-          <span className="px-2">•</span>
-          <a className="hover:text-tech-orange transition-colors" href="/terms-of-service">Terms of Service</a>
-          <span className="px-2">•</span>
-          <a className="hover:text-tech-orange transition-colors" href="/support">Support</a>
-        </nav>
+    <footer aria-label="Subpage footer" className="bg-tech-navy border-t border-white/10">
+      <div className="container mx-auto px-4 py-6">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-3">
+          <p className="text-white text-base text-center md:text-left font-black tracking-tight">
+            © {year} <span className="text-tech-yellow">iBK Digital Tech</span>. All rights reserved.
+          </p>
+          <nav className="flex items-center gap-6 text-base">
+            <a href="/privacy-policy" className="text-white/85 hover:text-tech-yellow transition-colors font-bold tracking-tight">
+              Privacy Policy
+            </a>
+            <span className="text-white/40 hidden sm:inline">•</span>
+            <a href="/terms-of-service" className="text-white/85 hover:text-tech-yellow transition-colors font-bold tracking-tight">
+              Terms of Service
+            </a>
+          </nav>
+        </div>
       </div>
     </footer>
   );
