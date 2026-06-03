@@ -3,6 +3,9 @@ import { SiWhatsapp, SiX } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import ibkLogo from "@/assets/ibk-logo-white.png";
+import payMpesa from "@/assets/payment-mpesa.png";
+import payBinance from "@/assets/payment-binance.png";
+import payCard from "@/assets/payment-card.png";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor">
