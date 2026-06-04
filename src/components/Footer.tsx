@@ -180,16 +180,10 @@ const Footer = () => {
               <p className="text-white/70 text-sm font-bold uppercase tracking-[0.2em] font-poppins">
                 Accepted Payments
               </p>
-              <div className="flex items-center gap-3 md:gap-4">
-                <div className="bg-white rounded-lg px-3 py-2 flex items-center justify-center h-12 w-20 shadow-md">
-                  <img src={payMpesa} alt="M-PESA" className="h-full w-full object-contain" loading="lazy" />
-                </div>
-                <div className="bg-white rounded-lg px-3 py-2 flex items-center justify-center h-12 w-12 shadow-md">
-                  <img src={payBinance} alt="Binance" className="h-full w-full object-contain" loading="lazy" />
-                </div>
-                <div className="bg-white rounded-lg px-3 py-2 flex items-center justify-center h-12 w-24 shadow-md">
-                  <img src={payCard} alt="Visa & Mastercard" className="h-full w-full object-contain" loading="lazy" />
-                </div>
+              <div className="flex items-center gap-6 md:gap-8">
+                <img src={payMpesa} alt="M-PESA" className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
+                <img src={payBinance} alt="Binance" className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
+                <img src={payCard} alt="Visa & Mastercard" className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
               </div>
             </div>
           </div>
