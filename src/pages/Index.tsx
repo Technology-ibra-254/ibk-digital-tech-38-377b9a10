@@ -1,5 +1,4 @@
 import Navigation from "@/components/Navigation";
-import PromoBanner from "@/components/PromoBanner";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
