@@ -10,7 +10,7 @@ const Tools = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="pt-[8rem] md:pt-24 pb-10 scroll-zoom-in">
+      <div className="pt-[10rem] md:pt-[7.5rem] pb-10 scroll-zoom-in">
         <CategoryTabs />
       </div>
       <main id="tools" className="scroll-zoom-in">

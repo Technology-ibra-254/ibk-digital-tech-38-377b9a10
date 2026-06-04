@@ -99,7 +99,7 @@ const SendMessage = () => {
       <Navigation />
 
       {/* Hero Section with Background Image */}
-      <section className="pt-[8rem] md:pt-24 relative overflow-hidden min-h-[40vh] md:min-h-[50vh] flex items-start">
+      <section className="pt-[10rem] md:pt-[7.5rem] relative overflow-hidden min-h-[40vh] md:min-h-[50vh] flex items-start">
         {/* Background Image - Full visibility at top */}
         <div className="absolute inset-0">
           <img 

@@ -31,7 +31,7 @@ const Store = () => {
         <Navigation />
       </div>
 
-      <main className="pt-[8rem] md:pt-24">
+      <main className="pt-[10rem] md:pt-[7.5rem]">
         {/* ===== Store header ===== */}
         <section className="bg-tech-blue text-white">
           <div className="container mx-auto px-4 py-10">

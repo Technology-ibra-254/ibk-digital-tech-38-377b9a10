@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
 import ThemeToggle from "./ThemeToggle";
 import MobileQuickLinks from "./MobileQuickLinks";
+import PromoBanner from "./PromoBanner";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -79,7 +80,8 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[300] shadow-md bg-white">
+      <PromoBanner />
+      <nav className="fixed top-9 w-full z-[300] shadow-md bg-white">
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -164,7 +166,7 @@ const Navigation = () => {
 
       {/* Mobile Menu Dropdown - Pushes content down */}
       <div 
-        className={`md:hidden fixed top-20 left-0 right-0 z-[295] bg-tech-blue overflow-hidden transition-all duration-500 ease-out ${
+        className={`md:hidden fixed top-[7.25rem] left-0 right-0 z-[295] bg-tech-blue overflow-hidden transition-all duration-500 ease-out ${
           isMenuOpen ? 'max-h-[60vh] opacity-100 shadow-2xl' : 'max-h-0 opacity-0'
         }`}
       >

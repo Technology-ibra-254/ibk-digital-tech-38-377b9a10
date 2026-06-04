@@ -65,7 +65,7 @@ const TechTips = () => {
       <Navigation />
       
       {/* Hero Section with Full Visible Background Image */}
-      <section className="pt-[8rem] md:pt-24 relative overflow-hidden scroll-zoom-in">
+      <section className="pt-[10rem] md:pt-[7.5rem] relative overflow-hidden scroll-zoom-in">
         {/* Full visible background image */}
         <div className="relative w-full">
           <img 

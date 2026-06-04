@@ -74,7 +74,7 @@ const Streaming = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-[8rem] md:pt-24 pb-12 relative overflow-hidden scroll-zoom-in">
+      <section className="pt-[10rem] md:pt-[7.5rem] pb-12 relative overflow-hidden scroll-zoom-in">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: 'url(/lovable-uploads/streaming-hero-bg.jpg)' }}
