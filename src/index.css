@@ -1136,3 +1136,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-kenburns { animation: none; }
 }
+
+/* Promo banner marquee */
+@keyframes promoMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }
+}
+.promo-marquee {
+  display: inline-block;
+  animation: promoMarquee 28s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-marquee { animation: none; }
+}
