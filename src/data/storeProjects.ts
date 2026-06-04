@@ -1,3 +1,8 @@
+import iblixLogo from "@/assets/iblix-logo.png.asset.json";
+import rdLogo from "@/assets/rd-logo.jpg.asset.json";
+import vidownloaderLogo from "@/assets/vidownloader-logo.jpg.asset.json";
+import scoraLogo from "@/assets/scora-logo.png.asset.json";
+
 export type StoreProject = {
   id: string;
   title: string;
@@ -108,14 +113,14 @@ export const storeProjects: StoreProject[] = [
     reviews: '64',
     size: 'Web',
     type: 'web',
-    icon: '/lovable-uploads/rahisi-digital.jpg',
-    banner: '/lovable-uploads/rahisi-digital.jpg',
+    icon: rdLogo.url,
+    banner: rdLogo.url,
     shortDescription: 'Quick government access platform.',
     description:
       'Streamlined access to common government services and resources with intuitive navigation and quick-action shortcuts.',
     link: 'https://rahisidigital.vercel.app/',
     features: ['Service Directory', 'Quick Actions', 'Mobile Optimised'],
-    screenshots: ['/lovable-uploads/rahisi-digital.jpg'],
+    screenshots: [rdLogo.url],
     tags: ['Services', 'Public'],
     iconBg: 'bg-tech-blue',
   },
@@ -128,14 +133,14 @@ export const storeProjects: StoreProject[] = [
     reviews: '342',
     size: 'Web',
     type: 'web',
-    icon: '/lovable-uploads/vidownloader-project.jpg',
-    banner: '/lovable-uploads/vidownloader-project.jpg',
+    icon: vidownloaderLogo.url,
+    banner: vidownloaderLogo.url,
     shortDescription: 'Paste link, download video.',
     description:
       'Fast video downloading platform supporting multiple formats. Paste a link, pick a quality, and the video is yours within seconds.',
     link: 'https://vidownloader.ibkdigitaltech.com',
     features: ['Multi-format Support', 'Fast Processing', 'Free to Use'],
-    screenshots: ['/lovable-uploads/vidownloader-project.jpg'],
+    screenshots: [vidownloaderLogo.url],
     tags: ['Utility', 'API'],
     iconBg: 'bg-tech-red',
   },
@@ -228,14 +233,14 @@ export const storeProjects: StoreProject[] = [
     reviews: '—',
     size: 'App',
     type: 'app',
-    icon: '/lovable-uploads/iblix-project.png',
-    banner: '/lovable-uploads/iblix-project.png',
+    icon: iblixLogo.url,
+    banner: iblixLogo.url,
     shortDescription: 'Movie streaming & discovery.',
     description:
       'Browse, search, and stream movies with rich metadata and recommendations. Currently in development.',
     link: 'https://iblix.ibkdigitaltech.com',
     features: ['Search', 'Recommendations', 'Watchlist'],
-    screenshots: ['/lovable-uploads/iblix-project.png'],
+    screenshots: [iblixLogo.url],
     tags: ['Streaming', 'Movies'],
     iconBg: 'bg-tech-red',
   },
@@ -367,5 +372,25 @@ export const storeProjects: StoreProject[] = [
     screenshots: ['/lovable-uploads/iblooks-photo-editor.jpg'],
     tags: ['Photo', 'AI', 'Editor'],
     iconBg: 'bg-tech-red',
+  },
+  {
+    id: 'scora',
+    title: 'Scora Live Scores',
+    developer: 'iBK Digital Tech',
+    category: 'Sports',
+    rating: 4.7,
+    reviews: '—',
+    size: 'App',
+    type: 'app',
+    icon: scoraLogo.url,
+    banner: scoraLogo.url,
+    shortDescription: 'Live football scores & stats.',
+    description:
+      'Real-time football live scores, fixtures, league standings and match stats — built for fans who want instant updates from every major league. Currently in development.',
+    link: '#',
+    features: ['Live Scores', 'Fixtures & Results', 'League Tables', 'Match Stats'],
+    screenshots: [scoraLogo.url],
+    tags: ['Sports', 'Live', 'Football'],
+    iconBg: 'bg-tech-navy',
   },
 ];

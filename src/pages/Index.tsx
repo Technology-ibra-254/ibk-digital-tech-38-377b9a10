@@ -6,6 +6,7 @@ import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import HomeStoreSection from "@/components/HomeStoreSection";
+import StartProjectPopup from "@/components/StartProjectPopup";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const Index = () => {
@@ -17,8 +18,9 @@ const Index = () => {
       <div className="fixed top-0 left-0 right-0 z-[100]">
         <Navigation />
       </div>
+      <StartProjectPopup />
       
-      <main className="pt-[9.75rem] md:pt-[7.25rem]">
+      <main className="pt-[10.5rem] md:pt-[8.25rem]">
         <HeroSection />
 
         {/* Services — soft warm canvas */}
