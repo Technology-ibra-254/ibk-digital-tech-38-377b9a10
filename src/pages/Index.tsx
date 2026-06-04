@@ -19,7 +19,6 @@ const Index = () => {
         <Navigation />
       </div>
       <StartProjectPopup />
-      </div>
       
       <main className="pt-[10.5rem] md:pt-[8.25rem]">
         <HeroSection />
