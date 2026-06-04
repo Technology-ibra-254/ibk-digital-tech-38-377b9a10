@@ -6,6 +6,7 @@ import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import HomeStoreSection from "@/components/HomeStoreSection";
+import StartProjectPopup from "@/components/StartProjectPopup";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const Index = () => {
