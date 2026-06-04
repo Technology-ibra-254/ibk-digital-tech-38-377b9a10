@@ -16,10 +16,11 @@ const Index = () => {
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
       
       <div className="fixed top-0 left-0 right-0 z-[100]">
+        <PromoBanner />
         <Navigation />
       </div>
       
-      <main className="pt-[7.5rem] md:pt-20">
+      <main className="pt-[9.75rem] md:pt-[7.25rem]">
         <HeroSection />
 
         {/* Services — soft warm canvas */}
