@@ -79,7 +79,7 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[300] shadow-md bg-white">
+      <nav className="fixed top-9 w-full z-[300] shadow-md bg-white">
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
