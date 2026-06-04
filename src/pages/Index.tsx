@@ -16,7 +16,6 @@ const Index = () => {
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
       
       <div className="fixed top-0 left-0 right-0 z-[100]">
-        <PromoBanner />
         <Navigation />
       </div>
       
