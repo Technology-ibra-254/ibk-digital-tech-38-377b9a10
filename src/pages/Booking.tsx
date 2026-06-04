@@ -14,7 +14,7 @@ const Booking = () => {
         <Navigation />
       </div>
 
-      <main className="pt-[8rem] md:pt-24">
+      <main className="pt-[10rem] md:pt-[7.5rem]">
         {/* ===== Hero: split layout with founder photo top-aligned ===== */}
         <section className="bg-tech-navy text-white border-b-4 border-tech-yellow relative overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl">
