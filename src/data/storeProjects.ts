@@ -1,3 +1,8 @@
+import iblixLogo from "@/assets/iblix-logo.png.asset.json";
+import rdLogo from "@/assets/rd-logo.jpg.asset.json";
+import vidownloaderLogo from "@/assets/vidownloader-logo.jpg.asset.json";
+import scoraLogo from "@/assets/scora-logo.png.asset.json";
+
 export type StoreProject = {
   id: string;
   title: string;
