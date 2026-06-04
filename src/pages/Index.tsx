@@ -18,7 +18,7 @@ const Index = () => {
         <Navigation />
       </div>
       
-      <main className="pt-[9.75rem] md:pt-[7.25rem]">
+      <main className="pt-[10.5rem] md:pt-[8.25rem]">
         <HeroSection />
 
         {/* Services — soft warm canvas */}
