@@ -175,15 +175,28 @@ const Footer = () => {
 
         {/* Payment Methods Strip */}
         <div className="border-t border-white/10">
-          <div className="container mx-auto px-4 py-6">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="container mx-auto px-4 py-7">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-5">
               <p className="text-white/70 text-sm font-bold uppercase tracking-[0.2em] font-poppins">
                 Accepted Payments
               </p>
-              <div className="flex items-center gap-6 md:gap-8">
-                <img src={payMpesa} alt="M-PESA" className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
-                <img src={payBinance} alt="Binance" className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
-                <img src={payCard} alt="Visa & Mastercard" className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
+              <div className="flex items-center gap-6 md:gap-10">
+                <div className="flex flex-col items-center gap-1.5">
+                  <img src={payMpesa} alt="M-PESA" className="h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
+                  <span className="text-[11px] md:text-xs font-black tracking-wider uppercase text-[#4CAF50]">M-PESA</span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5">
+                  <img src={payBinance} alt="Binance" className="h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
+                  <span className="text-[11px] md:text-xs font-black tracking-wider uppercase text-[#F3BA2F]">Binance</span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5">
+                  <img src={payCard} alt="Visa & Mastercard" className="h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
+                  <span className="text-[11px] md:text-xs font-black tracking-wider uppercase">
+                    <span className="text-[#1A1F71]">Visa</span>
+                    <span className="text-white/40"> · </span>
+                    <span className="text-[#EB001B]">Master</span><span className="text-[#F79E1B]">card</span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>

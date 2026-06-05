@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ToolsSection from "@/components/ToolsSection";
@@ -7,13 +8,26 @@ import Footer from "@/components/Footer";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import HomeStoreSection from "@/components/HomeStoreSection";
 import StartProjectPopup from "@/components/StartProjectPopup";
+import SplashScreen from "@/components/SplashScreen";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+
+const SPLASH_KEY = "ibk_splash_shown";
 
 const Index = () => {
   useScrollReveal();
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !sessionStorage.getItem(SPLASH_KEY);
+  });
+
+  useEffect(() => {
+    if (showSplash) sessionStorage.setItem(SPLASH_KEY, "1");
+  }, [showSplash]);
 
   return (
     <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
+      <SplashScreen isVisible={showSplash} onComplete={() => setShowSplash(false)} />
+      
       
       <div className="fixed top-0 left-0 right-0 z-[100]">
         <Navigation />

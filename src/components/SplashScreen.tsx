@@ -11,16 +11,8 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
 
   React.useEffect(() => {
     if (isVisible) {
-      // Start fade-out after 4.5 seconds (to allow 5s total with fade)
-      const fadeTimer = setTimeout(() => {
-        setIsFadingOut(true);
-      }, 4500);
-
-      // Complete after 5 seconds total
-      const completeTimer = setTimeout(() => {
-        onComplete?.();
-      }, 5000);
-
+      const fadeTimer = setTimeout(() => setIsFadingOut(true), 2200);
+      const completeTimer = setTimeout(() => onComplete?.(), 2700);
       return () => {
         clearTimeout(fadeTimer);
         clearTimeout(completeTimer);
@@ -31,24 +23,24 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
   if (!isVisible) return null;
 
   return (
-    <div 
+    <div
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden transition-opacity duration-500 ease-out ${
         isFadingOut ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Solid dark blue background - no image */}
-      <div className="absolute inset-0 bg-[#050c14]"></div>
+      {/* Solid brand blue background */}
+      <div className="absolute inset-0 bg-[#0000A3]"></div>
       {/* Centered Logo with Zoom Animation */}
       <div className="splash-logo-container">
         <img
           src={ibkLogo}
           alt="IBK Digital Tech"
-          className="splash-logo w-48 h-48 md:w-72 md:h-72 lg:w-96 lg:h-96 object-contain"
+          className="splash-logo w-48 h-48 md:w-72 md:h-72 lg:w-80 lg:h-80 object-contain drop-shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
         />
       </div>
 
-      {/* Circular Spinning Dots Loader - same style as PageLoader */}
-      <div className="spinning-dots-container mt-8">
+      {/* Windows 11 style dots loader below logo */}
+      <div className="windows-dots-loader mt-10" aria-label="Loading">
         <div className="relative w-12 h-12">
           {[...Array(5)].map((_, i) => (
             <div
