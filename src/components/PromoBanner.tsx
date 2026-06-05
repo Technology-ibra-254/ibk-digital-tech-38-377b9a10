@@ -3,7 +3,7 @@ import { SiWhatsapp } from "react-icons/si";
 
 const PromoBanner = () => {
   const message =
-    "WE'RE HIRING — Online Client Hunters • Earn 30% commission on every project • The more clients you bring, the more free commission you earn";
+    "WE'RE HIRING — Online Client Hunters · Earn 30% commission on every project · The more clients you bring, the more commission you earn · NOTE: You will be paid immediately the client pays their project deposit.";
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[400] h-9 bg-gradient-to-r from-[#0078D4] via-[#106EBE] to-[#005A9E] text-white shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_2px_6px_rgba(0,0,0,0.25)] border-b border-black/30 select-none">
