@@ -105,6 +105,19 @@ const StartProjectPopup = () => {
             </div>
           </div>
 
+          {/* Laptop preview — services on screen */}
+          <div className="relative -mx-2 mb-4 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
+            <img
+              src={laptopServices}
+              alt="iBK services preview"
+              className="w-full h-36 sm:h-44 object-contain"
+              loading="lazy"
+            />
+            <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0000A3] text-white px-2 py-0.5 rounded-sm">
+              Our Services
+            </div>
+          </div>
+
           <div className="bg-[#f3f6fb] border-l-4 border-[#0000A3] px-4 py-3 mb-4 text-sm leading-relaxed">
             Pick from our service catalogue or describe a custom build. Tell us
             what you want, your budget and timeline — we&apos;ll respond in under
@@ -128,11 +141,11 @@ const StartProjectPopup = () => {
           {/* Action buttons — Windows style */}
           <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-black/10">
             <Link
-              to="/services"
+              to="/#services"
               onClick={close}
               className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-white border border-black/25 hover:border-[#0000A3] hover:bg-[#f3f6fb] text-[#1a1a1a] text-sm font-semibold rounded-sm transition-colors"
             >
-              Browse Services
+              View Services
             </Link>
             <Link
               to="/send-message"
