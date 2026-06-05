@@ -1,7 +1,9 @@
-import iblixLogo from "@/assets/iblix-logo.png.asset.json";
-import rdLogo from "@/assets/rd-logo.jpg.asset.json";
-import vidownloaderLogo from "@/assets/vidownloader-logo.jpg.asset.json";
-import scoraLogo from "@/assets/scora-logo.png.asset.json";
+// Logos served from /public/lovable-uploads so they work on Vercel/custom domains
+// where the /__l5e/ CDN path is rewritten by vercel.json.
+const iblixLogo = { url: "/lovable-uploads/iblix-logo.png" };
+const rdLogo = { url: "/lovable-uploads/rd-logo.jpg" };
+const vidownloaderLogo = { url: "/lovable-uploads/vidownloader-logo.jpg" };
+const scoraLogo = { url: "/lovable-uploads/scora-logo.png" };
 
 export type StoreProject = {
   id: string;
