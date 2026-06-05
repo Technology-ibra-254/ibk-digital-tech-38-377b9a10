@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, Rocket, CheckCircle2, ArrowRight, Minus, Square } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
+import laptopServices from "@/assets/popup-laptop-services.png";
 
 const SESSION_KEY = "ibk_start_project_popup_shown";
 
