@@ -388,8 +388,8 @@ export const storeProjects: StoreProject[] = [
     banner: scoraLogo.url,
     shortDescription: 'Live football scores & stats.',
     description:
-      'Real-time football live scores, fixtures, league standings and match stats — built for fans who want instant updates from every major league. Currently in development.',
-    link: '#',
+      'Real-time football live scores, fixtures, league standings and match stats — built for fans who want instant updates from every major league.',
+    link: 'https://scoralive.vercel.app',
     features: ['Live Scores', 'Fixtures & Results', 'League Tables', 'Match Stats'],
     screenshots: [scoraLogo.url],
     tags: ['Sports', 'Live', 'Football'],

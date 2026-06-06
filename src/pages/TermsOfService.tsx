@@ -1,14 +1,84 @@
 import React from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
+import { Download, FileText, ShieldCheck } from "lucide-react";
+
+const AGREEMENT_PDF = "/__l5e/assets-v1/10b08d83-0768-46de-9b5a-7211aa857cdd/iBK_Digital_Tech_Service_Agreement.pdf";
 
 const TermsOfService = () => {
   return (
     <div className="min-h-screen bg-tech-navy text-white">
       <Navigation />
-      <main className="container mx-auto px-6 md:px-8 lg:px-16 pt-[10rem] md:pt-[8.5rem] pb-16">
-        <h1 className="text-3xl md:text-4xl font-bold font-poppins mb-8 text-tech-yellow">Terms of Service</h1>
+
+      {/* Hero with agreement download */}
+      <section className="relative pt-[10rem] md:pt-[8.5rem] pb-12 px-6 md:px-8 lg:px-16 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-tech-navy via-[#0a1840] to-tech-navy" />
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 30%, hsl(var(--tech-yellow)) 0, transparent 40%), radial-gradient(circle at 80% 70%, hsl(var(--tech-blue)) 0, transparent 40%)" }} />
+        <div className="relative container mx-auto max-w-5xl">
+          <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-tech-yellow/15 border border-tech-yellow/30 text-tech-yellow text-xs font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-sm mb-4">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Legal · Service Agreement
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black font-poppins mb-3 leading-tight">
+                Terms of <span className="text-tech-yellow">Service</span>
+              </h1>
+              <p className="text-white/75 text-base md:text-lg max-w-2xl leading-relaxed">
+                Download our official Service Agreement PDF — the same document we use with every client before starting a project.
+              </p>
+            </div>
+
+            <a
+              href={AGREEMENT_PDF}
+              download="iBK_Digital_Tech_Service_Agreement.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex flex-col items-center gap-3 bg-white/[0.05] border border-tech-yellow/40 hover:border-tech-yellow rounded-md px-7 py-6 transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
+            >
+              <div className="w-14 h-14 bg-tech-yellow text-tech-navy flex items-center justify-center rounded-sm shadow-lg">
+                <FileText className="h-7 w-7" />
+              </div>
+              <div className="text-center">
+                <div className="text-tech-yellow font-bold text-sm uppercase tracking-wider">Service Agreement</div>
+                <div className="text-white/60 text-xs">PDF · 170 KB</div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-tech-yellow transition-colors">
+                <Download className="h-3.5 w-3.5" /> Download Now
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <main className="container mx-auto px-6 md:px-8 lg:px-16 pb-16">
         <p className="text-white/60 text-sm mb-8">Last updated: March 5, 2026</p>
+
+        {/* Agreement embedded */}
+        <section className="mb-12 bg-white/[0.04] border border-white/10 rounded-md p-5 md:p-7">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-xl md:text-2xl font-bold text-tech-yellow font-poppins">Official Service Agreement</h2>
+              <p className="text-white/70 text-sm mt-1">Preview the full agreement below or download a copy.</p>
+            </div>
+            <a
+              href={AGREEMENT_PDF}
+              download="iBK_Digital_Tech_Service_Agreement.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-tech-yellow text-tech-navy text-sm font-black rounded-sm hover:bg-tech-yellow/90 transition-colors self-start md:self-auto"
+            >
+              <Download className="h-4 w-4" /> Download PDF
+            </a>
+          </div>
+          <div className="aspect-[3/4] md:aspect-[16/10] w-full bg-white rounded-sm overflow-hidden border border-white/10">
+            <iframe
+              src={`${AGREEMENT_PDF}#toolbar=1&navpanes=0`}
+              title="iBK Digital Tech Service Agreement"
+              className="w-full h-full"
+            />
+          </div>
+        </section>
 
         <div className="space-y-8 text-white/80 leading-relaxed font-nunito max-w-3xl">
           <section>

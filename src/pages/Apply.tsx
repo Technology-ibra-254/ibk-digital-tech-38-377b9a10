@@ -1,0 +1,409 @@
+import { useState } from "react";
+import { jsPDF } from "jspdf";
+import QRCode from "qrcode";
+import Navigation from "@/components/Navigation";
+import SubpageFooter from "@/components/SubpageFooter";
+import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
+import { toast } from "sonner";
+import ibkLogo from "@/assets/ibk-logo.jpg";
+
+const SITE_URL = "https://www.ibkdigitaltech.com";
+
+type FormData = {
+  fullName: string;
+  email: string;
+  phone: string;
+  country: string;
+  city: string;
+  age: string;
+  occupation: string;
+  experience: string;
+  socialReach: string;
+  payoutMethod: string;
+  motivation: string;
+  agree: boolean;
+};
+
+const initial: FormData = {
+  fullName: "",
+  email: "",
+  phone: "",
+  country: "",
+  city: "",
+  age: "",
+  occupation: "",
+  experience: "",
+  socialReach: "",
+  payoutMethod: "M-PESA",
+  motivation: "",
+  agree: false,
+};
+
+const loadImage = (src: string): Promise<HTMLImageElement> =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+
+const generatePdf = async (data: FormData): Promise<Blob> => {
+  const doc = new jsPDF({ unit: "pt", format: "a4" });
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+
+  // Watermark logo (large, center, faded)
+  try {
+    const logoImg = await loadImage(ibkLogo);
+    const wmSize = 320;
+    // @ts-ignore - jsPDF supports GState
+    const gs = (doc as any).GState ? new (doc as any).GState({ opacity: 0.06 }) : null;
+    if (gs) (doc as any).setGState(gs);
+    doc.addImage(logoImg, "JPEG", (pageW - wmSize) / 2, (pageH - wmSize) / 2, wmSize, wmSize);
+    if (gs) (doc as any).setGState(new (doc as any).GState({ opacity: 1 }));
+  } catch {}
+
+  // Watermark QR (corner, faded)
+  const qrDataUrl = await QRCode.toDataURL(SITE_URL, { margin: 1, width: 400 });
+  try {
+    const gs = (doc as any).GState ? new (doc as any).GState({ opacity: 0.08 }) : null;
+    if (gs) (doc as any).setGState(gs);
+    doc.addImage(qrDataUrl, "PNG", pageW / 2 - 110, pageH / 2 + 80, 220, 220);
+    if (gs) (doc as any).setGState(new (doc as any).GState({ opacity: 1 }));
+  } catch {}
+
+  // Header bar
+  doc.setFillColor(0, 120, 212);
+  doc.rect(0, 0, pageW, 80, "F");
+  try {
+    const logoImg = await loadImage(ibkLogo);
+    doc.addImage(logoImg, "JPEG", 28, 14, 52, 52);
+  } catch {}
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.text("iBK Digital Tech", 96, 38);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(11);
+  doc.text("Online Client Hunter — Application Form", 96, 56);
+
+  // QR top right (sharp)
+  doc.addImage(qrDataUrl, "PNG", pageW - 110, 12, 70, 70);
+  doc.setFontSize(8);
+  doc.text("Scan: ibkdigitaltech.com", pageW - 110, 90);
+
+  // Body
+  doc.setTextColor(20, 20, 20);
+  let y = 130;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.text("Applicant Details", 40, y);
+  y += 8;
+  doc.setDrawColor(0, 120, 212);
+  doc.setLineWidth(1);
+  doc.line(40, y, pageW - 40, y);
+  y += 22;
+
+  const rows: [string, string][] = [
+    ["Full Name", data.fullName],
+    ["Email", data.email],
+    ["Phone / WhatsApp", data.phone],
+    ["Country", data.country],
+    ["City", data.city],
+    ["Age", data.age],
+    ["Occupation", data.occupation],
+    ["Sales / Marketing Experience", data.experience],
+    ["Social / Network Reach", data.socialReach],
+    ["Preferred Payout", data.payoutMethod],
+  ];
+
+  doc.setFontSize(11);
+  rows.forEach(([k, v]) => {
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(60, 60, 60);
+    doc.text(`${k}:`, 40, y);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(20, 20, 20);
+    const lines = doc.splitTextToSize(v || "—", pageW - 220);
+    doc.text(lines, 220, y);
+    y += Math.max(18, lines.length * 14);
+  });
+
+  y += 10;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(0, 120, 212);
+  doc.text("Motivation / Why Hire You", 40, y);
+  y += 6;
+  doc.line(40, y, pageW - 40, y);
+  y += 18;
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 20);
+  doc.setFontSize(11);
+  const motiv = doc.splitTextToSize(data.motivation || "—", pageW - 80);
+  doc.text(motiv, 40, y);
+  y += motiv.length * 14 + 24;
+
+  // Agreement block
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(0, 120, 212);
+  doc.text("Declaration", 40, y);
+  y += 16;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(40, 40, 40);
+  const decl = doc.splitTextToSize(
+    "I hereby apply for the Online Client Hunter role at iBK Digital Tech and agree to earn 30% commission per successful referred and paid project. I confirm all information provided is true. Payouts will be released the moment the referred client pays their project deposit.",
+    pageW - 80
+  );
+  doc.text(decl, 40, y);
+  y += decl.length * 12 + 20;
+
+  doc.setFontSize(10);
+  doc.text(`Signed (typed): ${data.fullName || "—"}`, 40, y);
+  doc.text(`Date: ${new Date().toLocaleDateString()}`, pageW - 200, y);
+
+  // Footer
+  doc.setFillColor(245, 245, 245);
+  doc.rect(0, pageH - 50, pageW, 50, "F");
+  doc.setFontSize(9);
+  doc.setTextColor(80, 80, 80);
+  doc.text("iBK Digital Tech · Coast, Kenya · +254 757 033 657 · ibrahktech@gmail.com", 40, pageH - 28);
+  doc.text(SITE_URL, pageW - 40, pageH - 28, { align: "right" });
+
+  return doc.output("blob");
+};
+
+const Apply = () => {
+  const [form, setForm] = useState<FormData>(initial);
+  const [generating, setGenerating] = useState(false);
+  const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
+
+  const set = <K extends keyof FormData>(k: K, v: FormData[K]) =>
+    setForm((f) => ({ ...f, [k]: v }));
+
+  const validate = () => {
+    if (!form.fullName.trim() || !form.email.trim() || !form.phone.trim()) {
+      toast.error("Please fill in name, email and phone.");
+      return false;
+    }
+    if (!form.agree) {
+      toast.error("Please accept the declaration.");
+      return false;
+    }
+    return true;
+  };
+
+  const handleGenerate = async () => {
+    if (!validate()) return;
+    setGenerating(true);
+    try {
+      const blob = await generatePdf(form);
+      setPdfBlob(blob);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `iBK-Client-Hunter-Application-${form.fullName.replace(/\s+/g, "_")}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success("PDF generated and downloaded.");
+    } catch (e) {
+      console.error(e);
+      toast.error("Could not generate PDF. Please try again.");
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  const sendViaWhatsApp = () => {
+    const text = encodeURIComponent(
+      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded — I will attach it here in WhatsApp. Please confirm receipt.`
+    );
+    window.open(`https://wa.me/254757033657?text=${text}`, "_blank");
+  };
+
+  const sendViaEmail = () => {
+    const subject = encodeURIComponent("Online Client Hunter Application — " + (form.fullName || ""));
+    const body = encodeURIComponent(
+      `Hi iBK Digital Tech,\n\nPlease find attached my Online Client Hunter application PDF (downloaded from your site).\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\nPreferred Payout: ${form.payoutMethod}\n\nMotivation:\n${form.motivation}\n\nKind regards,\n${form.fullName}`
+    );
+    window.open(`mailto:ibrahktech@gmail.com?subject=${subject}&body=${body}`, "_blank");
+  };
+
+  const inputCls =
+    "w-full h-11 px-3 bg-white border border-black/20 rounded-sm text-sm text-[#1a1a1a] focus:outline-none focus:border-[#0078D4] focus:ring-2 focus:ring-[#0078D4]/20 transition";
+  const labelCls = "block text-xs font-bold uppercase tracking-wider text-black/65 mb-1.5";
+
+  return (
+    <div className="min-h-screen bg-tech-navy text-white">
+      <Navigation />
+      <main className="pt-[10rem] md:pt-[8.5rem] pb-16 px-4">
+        <div className="max-w-3xl mx-auto" style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
+          {/* Windows-style window */}
+          <div className="bg-[#f3f3f3] border border-black/20 rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
+            {/* Title bar */}
+            <div className="flex items-center justify-between h-9 px-3 bg-gradient-to-b from-[#0078D4] to-[#005A9E] text-white">
+              <div className="flex items-center gap-2 min-w-0">
+                <Briefcase className="h-3.5 w-3.5" />
+                <span className="text-xs font-semibold tracking-wide truncate">
+                  iBK Digital Tech — Online Client Hunter Application
+                </span>
+              </div>
+              <div className="flex items-center">
+                <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center"><Minus className="h-3.5 w-3.5" /></button>
+                <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center"><Square className="h-3 w-3" /></button>
+                <button className="w-9 h-9 hover:bg-[#E81123] flex items-center justify-center" onClick={() => history.back()}><X className="h-4 w-4" /></button>
+              </div>
+            </div>
+
+            {/* Body */}
+            <div className="bg-white px-5 md:px-8 py-7 text-[#1a1a1a]">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="w-14 h-14 bg-[#0078D4] text-white flex items-center justify-center rounded-sm shadow-md shrink-0">
+                  <FileText className="h-7 w-7" />
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-tech-yellow text-tech-navy px-2 py-0.5 rounded-sm mb-2">
+                    Application Form
+                  </div>
+                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">
+                    Apply for Online Client Hunter
+                  </h1>
+                  <p className="text-sm text-black/65 mt-1">
+                    Fill in the form, generate your PDF application (with iBK watermark + QR), then send it to us via WhatsApp or Email.
+                  </p>
+                </div>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleGenerate();
+                }}
+                className="space-y-5"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelCls}>Full Name *</label>
+                    <input className={inputCls} value={form.fullName} onChange={(e) => set("fullName", e.target.value)} required />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Email *</label>
+                    <input type="email" className={inputCls} value={form.email} onChange={(e) => set("email", e.target.value)} required />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Phone / WhatsApp *</label>
+                    <input className={inputCls} value={form.phone} onChange={(e) => set("phone", e.target.value)} required />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Age</label>
+                    <input className={inputCls} value={form.age} onChange={(e) => set("age", e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Country</label>
+                    <input className={inputCls} value={form.country} onChange={(e) => set("country", e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelCls}>City</label>
+                    <input className={inputCls} value={form.city} onChange={(e) => set("city", e.target.value)} />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className={labelCls}>Occupation / Profession</label>
+                    <input className={inputCls} value={form.occupation} onChange={(e) => set("occupation", e.target.value)} placeholder="e.g. Student, Freelancer, Marketer" />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className={labelCls}>Sales / Marketing Experience</label>
+                    <input className={inputCls} value={form.experience} onChange={(e) => set("experience", e.target.value)} placeholder="e.g. 2 years selling SaaS, or None — willing to learn" />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className={labelCls}>Social / Network Reach</label>
+                    <input className={inputCls} value={form.socialReach} onChange={(e) => set("socialReach", e.target.value)} placeholder="e.g. 5K Instagram followers, WhatsApp groups, etc." />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className={labelCls}>Preferred Payout Method</label>
+                    <select className={inputCls} value={form.payoutMethod} onChange={(e) => set("payoutMethod", e.target.value)}>
+                      <option>M-PESA</option>
+                      <option>Bank Transfer</option>
+                      <option>Binance (USDT)</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className={labelCls}>Why should we hire you?</label>
+                    <textarea
+                      className="w-full min-h-[110px] px-3 py-2.5 bg-white border border-black/20 rounded-sm text-sm text-[#1a1a1a] focus:outline-none focus:border-[#0078D4] focus:ring-2 focus:ring-[#0078D4]/20 transition resize-y"
+                      value={form.motivation}
+                      onChange={(e) => set("motivation", e.target.value)}
+                      placeholder="Tell us briefly about yourself, your network, and how you plan to bring clients."
+                    />
+                  </div>
+                </div>
+
+                <label className="flex items-start gap-2.5 text-sm bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={form.agree}
+                    onChange={(e) => set("agree", e.target.checked)}
+                    className="mt-1 h-4 w-4 accent-[#0078D4]"
+                  />
+                  <span className="text-black/80 leading-relaxed">
+                    I agree to the 30% commission terms and confirm the information provided is true. I understand payouts are released the moment the referred client pays their project deposit.
+                  </span>
+                </label>
+
+                <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-black/10">
+                  <button
+                    type="submit"
+                    disabled={generating}
+                    className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 bg-[#0078D4] hover:bg-[#005A9E] disabled:opacity-60 text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
+                  >
+                    <Download className="h-4 w-4" />
+                    {generating ? "Generating PDF…" : "Generate & Download PDF"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={sendViaWhatsApp}
+                    disabled={!form.fullName}
+                    className="sm:flex-none inline-flex items-center justify-center gap-2 h-11 px-4 bg-[#25D366] hover:bg-[#1fb855] disabled:opacity-60 text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
+                  >
+                    <SiWhatsapp className="h-4 w-4" />
+                    Send via WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={sendViaEmail}
+                    disabled={!form.fullName}
+                    className="sm:flex-none inline-flex items-center justify-center gap-2 h-11 px-4 bg-white border border-black/25 hover:bg-[#f3f6fb] disabled:opacity-60 text-[#1a1a1a] text-sm font-bold rounded-sm transition-colors"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Send via Email
+                  </button>
+                </div>
+
+                {pdfBlob && (
+                  <div className="flex items-start gap-2 bg-[#e8f5e9] border-l-4 border-[#25D366] px-4 py-3 text-sm rounded-sm">
+                    <CheckCircle2 className="h-4 w-4 text-[#25D366] mt-0.5 shrink-0" />
+                    <span className="text-black/80">
+                      PDF ready. After downloading, attach it in WhatsApp or your email when sending it to us.
+                    </span>
+                  </div>
+                )}
+              </form>
+            </div>
+
+            <div className="h-7 bg-[#f3f3f3] border-t border-black/15 px-3 flex items-center justify-between text-[11px] text-black/55">
+              <span>iBK Careers · Application</span>
+              <span className="hidden sm:inline">Secure · Watermarked PDF · QR Verified</span>
+            </div>
+          </div>
+        </div>
+      </main>
+      <SubpageFooter />
+    </div>
+  );
+};
+
+export default Apply;
