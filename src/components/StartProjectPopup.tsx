@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { X, Rocket, CheckCircle2, ArrowRight, Minus, Square } from "lucide-react";
+import { X, Briefcase, CheckCircle2, Minus, Square, DollarSign, Clock, TrendingUp, Users } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import laptopServices from "@/assets/popup-laptop-services.png";
 
-const SESSION_KEY = "ibk_start_project_popup_shown";
+const SESSION_KEY = "ibk_hiring_popup_shown";
 
 const StartProjectPopup = () => {
   const [open, setOpen] = useState(false);
@@ -35,6 +34,9 @@ const StartProjectPopup = () => {
 
   if (!open) return null;
 
+  const waLink =
+    "https://wa.me/254757033657?text=Hi%20iBK%20Digital%20Tech%2C%20I%27m%20interested%20in%20the%20Online%20Client%20Hunter%20opportunity.%20Please%20share%20more%20details.";
+
   return (
     <div
       className={`fixed inset-0 z-[500] flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] ${
@@ -52,7 +54,7 @@ const StartProjectPopup = () => {
         style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}
       >
         {/* Windows-style title bar */}
-        <div className="flex items-center justify-between h-9 px-3 bg-gradient-to-b from-[#0000A3] to-[#000073] text-white border-b border-black/40">
+        <div className="flex items-center justify-between h-9 px-3 bg-gradient-to-b from-[#0078D4] to-[#005A9E] text-white border-b border-black/40">
           <div className="flex items-center gap-2 min-w-0">
             <div className="grid grid-cols-2 gap-[2px]" aria-hidden="true">
               <span className="block w-2 h-2 bg-white/95" />
@@ -61,116 +63,124 @@ const StartProjectPopup = () => {
               <span className="block w-2 h-2 bg-white/95" />
             </div>
             <span className="text-xs font-semibold tracking-wide truncate">
-              iBK Digital Tech — New Project Wizard
+              iBK Digital Tech — Careers · Online Client Hunter
             </span>
           </div>
           <div className="flex items-center">
-            <button
-              className="w-9 h-9 hover:bg-white/15 flex items-center justify-center"
-              aria-label="Minimize"
-              onClick={close}
-            >
+            <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center" aria-label="Minimize" onClick={close}>
               <Minus className="h-3.5 w-3.5" />
             </button>
-            <button
-              className="w-9 h-9 hover:bg-white/15 flex items-center justify-center"
-              aria-label="Maximize"
-              onClick={(e) => e.preventDefault()}
-            >
+            <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center" aria-label="Maximize" onClick={(e) => e.preventDefault()}>
               <Square className="h-3 w-3" />
             </button>
-            <button
-              onClick={close}
-              className="w-9 h-9 hover:bg-[#E81123] flex items-center justify-center transition-colors"
-              aria-label="Close"
-            >
+            <button onClick={close} className="w-9 h-9 hover:bg-[#E81123] flex items-center justify-center transition-colors" aria-label="Close">
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
         {/* Body */}
-        <div className="bg-white px-6 py-6 text-[#1a1a1a]">
+        <div className="bg-white px-6 py-5 text-[#1a1a1a] max-h-[75vh] overflow-y-auto">
           <div className="flex items-start gap-4 mb-4">
-            <div className="w-12 h-12 bg-[#0000A3] text-white flex items-center justify-center rounded-sm shrink-0 shadow-md">
-              <Rocket className="h-6 w-6" />
+            <div className="w-12 h-12 bg-[#0078D4] text-white flex items-center justify-center rounded-sm shrink-0 shadow-md">
+              <Briefcase className="h-6 w-6" />
             </div>
             <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-tech-yellow text-tech-navy px-2 py-0.5 rounded-sm mb-1.5">
+                We&apos;re Hiring · Remote
+              </div>
               <h2 className="text-xl md:text-2xl font-bold leading-tight tracking-tight">
-                Do you want to start a project with us?
+                Earn 30% Commission as an Online Client Hunter
               </h2>
               <p className="text-sm text-black/65 mt-1">
-                Let&apos;s turn your idea into a polished digital product — fast.
+                Bring us clients, get paid the moment they pay their deposit. Work from anywhere, no experience required.
               </p>
             </div>
           </div>
 
-          {/* Laptop preview — services on screen */}
-          <div className="relative -mx-2 mb-4 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
-            <img
-              src={laptopServices}
-              alt="iBK services preview"
-              className="w-full h-36 sm:h-44 object-contain"
-              loading="lazy"
-            />
-            <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0000A3] text-white px-2 py-0.5 rounded-sm">
-              Our Services
+          {/* Stats row */}
+          <div className="grid grid-cols-3 gap-2 mb-4">
+            <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
+              <DollarSign className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
+              <div className="text-base font-bold text-[#0078D4] leading-none">30%</div>
+              <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Commission</div>
+            </div>
+            <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
+              <Clock className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
+              <div className="text-base font-bold text-[#0078D4] leading-none">Instant</div>
+              <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Payout</div>
+            </div>
+            <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
+              <TrendingUp className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
+              <div className="text-base font-bold text-[#0078D4] leading-none">Unlimited</div>
+              <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Earnings</div>
             </div>
           </div>
 
-          <div className="bg-[#f3f6fb] border-l-4 border-[#0000A3] px-4 py-3 mb-4 text-sm leading-relaxed">
-            Pick from our service catalogue or describe a custom build. Tell us
-            what you want, your budget and timeline — we&apos;ll respond in under
-            10 minutes, 24/7.
+          {/* Services preview */}
+          <div className="relative -mx-2 mb-4 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
+            <img src={laptopServices} alt="Services you can sell" className="w-full h-32 sm:h-36 object-contain" loading="lazy" />
+            <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-0.5 rounded-sm">
+              Services You Can Sell
+            </div>
           </div>
 
-          <ul className="space-y-2 mb-5 text-sm">
+          <div className="bg-[#fff8e1] border-l-4 border-tech-yellow px-4 py-3 mb-4 text-sm leading-relaxed">
+            <strong>NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
+          </div>
+
+          {/* How it works */}
+          <h3 className="text-xs font-bold uppercase tracking-wider text-black/55 mb-2">How It Works</h3>
+          <ul className="space-y-2 mb-4 text-sm">
             {[
-              "Browse services and pick a starting point",
-              "Describe your idea, features and timeline",
-              "Get a free quote in KES & USD",
-              "We design, build and deploy — end to end",
+              "Refer businesses or individuals who need a website, app, branding or any of our services",
+              "We close the deal, design and deliver the project end-to-end",
+              "You earn 30% of the total project value the moment the deposit lands",
+              "No cap on referrals — earn as much as you can hunt",
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#0000A3] mt-0.5 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-[#0078D4] mt-0.5 shrink-0" />
                 <span className="text-black/80">{step}</span>
               </li>
             ))}
           </ul>
 
+          {/* Who can apply */}
+          <div className="bg-[#f3f3f3] border border-black/10 rounded-sm p-3 mb-4">
+            <div className="flex items-center gap-2 mb-1.5">
+              <Users className="h-4 w-4 text-[#0078D4]" />
+              <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
+            </div>
+            <p className="text-xs text-black/70 leading-relaxed">
+              Students, freelancers, marketers, social media users — anyone with a network. Work remotely from anywhere in the world. Payouts via M-PESA, Bank or Binance.
+            </p>
+          </div>
+
           {/* Action buttons — Windows style */}
           <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-black/10">
-            <Link
-              to="/#services"
+            <button
               onClick={close}
-              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-white border border-black/25 hover:border-[#0000A3] hover:bg-[#f3f6fb] text-[#1a1a1a] text-sm font-semibold rounded-sm transition-colors"
+              className="sm:flex-none inline-flex items-center justify-center h-10 px-4 bg-white border border-black/25 hover:bg-[#f3f6fb] text-[#1a1a1a] text-sm font-semibold rounded-sm transition-colors"
             >
-              View Services
-            </Link>
-            <Link
-              to="/send-message"
-              onClick={close}
-              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0000A3] hover:bg-[#000073] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
-            >
-              Start a Project <ArrowRight className="h-4 w-4" />
-            </Link>
+              Maybe Later
+            </button>
             <a
-              href="https://wa.me/254757033657?text=Hi%20iBK%20Digital%20Tech%2C%20I%27d%20like%20to%20start%20a%20new%20project."
+              href={waLink}
               target="_blank"
               rel="noopener noreferrer"
               onClick={close}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#25D366] hover:bg-[#1fb855] text-white text-sm font-bold rounded-sm transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#25D366] hover:bg-[#1fb855] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
             >
               <SiWhatsapp className="h-4 w-4" />
-              <span className="sm:hidden">WhatsApp</span>
+              Apply via WhatsApp
             </a>
           </div>
         </div>
 
         {/* Status bar */}
         <div className="h-7 bg-[#f3f3f3] border-t border-black/15 px-3 flex items-center justify-between text-[11px] text-black/55">
-          <span>Ready</span>
-          <span className="hidden sm:inline">Response time: &lt; 10 min · 24/7</span>
+          <span>iBK Careers · Ready</span>
+          <span className="hidden sm:inline">Response: &lt; 10 min · 24/7</span>
         </div>
       </div>
     </div>
