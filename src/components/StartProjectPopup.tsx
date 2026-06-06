@@ -1,13 +1,31 @@
 import { useEffect, useState } from "react";
-import { X, Briefcase, CheckCircle2, Minus, Square, DollarSign, Clock, TrendingUp, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { X, Briefcase, CheckCircle2, Minus, Square, DollarSign, Clock, TrendingUp, Users, ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import laptopServices from "@/assets/popup-laptop-services.png";
+import slideBranding from "@/assets/popup-slide-branding.png";
+import slideMobile from "@/assets/popup-slide-mobile.png";
+import slideEcommerce from "@/assets/popup-slide-ecommerce.png";
+import slideMarketing from "@/assets/popup-slide-marketing.png";
+import slideWebsite from "@/assets/popup-slide-website.png";
+import slideStreaming from "@/assets/popup-slide-streaming.png";
 
 const SESSION_KEY = "ibk_hiring_popup_shown";
+
+const SLIDES = [
+  { img: laptopServices, name: "All Digital Services", tag: "Full Stack" },
+  { img: slideWebsite, name: "Website Development", tag: "Web" },
+  { img: slideMobile, name: "Mobile App Development", tag: "App" },
+  { img: slideEcommerce, name: "E-Commerce Solutions", tag: "Store" },
+  { img: slideBranding, name: "Branding & Logo Design", tag: "Brand" },
+  { img: slideMarketing, name: "Digital Marketing", tag: "Marketing" },
+  { img: slideStreaming, name: "Streaming Platforms", tag: "Stream" },
+];
 
 const StartProjectPopup = () => {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [slide, setSlide] = useState(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -23,6 +41,12 @@ const StartProjectPopup = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const t = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 3200);
+    return () => clearInterval(t);
+  }, [open]);
 
   const close = () => {
     setClosing(true);
@@ -117,11 +141,56 @@ const StartProjectPopup = () => {
             </div>
           </div>
 
-          {/* Services preview */}
+          {/* Services slideshow */}
           <div className="relative -mx-2 mb-4 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
-            <img src={laptopServices} alt="Services you can sell" className="w-full h-32 sm:h-36 object-contain" loading="lazy" />
+            <div className="relative h-40 sm:h-48">
+              {SLIDES.map((s, i) => (
+                <img
+                  key={i}
+                  src={s.img}
+                  alt={s.name}
+                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-out ${
+                    i === slide ? "opacity-100" : "opacity-0"
+                  }`}
+                  loading="lazy"
+                />
+              ))}
+            </div>
             <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-0.5 rounded-sm">
               Services You Can Sell
+            </div>
+            <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
+              <div className="bg-black/70 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-sm truncate">
+                {SLIDES[slide].name}
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
+                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}
+                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+            <div className="absolute top-2 right-2 flex gap-1">
+              {SLIDES.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide(i)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === slide ? "w-5 bg-[#0078D4]" : "w-1.5 bg-black/25 hover:bg-black/40"
+                  }`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
             </div>
           </div>
 
@@ -164,15 +233,23 @@ const StartProjectPopup = () => {
             >
               Maybe Later
             </button>
+            <Link
+              to="/apply"
+              onClick={close}
+              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0078D4] hover:bg-[#005A9E] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
+            >
+              <FileText className="h-4 w-4" />
+              Apply Now — Fill Form
+            </Link>
             <a
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
               onClick={close}
-              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#25D366] hover:bg-[#1fb855] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
+              className="sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#25D366] hover:bg-[#1fb855] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
             >
               <SiWhatsapp className="h-4 w-4" />
-              Apply via WhatsApp
+              WhatsApp
             </a>
           </div>
         </div>
