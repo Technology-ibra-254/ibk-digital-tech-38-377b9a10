@@ -29,6 +29,7 @@ const Footer = () => {
     { name: "Project Store", href: "/store" },
     { name: "Tech Tips", href: "/tech-tips" },
     { name: "Book a Service", href: "/send-message" },
+    { name: "Apply — Client Hunter", href: "/apply" },
   ];
 
   const handleSendMessage = () => {
