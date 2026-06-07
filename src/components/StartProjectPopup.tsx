@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, Briefcase, CheckCircle2, Minus, Square, DollarSign, Clock, TrendingUp, Users, ChevronLeft, ChevronRight, FileText } from "lucide-react";
-import { SiWhatsapp } from "react-icons/si";
+
 import laptopServices from "@/assets/popup-laptop-services.png";
 import slideBranding from "@/assets/popup-slide-branding.png";
 import slideMobile from "@/assets/popup-slide-mobile.png";
@@ -58,8 +58,6 @@ const StartProjectPopup = () => {
 
   if (!open) return null;
 
-  const waLink =
-    "https://wa.me/254757033657?text=Hi%20iBK%20Digital%20Tech%2C%20I%27m%20interested%20in%20the%20Online%20Client%20Hunter%20opportunity.%20Please%20share%20more%20details.";
 
   return (
     <div
@@ -239,18 +237,8 @@ const StartProjectPopup = () => {
               className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0078D4] hover:bg-[#005A9E] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
             >
               <FileText className="h-4 w-4" />
-              Apply Now — Fill Form
+              Apply Now — Fill Application
             </Link>
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={close}
-              className="sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#25D366] hover:bg-[#1fb855] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
-            >
-              <SiWhatsapp className="h-4 w-4" />
-              WhatsApp
-            </a>
           </div>
         </div>
 

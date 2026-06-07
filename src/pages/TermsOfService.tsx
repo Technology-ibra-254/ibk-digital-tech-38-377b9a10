@@ -1,14 +1,36 @@
 import React from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Download, FileText, ShieldCheck } from "lucide-react";
+import { Download, FileText, ShieldCheck, ExternalLink } from "lucide-react";
+import { toast } from "sonner";
 
 const AGREEMENT_PDF = "/__l5e/assets-v1/10b08d83-0768-46de-9b5a-7211aa857cdd/iBK_Digital_Tech_Service_Agreement.pdf";
+
+const downloadAgreement = async (e: React.MouseEvent) => {
+  e.preventDefault();
+  try {
+    const res = await fetch(AGREEMENT_PDF, { cache: "no-store" });
+    if (!res.ok) throw new Error("Network");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "iBK_Digital_Tech_Service_Agreement.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast.success("Agreement downloaded.");
+  } catch {
+    window.open(AGREEMENT_PDF, "_blank", "noopener,noreferrer");
+  }
+};
 
 const TermsOfService = () => {
   return (
     <div className="min-h-screen bg-tech-navy text-white">
       <Navigation />
+
 
       {/* Hero with agreement download */}
       <section className="relative pt-[10rem] md:pt-[8.5rem] pb-12 px-6 md:px-8 lg:px-16 overflow-hidden">
@@ -31,17 +53,15 @@ const TermsOfService = () => {
 
             <a
               href={AGREEMENT_PDF}
-              download="iBK_Digital_Tech_Service_Agreement.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex flex-col items-center gap-3 bg-white/[0.05] border border-tech-yellow/40 hover:border-tech-yellow rounded-md px-7 py-6 transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
+              onClick={downloadAgreement}
+              className="group inline-flex flex-col items-center gap-3 bg-white/[0.05] border border-tech-yellow/40 hover:border-tech-yellow rounded-md px-7 py-6 transition-all hover:bg-white/[0.08] hover:-translate-y-0.5 cursor-pointer"
             >
               <div className="w-14 h-14 bg-tech-yellow text-tech-navy flex items-center justify-center rounded-sm shadow-lg">
                 <FileText className="h-7 w-7" />
               </div>
               <div className="text-center">
                 <div className="text-tech-yellow font-bold text-sm uppercase tracking-wider">Service Agreement</div>
-                <div className="text-white/60 text-xs">PDF · 170 KB</div>
+                <div className="text-white/60 text-xs">PDF · Official</div>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-tech-yellow transition-colors">
                 <Download className="h-3.5 w-3.5" /> Download Now
@@ -61,24 +81,41 @@ const TermsOfService = () => {
               <h2 className="text-xl md:text-2xl font-bold text-tech-yellow font-poppins">Official Service Agreement</h2>
               <p className="text-white/70 text-sm mt-1">Preview the full agreement below or download a copy.</p>
             </div>
-            <a
-              href={AGREEMENT_PDF}
-              download="iBK_Digital_Tech_Service_Agreement.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-tech-yellow text-tech-navy text-sm font-black rounded-sm hover:bg-tech-yellow/90 transition-colors self-start md:self-auto"
-            >
-              <Download className="h-4 w-4" /> Download PDF
-            </a>
+            <div className="flex flex-wrap gap-2 self-start md:self-auto">
+              <a
+                href={AGREEMENT_PDF}
+                onClick={downloadAgreement}
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-tech-yellow text-tech-navy text-sm font-black rounded-sm hover:bg-tech-yellow/90 transition-colors cursor-pointer"
+              >
+                <Download className="h-4 w-4" /> Download PDF
+              </a>
+              <a
+                href={AGREEMENT_PDF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/10 text-white text-sm font-bold rounded-sm hover:bg-white/20 transition-colors border border-white/15"
+              >
+                <ExternalLink className="h-4 w-4" /> Open in new tab
+              </a>
+            </div>
           </div>
-          <div className="aspect-[3/4] md:aspect-[16/10] w-full bg-white rounded-sm overflow-hidden border border-white/10">
-            <iframe
-              src={`${AGREEMENT_PDF}#toolbar=1&navpanes=0`}
-              title="iBK Digital Tech Service Agreement"
-              className="w-full h-full"
-            />
+          <div className="aspect-[3/4] md:aspect-[16/10] w-full bg-white rounded-sm overflow-hidden border border-white/10 relative">
+            <object data={`${AGREEMENT_PDF}#toolbar=1&navpanes=0`} type="application/pdf" className="w-full h-full">
+              <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-8 text-tech-navy text-center">
+                <FileText className="h-14 w-14 text-tech-blue" />
+                <p className="text-base font-semibold">PDF preview isn&apos;t supported on this browser.</p>
+                <a
+                  href={AGREEMENT_PDF}
+                  onClick={downloadAgreement}
+                  className="inline-flex items-center gap-2 h-11 px-5 bg-tech-blue text-white text-sm font-bold rounded-sm hover:bg-tech-navy transition-colors cursor-pointer"
+                >
+                  <Download className="h-4 w-4" /> Download the Agreement
+                </a>
+              </div>
+            </object>
           </div>
         </section>
+
 
         <div className="space-y-8 text-white/80 leading-relaxed font-nunito max-w-3xl">
           <section>

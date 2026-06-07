@@ -1075,18 +1075,10 @@ html {
     transform: translateY(0);
   }
 }
-/* ===== Tarmac (asphalt) footer texture ===== */
+/* ===== Footer — subtle dark surface (reduced visibility) ===== */
 .footer-tarmac {
-  background-color: #141414;
-  background-image:
-    radial-gradient(circle at 12% 22%, rgba(255,255,255,0.018) 0 1px, transparent 2px),
-    radial-gradient(circle at 78% 38%, rgba(255,255,255,0.015) 0 1px, transparent 2px),
-    radial-gradient(circle at 42% 71%, rgba(255,255,255,0.018) 0 1.2px, transparent 2.5px),
-    radial-gradient(circle at 88% 84%, rgba(255,255,255,0.014) 0 1px, transparent 2px),
-    radial-gradient(circle at 8% 60%, rgba(0,0,0,0.25) 0 1.5px, transparent 3px),
-    radial-gradient(circle at 70% 55%, rgba(0,0,0,0.2) 0 1px, transparent 2.5px),
-    linear-gradient(135deg, #181818 0%, #121212 50%, #161616 100%);
-  background-size: 9px 9px, 11px 11px, 13px 13px, 15px 15px, 14px 14px, 12px 12px, 100% 100%;
+  background-color: #161616;
+  background-image: linear-gradient(180deg, #1a1a1a 0%, #141414 100%);
 }
 
 /* ===== Disable text selection & copy site-wide ===== */

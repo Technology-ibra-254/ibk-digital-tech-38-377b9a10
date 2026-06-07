@@ -3,10 +3,11 @@ import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
-import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X } from "lucide-react";
+import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X, DollarSign, Clock, TrendingUp, Users } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
 import ibkLogo from "@/assets/ibk-logo.jpg";
+import laptopServices from "@/assets/popup-laptop-services.png";
 
 const SITE_URL = "https://www.ibkdigitaltech.com";
 
@@ -261,21 +262,90 @@ const Apply = () => {
 
             {/* Body */}
             <div className="bg-white px-5 md:px-8 py-7 text-[#1a1a1a]">
-              <div className="flex items-start gap-4 mb-6">
+              <div className="flex items-start gap-4 mb-5">
                 <div className="w-14 h-14 bg-[#0078D4] text-white flex items-center justify-center rounded-sm shadow-md shrink-0">
-                  <FileText className="h-7 w-7" />
+                  <Briefcase className="h-7 w-7" />
                 </div>
                 <div>
                   <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-tech-yellow text-tech-navy px-2 py-0.5 rounded-sm mb-2">
-                    Application Form
+                    We&apos;re Hiring · Remote · Application Form
                   </div>
                   <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">
-                    Apply for Online Client Hunter
+                    Earn 30% Commission as an Online Client Hunter
                   </h1>
                   <p className="text-sm text-black/65 mt-1">
-                    Fill in the form, generate your PDF application (with iBK watermark + QR), then send it to us via WhatsApp or Email.
+                    Bring iBK Digital Tech clients and get paid the moment they pay their project deposit. Work from anywhere, no experience required.
                   </p>
                 </div>
+              </div>
+
+              {/* Stats row — matches popup branding */}
+              <div className="grid grid-cols-3 gap-2 mb-5">
+                <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
+                  <DollarSign className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
+                  <div className="text-base font-bold text-[#0078D4] leading-none">30%</div>
+                  <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Commission</div>
+                </div>
+                <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
+                  <Clock className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
+                  <div className="text-base font-bold text-[#0078D4] leading-none">Instant</div>
+                  <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Payout</div>
+                </div>
+                <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
+                  <TrendingUp className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
+                  <div className="text-base font-bold text-[#0078D4] leading-none">Unlimited</div>
+                  <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Earnings</div>
+                </div>
+              </div>
+
+              {/* Hero service preview */}
+              <div className="relative mb-5 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
+                <img src={laptopServices} alt="Services you can sell" className="w-full h-40 sm:h-48 object-contain" loading="lazy" />
+                <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-0.5 rounded-sm">
+                  Services You Can Sell
+                </div>
+              </div>
+
+              {/* NOTE block */}
+              <div className="bg-[#fff8e1] border-l-4 border-tech-yellow px-4 py-3 mb-5 text-sm leading-relaxed">
+                <strong>NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
+              </div>
+
+              {/* How it works */}
+              <div className="mb-5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-black/55 mb-2">How It Works</h3>
+                <ul className="grid sm:grid-cols-2 gap-2 text-sm">
+                  {[
+                    "Refer businesses needing a website, app, branding or any iBK service",
+                    "We close the deal, design and deliver end-to-end",
+                    "You earn 30% the moment the deposit lands",
+                    "No cap on referrals — unlimited earnings",
+                  ].map((step, i) => (
+                    <li key={i} className="flex items-start gap-2 bg-[#f3f6fb] border border-[#0078D4]/15 rounded-sm p-2.5">
+                      <CheckCircle2 className="h-4 w-4 text-[#0078D4] mt-0.5 shrink-0" />
+                      <span className="text-black/80 text-xs leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-[#f3f3f3] border border-black/10 rounded-sm p-3 mb-6 flex items-start gap-2.5">
+                <Users className="h-4 w-4 text-[#0078D4] mt-0.5 shrink-0" />
+                <p className="text-xs text-black/70 leading-relaxed">
+                  <strong>Who can apply:</strong> Students, freelancers, marketers, social media users — anyone with a network. Work remotely from anywhere. Payouts via M-PESA, Bank, Binance or PayPal.
+                </p>
+              </div>
+
+              <div className="border-t-2 border-[#0078D4]/20 pt-5 mb-5">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-[#0078D4] text-white px-2 py-0.5 rounded-sm mb-2">
+                  <FileText className="h-3 w-3" /> Step 2 · Fill the Application
+                </div>
+                <h2 className="text-lg md:text-xl font-bold leading-tight">
+                  Complete this form to generate your branded PDF application
+                </h2>
+                <p className="text-sm text-black/65 mt-1">
+                  Your PDF will carry the iBK logo, watermark and QR code. Submit it to us via WhatsApp or Email.
+                </p>
               </div>
 
               <form

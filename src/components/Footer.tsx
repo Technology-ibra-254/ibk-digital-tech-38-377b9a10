@@ -1,5 +1,5 @@
 import { Phone, Mail, Facebook, Instagram, MapPin, Clock, Linkedin, ArrowRight, Send } from "lucide-react";
-import { SiWhatsapp, SiX } from "react-icons/si";
+import { SiWhatsapp, SiX, SiPaypal } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import ibkLogo from "@/assets/ibk-logo-white.png";
@@ -180,7 +180,7 @@ const Footer = () => {
               <p className="text-white/70 text-sm font-bold uppercase tracking-[0.2em] font-poppins">
                 Accepted Payments
               </p>
-              <div className="flex items-center gap-6 md:gap-10">
+              <div className="flex items-center gap-5 md:gap-8 flex-wrap justify-center">
                 <div className="flex flex-col items-center gap-1.5">
                   <img src={payMpesa} alt="M-PESA" className="h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" loading="lazy" />
                   <span className="text-[11px] md:text-xs font-black tracking-wider uppercase text-[#4CAF50]">M-PESA</span>
@@ -195,6 +195,14 @@ const Footer = () => {
                     <span className="text-[#1A1F71]">Visa</span>
                     <span className="text-white/40"> · </span>
                     <span className="text-[#EB001B]">Master</span><span className="text-[#F79E1B]">card</span>
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5">
+                  <div className="h-12 md:h-14 flex items-center justify-center drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
+                    <SiPaypal className="h-10 md:h-12 w-auto text-[#00457C]" />
+                  </div>
+                  <span className="text-[11px] md:text-xs font-black tracking-wider uppercase">
+                    <span className="text-[#003087]">Pay</span><span className="text-[#0070BA]">Pal</span>
                   </span>
                 </div>
               </div>

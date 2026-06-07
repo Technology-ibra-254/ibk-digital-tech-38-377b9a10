@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { MapPin, Mail, Phone, Briefcase, GraduationCap, Award, Code2, Heart, Globe } from "lucide-react";
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
+import badgeHero from "@/assets/ibk-badge-hero.jpg.asset.json";
+import founderPortrait from "@/assets/founder-portrait.jpg.asset.json";
 
 const Profile = () => {
   return (
@@ -15,14 +17,21 @@ const Profile = () => {
       <main className="pt-[10rem] md:pt-[7.5rem]">
         {/* Hero */}
         <section className="relative bg-tech-navy text-white overflow-hidden">
-          <div className="absolute inset-0 opacity-15"
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${badgeHero.url})` }}
+            aria-hidden
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-tech-navy/95 via-tech-navy/80 to-tech-navy/55" aria-hidden />
+          <div className="absolute inset-0 opacity-20"
             style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, hsl(var(--tech-blue)), transparent 50%), radial-gradient(circle at 80% 80%, hsl(var(--tech-red)), transparent 50%)' }}
+            aria-hidden
           />
           <div className="container mx-auto px-6 md:px-10 py-12 md:py-20 relative">
             <div className="grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center max-w-5xl">
               <div className="w-40 h-40 md:w-56 md:h-56 rounded-2xl overflow-hidden ring-4 ring-tech-yellow shadow-2xl bg-white/10">
                 <img
-                  src="/lovable-uploads/051699b6-abfd-4bab-9db9-29644e06a8af.png"
+                  src={founderPortrait.url}
                   alt="K. Ibrahim"
                   className="w-full h-full object-cover"
                 />
