@@ -239,18 +239,8 @@ const StartProjectPopup = () => {
               className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0078D4] hover:bg-[#005A9E] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
             >
               <FileText className="h-4 w-4" />
-              Apply Now — Fill Form
+              Apply Now — Fill Application
             </Link>
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={close}
-              className="sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#25D366] hover:bg-[#1fb855] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
-            >
-              <SiWhatsapp className="h-4 w-4" />
-              WhatsApp
-            </a>
           </div>
         </div>
 
