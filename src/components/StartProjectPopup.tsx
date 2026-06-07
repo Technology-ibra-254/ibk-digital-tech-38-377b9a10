@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, Briefcase, CheckCircle2, Minus, Square, DollarSign, Clock, TrendingUp, Users, ChevronLeft, ChevronRight, FileText } from "lucide-react";
-import { SiWhatsapp } from "react-icons/si";
+
 import laptopServices from "@/assets/popup-laptop-services.png";
 import slideBranding from "@/assets/popup-slide-branding.png";
 import slideMobile from "@/assets/popup-slide-mobile.png";
@@ -58,8 +58,6 @@ const StartProjectPopup = () => {
 
   if (!open) return null;
 
-  const waLink =
-    "https://wa.me/254757033657?text=Hi%20iBK%20Digital%20Tech%2C%20I%27m%20interested%20in%20the%20Online%20Client%20Hunter%20opportunity.%20Please%20share%20more%20details.";
 
   return (
     <div
