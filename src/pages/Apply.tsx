@@ -238,9 +238,13 @@ const Apply = () => {
   const labelCls = "block text-xs font-bold uppercase tracking-wider text-black/65 mb-1.5";
 
   return (
-    <div className="min-h-screen bg-tech-navy text-white">
-      <Navigation />
-      <main className="pt-[10rem] md:pt-[8.5rem] pb-16 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] text-white">
+      <div className="fixed top-4 left-4 z-50">
+        <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 rounded-sm text-xs font-bold text-white transition">
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to site
+        </Link>
+      </div>
+      <main className="pt-16 pb-16 px-4">
         <div className="max-w-3xl mx-auto" style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
           {/* Windows-style window */}
           <div className="bg-[#f3f3f3] border border-black/20 rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
