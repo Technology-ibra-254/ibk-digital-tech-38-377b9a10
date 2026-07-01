@@ -474,7 +474,9 @@ const Apply = () => {
           </div>
         </div>
       </main>
-      <SubpageFooter />
+      <div className="text-center py-6 text-xs text-white/50 border-t border-white/10">
+        © iBK Digital Tech · <a href="https://www.ibkdigitaltech.com" className="hover:text-tech-yellow">www.ibkdigitaltech.com</a>
+      </div>
     </div>
   );
 };
