@@ -1,12 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
-import Navigation from "@/components/Navigation";
-import SubpageFooter from "@/components/SubpageFooter";
-import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X, DollarSign, Clock, TrendingUp, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X, DollarSign, Clock, TrendingUp, Users, ArrowLeft } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
-import ibkLogo from "@/assets/ibk-logo.jpg";
+const ibkLogo = "/lovable-uploads/ibk-logo-light.png";
 import laptopServices from "@/assets/popup-laptop-services.png";
 
 const SITE_URL = "https://www.ibkdigitaltech.com";
