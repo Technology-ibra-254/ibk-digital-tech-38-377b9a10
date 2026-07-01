@@ -61,7 +61,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
     // @ts-ignore - jsPDF supports GState
     const gs = (doc as any).GState ? new (doc as any).GState({ opacity: 0.06 }) : null;
     if (gs) (doc as any).setGState(gs);
-    doc.addImage(logoImg, "JPEG", (pageW - wmSize) / 2, (pageH - wmSize) / 2, wmSize, wmSize);
+    doc.addImage(logoImg, "PNG", (pageW - wmSize) / 2, (pageH - wmSize) / 2, wmSize, wmSize);
     if (gs) (doc as any).setGState(new (doc as any).GState({ opacity: 1 }));
   } catch {}
 
@@ -79,7 +79,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   doc.rect(0, 0, pageW, 80, "F");
   try {
     const logoImg = await loadImage(ibkLogo);
-    doc.addImage(logoImg, "JPEG", 28, 14, 52, 52);
+    doc.addImage(logoImg, "PNG", 28, 14, 52, 52);
   } catch {}
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
