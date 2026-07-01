@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import heroImg1 from "@/assets/ibk-hero-shot-1.png";
 import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
-import heroFounder from "@/assets/hero-founder.jpg";
+import heroFounder from "@/assets/booking-hero-slide.jpg.asset.json";
 import heroAgreement from "@/assets/hero-agreement.png";
 import heroWelcomeIbk from "@/assets/hero-welcome-ibk.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
@@ -47,18 +47,18 @@ const slides: Slide[] = [
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
-    image: heroFounder,
+    image: heroFounder.url,
     imageOverlay: {
-      kicker: "Meet the Engineer",
-      heading: "Crafted by K. Ibrahim",
-      sub: "Full-stack engineering & HCI expertise behind every iBK Digital Tech product.",
+      kicker: "Book a Service",
+      heading: "Your Idea. Our Desk.",
+      sub: "Skip the queue — reserve a build slot and let iBK Digital Tech engineer it for you, end to end.",
       fontClass: "font-syne",
     },
-    eyebrow: "Founder & Engineer",
-    title: "Build a brand that performs from day one",
+    eyebrow: "Book a Service",
+    title: "Ready when you are — book your build slot",
     description:
-      "Custom websites, mobile apps, and brand identity engineered to grow your business — designed in Coast, Kenya, delivered worldwide.",
-    cta: { label: "Start a project", to: "/send-message" },
+      "Pick a service, share your vision, and lock in a delivery date. From websites and apps to branding and support — one form, zero friction.",
+    cta: { label: "Book a service", to: "/booking" },
     panelClass: "bg-tech-navy text-white",
     textClass: "text-white",
     ctaClass: "bg-tech-yellow text-tech-navy hover:bg-white",

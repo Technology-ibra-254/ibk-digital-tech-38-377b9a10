@@ -1,12 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
-import Navigation from "@/components/Navigation";
-import SubpageFooter from "@/components/SubpageFooter";
-import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X, DollarSign, Clock, TrendingUp, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X, DollarSign, Clock, TrendingUp, Users, ArrowLeft } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
-import ibkLogo from "@/assets/ibk-logo.jpg";
+const ibkLogo = "/lovable-uploads/ibk-logo-light.png";
 import laptopServices from "@/assets/popup-laptop-services.png";
 
 const SITE_URL = "https://www.ibkdigitaltech.com";
@@ -62,7 +61,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
     // @ts-ignore - jsPDF supports GState
     const gs = (doc as any).GState ? new (doc as any).GState({ opacity: 0.06 }) : null;
     if (gs) (doc as any).setGState(gs);
-    doc.addImage(logoImg, "JPEG", (pageW - wmSize) / 2, (pageH - wmSize) / 2, wmSize, wmSize);
+    doc.addImage(logoImg, "PNG", (pageW - wmSize) / 2, (pageH - wmSize) / 2, wmSize, wmSize);
     if (gs) (doc as any).setGState(new (doc as any).GState({ opacity: 1 }));
   } catch {}
 
@@ -80,7 +79,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   doc.rect(0, 0, pageW, 80, "F");
   try {
     const logoImg = await loadImage(ibkLogo);
-    doc.addImage(logoImg, "JPEG", 28, 14, 52, 52);
+    doc.addImage(logoImg, "PNG", 28, 14, 52, 52);
   } catch {}
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
@@ -239,9 +238,13 @@ const Apply = () => {
   const labelCls = "block text-xs font-bold uppercase tracking-wider text-black/65 mb-1.5";
 
   return (
-    <div className="min-h-screen bg-tech-navy text-white">
-      <Navigation />
-      <main className="pt-[10rem] md:pt-[8.5rem] pb-16 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] text-white">
+      <div className="fixed top-4 left-4 z-50">
+        <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 rounded-sm text-xs font-bold text-white transition">
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to site
+        </Link>
+      </div>
+      <main className="pt-16 pb-16 px-4">
         <div className="max-w-3xl mx-auto" style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
           {/* Windows-style window */}
           <div className="bg-[#f3f3f3] border border-black/20 rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
@@ -471,7 +474,9 @@ const Apply = () => {
           </div>
         </div>
       </main>
-      <SubpageFooter />
+      <div className="text-center py-6 text-xs text-white/50 border-t border-white/10">
+        © iBK Digital Tech · <a href="https://www.ibkdigitaltech.com" className="hover:text-tech-yellow">www.ibkdigitaltech.com</a>
+      </div>
     </div>
   );
 };
