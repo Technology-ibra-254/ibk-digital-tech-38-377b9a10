@@ -113,7 +113,7 @@ const Booking = () => {
                     src={bookingHero}
                     alt="iBK Digital Tech — book a project"
                     className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: "center" }}
+                    style={{ objectPosition: "top" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#0000A3]/40 via-transparent to-transparent pointer-events-none" />
                 </div>
