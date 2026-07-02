@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import heroImg1 from "@/assets/ibk-hero-shot-1.png";
 import heroImg3 from "@/assets/ibk-hero-shot-3.jpg";
-import heroFounder from "@/assets/booking-hero-slide.jpg.asset.json";
+const heroFounder = { url: "/lovable-uploads/booking-hero-slide.jpg" };
 import heroAgreement from "@/assets/hero-agreement.png";
 import heroWelcomeIbk from "@/assets/hero-welcome-ibk.jpg";
 import HeroProjectsCollage from "./HeroProjectsCollage";
