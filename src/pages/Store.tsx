@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Search, Star, Grid3x3 } from "lucide-react";
+import { Search, Star, Minus, Square, X, Wifi, Volume2, BatteryFull } from "lucide-react";
 import { useState, useMemo } from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
