@@ -199,7 +199,7 @@ const Profile = () => {
             </div>
 
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/send-message" className="inline-flex items-center px-7 py-3.5 bg-tech-blue text-white font-poppins font-bold uppercase tracking-wider hover:bg-tech-navy transition-colors">
+              <Link to="/booking" className="inline-flex items-center px-7 py-3.5 bg-tech-blue text-white font-poppins font-bold uppercase tracking-wider hover:bg-tech-navy transition-colors">
                 Start a project
               </Link>
               <Link to="/store" className="inline-flex items-center px-7 py-3.5 bg-tech-navy text-white font-poppins font-bold uppercase tracking-wider hover:bg-tech-red transition-colors">

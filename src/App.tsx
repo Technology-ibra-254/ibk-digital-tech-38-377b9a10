@@ -16,7 +16,7 @@ import { NProgressProvider } from "./hooks/useNProgress";
 // Lazy load all pages
 const Index = React.lazy(() => import("./pages/Index"));
 const Streaming = React.lazy(() => import("./pages/Streaming"));
-const SendMessage = React.lazy(() => import("./pages/SendMessage"));
+
 const NotFound = React.lazy(() => import("./pages/NotFound"));
 const Tools = React.lazy(() => import("./pages/Tools"));
 const Services = React.lazy(() => import("./pages/Services"));
@@ -56,7 +56,6 @@ const AppContent = () => {
             
             <Route path="/tech-tips" element={<LazyPage><TechTips /></LazyPage>} />
             <Route path="/streaming" element={<LazyPage><Streaming /></LazyPage>} />
-            <Route path="/send-message" element={<LazyPage><SendMessage /></LazyPage>} />
             <Route path="/privacy-policy" element={<LazyPage><PrivacyPolicy /></LazyPage>} />
             <Route path="/terms-of-service" element={<LazyPage><TermsOfService /></LazyPage>} />
             <Route path="/store" element={<LazyPage><Store /></LazyPage>} />

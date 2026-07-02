@@ -574,7 +574,7 @@ const ServiceDetail = () => {
                       size="lg"
                       className="w-full text-white font-bold font-poppins"
                       style={{ backgroundColor: accentColor, filter: 'brightness(1.1)' }}
-                      onClick={() => navigate('/send-message')}
+                      onClick={() => navigate('/booking')}
                     >
                       Book This Service
                       <ArrowRight className="h-5 w-5 ml-2" />

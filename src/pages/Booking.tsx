@@ -3,7 +3,7 @@ import BookingForm from "@/components/BookingForm";
 import SubpageFooter from "@/components/SubpageFooter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Calendar, Clock, MapPin, ArrowRight, Minus, Square, X, CheckCircle2 } from "lucide-react";
-import bookingHero from "@/assets/booking-hero-windows.jpg";
+const bookingHero = "/lovable-uploads/booking-hero-founder.jpg";
 
 const Booking = () => {
   useScrollReveal();
@@ -113,7 +113,7 @@ const Booking = () => {
                     src={bookingHero}
                     alt="iBK Digital Tech — book a project"
                     className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: "center" }}
+                    style={{ objectPosition: "top" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#0000A3]/40 via-transparent to-transparent pointer-events-none" />
                 </div>
