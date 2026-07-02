@@ -15,7 +15,7 @@ const CategoryTabs = () => {
     booking: "/booking",
     faq: "/faq",
     projects: "/store",
-    message: "/send-message",
+    message: "/booking",
   };
 
   useEffect(() => {

@@ -56,7 +56,7 @@ const AppContent = () => {
             
             <Route path="/tech-tips" element={<LazyPage><TechTips /></LazyPage>} />
             <Route path="/streaming" element={<LazyPage><Streaming /></LazyPage>} />
-            <Route path="/send-message" element={<LazyPage><SendMessage /></LazyPage>} />
+            <Route path="/booking" element={<LazyPage><SendMessage /></LazyPage>} />
             <Route path="/privacy-policy" element={<LazyPage><PrivacyPolicy /></LazyPage>} />
             <Route path="/terms-of-service" element={<LazyPage><TermsOfService /></LazyPage>} />
             <Route path="/store" element={<LazyPage><Store /></LazyPage>} />

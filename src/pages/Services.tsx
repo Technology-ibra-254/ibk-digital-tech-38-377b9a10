@@ -174,7 +174,7 @@ const Services = () => {
           <p className="text-white/70 max-w-xl mx-auto mb-8">
             Let's discuss how I can help bring your ideas to life with professional digital solutions.
           </p>
-          <Link to="/send-message">
+          <Link to="/booking">
             <Button size="lg" className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold uppercase tracking-wide px-8">
               GET IN TOUCH
               <ArrowRight className="ml-2 w-5 h-5" />

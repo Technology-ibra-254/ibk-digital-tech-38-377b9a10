@@ -75,7 +75,7 @@ const Navigation = () => {
         { label: "TECH STACK", action: () => scrollToSection('tools') },
       ]
     },
-    { label: "BOOK SERVICE", action: () => handleNavigation('/send-message') },
+    { label: "BOOK SERVICE", action: () => handleNavigation('/booking') },
   ];
 
   return (

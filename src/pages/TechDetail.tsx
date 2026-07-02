@@ -780,7 +780,7 @@ const TechDetail = () => {
 
   const handleEmailContact = () => {
     setIsDialogOpen(false);
-    navigate('/send-message');
+    navigate('/booking');
   };
 
   if (!tech) {
