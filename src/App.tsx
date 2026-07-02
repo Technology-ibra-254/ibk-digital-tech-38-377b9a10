@@ -16,7 +16,7 @@ import { NProgressProvider } from "./hooks/useNProgress";
 // Lazy load all pages
 const Index = React.lazy(() => import("./pages/Index"));
 const Streaming = React.lazy(() => import("./pages/Streaming"));
-const SendMessage = React.lazy(() => import("./pages/SendMessage"));
+
 const NotFound = React.lazy(() => import("./pages/NotFound"));
 const Tools = React.lazy(() => import("./pages/Tools"));
 const Services = React.lazy(() => import("./pages/Services"));
