@@ -10,10 +10,10 @@ const Services = () => {
   useScrollReveal();
 
   const banners = [
-    { img: "/lovable-uploads/service-ad-web.jpg", href: "/service/personal-brand-website", alt: "Website Development" },
-    { img: "/lovable-uploads/service-ad-mobile.jpg", href: "/service/mobile-app-development", alt: "Mobile App Development" },
-    { img: "/lovable-uploads/service-ad-graphics.jpg", href: "/service/business-logo-branding", alt: "Graphics Design" },
-    { img: "/lovable-uploads/service-ad-it.jpg", href: "/service/online-it-services", alt: "Online IT Services" },
+    { img: "/lovable-uploads/service-ad-web.jpg", href: "#service-web", alt: "Website Development" },
+    { img: "/lovable-uploads/service-ad-mobile.jpg", href: "#service-mobile", alt: "Mobile App Development" },
+    { img: "/lovable-uploads/service-ad-graphics.jpg", href: "#service-graphics", alt: "Graphics Design" },
+    { img: "/lovable-uploads/service-ad-it.jpg", href: "#service-it", alt: "Online IT Services" },
   ];
   const [bIdx, setBIdx] = useState(0);
   useEffect(() => {
