@@ -2,11 +2,25 @@ import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Link } from "react-router-dom";
-import { Globe, Smartphone, Palette, Server, ArrowRight, Monitor, Code2, Brush, Database } from "lucide-react";
+import { Globe, Smartphone, Palette, Server, ArrowRight, Monitor, Code2, Brush, Database, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 
 const Services = () => {
   useScrollReveal();
+
+  const banners = [
+    { img: "/lovable-uploads/service-ad-web.jpg", href: "/service/personal-brand-website", alt: "Website Development" },
+    { img: "/lovable-uploads/service-ad-mobile.jpg", href: "/service/mobile-app-development", alt: "Mobile App Development" },
+    { img: "/lovable-uploads/service-ad-graphics.jpg", href: "/service/business-logo-branding", alt: "Graphics Design" },
+    { img: "/lovable-uploads/service-ad-it.jpg", href: "/service/online-it-services", alt: "Online IT Services" },
+  ];
+  const [bIdx, setBIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setBIdx((i) => (i + 1) % banners.length), 4500);
+    return () => clearInterval(t);
+  }, [banners.length]);
+
 
   const services = [
     {
@@ -76,7 +90,70 @@ const Services = () => {
         </div>
       </section>
 
+      {/* Sliding service banners */}
+      <section className="py-10 md:py-14 bg-muted/30">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-tech-red mb-2">
+                <span className="w-6 h-px bg-tech-red" />
+                Featured Services
+              </div>
+              <h2 className="font-poppins text-2xl md:text-3xl font-bold text-foreground">What we build for you</h2>
+            </div>
+            <a
+              href="https://wa.me/254757033657"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-2 text-sm font-bold text-tech-navy dark:text-tech-yellow"
+            >
+              <Phone className="w-4 h-4" />
+              +254 757 033 657
+            </a>
+          </div>
+
+          <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.4)] ring-1 ring-border">
+            <div className="relative aspect-[5/2] md:aspect-[16/5] bg-black">
+              {banners.map((b, i) => (
+                <Link
+                  key={b.alt}
+                  to={b.href}
+                  className={`absolute inset-0 transition-opacity duration-700 ${i === bIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                >
+                  <img src={b.img} alt={b.alt} className="w-full h-full object-cover" loading="lazy" />
+                </Link>
+              ))}
+              <button
+                onClick={() => setBIdx((i) => (i - 1 + banners.length) % banners.length)}
+                className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
+                aria-label="Previous banner"
+              >
+                <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
+              </button>
+              <button
+                onClick={() => setBIdx((i) => (i + 1) % banners.length)}
+                className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
+                aria-label="Next banner"
+              >
+                <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+              </button>
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                {banners.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setBIdx(i)}
+                    className={`h-1.5 rounded-full transition-all ${i === bIdx ? 'w-6 bg-tech-yellow' : 'w-1.5 bg-white/60'}`}
+                    aria-label={`Go to banner ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Main Services Grid */}
+
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
