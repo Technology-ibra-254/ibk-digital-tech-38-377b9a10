@@ -167,10 +167,12 @@ const Services = () => {
               };
               const colors = colorMap[service.accent] || colorMap["tech-yellow"];
               
+              const ids = ["service-web", "service-mobile", "service-graphics", "service-it"];
               return (
                 <div 
                   key={index}
-                  className="group bg-card border-2 border-border rounded-2xl overflow-hidden hover:border-tech-yellow transition-all duration-500 hover:shadow-2xl scroll-zoom-in"
+                  id={ids[index]}
+                  className="group bg-card border-2 border-border rounded-2xl overflow-hidden hover:border-tech-yellow transition-all duration-500 hover:shadow-2xl scroll-zoom-in scroll-mt-28"
                 >
                   {/* Card Header with Icon */}
                   <div className="p-8 border-b border-border">
