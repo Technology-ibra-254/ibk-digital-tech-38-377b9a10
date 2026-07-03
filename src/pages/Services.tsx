@@ -115,13 +115,13 @@ const Services = () => {
           <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.4)] ring-1 ring-border">
             <div className="relative aspect-[5/2] md:aspect-[16/5] bg-black">
               {banners.map((b, i) => (
-                <Link
+                <a
                   key={b.alt}
-                  to={b.href}
+                  href={b.href}
                   className={`absolute inset-0 transition-opacity duration-700 ${i === bIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 >
                   <img src={b.img} alt={b.alt} className="w-full h-full object-cover" loading="lazy" />
-                </Link>
+                </a>
               ))}
               <button
                 onClick={() => setBIdx((i) => (i - 1 + banners.length) % banners.length)}
