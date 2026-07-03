@@ -10,6 +10,18 @@ const categories = ['All', 'Web', 'App', 'Streaming', 'E-Commerce', 'Tools', 'Ga
 const Store = () => {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('All');
+  const [adIdx, setAdIdx] = useState(0);
+
+  const ads = [
+    { img: '/lovable-uploads/store-ad-1.jpg', title: 'Web Development', href: '/services/web-development' },
+    { img: '/lovable-uploads/store-ad-2.jpg', title: 'Mobile Apps', href: '/services/app-development' },
+    { img: '/lovable-uploads/store-ad-3.jpg', title: 'Streaming Platforms', href: '/streaming' },
+  ];
+
+  useEffect(() => {
+    const t = setInterval(() => setAdIdx((i) => (i + 1) % ads.length), 4500);
+    return () => clearInterval(t);
+  }, [ads.length]);
 
   const filtered = useMemo(() => {
     return storeProjects.filter((p) => {
