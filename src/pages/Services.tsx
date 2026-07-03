@@ -2,11 +2,25 @@ import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Link } from "react-router-dom";
-import { Globe, Smartphone, Palette, Server, ArrowRight, Monitor, Code2, Brush, Database } from "lucide-react";
+import { Globe, Smartphone, Palette, Server, ArrowRight, Monitor, Code2, Brush, Database, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 
 const Services = () => {
   useScrollReveal();
+
+  const banners = [
+    { img: "/lovable-uploads/service-ad-web.jpg", href: "/service/personal-brand-website", alt: "Website Development" },
+    { img: "/lovable-uploads/service-ad-mobile.jpg", href: "/service/mobile-app-development", alt: "Mobile App Development" },
+    { img: "/lovable-uploads/service-ad-graphics.jpg", href: "/service/business-logo-branding", alt: "Graphics Design" },
+    { img: "/lovable-uploads/service-ad-it.jpg", href: "/service/online-it-services", alt: "Online IT Services" },
+  ];
+  const [bIdx, setBIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setBIdx((i) => (i + 1) % banners.length), 4500);
+    return () => clearInterval(t);
+  }, [banners.length]);
+
 
   const services = [
     {
