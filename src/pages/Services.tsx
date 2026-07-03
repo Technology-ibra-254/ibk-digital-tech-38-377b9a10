@@ -10,10 +10,10 @@ const Services = () => {
   useScrollReveal();
 
   const banners = [
-    { img: "/lovable-uploads/service-ad-web.jpg", href: "/service/personal-brand-website", alt: "Website Development" },
-    { img: "/lovable-uploads/service-ad-mobile.jpg", href: "/service/mobile-app-development", alt: "Mobile App Development" },
-    { img: "/lovable-uploads/service-ad-graphics.jpg", href: "/service/business-logo-branding", alt: "Graphics Design" },
-    { img: "/lovable-uploads/service-ad-it.jpg", href: "/service/online-it-services", alt: "Online IT Services" },
+    { img: "/lovable-uploads/service-ad-web.jpg", href: "#service-web", alt: "Website Development" },
+    { img: "/lovable-uploads/service-ad-mobile.jpg", href: "#service-mobile", alt: "Mobile App Development" },
+    { img: "/lovable-uploads/service-ad-graphics.jpg", href: "#service-graphics", alt: "Graphics Design" },
+    { img: "/lovable-uploads/service-ad-it.jpg", href: "#service-it", alt: "Online IT Services" },
   ];
   const [bIdx, setBIdx] = useState(0);
   useEffect(() => {
@@ -115,13 +115,13 @@ const Services = () => {
           <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.4)] ring-1 ring-border">
             <div className="relative aspect-[5/2] md:aspect-[16/5] bg-black">
               {banners.map((b, i) => (
-                <Link
+                <a
                   key={b.alt}
-                  to={b.href}
+                  href={b.href}
                   className={`absolute inset-0 transition-opacity duration-700 ${i === bIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 >
                   <img src={b.img} alt={b.alt} className="w-full h-full object-cover" loading="lazy" />
-                </Link>
+                </a>
               ))}
               <button
                 onClick={() => setBIdx((i) => (i - 1 + banners.length) % banners.length)}
@@ -167,10 +167,12 @@ const Services = () => {
               };
               const colors = colorMap[service.accent] || colorMap["tech-yellow"];
               
+              const ids = ["service-web", "service-mobile", "service-graphics", "service-it"];
               return (
                 <div 
                   key={index}
-                  className="group bg-card border-2 border-border rounded-2xl overflow-hidden hover:border-tech-yellow transition-all duration-500 hover:shadow-2xl scroll-zoom-in"
+                  id={ids[index]}
+                  className="group bg-card border-2 border-border rounded-2xl overflow-hidden hover:border-tech-yellow transition-all duration-500 hover:shadow-2xl scroll-zoom-in scroll-mt-28"
                 >
                   {/* Card Header with Icon */}
                   <div className="p-8 border-b border-border">
