@@ -38,6 +38,7 @@ const ServicesSection = () => {
       description: "Build your digital presence with stunning, mobile-first websites that convert visitors into clients.",
       buttonText: "View Details",
       images: [
+        "/lovable-uploads/card-banner-website.jpg",
         "/lovable-uploads/personal-brand-website-display.jpg",
         "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png",
         "/lovable-uploads/52fd1f69-c460-4ae0-8992-4897140e601d.png",
@@ -50,6 +51,7 @@ const ServicesSection = () => {
       description: "Transform your ideas into powerful mobile apps with intuitive interfaces and smooth performance.",
       buttonText: "Explore More",
       images: [
+        "/lovable-uploads/card-banner-mobile.jpg",
         "/lovable-uploads/mobile-app-display.jpg",
         "/lovable-uploads/mobile-app-food-ui-new.png",
         "/lovable-uploads/f7e40f50-1c5d-4c76-9144-4884e1d92ff3.png",
@@ -63,6 +65,7 @@ const ServicesSection = () => {
       description: "Launch your online store with secure payment integration and seamless customer experience.",
       buttonText: "See Details",
       images: [
+        "/lovable-uploads/card-banner-ecommerce.jpg",
         "/lovable-uploads/ecommerce-display.jpg",
         "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
         "/lovable-uploads/d8e09b11-25a4-4584-b585-d778a1c8bf9e.png",
@@ -78,6 +81,7 @@ const ServicesSection = () => {
       description: "Get hired faster with ATS-friendly resumes that showcase your unique value and expertise.",
       buttonText: "Discover More",
       images: [
+        "/lovable-uploads/card-banner-resume.jpg",
         "/lovable-uploads/resume-design-display.jpg",
         "/lovable-uploads/721bab05-c6ae-46f3-aed4-b89160a83a06.png",
         "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
@@ -91,6 +95,7 @@ const ServicesSection = () => {
       description: "Create a lasting impression with unique logos and cohesive brand identity that stands out.",
       buttonText: "Check It Out",
       images: [
+        "/lovable-uploads/card-banner-branding.jpg",
         "/lovable-uploads/logo-branding-display.jpg",
         "/lovable-uploads/ebd6cf4c-ad01-468a-abd0-eee2743f305c.png",
         "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
@@ -107,6 +112,7 @@ const ServicesSection = () => {
       description: "Elevate your brand with eye-catching posters, flyers, business cards and promotional designs.",
       buttonText: "View Samples",
       images: [
+        "/lovable-uploads/card-banner-marketing.jpg",
         "/lovable-uploads/327bc82f-c8b5-4a46-a7ee-5eb64fe161a3.png",
         "/lovable-uploads/70f64047-2774-4825-9ebc-eb89358aed3c.png",
         "/lovable-uploads/44f5a9ea-b5af-4953-a994-4156d8fb1282.png",
@@ -122,6 +128,7 @@ const ServicesSection = () => {
       description: "Fast, reliable government services: KRA PIN, eCitizen, company registration, AGPO, NCA licenses & tax compliance.",
       buttonText: "Get Started",
       images: [
+        "/lovable-uploads/card-banner-online-services.jpg",
         "/lovable-uploads/online-services-display.jpg",
         "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
         "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",

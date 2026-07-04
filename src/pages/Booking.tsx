@@ -3,7 +3,8 @@ import BookingForm from "@/components/BookingForm";
 import SubpageFooter from "@/components/SubpageFooter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Calendar, Clock, MapPin, ArrowRight, Minus, Square, X, CheckCircle2 } from "lucide-react";
-const bookingHero = "/lovable-uploads/booking-hero-founder.jpg";
+import bookingHeroAsset from "@/assets/founder-booking-real.jpg.asset.json";
+const bookingHero = bookingHeroAsset.url;
 
 const Booking = () => {
   useScrollReveal();
