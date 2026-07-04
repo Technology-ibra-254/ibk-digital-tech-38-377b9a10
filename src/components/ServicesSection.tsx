@@ -1,5 +1,8 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import promoBanner from "@/assets/promo-banner-website.jpg";
+import { Link } from "react-router-dom";
+import { Globe, Smartphone, Palette, ArrowRight } from "lucide-react";
+import ServiceCard from "@/components/ServiceCard";
 import iconWebsite from "@/assets/svc-icon-website.png";
 import iconMobile from "@/assets/svc-icon-mobile.png";
 import iconEcommerce from "@/assets/svc-icon-ecommerce.png";
@@ -8,29 +11,55 @@ import iconBranding from "@/assets/svc-icon-branding.png";
 import iconMarketing from "@/assets/svc-icon-marketing.png";
 import iconGovt from "@/assets/svc-icon-govt.png";
 import iconStream from "@/assets/svc-icon-stream.png";
-import { ArrowRight } from "lucide-react";
-import ServiceCard from "@/components/ServiceCard";
-import { Link } from "react-router-dom";
 
+interface BannerSlide {
+  image: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  icon: React.ComponentType<any>;
+}
 
-import { useState, useEffect } from "react";
+const bannerSlides: BannerSlide[] = [
+  {
+    image: "/lovable-uploads/home-banner-bg-1.jpg",
+    title: "WEB DEVELOPMENT",
+    subtitle: "Custom Websites & E-Commerce Solutions",
+    href: "/services#service-web",
+    icon: Globe,
+  },
+  {
+    image: "/lovable-uploads/home-banner-bg-2.jpg",
+    title: "MOBILE APPS",
+    subtitle: "iOS & Android Development",
+    href: "/services#service-mobile",
+    icon: Smartphone,
+  },
+  {
+    image: "/lovable-uploads/home-banner-bg-3.jpg",
+    title: "GRAPHIC DESIGN",
+    subtitle: "Logos, Branding & Marketing Materials",
+    href: "/services#service-graphics",
+    icon: Palette,
+  },
+  {
+    image: "/lovable-uploads/home-banner-bg-4.jpg",
+    title: "ONLINE SERVICES",
+    subtitle: "KRA, eCitizen & IT Support",
+    href: "/services#service-it",
+    icon: Globe,
+  },
+  {
+    image: "/lovable-uploads/home-banner-bg-5.jpg",
+    title: "STREAMING PLATFORM",
+    subtitle: "Premium Sports & Entertainment",
+    href: "/streaming",
+    icon: Smartphone,
+  },
+];
 
 const ServicesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const heroImages = [
-    "/lovable-uploads/website-development-hero.jpg",
-    "/lovable-uploads/ecommerce-development-hero.jpg",
-    "/lovable-uploads/graphic-design-hero-new.jpg",
-    "/lovable-uploads/technical-support-hero.jpg",
-    promoBanner
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [heroImages.length]);
   const services = [
     {
       icon: iconWebsite,
