@@ -77,7 +77,6 @@ const Store = () => {
                 className="w-14 h-14 md:w-16 md:h-16 rounded-2xl object-cover ring-2 ring-white/20 shadow-2xl"
               />
               <div className="inline-flex items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-tech-yellow">
-                <Sparkles className="w-3.5 h-3.5" />
                 iBK Project Store
               </div>
             </div>
