@@ -198,26 +198,71 @@ const ServicesSection = () => {
         </p>
       </div>
 
-      {/* Sliding Hero Images */}
+      {/* Sliding Banner Carousel */}
       <div className="relative mb-8 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden">
-        <div className="relative w-full h-56 md:h-72 lg:h-80 overflow-hidden">
-          {heroImages.map((image, index) => (
-            <img 
+        <div className="relative w-full h-56 md:h-72 lg:h-80 overflow-hidden bg-tech-navy">
+          {bannerSlides.map((slide, index) => {
+            const isActive = index === currentSlide;
+            const Icon = slide.icon;
+            return (
+              <div
+                key={index}
+                className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+                  isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full'
+                }`}
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                {/* Dark overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+                {/* Text content */}
+                <div className="absolute inset-0 flex items-center">
+                  <div className="container mx-auto px-6 md:px-12">
+                    <div className="max-w-xl">
+                      <div className="inline-flex items-center gap-2 bg-tech-red px-3 py-1 rounded-sm mb-3">
+                        <Icon className="w-4 h-4 text-white" />
+                        <span className="text-white text-xs font-bold uppercase tracking-wider">
+                          {slide.title}
+                        </span>
+                      </div>
+                      <h3 className="text-2xl md:text-4xl font-black text-white font-archivo uppercase tracking-tight mb-2">
+                        {slide.subtitle}
+                      </h3>
+                      <Link to={slide.href}>
+                        <Button
+                          size="sm"
+                          className="bg-white text-tech-navy hover:bg-tech-yellow hover:text-tech-navy font-bold uppercase text-xs tracking-wider mt-2"
+                        >
+                          Explore
+                          <ArrowRight className="w-4 h-4 ml-1" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {/* Slide indicators */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+          {bannerSlides.map((_, index) => (
+            <button
               key={index}
-              src={image} 
-              alt={`Service ${index + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out ${
-                index === currentSlide 
-                  ? 'opacity-100 translate-x-0' 
-                  : index < currentSlide || (currentSlide === 0 && index === heroImages.length - 1 && currentSlide !== index)
-                    ? 'opacity-0 -translate-x-full'
-                    : 'opacity-0 translate-x-full'
+              onClick={() => setCurrentSlide(index)}
+              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                index === currentSlide
+                  ? 'bg-tech-yellow w-6'
+                  : 'bg-white/50 hover:bg-white/80'
               }`}
+              aria-label={`Go to slide ${index + 1}`}
             />
           ))}
         </div>
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
       </div>
 
       {/* Description below carousel */}
