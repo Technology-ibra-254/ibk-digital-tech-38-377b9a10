@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Search, Star, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { Search, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
