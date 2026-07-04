@@ -46,6 +46,15 @@ const Footer = () => {
 
   return (
     <footer className="footer-tarmac relative overflow-hidden bg-[#1a1a1a]">
+      {/* Subtle white water-like bubbles background */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-10 -left-16 w-72 h-72 rounded-full bg-white/[0.035] blur-2xl" />
+        <div className="absolute top-40 right-10 w-96 h-96 rounded-full bg-white/[0.03] blur-3xl" />
+        <div className="absolute bottom-24 left-1/3 w-80 h-80 rounded-full bg-white/[0.025] blur-3xl" />
+        <div className="absolute -bottom-16 -right-10 w-[28rem] h-[28rem] rounded-full bg-white/[0.03] blur-3xl" />
+        <div className="absolute top-1/2 left-8 w-40 h-40 rounded-full bg-white/[0.04] blur-2xl" />
+        <div className="absolute top-8 left-1/2 w-56 h-56 rounded-full bg-white/[0.025] blur-3xl" />
+      </div>
 
       <div className="relative z-10">
         {/* Main Footer Content */}
