@@ -60,6 +60,13 @@ const bannerSlides: BannerSlide[] = [
 
 const ServicesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, []);
   const services = [
     {
       icon: iconWebsite,
