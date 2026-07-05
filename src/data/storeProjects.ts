@@ -4,6 +4,11 @@ const iblixLogo = { url: "/lovable-uploads/iblix-logo.png" };
 const rdLogo = { url: "/lovable-uploads/rd-logo.jpg" };
 const vidownloaderLogo = { url: "/lovable-uploads/vidownloader-logo.jpg" };
 const scoraLogo = { url: "/lovable-uploads/scora-logo.png" };
+import iblixApk from "@/assets/iblix-apk.asset.json";
+import iblixSs1 from "@/assets/iblix-ss1.asset.json";
+import iblixSs2 from "@/assets/iblix-ss2.asset.json";
+import iblixSs3 from "@/assets/iblix-ss3.asset.json";
+import iblixSs4 from "@/assets/iblix-ss4.asset.json";
 
 export type StoreProject = {
   id: string;
