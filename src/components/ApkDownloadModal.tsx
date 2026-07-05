@@ -84,7 +84,7 @@ const ApkDownloadModal = ({
           }
         }
         if (cancelled) return;
-        const blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
+        const blob = new Blob(chunks as BlobPart[], { type: "application/vnd.android.package-archive" });
         setBlobUrl(URL.createObjectURL(blob));
         setStatus("done");
         // Auto-trigger save
