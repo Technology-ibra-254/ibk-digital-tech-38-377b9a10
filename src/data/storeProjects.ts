@@ -26,6 +26,9 @@ export type StoreProject = {
   link: string;
   features: string[];
   screenshots: string[];
+  apkUrl?: string;
+  apkSize?: number;
+  apkFilename?: string;
   tags: string[];
   iconBg: string;
 };
