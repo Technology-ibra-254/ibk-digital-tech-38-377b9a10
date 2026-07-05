@@ -11,6 +11,7 @@ const StoreDetail = () => {
   const { projectId } = useParams();
   const project = storeProjects.find((p) => p.id === projectId);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [apkOpen, setApkOpen] = useState(false);
 
   if (!project) {
     return (
