@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { storeProjects } from "@/data/storeProjects";
+import ApkDownloadModal from "@/components/ApkDownloadModal";
 
 const StoreDetail = () => {
   const { projectId } = useParams();
