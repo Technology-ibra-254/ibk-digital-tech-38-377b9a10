@@ -1,0 +1,223 @@
+import { useEffect, useRef, useState } from "react";
+import { X, Pause, Play, FolderOpen } from "lucide-react";
+import { toast } from "sonner";
+
+interface ApkDownloadModalProps {
+  open: boolean;
+  onClose: () => void;
+  url: string;
+  filename: string;
+  totalSize?: number;
+  appName: string;
+  appIcon: string;
+}
+
+const formatBytes = (bytes: number) => {
+  if (!bytes) return "0 B";
+  const k = 1024;
+  const sizes = ["B", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${(bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1)} ${sizes[i]}`;
+};
+
+const formatTime = (s: number) => {
+  if (!isFinite(s) || s <= 0) return "—";
+  if (s < 60) return `${Math.ceil(s)} sec`;
+  const m = Math.floor(s / 60);
+  const sec = Math.ceil(s % 60);
+  return `${m} min ${sec} sec`;
+};
+
+const ApkDownloadModal = ({
+  open,
+  onClose,
+  url,
+  filename,
+  totalSize,
+  appName,
+  appIcon,
+}: ApkDownloadModalProps) => {
+  const [received, setReceived] = useState(0);
+  const [total, setTotal] = useState(totalSize || 0);
+  const [status, setStatus] = useState<"downloading" | "paused" | "done" | "error">("downloading");
+  const [speed, setSpeed] = useState(0); // bytes/sec
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const startRef = useRef<number>(0);
+  const lastTickRef = useRef<{ t: number; r: number }>({ t: 0, r: 0 });
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    setReceived(0);
+    setStatus("downloading");
+    setBlobUrl(null);
+    startRef.current = performance.now();
+    lastTickRef.current = { t: startRef.current, r: 0 };
+
+    (async () => {
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const len = Number(res.headers.get("content-length")) || totalSize || 0;
+        if (len) setTotal(len);
+        const reader = res.body?.getReader();
+        if (!reader) throw new Error("No stream");
+        const chunks: Uint8Array[] = [];
+        let got = 0;
+        // eslint-disable-next-line no-constant-condition
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            got += value.length;
+            const now = performance.now();
+            const dt = (now - lastTickRef.current.t) / 1000;
+            if (dt > 0.25) {
+              setSpeed((got - lastTickRef.current.r) / dt);
+              lastTickRef.current = { t: now, r: got };
+            }
+            setReceived(got);
+          }
+        }
+        if (cancelled) return;
+        const blob = new Blob(chunks as BlobPart[], { type: "application/vnd.android.package-archive" });
+        setBlobUrl(URL.createObjectURL(blob));
+        setStatus("done");
+        // Auto-trigger save
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast.success(`${filename} downloaded`);
+      } catch (e) {
+        if (cancelled || (e as Error).name === "AbortError") return;
+        setStatus("error");
+        toast.error("Download failed");
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      ctrl.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, url]);
+
+  useEffect(() => {
+    return () => {
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+    };
+  }, [blobUrl]);
+
+  if (!open) return null;
+
+  const percent = total ? Math.min(100, (received / total) * 100) : 0;
+  const remainingBytes = Math.max(0, total - received);
+  const eta = speed > 0 ? remainingBytes / speed : 0;
+
+  const handleCancel = () => {
+    abortRef.current?.abort();
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      {/* Windows 11 style dialog */}
+      <div className="w-full max-w-md bg-[#f3f3f3] dark:bg-[#202020] text-[#1a1a1a] dark:text-white rounded-xl shadow-2xl overflow-hidden border border-black/10 dark:border-white/10 font-[Segoe_UI,system-ui,sans-serif]">
+        {/* Title bar */}
+        <div className="flex items-center justify-between px-4 h-9 bg-[#e8e8e8] dark:bg-[#2b2b2b] border-b border-black/5 dark:border-white/5">
+          <div className="text-[12px] font-semibold tracking-tight">Downloads</div>
+          <button
+            onClick={handleCancel}
+            aria-label="Close"
+            className="w-8 h-7 -mr-2 flex items-center justify-center hover:bg-[#e81123] hover:text-white transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-5">
+          <div className="flex items-start gap-3 mb-4">
+            <img src={appIcon} alt="" className="w-11 h-11 rounded-md object-cover ring-1 ring-black/10 dark:ring-white/10" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] font-semibold truncate">{filename}</p>
+              <p className="text-[11px] text-black/60 dark:text-white/60 truncate">
+                From ibkdigitaltech.com — {appName}
+              </p>
+            </div>
+          </div>
+
+          {/* Progress row */}
+          <div className="mb-2 flex items-center justify-between text-[11px] tabular-nums">
+            <span className="text-black/70 dark:text-white/70">
+              {status === "downloading" && `${formatBytes(received)} of ${total ? formatBytes(total) : "?"} · ${formatBytes(speed)}/s`}
+              {status === "done" && `Completed · ${formatBytes(total || received)}`}
+              {status === "error" && `Failed`}
+              {status === "paused" && `Paused · ${formatBytes(received)} of ${formatBytes(total)}`}
+            </span>
+            <span className="text-black/50 dark:text-white/50">
+              {status === "downloading" ? formatTime(eta) : ""}
+            </span>
+          </div>
+
+          {/* Bar */}
+          <div className="relative h-1.5 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+            <div
+              className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-200 ease-out ${
+                status === "error"
+                  ? "bg-[#c42b1c]"
+                  : status === "done"
+                  ? "bg-[#107c10]"
+                  : "bg-[#0067c0]"
+              }`}
+              style={{ width: `${status === "done" ? 100 : percent}%` }}
+            />
+            {status === "downloading" && !total && (
+              <div className="absolute inset-y-0 -left-1/3 w-1/3 bg-[#0067c0]/60 animate-[shimmer_1.2s_linear_infinite]" />
+            )}
+          </div>
+
+          {/* Footer actions */}
+          <div className="mt-5 flex items-center justify-between">
+            <div className="text-[11px] text-black/50 dark:text-white/50 tabular-nums">
+              {Math.floor(percent)}%
+            </div>
+            <div className="flex items-center gap-2">
+              {status === "done" && blobUrl && (
+                <a
+                  href={blobUrl}
+                  download={filename}
+                  className="inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-semibold rounded-md bg-[#0067c0] hover:bg-[#005ba1] text-white transition-colors"
+                >
+                  <FolderOpen className="w-3.5 h-3.5" /> Open file
+                </a>
+              )}
+              <button
+                onClick={handleCancel}
+                className="h-8 px-3 text-[12px] font-semibold rounded-md bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
+              >
+                {status === "done" ? "Close" : "Cancel"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes shimmer {
+          from { transform: translateX(0); }
+          to { transform: translateX(400%); }
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default ApkDownloadModal;
