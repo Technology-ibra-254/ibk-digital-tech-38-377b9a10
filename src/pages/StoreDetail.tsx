@@ -5,13 +5,13 @@ import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { storeProjects } from "@/data/storeProjects";
-import ApkDownloadModal from "@/components/ApkDownloadModal";
+
 
 const StoreDetail = () => {
   const { projectId } = useParams();
   const project = storeProjects.find((p) => p.id === projectId);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [apkOpen, setApkOpen] = useState(false);
+  
 
   if (!project) {
     return (
@@ -28,10 +28,6 @@ const StoreDetail = () => {
   }
 
   const handleAction = () => {
-    if (project.type === 'app' && project.apkUrl) {
-      setApkOpen(true);
-      return;
-    }
     if (project.link === '#') {
       toast.info(`🚧 ${project.title} is currently in development. Stay tuned!`, { duration: 3000 });
       return;
