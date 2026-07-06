@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { Star, Download, ExternalLink, Share2, Check, ChevronLeft, X } from "lucide-react";
 import { toast } from "sonner";
-import Navigation from "@/components/Navigation";
+import StoreHeader from "@/components/StoreHeader";
 import SubpageFooter from "@/components/SubpageFooter";
 import { storeProjects } from "@/data/storeProjects";
 
