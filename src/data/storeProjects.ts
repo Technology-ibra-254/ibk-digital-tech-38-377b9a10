@@ -5,10 +5,10 @@ const rdLogo = { url: "/lovable-uploads/rd-logo.jpg" };
 const vidownloaderLogo = { url: "/lovable-uploads/vidownloader-logo.jpg" };
 const scoraLogo = { url: "/lovable-uploads/scora-logo.png" };
 
-import iblixSs1 from "@/assets/iblix-ss1.asset.json";
-import iblixSs2 from "@/assets/iblix-ss2.asset.json";
-import iblixSs3 from "@/assets/iblix-ss3.asset.json";
-import iblixSs4 from "@/assets/iblix-ss4.asset.json";
+const iblixSs1 = { url: "/lovable-uploads/iblix-ss1.png" };
+const iblixSs2 = { url: "/lovable-uploads/iblix-ss2.png" };
+const iblixSs3 = { url: "/lovable-uploads/iblix-ss3.png" };
+const iblixSs4 = { url: "/lovable-uploads/iblix-ss4.png" };
 
 export type StoreProject = {
   id: string;
