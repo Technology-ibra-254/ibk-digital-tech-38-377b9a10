@@ -4,7 +4,7 @@ const iblixLogo = { url: "/lovable-uploads/iblix-logo.png" };
 const rdLogo = { url: "/lovable-uploads/rd-logo.jpg" };
 const vidownloaderLogo = { url: "/lovable-uploads/vidownloader-logo.jpg" };
 const scoraLogo = { url: "/lovable-uploads/scora-logo.png" };
-import iblixApk from "@/assets/iblix-apk.asset.json";
+
 import iblixSs1 from "@/assets/iblix-ss1.asset.json";
 import iblixSs2 from "@/assets/iblix-ss2.asset.json";
 import iblixSs3 from "@/assets/iblix-ss3.asset.json";
@@ -247,13 +247,10 @@ export const storeProjects: StoreProject[] = [
     banner: iblixLogo.url,
     shortDescription: 'Movie streaming & discovery.',
     description:
-      'Browse, search, and stream movies with rich metadata and recommendations. Currently in development.',
+      'Browse, search, and stream movies with rich metadata and recommendations. Live and ready to use.',
     link: 'https://iblix.ibkdigitaltech.com',
     features: ['Search', 'Recommendations', 'Watchlist'],
     screenshots: [iblixSs1.url, iblixSs2.url, iblixSs3.url, iblixSs4.url],
-    apkUrl: iblixApk.url,
-    apkSize: iblixApk.size,
-    apkFilename: 'iblix.apk',
     tags: ['Streaming', 'Movies'],
     iconBg: 'bg-tech-red',
   },
