@@ -114,15 +114,14 @@ const Booking = () => {
                   </ul>
                 </div>
 
-                {/* Image panel */}
-                <div className="md:col-span-2 relative min-h-[260px] md:min-h-[460px] border-t md:border-t-0 md:border-l border-white/15">
+                {/* Image panel — full image, not cropped */}
+                <div className="md:col-span-2 relative bg-[#001a4d] flex items-center justify-center p-4 border-t md:border-t-0 md:border-l border-white/15 min-h-[360px] md:min-h-[560px]">
                   <img
                     src={bookingHero}
                     alt="iBK Digital Tech — book a project"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: "top" }}
+                    loading="eager"
+                    className="w-full h-full object-contain"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#0000A3]/40 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
 
