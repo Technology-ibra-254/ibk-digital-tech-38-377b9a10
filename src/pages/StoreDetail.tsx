@@ -64,10 +64,10 @@ const StoreDetail = () => {
 
             {/* Title block */}
             <div className="flex-1 min-w-0">
-              <h1 className="font-archivo text-3xl md:text-5xl uppercase tracking-tight leading-none text-foreground mb-2">
+              <h1 className="font-archivo text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight leading-tight text-foreground mb-2 break-words">
                 {project.title}
               </h1>
-              <p className="font-outfit text-tech-blue font-bold text-sm mb-4">{project.developer}</p>
+              <p className="font-outfit text-tech-blue font-bold text-sm mb-4 break-words">{project.developer}</p>
 
               {/* Stats row */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground/70 font-mono">
@@ -117,7 +117,7 @@ const StoreDetail = () => {
           <div className="grid md:grid-cols-3 gap-10">
             <div className="md:col-span-2">
               <h2 className="font-bebas text-2xl tracking-wide text-foreground mb-3">ABOUT THIS {isApp ? 'APP' : 'PROJECT'}</h2>
-              <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8">{project.description}</p>
+              <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8 break-words">{project.description}</p>
 
               <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">
                 {project.screenshots && project.screenshots.length > 1 ? 'SCREENSHOTS' : 'SCREENSHOT'}
