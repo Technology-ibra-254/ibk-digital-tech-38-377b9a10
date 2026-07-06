@@ -56,11 +56,9 @@ const Booking = () => {
                     iBK Digital Tech — Book a Service
                   </span>
                 </div>
-                <div className="flex items-center text-white/90">
-                  <span className="w-9 h-9 flex items-center justify-center"><Minus className="h-3.5 w-3.5" /></span>
-                  <span className="w-9 h-9 flex items-center justify-center"><Square className="h-3 w-3" /></span>
-                  <span className="w-9 h-9 flex items-center justify-center"><X className="h-4 w-4" /></span>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-tech-yellow">
+                  Live
+                </span>
               </div>
 
               {/* Window body — split */}
