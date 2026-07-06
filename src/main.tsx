@@ -96,7 +96,7 @@ if ('serviceWorker' in navigator) {
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
         <App />
       </ThemeProvider>
     </BrowserRouter>

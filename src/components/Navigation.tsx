@@ -139,10 +139,12 @@ const Navigation = () => {
                 <Mail className="h-4 w-4" />
                 <span>CONTACT</span>
               </a>
+              <ThemeToggle />
             </div>
 
             {/* Mobile Menu Toggle - Windows Grid Style */}
             <div className="flex items-center space-x-3 md:hidden">
+              <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="w-12 h-12 flex items-center justify-center transition-all duration-200"

@@ -1,8 +1,8 @@
-import Navigation from "@/components/Navigation";
 import BookingForm from "@/components/BookingForm";
 import SubpageFooter from "@/components/SubpageFooter";
+import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Calendar, Clock, MapPin, ArrowRight, Minus, Square, X, CheckCircle2 } from "lucide-react";
+import { Calendar, Clock, MapPin, ArrowRight, CheckCircle2, ChevronLeft } from "lucide-react";
 import bookingHeroAsset from "@/assets/founder-booking-real.jpg.asset.json";
 const bookingHero = bookingHeroAsset.url;
 
@@ -11,11 +11,19 @@ const Booking = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="fixed top-0 left-0 right-0 z-[100]">
-        <Navigation />
+      {/* Compact top strip — replaces main site nav for a fully own layout */}
+      <div className="fixed top-0 left-0 right-0 z-[200] bg-[#000073] text-white border-b-2 border-tech-yellow">
+        <div className="container mx-auto px-4 h-12 flex items-center justify-between">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-bold hover:text-tech-yellow transition-colors">
+            <ChevronLeft className="h-4 w-4" /> Home
+          </Link>
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-tech-yellow">Book a Service</span>
+          <span className="w-16" />
+        </div>
       </div>
 
-      <main className="pt-[10rem] md:pt-[7.5rem]">
+      <main className="pt-12">
+
         {/* ===== Windows UI–style Hero ===== */}
         <section
           className="relative overflow-hidden bg-gradient-to-br from-[#0078D4] via-[#005A9E] to-[#003C71] text-white border-b-4 border-tech-yellow"
@@ -48,11 +56,9 @@ const Booking = () => {
                     iBK Digital Tech — Book a Service
                   </span>
                 </div>
-                <div className="flex items-center text-white/90">
-                  <span className="w-9 h-9 flex items-center justify-center"><Minus className="h-3.5 w-3.5" /></span>
-                  <span className="w-9 h-9 flex items-center justify-center"><Square className="h-3 w-3" /></span>
-                  <span className="w-9 h-9 flex items-center justify-center"><X className="h-4 w-4" /></span>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-tech-yellow">
+                  Live
+                </span>
               </div>
 
               {/* Window body — split */}
@@ -108,15 +114,14 @@ const Booking = () => {
                   </ul>
                 </div>
 
-                {/* Image panel */}
-                <div className="md:col-span-2 relative min-h-[260px] md:min-h-[460px] border-t md:border-t-0 md:border-l border-white/15">
+                {/* Image panel — full image, not cropped */}
+                <div className="md:col-span-2 relative bg-[#001a4d] flex items-center justify-center p-4 border-t md:border-t-0 md:border-l border-white/15 min-h-[360px] md:min-h-[560px]">
                   <img
                     src={bookingHero}
                     alt="iBK Digital Tech — book a project"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: "top" }}
+                    loading="eager"
+                    className="w-full h-full object-contain"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#0000A3]/40 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
 

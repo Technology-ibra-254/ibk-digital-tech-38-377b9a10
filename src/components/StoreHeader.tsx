@@ -23,11 +23,6 @@ const StoreHeader = ({ showBack = false }: StoreHeaderProps) => {
               </button>
             ) : null}
             <Link to="/store" className="flex items-center gap-2">
-              <img
-                src="/lovable-uploads/ibk-store-logo.jpg"
-                alt="iBK Store"
-                className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover ring-1 ring-white/20"
-              />
               <div className="leading-tight">
                 <div className="font-archivo text-white text-sm md:text-base font-black uppercase tracking-wide">
                   iBK <span className="text-tech-yellow">Store</span>
