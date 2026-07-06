@@ -117,7 +117,7 @@ const StoreDetail = () => {
           <div className="grid md:grid-cols-3 gap-10">
             <div className="md:col-span-2">
               <h2 className="font-bebas text-2xl tracking-wide text-foreground mb-3">ABOUT THIS {isApp ? 'APP' : 'PROJECT'}</h2>
-              <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8">{project.description}</p>
+              <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8 break-words">{project.description}</p>
 
               <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">
                 {project.screenshots && project.screenshots.length > 1 ? 'SCREENSHOTS' : 'SCREENSHOT'}
