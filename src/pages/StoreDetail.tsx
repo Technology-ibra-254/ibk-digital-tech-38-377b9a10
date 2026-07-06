@@ -216,17 +216,6 @@ const StoreDetail = () => {
         </div>
       )}
 
-      {project.apkUrl && (
-        <ApkDownloadModal
-          open={apkOpen}
-          onClose={() => setApkOpen(false)}
-          url={project.apkUrl}
-          filename={project.apkFilename || `${project.id}.apk`}
-          totalSize={project.apkSize}
-          appName={project.title}
-          appIcon={project.icon}
-        />
-      )}
     </div>
   );
 };
