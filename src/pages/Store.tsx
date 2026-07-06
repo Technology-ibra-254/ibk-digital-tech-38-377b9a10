@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Search, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
-import Navigation from "@/components/Navigation";
+import StoreHeader from "@/components/StoreHeader";
 import SubpageFooter from "@/components/SubpageFooter";
 import { storeProjects } from "@/data/storeProjects";
 
@@ -39,11 +39,10 @@ const Store = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="fixed top-0 left-0 right-0 z-[100]">
-        <Navigation />
-      </div>
+      <StoreHeader />
 
-      <main className="pt-[10rem] md:pt-[7.5rem]">
+      <main className="pt-14 md:pt-16">
+
         {/* ===== Cinematic hero with background + ad slider ===== */}
         <section className="relative overflow-hidden">
           {/* Background image */}

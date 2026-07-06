@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { Star, Download, ExternalLink, Share2, Check, ChevronLeft, X } from "lucide-react";
 import { toast } from "sonner";
-import Navigation from "@/components/Navigation";
+import StoreHeader from "@/components/StoreHeader";
 import SubpageFooter from "@/components/SubpageFooter";
 import { storeProjects } from "@/data/storeProjects";
 
@@ -16,10 +16,9 @@ const StoreDetail = () => {
   if (!project) {
     return (
       <div className="min-h-screen bg-background">
-        <div className="fixed top-0 left-0 right-0 z-[100]">
-          <Navigation />
-        </div>
-        <main className="pt-[10rem] md:pt-[7.5rem] container mx-auto px-4 py-20 text-center">
+        <StoreHeader showBack />
+        <main className="pt-14 md:pt-16 container mx-auto px-4 py-20 text-center">
+
           <h1 className="font-archivo text-3xl uppercase mb-4">Project not found</h1>
           <Link to="/store" className="text-tech-blue font-bold underline">Back to store</Link>
         </main>
@@ -39,11 +38,10 @@ const StoreDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="fixed top-0 left-0 right-0 z-[100]">
-        <Navigation />
-      </div>
+      <StoreHeader showBack />
 
-      <main className="pt-[10rem] md:pt-[7.5rem]">
+      <main className="pt-14 md:pt-16">
+
         {/* ===== Banner ===== */}
         <section className="relative h-48 md:h-64 overflow-hidden bg-tech-navy">
           <img src={project.banner} alt="" className="w-full h-full object-cover opacity-40" />
