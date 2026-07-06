@@ -38,11 +38,10 @@ const StoreDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="fixed top-0 left-0 right-0 z-[100]">
-        <Navigation />
-      </div>
+      <StoreHeader showBack />
 
-      <main className="pt-[10rem] md:pt-[7.5rem]">
+      <main className="pt-14 md:pt-16">
+
         {/* ===== Banner ===== */}
         <section className="relative h-48 md:h-64 overflow-hidden bg-tech-navy">
           <img src={project.banner} alt="" className="w-full h-full object-cover opacity-40" />
