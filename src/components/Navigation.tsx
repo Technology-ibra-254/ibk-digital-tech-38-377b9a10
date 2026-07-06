@@ -139,6 +139,7 @@ const Navigation = () => {
                 <Mail className="h-4 w-4" />
                 <span>CONTACT</span>
               </a>
+              <ThemeToggle />
             </div>
 
             {/* Mobile Menu Toggle - Windows Grid Style */}
