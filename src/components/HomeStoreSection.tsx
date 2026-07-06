@@ -49,7 +49,7 @@ const HomeStoreSection = () => {
               className="group flex flex-col items-center text-center"
             >
               <div className={`relative w-full aspect-square overflow-hidden rounded-2xl ${p.iconBg} mb-2 transition-transform duration-200 group-active:scale-95 group-hover:-translate-y-1 shadow-md`}>
-                <img src={p.icon} alt={p.title} className="w-full h-full object-cover" loading="lazy" />
+                <img src={p.icon} alt={p.title} className="w-full h-full object-cover object-top" loading="lazy" />
               </div>
               <h3 className="font-poppins text-[11px] md:text-xs font-semibold text-white line-clamp-1 w-full">
                 {p.title}
