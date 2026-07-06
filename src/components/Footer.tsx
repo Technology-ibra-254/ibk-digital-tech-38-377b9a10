@@ -45,7 +45,17 @@ const Footer = () => {
   };
 
   return (
-    <footer className="footer-tarmac relative overflow-hidden bg-[#1a1a1a]">
+    <footer
+      className="footer-tarmac relative overflow-hidden bg-[#0a0a0a]"
+      style={{
+        backgroundImage: "url('/lovable-uploads/ibk-brand.png')",
+        backgroundSize: "contain",
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: "center",
+      }}
+    >
+      {/* Black overlay covering the brand image */}
+      <div className="absolute inset-0 z-0 bg-black/90" aria-hidden="true" />
       {/* Subtle white water-like bubbles background */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-10 -left-16 w-72 h-72 rounded-full bg-white/[0.035] blur-2xl" />
