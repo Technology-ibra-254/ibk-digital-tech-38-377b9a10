@@ -5,6 +5,30 @@ import { BrowserRouter } from "react-router-dom";
 import App from './App.tsx'
 import './index.css'
 
+// Auto-recover from stale lazy-chunk imports after a redeploy.
+// When the browser has an old index.html cached, dynamic import() of a route
+// chunk fails with "Failed to fetch dynamically imported module". Reload once
+// to pick up the new asset hashes.
+if (typeof window !== 'undefined') {
+  const RELOAD_KEY = 'ibk_chunk_reload_ts';
+  const shouldReload = (msg: string) =>
+    /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(msg);
+  const tryReload = () => {
+    const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+    if (Date.now() - last > 10_000) {
+      sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+      window.location.reload();
+    }
+  };
+  window.addEventListener('error', (e) => {
+    if (e?.message && shouldReload(e.message)) tryReload();
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    const msg = (e?.reason && (e.reason.message || String(e.reason))) || '';
+    if (shouldReload(msg)) tryReload();
+  });
+}
+
 // Lock site: disable right-click, copy, and keyboard shortcuts for copy/save/inspect
 if (typeof window !== 'undefined') {
   document.addEventListener('contextmenu', (e) => e.preventDefault());
