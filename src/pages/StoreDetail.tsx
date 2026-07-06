@@ -64,10 +64,10 @@ const StoreDetail = () => {
 
             {/* Title block */}
             <div className="flex-1 min-w-0">
-              <h1 className="font-archivo text-3xl md:text-5xl uppercase tracking-tight leading-none text-foreground mb-2">
+              <h1 className="font-archivo text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight leading-tight text-foreground mb-2 break-words">
                 {project.title}
               </h1>
-              <p className="font-outfit text-tech-blue font-bold text-sm mb-4">{project.developer}</p>
+              <p className="font-outfit text-tech-blue font-bold text-sm mb-4 break-words">{project.developer}</p>
 
               {/* Stats row */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground/70 font-mono">
