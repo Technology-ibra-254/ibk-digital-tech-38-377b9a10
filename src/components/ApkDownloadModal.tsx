@@ -12,6 +12,9 @@ interface ApkDownloadModalProps {
   appIcon: string;
 }
 
+// Lovable-hosted origin that always serves /__l5e/ CDN assets (CORS: *)
+const ASSET_FALLBACK_ORIGIN = "https://ibk-digital-tech-38.lovable.app";
+
 const formatBytes = (bytes: number) => {
   if (!bytes) return "0 B";
   const k = 1024;
@@ -61,8 +64,30 @@ const ApkDownloadModal = ({
 
     (async () => {
       try {
-        const res = await fetch(url, { signal: ctrl.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Asset CDN paths (/__l5e/...) are only served by Lovable hosting.
+        // On external hosts (custom domain / Vercel) fall back to the
+        // published Lovable origin, which serves the same file with CORS *.
+        const candidates = url.startsWith("/__l5e/")
+          ? [url, `${ASSET_FALLBACK_ORIGIN}${url}`]
+          : [url];
+        let res: Response | null = null;
+        let lastErr: unknown = null;
+        for (const candidate of candidates) {
+          try {
+            const r = await fetch(candidate, { signal: ctrl.signal });
+            if (r.ok) {
+              res = r;
+              setDirectUrl(new URL(candidate, window.location.origin).href);
+              break;
+            }
+            lastErr = new Error(`HTTP ${r.status}`);
+          } catch (err) {
+            if ((err as Error).name === "AbortError") throw err;
+            lastErr = err;
+          }
+        }
+        if (!res) throw lastErr || new Error("Download failed");
+
         const len = Number(res.headers.get("content-length")) || totalSize || 0;
         if (len) setTotal(len);
         const reader = res.body?.getReader();
@@ -102,7 +127,9 @@ const ApkDownloadModal = ({
         // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
         // production domains — fall back to a plain browser download.
         try {
-          const absolute = new URL(url, window.location.origin).href;
+          const absolute = url.startsWith("/__l5e/")
+            ? `${ASSET_FALLBACK_ORIGIN}${url}`
+            : new URL(url, window.location.origin).href;
           const a = document.createElement("a");
           a.href = absolute;
           a.download = filename;
