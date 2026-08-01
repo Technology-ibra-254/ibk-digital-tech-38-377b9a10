@@ -249,6 +249,9 @@ export const storeProjects: StoreProject[] = [
     description:
       'Browse, search, and stream movies with rich metadata and recommendations. Live and ready to use.',
     link: 'https://iblix.ibkdigitaltech.com',
+    apkUrl: iblixApk.url,
+    apkSize: iblixApk.size,
+    apkFilename: 'iBlix app.apk',
     features: ['Search', 'Recommendations', 'Watchlist'],
     screenshots: [iblixSs1.url, iblixSs2.url, iblixSs3.url, iblixSs4.url],
     tags: ['Streaming', 'Movies'],
