@@ -30,6 +30,10 @@ const StoreDetail = () => {
   }
 
   const handleAction = () => {
+    if (project.apkUrl) {
+      setApkOpen(true);
+      return;
+    }
     if (project.link === '#') {
       toast.info(`🚧 ${project.title} is currently in development. Stay tuned!`, { duration: 3000 });
       return;
