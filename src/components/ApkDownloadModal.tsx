@@ -127,7 +127,9 @@ const ApkDownloadModal = ({
         // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
         // production domains — fall back to a plain browser download.
         try {
-          const absolute = new URL(url, window.location.origin).href;
+          const absolute = url.startsWith("/__l5e/")
+            ? `${ASSET_FALLBACK_ORIGIN}${url}`
+            : new URL(url, window.location.origin).href;
           const a = document.createElement("a");
           a.href = absolute;
           a.download = filename;
