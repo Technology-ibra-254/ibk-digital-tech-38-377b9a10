@@ -97,10 +97,27 @@ const ApkDownloadModal = ({
         toast.success(`${filename} downloaded`);
       } catch (e) {
         if (cancelled || (e as Error).name === "AbortError") return;
-        setStatus("error");
-        toast.error("Download failed");
+        // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
+        // production domains — fall back to a plain browser download.
+        try {
+          const absolute = new URL(url, window.location.origin).href;
+          const a = document.createElement("a");
+          a.href = absolute;
+          a.download = filename;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setDirectUrl(absolute);
+          setStatus("done");
+          toast.success("Download started in your browser");
+        } catch {
+          setStatus("error");
+          toast.error("Download failed");
+        }
       }
     })();
+
 
     return () => {
       cancelled = true;
