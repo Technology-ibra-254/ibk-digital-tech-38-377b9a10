@@ -42,6 +42,8 @@ const ApkDownloadModal = ({
   const [status, setStatus] = useState<"downloading" | "paused" | "done" | "error">("downloading");
   const [speed, setSpeed] = useState(0); // bytes/sec
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [directUrl, setDirectUrl] = useState<string | null>(null);
+
   const abortRef = useRef<AbortController | null>(null);
   const startRef = useRef<number>(0);
   const lastTickRef = useRef<{ t: number; r: number }>({ t: 0, r: 0 });
@@ -97,10 +99,27 @@ const ApkDownloadModal = ({
         toast.success(`${filename} downloaded`);
       } catch (e) {
         if (cancelled || (e as Error).name === "AbortError") return;
-        setStatus("error");
-        toast.error("Download failed");
+        // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
+        // production domains — fall back to a plain browser download.
+        try {
+          const absolute = new URL(url, window.location.origin).href;
+          const a = document.createElement("a");
+          a.href = absolute;
+          a.download = filename;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setDirectUrl(absolute);
+          setStatus("done");
+          toast.success("Download started in your browser");
+        } catch {
+          setStatus("error");
+          toast.error("Download failed");
+        }
       }
     })();
+
 
     return () => {
       cancelled = true;
@@ -221,15 +240,16 @@ const ApkDownloadModal = ({
             </div>
 
             <div className="flex items-center gap-2">
-              {status === "done" && blobUrl && (
+              {(blobUrl || directUrl || status === "error") && (
                 <a
-                  href={blobUrl}
+                  href={blobUrl || directUrl || url}
                   download={filename}
                   className="inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-semibold rounded-md bg-[#0067c0] hover:bg-[#005ba1] text-white transition-colors"
                 >
-                  <FolderOpen className="w-3.5 h-3.5" /> Open file
+                  <FolderOpen className="w-3.5 h-3.5" /> {blobUrl ? "Open file" : "Download again"}
                 </a>
               )}
+
               <button
                 onClick={handleCancel}
                 className="h-8 px-3 text-[12px] font-semibold rounded-md bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
