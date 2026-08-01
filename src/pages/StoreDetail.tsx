@@ -4,6 +4,7 @@ import { Star, Download, ExternalLink, Share2, Check, ChevronLeft, X } from "luc
 import { toast } from "sonner";
 import StoreHeader from "@/components/StoreHeader";
 import SubpageFooter from "@/components/SubpageFooter";
+import ApkDownloadModal from "@/components/ApkDownloadModal";
 import { storeProjects } from "@/data/storeProjects";
 
 
@@ -11,6 +12,8 @@ const StoreDetail = () => {
   const { projectId } = useParams();
   const project = storeProjects.find((p) => p.id === projectId);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [apkOpen, setApkOpen] = useState(false);
+  
   
 
   if (!project) {
