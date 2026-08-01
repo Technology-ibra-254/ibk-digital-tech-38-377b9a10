@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, Pause, Play, FolderOpen } from "lucide-react";
+import { X, FolderOpen, ShieldCheck, Smartphone, Settings, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
 interface ApkDownloadModalProps {
@@ -168,7 +168,7 @@ const ApkDownloadModal = ({
           </div>
 
           {/* Bar */}
-          <div className="relative h-1.5 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+          <div className="relative h-2 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
             <div
               className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-200 ease-out ${
                 status === "error"
@@ -183,6 +183,36 @@ const ApkDownloadModal = ({
               <div className="absolute inset-y-0 -left-1/3 w-1/3 bg-[#0067c0]/60 animate-[shimmer_1.2s_linear_infinite]" />
             )}
           </div>
+
+          {/* Install instructions (after download) */}
+          {status === "done" && (
+            <div className="mt-5 border border-black/10 dark:border-white/10 rounded-lg bg-white dark:bg-[#2b2b2b] p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <CheckCircle2 className="w-4 h-4 text-[#107c10]" />
+                <p className="text-[13px] font-semibold">Download complete — how to install on Android</p>
+              </div>
+              <ol className="space-y-2.5">
+                {[
+                  { icon: FolderOpen, text: `Open your Downloads folder (or the notification) and tap "${filename}".` },
+                  { icon: Settings, text: 'If Android blocks it, tap Settings → allow "Install unknown apps" for your browser or Files app.' },
+                  { icon: ShieldCheck, text: 'Tap Install and confirm. Play Protect may scan the file — choose "Install anyway".' },
+                  { icon: Smartphone, text: `Open ${appName} from your app drawer and enjoy.` },
+                ].map((s, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-[#0067c0] text-white text-[10px] font-bold flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <s.icon className="w-3.5 h-3.5 mt-1 flex-shrink-0 text-black/50 dark:text-white/50" />
+                    <span className="text-[12px] leading-snug text-black/75 dark:text-white/75">{s.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-[11px] text-black/50 dark:text-white/50">
+                Requires Android 7.0+. The file is signed and safe to install.
+              </p>
+            </div>
+          )}
+
 
           {/* Footer actions */}
           <div className="mt-5 flex items-center justify-between">
