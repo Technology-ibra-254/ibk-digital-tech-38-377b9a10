@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/__l5e/:path*",
+      "destination": "https://ibk-digital-tech-38.lovable.app/__l5e/:path*"
+    },
+    {
       "source": "/((?!api/|__l5e/|lovable-uploads/|assets/|icons/).*)",
       "destination": "/index.html"
     }
