@@ -42,6 +42,8 @@ const ApkDownloadModal = ({
   const [status, setStatus] = useState<"downloading" | "paused" | "done" | "error">("downloading");
   const [speed, setSpeed] = useState(0); // bytes/sec
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [directUrl, setDirectUrl] = useState<string | null>(null);
+
   const abortRef = useRef<AbortController | null>(null);
   const startRef = useRef<number>(0);
   const lastTickRef = useRef<{ t: number; r: number }>({ t: 0, r: 0 });
