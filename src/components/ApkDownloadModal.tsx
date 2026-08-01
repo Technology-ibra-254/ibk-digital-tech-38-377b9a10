@@ -240,15 +240,16 @@ const ApkDownloadModal = ({
             </div>
 
             <div className="flex items-center gap-2">
-              {status === "done" && blobUrl && (
+              {(blobUrl || directUrl || status === "error") && (
                 <a
-                  href={blobUrl}
+                  href={blobUrl || directUrl || url}
                   download={filename}
                   className="inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-semibold rounded-md bg-[#0067c0] hover:bg-[#005ba1] text-white transition-colors"
                 >
-                  <FolderOpen className="w-3.5 h-3.5" /> Open file
+                  <FolderOpen className="w-3.5 h-3.5" /> {blobUrl ? "Open file" : "Download again"}
                 </a>
               )}
+
               <button
                 onClick={handleCancel}
                 className="h-8 px-3 text-[12px] font-semibold rounded-md bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
