@@ -61,8 +61,30 @@ const ApkDownloadModal = ({
 
     (async () => {
       try {
-        const res = await fetch(url, { signal: ctrl.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Asset CDN paths (/__l5e/...) are only served by Lovable hosting.
+        // On external hosts (custom domain / Vercel) fall back to the
+        // published Lovable origin, which serves the same file with CORS *.
+        const candidates = url.startsWith("/__l5e/")
+          ? [url, `${ASSET_FALLBACK_ORIGIN}${url}`]
+          : [url];
+        let res: Response | null = null;
+        let lastErr: unknown = null;
+        for (const candidate of candidates) {
+          try {
+            const r = await fetch(candidate, { signal: ctrl.signal });
+            if (r.ok) {
+              res = r;
+              setDirectUrl(new URL(candidate, window.location.origin).href);
+              break;
+            }
+            lastErr = new Error(`HTTP ${r.status}`);
+          } catch (err) {
+            if ((err as Error).name === "AbortError") throw err;
+            lastErr = err;
+          }
+        }
+        if (!res) throw lastErr || new Error("Download failed");
+
         const len = Number(res.headers.get("content-length")) || totalSize || 0;
         if (len) setTotal(len);
         const reader = res.body?.getReader();
