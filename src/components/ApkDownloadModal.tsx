@@ -12,6 +12,9 @@ interface ApkDownloadModalProps {
   appIcon: string;
 }
 
+// Lovable-hosted origin that always serves /__l5e/ CDN assets (CORS: *)
+const ASSET_FALLBACK_ORIGIN = "https://ibk-digital-tech-38.lovable.app";
+
 const formatBytes = (bytes: number) => {
   if (!bytes) return "0 B";
   const k = 1024;
