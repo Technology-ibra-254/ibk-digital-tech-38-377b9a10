@@ -9,6 +9,7 @@ const iblixSs1 = { url: "/lovable-uploads/iblix-ss1.png" };
 const iblixSs2 = { url: "/lovable-uploads/iblix-ss2.png" };
 const iblixSs3 = { url: "/lovable-uploads/iblix-ss3.png" };
 const iblixSs4 = { url: "/lovable-uploads/iblix-ss4.png" };
+import iblixApk from "@/assets/iblix-app.apk.asset.json";
 
 export type StoreProject = {
   id: string;
@@ -249,6 +250,9 @@ export const storeProjects: StoreProject[] = [
     description:
       'Browse, search, and stream movies with rich metadata and recommendations. Live and ready to use.',
     link: 'https://iblix.ibkdigitaltech.com',
+    apkUrl: iblixApk.url,
+    apkSize: iblixApk.size,
+    apkFilename: 'iBlix app.apk',
     features: ['Search', 'Recommendations', 'Watchlist'],
     screenshots: [iblixSs1.url, iblixSs2.url, iblixSs3.url, iblixSs4.url],
     tags: ['Streaming', 'Movies'],

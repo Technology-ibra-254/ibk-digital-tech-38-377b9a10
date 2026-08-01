@@ -4,6 +4,7 @@ import { Star, Download, ExternalLink, Share2, Check, ChevronLeft, X } from "luc
 import { toast } from "sonner";
 import StoreHeader from "@/components/StoreHeader";
 import SubpageFooter from "@/components/SubpageFooter";
+import ApkDownloadModal from "@/components/ApkDownloadModal";
 import { storeProjects } from "@/data/storeProjects";
 
 
@@ -11,6 +12,8 @@ const StoreDetail = () => {
   const { projectId } = useParams();
   const project = storeProjects.find((p) => p.id === projectId);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [apkOpen, setApkOpen] = useState(false);
+  
   
 
   if (!project) {
@@ -27,6 +30,10 @@ const StoreDetail = () => {
   }
 
   const handleAction = () => {
+    if (project.apkUrl) {
+      setApkOpen(true);
+      return;
+    }
     if (project.link === '#') {
       toast.info(`🚧 ${project.title} is currently in development. Stay tuned!`, { duration: 3000 });
       return;
@@ -214,6 +221,17 @@ const StoreDetail = () => {
         </div>
       )}
 
+      {project.apkUrl && (
+        <ApkDownloadModal
+          open={apkOpen}
+          onClose={() => setApkOpen(false)}
+          url={project.apkUrl}
+          filename={project.apkFilename || `${project.title}.apk`}
+          totalSize={project.apkSize}
+          appName={project.title}
+          appIcon={project.icon}
+        />
+      )}
     </div>
   );
 };
