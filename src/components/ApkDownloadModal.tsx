@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, FolderOpen, ShieldCheck, Smartphone, Settings, CheckCircle2 } from "lucide-react";
+import { X, FolderOpen, ShieldCheck, ShieldAlert, Smartphone, Settings, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 interface ApkDownloadModalProps {
