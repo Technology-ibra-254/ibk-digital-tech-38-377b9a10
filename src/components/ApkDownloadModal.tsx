@@ -191,8 +191,13 @@ const ApkDownloadModal = ({
           a.click();
           a.remove();
           setDirectUrl(absolute);
+          setVerified(null);
+          setVerifyNote(
+            `Handed off to your browser's downloader — verify the saved file is about ${formatBytes(totalSize || 0)} before installing.`
+          );
           setStatus("done");
           toast.success("Download started in your browser");
+
         } catch {
           setStatus("error");
           toast.error("Download failed");
