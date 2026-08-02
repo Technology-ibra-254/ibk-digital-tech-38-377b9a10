@@ -64,8 +64,13 @@ const ApkDownloadModal = ({
     setReceived(0);
     setStatus("downloading");
     setBlobUrl(null);
+    setVerified(null);
+    setChecksum(null);
+    setVerifyNote(null);
+    setVerifiedSize(0);
     startRef.current = performance.now();
     lastTickRef.current = { t: startRef.current, r: 0 };
+
 
     (async () => {
       try {
