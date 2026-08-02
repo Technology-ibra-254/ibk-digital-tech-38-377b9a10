@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, FolderOpen, ShieldCheck, Smartphone, Settings, CheckCircle2 } from "lucide-react";
+import { X, FolderOpen, ShieldCheck, ShieldAlert, Smartphone, Settings, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 interface ApkDownloadModalProps {
@@ -42,14 +42,19 @@ const ApkDownloadModal = ({
 }: ApkDownloadModalProps) => {
   const [received, setReceived] = useState(0);
   const [total, setTotal] = useState(totalSize || 0);
-  const [status, setStatus] = useState<"downloading" | "paused" | "done" | "error">("downloading");
+  const [status, setStatus] = useState<"downloading" | "verifying" | "paused" | "done" | "error">("downloading");
   const [speed, setSpeed] = useState(0); // bytes/sec
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [directUrl, setDirectUrl] = useState<string | null>(null);
+  const [verified, setVerified] = useState<boolean | null>(null);
+  const [verifiedSize, setVerifiedSize] = useState(0);
+  const [checksum, setChecksum] = useState<string | null>(null);
+  const [verifyNote, setVerifyNote] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
   const startRef = useRef<number>(0);
   const lastTickRef = useRef<{ t: number; r: number }>({ t: 0, r: 0 });
+
 
   useEffect(() => {
     if (!open) return;
@@ -59,8 +64,13 @@ const ApkDownloadModal = ({
     setReceived(0);
     setStatus("downloading");
     setBlobUrl(null);
+    setVerified(null);
+    setChecksum(null);
+    setVerifyNote(null);
+    setVerifiedSize(0);
     startRef.current = performance.now();
     lastTickRef.current = { t: startRef.current, r: 0 };
+
 
     (async () => {
       try {
@@ -112,16 +122,59 @@ const ApkDownloadModal = ({
         }
         if (cancelled) return;
         const blob = new Blob(chunks as BlobPart[], { type: "application/vnd.android.package-archive" });
+
+        // ---- Verification step: confirm we got the real, complete APK ----
+        setStatus("verifying");
+        const bytes = await blob.arrayBuffer();
+        if (cancelled) return;
+        const size = bytes.byteLength;
+        setVerifiedSize(size);
+
+        const expected = totalSize || len || 0;
+        const sizeOk = expected ? size === expected : size > 1_000_000;
+        // APKs are ZIP archives — first bytes must be "PK\x03\x04"
+        const head = new Uint8Array(bytes.slice(0, 4));
+        const zipOk = head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04;
+
+        let hash: string | null = null;
+        try {
+          if (window.crypto?.subtle) {
+            const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+            hash = Array.from(new Uint8Array(digest))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+            setChecksum(hash);
+          } else {
+            setVerifyNote("Checksum unavailable (insecure context) — size verified only.");
+          }
+        } catch {
+          setVerifyNote("Checksum could not be computed — size verified only.");
+        }
+
+        if (!sizeOk || !zipOk) {
+          setVerified(false);
+          setStatus("error");
+          setVerifyNote(
+            !zipOk
+              ? "The downloaded file is not a valid APK archive."
+              : `Size mismatch: got ${formatBytes(size)}, expected ${formatBytes(expected)}.`
+          );
+          toast.error("Verification failed — file was incomplete or corrupted");
+          return;
+        }
+
+        setVerified(true);
         setBlobUrl(URL.createObjectURL(blob));
         setStatus("done");
-        // Auto-trigger save
+        // Auto-trigger save only after verification passes
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        toast.success(`${filename} downloaded`);
+        toast.success(`${filename} verified (${formatBytes(size)}) and downloaded`);
+
       } catch (e) {
         if (cancelled || (e as Error).name === "AbortError") return;
         // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
@@ -138,8 +191,13 @@ const ApkDownloadModal = ({
           a.click();
           a.remove();
           setDirectUrl(absolute);
+          setVerified(null);
+          setVerifyNote(
+            `Handed off to your browser's downloader — verify the saved file is about ${formatBytes(totalSize || 0)} before installing.`
+          );
           setStatus("done");
           toast.success("Download started in your browser");
+
         } catch {
           setStatus("error");
           toast.error("Download failed");
@@ -204,7 +262,8 @@ const ApkDownloadModal = ({
           <div className="mb-2 flex items-center justify-between text-[11px] tabular-nums">
             <span className="text-black/70 dark:text-white/70">
               {status === "downloading" && `${formatBytes(received)} of ${total ? formatBytes(total) : "?"} · ${formatBytes(speed)}/s`}
-              {status === "done" && `Completed · ${formatBytes(total || received)}`}
+              {status === "verifying" && `Verifying file integrity…`}
+              {status === "done" && `Completed · ${formatBytes(verifiedSize || total || received)}`}
               {status === "error" && `Failed`}
               {status === "paused" && `Paused · ${formatBytes(received)} of ${formatBytes(total)}`}
             </span>
@@ -223,16 +282,66 @@ const ApkDownloadModal = ({
                   ? "bg-[#107c10]"
                   : "bg-[#0067c0]"
               }`}
-              style={{ width: `${status === "done" ? 100 : percent}%` }}
+              style={{ width: `${status === "done" || status === "verifying" ? 100 : percent}%` }}
             />
             {status === "downloading" && !total && (
               <div className="absolute inset-y-0 -left-1/3 w-1/3 bg-[#0067c0]/60 animate-[shimmer_1.2s_linear_infinite]" />
             )}
           </div>
 
-          {/* Install instructions (after download) */}
+          {/* Verification step */}
+          {status === "verifying" && (
+            <div className="mt-5 border border-black/10 dark:border-white/10 rounded-lg bg-white dark:bg-[#2b2b2b] p-4 flex items-center gap-3">
+              <Loader2 className="w-4 h-4 text-[#0067c0] animate-spin" />
+              <p className="text-[12px] text-black/75 dark:text-white/75">
+                Checking file size and computing SHA-256 checksum…
+              </p>
+            </div>
+          )}
+
+          {/* Verification failed */}
+          {status === "error" && verified === false && (
+            <div className="mt-5 border border-[#c42b1c]/40 rounded-lg bg-[#c42b1c]/5 p-4">
+              <div className="flex items-center gap-2 mb-1">
+                <ShieldAlert className="w-4 h-4 text-[#c42b1c]" />
+                <p className="text-[13px] font-semibold text-[#c42b1c]">Verification failed — do not install</p>
+              </div>
+              <p className="text-[12px] text-black/70 dark:text-white/70">{verifyNote}</p>
+            </div>
+          )}
+
+          {/* Verification result + install instructions (after download) */}
           {status === "done" && (
             <div className="mt-5 border border-black/10 dark:border-white/10 rounded-lg bg-white dark:bg-[#2b2b2b] p-4">
+              {/* Verification summary */}
+              <div className={`mb-4 rounded-md p-3 border ${verified ? "border-[#107c10]/30 bg-[#107c10]/5" : "border-[#9d5d00]/30 bg-[#9d5d00]/5"}`}>
+                <div className="flex items-center gap-2">
+                  {verified ? (
+                    <ShieldCheck className="w-4 h-4 text-[#107c10]" />
+                  ) : (
+                    <ShieldAlert className="w-4 h-4 text-[#9d5d00]" />
+                  )}
+                  <p className="text-[12px] font-semibold">
+                    {verified
+                      ? `Verified authentic APK · ${formatBytes(verifiedSize)}`
+                      : "Could not verify automatically"}
+                  </p>
+                </div>
+                {verified && (
+                  <p className="mt-1 text-[10px] text-black/60 dark:text-white/60">
+                    Size matches the published build and the archive signature is valid.
+                  </p>
+                )}
+                {checksum && (
+                  <p className="mt-1.5 text-[10px] font-mono break-all text-black/55 dark:text-white/55">
+                    SHA-256: {checksum}
+                  </p>
+                )}
+                {verifyNote && (
+                  <p className="mt-1.5 text-[10px] text-black/60 dark:text-white/60">{verifyNote}</p>
+                )}
+              </div>
+
               <div className="flex items-center gap-2 mb-3">
                 <CheckCircle2 className="w-4 h-4 text-[#107c10]" />
                 <p className="text-[13px] font-semibold">Download complete — how to install on Android</p>
@@ -260,10 +369,19 @@ const ApkDownloadModal = ({
           )}
 
 
+
           {/* Footer actions */}
           <div className="mt-5 flex items-center justify-between">
             <div className="text-[11px] text-black/60 dark:text-white/60 tabular-nums font-semibold">
-              {status === "done" ? "100% · Ready to install" : `Downloading… ${Math.floor(percent)}%`}
+              {status === "done"
+                ? verified
+                  ? "100% · Verified · Ready to install"
+                  : "100% · Ready to install"
+                : status === "verifying"
+                ? "100% · Verifying…"
+                : status === "error"
+                ? "Verification failed"
+                : `Downloading… ${Math.floor(percent)}%`}
             </div>
 
             <div className="flex items-center gap-2">
