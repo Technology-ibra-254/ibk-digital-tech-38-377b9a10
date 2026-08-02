@@ -122,16 +122,59 @@ const ApkDownloadModal = ({
         }
         if (cancelled) return;
         const blob = new Blob(chunks as BlobPart[], { type: "application/vnd.android.package-archive" });
+
+        // ---- Verification step: confirm we got the real, complete APK ----
+        setStatus("verifying");
+        const bytes = await blob.arrayBuffer();
+        if (cancelled) return;
+        const size = bytes.byteLength;
+        setVerifiedSize(size);
+
+        const expected = totalSize || len || 0;
+        const sizeOk = expected ? size === expected : size > 1_000_000;
+        // APKs are ZIP archives — first bytes must be "PK\x03\x04"
+        const head = new Uint8Array(bytes.slice(0, 4));
+        const zipOk = head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04;
+
+        let hash: string | null = null;
+        try {
+          if (window.crypto?.subtle) {
+            const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+            hash = Array.from(new Uint8Array(digest))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+            setChecksum(hash);
+          } else {
+            setVerifyNote("Checksum unavailable (insecure context) — size verified only.");
+          }
+        } catch {
+          setVerifyNote("Checksum could not be computed — size verified only.");
+        }
+
+        if (!sizeOk || !zipOk) {
+          setVerified(false);
+          setStatus("error");
+          setVerifyNote(
+            !zipOk
+              ? "The downloaded file is not a valid APK archive."
+              : `Size mismatch: got ${formatBytes(size)}, expected ${formatBytes(expected)}.`
+          );
+          toast.error("Verification failed — file was incomplete or corrupted");
+          return;
+        }
+
+        setVerified(true);
         setBlobUrl(URL.createObjectURL(blob));
         setStatus("done");
-        // Auto-trigger save
+        // Auto-trigger save only after verification passes
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        toast.success(`${filename} downloaded`);
+        toast.success(`${filename} verified (${formatBytes(size)}) and downloaded`);
+
       } catch (e) {
         if (cancelled || (e as Error).name === "AbortError") return;
         // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
