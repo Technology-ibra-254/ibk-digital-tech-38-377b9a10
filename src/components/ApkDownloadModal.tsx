@@ -42,14 +42,19 @@ const ApkDownloadModal = ({
 }: ApkDownloadModalProps) => {
   const [received, setReceived] = useState(0);
   const [total, setTotal] = useState(totalSize || 0);
-  const [status, setStatus] = useState<"downloading" | "paused" | "done" | "error">("downloading");
+  const [status, setStatus] = useState<"downloading" | "verifying" | "paused" | "done" | "error">("downloading");
   const [speed, setSpeed] = useState(0); // bytes/sec
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [directUrl, setDirectUrl] = useState<string | null>(null);
+  const [verified, setVerified] = useState<boolean | null>(null);
+  const [verifiedSize, setVerifiedSize] = useState(0);
+  const [checksum, setChecksum] = useState<string | null>(null);
+  const [verifyNote, setVerifyNote] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
   const startRef = useRef<number>(0);
   const lastTickRef = useRef<{ t: number; r: number }>({ t: 0, r: 0 });
+
 
   useEffect(() => {
     if (!open) return;
