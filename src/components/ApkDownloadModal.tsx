@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, FolderOpen, ShieldCheck, ShieldAlert, Smartphone, Settings, CheckCircle2, Loader2 } from "lucide-react";
+import { X, Download, ShieldCheck, ShieldAlert, Smartphone, Settings, RefreshCw, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 interface ApkDownloadModalProps {
@@ -42,19 +42,17 @@ const ApkDownloadModal = ({
 }: ApkDownloadModalProps) => {
   const [received, setReceived] = useState(0);
   const [total, setTotal] = useState(totalSize || 0);
-  const [status, setStatus] = useState<"downloading" | "verifying" | "paused" | "done" | "error">("downloading");
-  const [speed, setSpeed] = useState(0); // bytes/sec
+  const [status, setStatus] = useState<"downloading" | "verifying" | "ready" | "error">("downloading");
+  const [speed, setSpeed] = useState(0);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [directUrl, setDirectUrl] = useState<string | null>(null);
   const [verified, setVerified] = useState<boolean | null>(null);
-  const [verifiedSize, setVerifiedSize] = useState(0);
-  const [checksum, setChecksum] = useState<string | null>(null);
-  const [verifyNote, setVerifyNote] = useState<string | null>(null);
+  const [finalSize, setFinalSize] = useState(0);
+  const [note, setNote] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
-  const startRef = useRef<number>(0);
   const lastTickRef = useRef<{ t: number; r: number }>({ t: 0, r: 0 });
-
 
   useEffect(() => {
     if (!open) return;
@@ -62,32 +60,33 @@ const ApkDownloadModal = ({
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     setReceived(0);
+    setSpeed(0);
+    setSaved(false);
     setStatus("downloading");
     setBlobUrl(null);
     setVerified(null);
-    setChecksum(null);
-    setVerifyNote(null);
-    setVerifiedSize(0);
-    startRef.current = performance.now();
-    lastTickRef.current = { t: startRef.current, r: 0 };
-
+    setNote(null);
+    setFinalSize(0);
+    lastTickRef.current = { t: performance.now(), r: 0 };
 
     (async () => {
+      // Absolute Lovable CDN origin serves the APK with CORS: * everywhere,
+      // so streaming progress works on custom domains too. Relative path is
+      // the fallback for local/preview environments.
+      const absolute = url.startsWith("/__l5e/")
+        ? `${ASSET_FALLBACK_ORIGIN}${url}`
+        : new URL(url, window.location.origin).href;
+      const candidates = url.startsWith("/__l5e/") ? [absolute, url] : [url];
+      setDirectUrl(absolute);
+
       try {
-        // Asset CDN paths (/__l5e/...) are only served by Lovable hosting.
-        // On external hosts (custom domain / Vercel) fall back to the
-        // published Lovable origin, which serves the same file with CORS *.
-        const candidates = url.startsWith("/__l5e/")
-          ? [url, `${ASSET_FALLBACK_ORIGIN}${url}`]
-          : [url];
         let res: Response | null = null;
         let lastErr: unknown = null;
         for (const candidate of candidates) {
           try {
-            const r = await fetch(candidate, { signal: ctrl.signal });
-            if (r.ok) {
+            const r = await fetch(candidate, { signal: ctrl.signal, mode: "cors" });
+            if (r.ok && r.body) {
               res = r;
-              setDirectUrl(new URL(candidate, window.location.origin).href);
               break;
             }
             lastErr = new Error(`HTTP ${r.status}`);
@@ -96,12 +95,12 @@ const ApkDownloadModal = ({
             lastErr = err;
           }
         }
-        if (!res) throw lastErr || new Error("Download failed");
+        if (!res || !res.body) throw lastErr || new Error("Download failed");
 
         const len = Number(res.headers.get("content-length")) || totalSize || 0;
         if (len) setTotal(len);
-        const reader = res.body?.getReader();
-        if (!reader) throw new Error("No stream");
+
+        const reader = res.body.getReader();
         const chunks: Uint8Array[] = [];
         let got = 0;
         // eslint-disable-next-line no-constant-condition
@@ -121,90 +120,45 @@ const ApkDownloadModal = ({
           }
         }
         if (cancelled) return;
-        const blob = new Blob(chunks as BlobPart[], { type: "application/vnd.android.package-archive" });
 
-        // ---- Verification step: confirm we got the real, complete APK ----
+        const blob = new Blob(chunks as BlobPart[], { type: "application/vnd.android.package-archive" });
         setStatus("verifying");
         const bytes = await blob.arrayBuffer();
         if (cancelled) return;
-        const size = bytes.byteLength;
-        setVerifiedSize(size);
 
+        const size = bytes.byteLength;
+        setFinalSize(size);
         const expected = totalSize || len || 0;
         const sizeOk = expected ? size === expected : size > 1_000_000;
-        // APKs are ZIP archives — first bytes must be "PK\x03\x04"
         const head = new Uint8Array(bytes.slice(0, 4));
         const zipOk = head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04;
-
-        let hash: string | null = null;
-        try {
-          if (window.crypto?.subtle) {
-            const digest = await window.crypto.subtle.digest("SHA-256", bytes);
-            hash = Array.from(new Uint8Array(digest))
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("");
-            setChecksum(hash);
-          } else {
-            setVerifyNote("Checksum unavailable (insecure context) — size verified only.");
-          }
-        } catch {
-          setVerifyNote("Checksum could not be computed — size verified only.");
-        }
 
         if (!sizeOk || !zipOk) {
           setVerified(false);
           setStatus("error");
-          setVerifyNote(
+          setNote(
             !zipOk
               ? "The downloaded file is not a valid APK archive."
               : `Size mismatch: got ${formatBytes(size)}, expected ${formatBytes(expected)}.`
           );
-          toast.error("Verification failed — file was incomplete or corrupted");
+          toast.error("Download incomplete — please try again");
           return;
         }
 
         setVerified(true);
         setBlobUrl(URL.createObjectURL(blob));
-        setStatus("done");
-        // Auto-trigger save only after verification passes
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        toast.success(`${filename} verified (${formatBytes(size)}) and downloaded`);
-
+        setStatus("ready");
+        toast.success(`${appName} downloaded (${formatBytes(size)})`);
       } catch (e) {
         if (cancelled || (e as Error).name === "AbortError") return;
-        // Fallback: streaming fetch can be blocked (CORS / cross-origin CDN) on
-        // production domains — fall back to a plain browser download.
-        try {
-          const absolute = url.startsWith("/__l5e/")
-            ? `${ASSET_FALLBACK_ORIGIN}${url}`
-            : new URL(url, window.location.origin).href;
-          const a = document.createElement("a");
-          a.href = absolute;
-          a.download = filename;
-          a.rel = "noopener";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setDirectUrl(absolute);
-          setVerified(null);
-          setVerifyNote(
-            `Handed off to your browser's downloader — verify the saved file is about ${formatBytes(totalSize || 0)} before installing.`
-          );
-          setStatus("done");
-          toast.success("Download started in your browser");
-
-        } catch {
-          setStatus("error");
-          toast.error("Download failed");
-        }
+        // Streaming unavailable — still let the user save the real file.
+        setDirectUrl(absolute);
+        setStatus("ready");
+        setVerified(null);
+        setFinalSize(totalSize || 0);
+        setNote("Progress tracking unavailable here — tap Install to save the APK.");
       }
     })();
-
 
     return () => {
       cancelled = true;
@@ -222,21 +176,35 @@ const ApkDownloadModal = ({
   if (!open) return null;
 
   const percent = total ? Math.min(100, (received / total) * 100) : 0;
-  const remainingBytes = Math.max(0, total - received);
-  const eta = speed > 0 ? remainingBytes / speed : 0;
+  const eta = speed > 0 ? Math.max(0, total - received) / speed : 0;
 
   const handleCancel = () => {
     abortRef.current?.abort();
     onClose();
   };
 
+  // User-gesture save — reliable on mobile browsers (unlike auto-click)
+  const handleInstall = () => {
+    const href = blobUrl || directUrl || url;
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setSaved(true);
+    toast.success("Opening Android installer…");
+  };
+
   return (
-    <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      {/* Windows 11 style dialog */}
+    <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/60 p-4">
       <div className="w-full max-w-md bg-[#f3f3f3] dark:bg-[#202020] text-[#1a1a1a] dark:text-white rounded-xl shadow-2xl overflow-hidden border border-black/10 dark:border-white/10 font-[Segoe_UI,system-ui,sans-serif]">
         {/* Title bar */}
         <div className="flex items-center justify-between px-4 h-9 bg-[#e8e8e8] dark:bg-[#2b2b2b] border-b border-black/5 dark:border-white/5">
-          <div className="text-[12px] font-semibold tracking-tight">Downloads</div>
+          <div className="text-[12px] font-semibold tracking-tight">
+            {status === "ready" ? "Install" : "Downloading"}
+          </div>
           <button
             onClick={handleCancel}
             aria-label="Close"
@@ -246,14 +214,13 @@ const ApkDownloadModal = ({
           </button>
         </div>
 
-        {/* Body */}
         <div className="p-5">
           <div className="flex items-start gap-3 mb-4">
             <img src={appIcon} alt="" className="w-11 h-11 rounded-md object-cover ring-1 ring-black/10 dark:ring-white/10" />
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-semibold truncate">{filename}</p>
+              <p className="text-[13px] font-semibold truncate">{appName}</p>
               <p className="text-[11px] text-black/60 dark:text-white/60 truncate">
-                From ibkdigitaltech.com — {appName}
+                {filename} · {formatBytes(finalSize || total || totalSize || 0)}
               </p>
             </div>
           </div>
@@ -261,11 +228,11 @@ const ApkDownloadModal = ({
           {/* Progress row */}
           <div className="mb-2 flex items-center justify-between text-[11px] tabular-nums">
             <span className="text-black/70 dark:text-white/70">
-              {status === "downloading" && `${formatBytes(received)} of ${total ? formatBytes(total) : "?"} · ${formatBytes(speed)}/s`}
-              {status === "verifying" && `Verifying file integrity…`}
-              {status === "done" && `Completed · ${formatBytes(verifiedSize || total || received)}`}
-              {status === "error" && `Failed`}
-              {status === "paused" && `Paused · ${formatBytes(received)} of ${formatBytes(total)}`}
+              {status === "downloading" &&
+                `${formatBytes(received)} of ${total ? formatBytes(total) : "?"} · ${formatBytes(speed)}/s`}
+              {status === "verifying" && "Verifying file…"}
+              {status === "ready" && (verified ? "Download complete · Verified" : "Ready")}
+              {status === "error" && "Download failed"}
             </span>
             <span className="text-black/50 dark:text-white/50">
               {status === "downloading" ? formatTime(eta) : ""}
@@ -276,142 +243,95 @@ const ApkDownloadModal = ({
           <div className="relative h-2 w-full bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
             <div
               className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-200 ease-out ${
-                status === "error"
-                  ? "bg-[#c42b1c]"
-                  : status === "done"
-                  ? "bg-[#107c10]"
-                  : "bg-[#0067c0]"
+                status === "error" ? "bg-[#c42b1c]" : status === "ready" ? "bg-[#107c10]" : "bg-[#0067c0]"
               }`}
-              style={{ width: `${status === "done" || status === "verifying" ? 100 : percent}%` }}
+              style={{ width: `${status === "downloading" ? percent : 100}%` }}
             />
-            {status === "downloading" && !total && (
-              <div className="absolute inset-y-0 -left-1/3 w-1/3 bg-[#0067c0]/60 animate-[shimmer_1.2s_linear_infinite]" />
-            )}
           </div>
 
-          {/* Verification step */}
           {status === "verifying" && (
-            <div className="mt-5 border border-black/10 dark:border-white/10 rounded-lg bg-white dark:bg-[#2b2b2b] p-4 flex items-center gap-3">
-              <Loader2 className="w-4 h-4 text-[#0067c0] animate-spin" />
-              <p className="text-[12px] text-black/75 dark:text-white/75">
-                Checking file size and computing SHA-256 checksum…
-              </p>
+            <div className="mt-4 flex items-center gap-2 text-[12px] text-black/70 dark:text-white/70">
+              <Loader2 className="w-4 h-4 text-[#0067c0] animate-spin" /> Checking the file is complete…
             </div>
           )}
 
-          {/* Verification failed */}
-          {status === "error" && verified === false && (
-            <div className="mt-5 border border-[#c42b1c]/40 rounded-lg bg-[#c42b1c]/5 p-4">
+          {status === "error" && (
+            <div className="mt-4 border border-[#c42b1c]/40 rounded-lg bg-[#c42b1c]/5 p-3">
               <div className="flex items-center gap-2 mb-1">
                 <ShieldAlert className="w-4 h-4 text-[#c42b1c]" />
-                <p className="text-[13px] font-semibold text-[#c42b1c]">Verification failed — do not install</p>
+                <p className="text-[13px] font-semibold text-[#c42b1c]">Download failed</p>
               </div>
-              <p className="text-[12px] text-black/70 dark:text-white/70">{verifyNote}</p>
+              <p className="text-[12px] text-black/70 dark:text-white/70">{note || "Please check your connection and try again."}</p>
             </div>
           )}
 
-          {/* Verification result + install instructions (after download) */}
-          {status === "done" && (
-            <div className="mt-5 border border-black/10 dark:border-white/10 rounded-lg bg-white dark:bg-[#2b2b2b] p-4">
-              {/* Verification summary */}
-              <div className={`mb-4 rounded-md p-3 border ${verified ? "border-[#107c10]/30 bg-[#107c10]/5" : "border-[#9d5d00]/30 bg-[#9d5d00]/5"}`}>
-                <div className="flex items-center gap-2">
-                  {verified ? (
-                    <ShieldCheck className="w-4 h-4 text-[#107c10]" />
-                  ) : (
-                    <ShieldAlert className="w-4 h-4 text-[#9d5d00]" />
-                  )}
-                  <p className="text-[12px] font-semibold">
-                    {verified
-                      ? `Verified authentic APK · ${formatBytes(verifiedSize)}`
-                      : "Could not verify automatically"}
-                  </p>
-                </div>
-                {verified && (
-                  <p className="mt-1 text-[10px] text-black/60 dark:text-white/60">
-                    Size matches the published build and the archive signature is valid.
-                  </p>
-                )}
-                {checksum && (
-                  <p className="mt-1.5 text-[10px] font-mono break-all text-black/55 dark:text-white/55">
-                    SHA-256: {checksum}
-                  </p>
-                )}
-                {verifyNote && (
-                  <p className="mt-1.5 text-[10px] text-black/60 dark:text-white/60">{verifyNote}</p>
-                )}
+          {/* Ready → install / update */}
+          {status === "ready" && (
+            <div className="mt-4 border border-black/10 dark:border-white/10 rounded-lg bg-white dark:bg-[#2b2b2b] p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <ShieldCheck className="w-4 h-4 text-[#107c10]" />
+                <p className="text-[13px] font-semibold">
+                  {verified ? `Verified · ${formatBytes(finalSize)}` : "Ready to install"}
+                </p>
               </div>
-
-              <div className="flex items-center gap-2 mb-3">
-                <CheckCircle2 className="w-4 h-4 text-[#107c10]" />
-                <p className="text-[13px] font-semibold">Download complete — how to install on Android</p>
-              </div>
-              <ol className="space-y-2.5">
-                {[
-                  { icon: FolderOpen, text: `Open your Downloads folder (or the notification) and tap "${filename}".` },
-                  { icon: Settings, text: 'If Android blocks it, tap Settings → allow "Install unknown apps" for your browser or Files app.' },
-                  { icon: ShieldCheck, text: 'Tap Install and confirm. Play Protect may scan the file — choose "Install anyway".' },
-                  { icon: Smartphone, text: `Open ${appName} from your app drawer and enjoy.` },
-                ].map((s, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-[#0067c0] text-white text-[10px] font-bold flex items-center justify-center">
-                      {i + 1}
-                    </span>
-                    <s.icon className="w-3.5 h-3.5 mt-1 flex-shrink-0 text-black/50 dark:text-white/50" />
-                    <span className="text-[12px] leading-snug text-black/75 dark:text-white/75">{s.text}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 text-[11px] text-black/50 dark:text-white/50">
-                Requires Android 7.0+. The file is signed and safe to install.
+              <p className="text-[12px] text-black/70 dark:text-white/70">
+                Tap <strong>Install</strong> below. If {appName} is already on your phone, Android will show
+                <strong> Update</strong> instead and keep your data.
               </p>
+              {note && <p className="mt-2 text-[11px] text-black/55 dark:text-white/55">{note}</p>}
+
+              {saved && (
+                <ol className="mt-3 space-y-2">
+                  {[
+                    { icon: Settings, text: 'If Android blocks it, allow "Install unknown apps" for your browser.' },
+                    { icon: ShieldCheck, text: 'Play Protect may scan it — choose "Install anyway".' },
+                    { icon: Smartphone, text: `Open ${appName} from your app drawer.` },
+                  ].map((s, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-[#0067c0] text-white text-[10px] font-bold flex items-center justify-center">
+                        {i + 1}
+                      </span>
+                      <s.icon className="w-3.5 h-3.5 mt-1 flex-shrink-0 text-black/50 dark:text-white/50" />
+                      <span className="text-[12px] leading-snug text-black/75 dark:text-white/75">{s.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
           )}
-
-
 
           {/* Footer actions */}
-          <div className="mt-5 flex items-center justify-between">
+          <div className="mt-5 flex items-center justify-between gap-3">
             <div className="text-[11px] text-black/60 dark:text-white/60 tabular-nums font-semibold">
-              {status === "done"
-                ? verified
-                  ? "100% · Verified · Ready to install"
-                  : "100% · Ready to install"
+              {status === "downloading"
+                ? `Downloading… ${Math.floor(percent)}%`
                 : status === "verifying"
                 ? "100% · Verifying…"
-                : status === "error"
-                ? "Verification failed"
-                : `Downloading… ${Math.floor(percent)}%`}
+                : status === "ready"
+                ? "100% · Complete"
+                : ""}
             </div>
 
             <div className="flex items-center gap-2">
-              {(blobUrl || directUrl || status === "error") && (
-                <a
-                  href={blobUrl || directUrl || url}
-                  download={filename}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-semibold rounded-md bg-[#0067c0] hover:bg-[#005ba1] text-white transition-colors"
+              {status === "ready" && (
+                <button
+                  onClick={handleInstall}
+                  className="inline-flex items-center gap-1.5 h-9 px-4 text-[12px] font-semibold rounded-md bg-[#0067c0] hover:bg-[#005ba1] text-white transition-colors"
                 >
-                  <FolderOpen className="w-3.5 h-3.5" /> {blobUrl ? "Open file" : "Download again"}
-                </a>
+                  {saved ? <RefreshCw className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
+                  {saved ? "Install again" : "Install / Update"}
+                </button>
               )}
-
               <button
                 onClick={handleCancel}
-                className="h-8 px-3 text-[12px] font-semibold rounded-md bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
+                className="h-9 px-3 text-[12px] font-semibold rounded-md bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
               >
-                {status === "done" ? "Close" : "Cancel"}
+                {status === "ready" ? "Close" : "Cancel"}
               </button>
             </div>
           </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes shimmer {
-          from { transform: translateX(0); }
-          to { transform: translateX(400%); }
-        }
-      `}</style>
     </div>
   );
 };
