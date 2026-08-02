@@ -373,7 +373,15 @@ const ApkDownloadModal = ({
           {/* Footer actions */}
           <div className="mt-5 flex items-center justify-between">
             <div className="text-[11px] text-black/60 dark:text-white/60 tabular-nums font-semibold">
-              {status === "done" ? "100% · Ready to install" : `Downloading… ${Math.floor(percent)}%`}
+              {status === "done"
+                ? verified
+                  ? "100% · Verified · Ready to install"
+                  : "100% · Ready to install"
+                : status === "verifying"
+                ? "100% · Verifying…"
+                : status === "error"
+                ? "Verification failed"
+                : `Downloading… ${Math.floor(percent)}%`}
             </div>
 
             <div className="flex items-center gap-2">
