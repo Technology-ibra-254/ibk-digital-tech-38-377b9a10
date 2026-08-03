@@ -173,6 +173,25 @@ const ApkDownloadModal = ({
     };
   }, [blobUrl]);
 
+  // Auto-open the Android install dialog as soon as the file is ready
+  useEffect(() => {
+    if (status !== "ready" || saved) return;
+    const href = blobUrl || directUrl || url;
+    if (!href) return;
+    const t = setTimeout(() => {
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = filename;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setSaved(true);
+      toast.success("Opening Android installer…");
+    }, 400);
+    return () => clearTimeout(t);
+  }, [status, saved, blobUrl, directUrl, url, filename]);
+
   if (!open) return null;
 
   const percent = total ? Math.min(100, (received / total) * 100) : 0;
