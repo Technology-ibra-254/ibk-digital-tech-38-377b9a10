@@ -263,7 +263,7 @@ const Apply = () => {
 
   return (
     <div
-      className="min-h-screen bg-[#0b1220] text-white"
+      className="min-h-screen bg-white text-[#101828] dark:bg-[#0b1220] dark:text-white"
       style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}
     >
       {/* ===== Top bar ===== */}
@@ -392,10 +392,10 @@ const Apply = () => {
       </section>
 
       {/* ===== How it works ===== */}
-      <section id="how-it-works" className="bg-[#0b1220] border-b border-white/10 scroll-mt-20">
+      <section id="how-it-works" className="bg-[#f4f7fb] border-b border-black/10 dark:bg-[#0b1220] dark:border-white/10 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 py-12 md:py-16">
           <h2 className="text-2xl md:text-3xl font-black tracking-tight mb-2">How It Works</h2>
-          <p className="text-white/60 text-sm mb-8 max-w-2xl">
+          <p className="text-black/60 dark:text-white/60 text-sm mb-8 max-w-2xl">
             Four simple steps between your network and your next payout.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -405,29 +405,29 @@ const Apply = () => {
               { icon: DollarSign, t: "You earn 30%", d: "Your commission is calculated on the full project value." },
               { icon: Clock, t: "Instant payout", d: "Paid the moment the client's deposit lands. No waiting." },
             ].map(({ icon: Icon, t, d }, i) => (
-              <div key={t} className="bg-white/[0.05] border border-white/12 rounded-sm p-5 hover:border-[#0078D4]/60 transition-colors">
+              <div key={t} className="bg-white border border-black/10 shadow-sm dark:bg-white/[0.05] dark:border-white/12 dark:shadow-none rounded-sm p-5 hover:border-[#0078D4]/60 transition-colors">
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 bg-[#0078D4] flex items-center justify-center rounded-sm">
+                  <div className="w-10 h-10 bg-[#0078D4] text-white flex items-center justify-center rounded-sm">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-3xl font-black text-white/10">0{i + 1}</span>
+                  <span className="text-3xl font-black text-black/10 dark:text-white/10">0{i + 1}</span>
                 </div>
                 <h3 className="font-bold text-base mb-1">{t}</h3>
-                <p className="text-xs text-white/60 leading-relaxed">{d}</p>
+                <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed">{d}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-8 grid md:grid-cols-3 gap-4">
-            <div className="md:col-span-2 bg-tech-yellow/10 border-l-4 border-tech-yellow px-5 py-4 text-sm leading-relaxed text-white/85">
-              <strong className="text-tech-yellow">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
+            <div className="md:col-span-2 bg-tech-yellow/15 dark:bg-tech-yellow/10 border-l-4 border-tech-yellow px-5 py-4 text-sm leading-relaxed text-black/80 dark:text-white/85">
+              <strong className="text-[#a37800] dark:text-tech-yellow">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
             </div>
-            <div className="bg-white/[0.05] border border-white/12 rounded-sm px-5 py-4">
+            <div className="bg-white border border-black/10 shadow-sm dark:bg-white/[0.05] dark:border-white/12 dark:shadow-none rounded-sm px-5 py-4">
               <div className="flex items-center gap-2 mb-1.5">
-                <Globe2 className="h-4 w-4 text-[#4aa3ff]" />
+                <Globe2 className="h-4 w-4 text-[#0078D4] dark:text-[#4aa3ff]" />
                 <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
               </div>
-              <p className="text-xs text-white/65 leading-relaxed">
+              <p className="text-xs text-black/65 dark:text-white/65 leading-relaxed">
                 Students, freelancers, marketers, social media users — anyone with a network. Payouts via M-PESA, Bank, Binance or PayPal.
               </p>
             </div>
@@ -436,9 +436,9 @@ const Apply = () => {
       </section>
 
       {/* ===== Application form ===== */}
-      <main id="application-form" className="bg-[#0b1220] scroll-mt-16">
+      <main id="application-form" className="bg-white dark:bg-[#0b1220] scroll-mt-16">
         <div className="max-w-4xl mx-auto px-4 py-12 md:py-16">
-          <div className="bg-white rounded-md border border-black/20 shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden">
+          <div className="bg-white rounded-md border border-black/15 shadow-[0_14px_40px_rgba(0,0,0,0.12)] dark:border-black/20 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden">
             <div className="bg-gradient-to-r from-[#0078D4] to-[#005A9E] px-5 md:px-8 py-5 text-white">
               <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-white/20 px-2 py-0.5 rounded-sm mb-2">
                 <FileText className="h-3 w-3" /> Application Form
@@ -578,7 +578,7 @@ const Apply = () => {
         </div>
       </main>
 
-      <footer className="bg-[#070d18] border-t border-white/10 text-center py-8 px-4">
+      <footer className="bg-[#0b1220] border-t border-white/10 text-center py-8 px-4 dark:bg-[#070d18]">
         <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain mx-auto mb-3 opacity-80" />
         <p className="text-xs text-white/50">
           © iBK Digital Tech · Coast, Kenya · <a href="https://www.ibkdigitaltech.com" className="hover:text-tech-yellow">www.ibkdigitaltech.com</a>
