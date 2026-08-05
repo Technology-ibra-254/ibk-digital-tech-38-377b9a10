@@ -197,6 +197,14 @@ const Apply = () => {
   const [form, setForm] = useState<FormData>(initial);
   const [generating, setGenerating] = useState(false);
   const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 3200);
+    return () => clearInterval(t);
+  }, []);
+
+
 
   const set = <K extends keyof FormData>(k: K, v: FormData[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
