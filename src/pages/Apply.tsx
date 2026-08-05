@@ -2,13 +2,29 @@ import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 import { Link } from "react-router-dom";
-import { Briefcase, Download, Mail, FileText, CheckCircle2, Minus, Square, X, DollarSign, Clock, TrendingUp, Users, ArrowLeft } from "lucide-react";
+import { Briefcase, Download, Mail, FileText, CheckCircle2, DollarSign, Clock, TrendingUp, Users, ArrowLeft, ChevronLeft, ChevronRight, ShieldCheck, Globe2, Zap } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
 const ibkLogo = "/lovable-uploads/ibk-logo-light.png";
 import laptopServices from "@/assets/popup-laptop-services.png";
+import slideBranding from "@/assets/popup-slide-branding.png";
+import slideMobile from "@/assets/popup-slide-mobile.png";
+import slideEcommerce from "@/assets/popup-slide-ecommerce.png";
+import slideMarketing from "@/assets/popup-slide-marketing.png";
+import slideWebsite from "@/assets/popup-slide-website.png";
+import slideStreaming from "@/assets/popup-slide-streaming.png";
 
 const SITE_URL = "https://www.ibkdigitaltech.com";
+
+const SLIDES = [
+  { img: laptopServices, name: "All Digital Services", tag: "Full Stack" },
+  { img: slideWebsite, name: "Website Development", tag: "Web" },
+  { img: slideMobile, name: "Mobile App Development", tag: "App" },
+  { img: slideEcommerce, name: "E-Commerce Solutions", tag: "Store" },
+  { img: slideBranding, name: "Branding & Logo Design", tag: "Brand" },
+  { img: slideMarketing, name: "Digital Marketing", tag: "Marketing" },
+  { img: slideStreaming, name: "Streaming Platforms", tag: "Stream" },
+];
 
 type FormData = {
   fullName: string;
