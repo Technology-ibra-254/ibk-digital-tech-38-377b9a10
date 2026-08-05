@@ -262,118 +262,197 @@ const Apply = () => {
   const labelCls = "block text-xs font-bold uppercase tracking-wider text-black/65 mb-1.5";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] text-white">
-      <div className="fixed top-4 left-4 z-50">
-        <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 rounded-sm text-xs font-bold text-white transition">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to site
-        </Link>
-      </div>
-      <main className="pt-16 pb-16 px-4">
-        <div className="max-w-3xl mx-auto" style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
-          {/* Windows-style window */}
-          <div className="bg-[#f3f3f3] border border-black/20 rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
-            {/* Title bar */}
-            <div className="flex items-center justify-between h-9 px-3 bg-gradient-to-b from-[#0078D4] to-[#005A9E] text-white">
-              <div className="flex items-center gap-2 min-w-0">
-                <Briefcase className="h-3.5 w-3.5" />
-                <span className="text-xs font-semibold tracking-wide truncate">
-                  iBK Digital Tech — Online Client Hunter Application
-                </span>
-              </div>
-              <div className="flex items-center">
-                <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center"><Minus className="h-3.5 w-3.5" /></button>
-                <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center"><Square className="h-3 w-3" /></button>
-                <button className="w-9 h-9 hover:bg-[#E81123] flex items-center justify-center" onClick={() => history.back()}><X className="h-4 w-4" /></button>
-              </div>
+    <div
+      className="min-h-screen bg-[#0b1220] text-white"
+      style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}
+    >
+      {/* ===== Top bar ===== */}
+      <header className="sticky top-0 z-50 h-14 bg-gradient-to-r from-[#0078D4] via-[#106EBE] to-[#005A9E] border-b border-black/30 shadow-lg">
+        <div className="max-w-7xl mx-auto h-full px-4 flex items-center justify-between gap-3">
+          <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 bg-white/15 hover:bg-white/25 border border-white/25 rounded-sm text-xs font-bold transition">
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to site
+          </Link>
+          <div className="flex items-center gap-2 min-w-0">
+            <img src={ibkLogo} alt="iBK Digital Tech" className="h-8 w-auto object-contain" />
+            <span className="hidden sm:block text-sm font-bold tracking-tight truncate">
+              Careers · Online Client Hunter
+            </span>
+          </div>
+          <a
+            href="#application-form"
+            className="inline-flex items-center gap-1.5 h-9 px-3 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider rounded-sm hover:brightness-95 transition"
+          >
+            <FileText className="h-3.5 w-3.5" /> Apply
+          </a>
+        </div>
+      </header>
+
+      {/* ===== Hero ===== */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] border-b border-white/10">
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 py-12 md:py-16 grid lg:grid-cols-2 gap-10 items-center">
+          {/* Left — copy */}
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] bg-tech-yellow text-tech-navy px-2.5 py-1 rounded-sm mb-4">
+              <Briefcase className="h-3 w-3" /> We&apos;re Hiring · Remote · Worldwide
+            </div>
+            <h1 className="text-3xl md:text-5xl font-black leading-[1.05] tracking-tight">
+              Earn <span className="text-tech-yellow">30% Commission</span> as an Online Client Hunter
+            </h1>
+            <p className="mt-4 text-white/75 text-sm md:text-base leading-relaxed max-w-xl">
+              Bring iBK Digital Tech clients and get paid the moment they pay their project deposit.
+              Work from anywhere, at your own pace — no experience required.
+            </p>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-7 max-w-lg">
+              {[
+                { icon: DollarSign, value: "30%", label: "Commission" },
+                { icon: Clock, value: "Instant", label: "Payout" },
+                { icon: TrendingUp, value: "Unlimited", label: "Earnings" },
+              ].map(({ icon: Icon, value, label }) => (
+                <div key={label} className="bg-white/[0.06] border border-white/15 rounded-sm p-3 text-center">
+                  <Icon className="h-4 w-4 text-tech-yellow mx-auto mb-1.5" />
+                  <div className="text-base md:text-lg font-black leading-none">{value}</div>
+                  <div className="text-[10px] text-white/60 uppercase tracking-wide mt-1">{label}</div>
+                </div>
+              ))}
             </div>
 
-            {/* Body */}
-            <div className="bg-white px-5 md:px-8 py-7 text-[#1a1a1a]">
-              <div className="flex items-start gap-4 mb-5">
-                <div className="w-14 h-14 bg-[#0078D4] text-white flex items-center justify-center rounded-sm shadow-md shrink-0">
-                  <Briefcase className="h-7 w-7" />
-                </div>
-                <div>
-                  <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-tech-yellow text-tech-navy px-2 py-0.5 rounded-sm mb-2">
-                    We&apos;re Hiring · Remote · Application Form
+            <div className="flex flex-wrap gap-3 mt-7">
+              <a
+                href="#application-form"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#0078D4] hover:bg-[#005A9E] text-white text-sm font-bold rounded-sm shadow-lg transition-colors"
+              >
+                <FileText className="h-4 w-4" /> Start Application
+              </a>
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-bold rounded-sm transition-colors"
+              >
+                How It Works
+              </a>
+            </div>
+          </div>
+
+          {/* Right — sliding services showcase */}
+          <div className="relative bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-md border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+            <div className="relative h-56 sm:h-72 lg:h-80">
+              {SLIDES.map((s, i) => (
+                <img
+                  key={i}
+                  src={s.img}
+                  alt={s.name}
+                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-out ${
+                    i === slide ? "opacity-100" : "opacity-0"
+                  }`}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <div className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-1 rounded-sm">
+              Services You Can Sell
+            </div>
+            <div className="absolute top-3 right-3 flex gap-1">
+              {SLIDES.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide(i)}
+                  className={`h-1.5 rounded-full transition-all ${i === slide ? "w-5 bg-[#0078D4]" : "w-1.5 bg-black/25 hover:bg-black/40"}`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <div className="bg-black/75 text-white text-xs font-bold px-3 py-1.5 rounded-sm truncate">
+                {SLIDES[slide].name}
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
+                  className="w-7 h-7 bg-white/95 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}
+                  className="w-7 h-7 bg-white/95 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== How it works ===== */}
+      <section id="how-it-works" className="bg-[#0b1220] border-b border-white/10 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 py-12 md:py-16">
+          <h2 className="text-2xl md:text-3xl font-black tracking-tight mb-2">How It Works</h2>
+          <p className="text-white/60 text-sm mb-8 max-w-2xl">
+            Four simple steps between your network and your next payout.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: Users, t: "Refer a client", d: "Anyone who needs a website, app, branding or any iBK service." },
+              { icon: Zap, t: "We close & deliver", d: "Our team handles the pitch, design and delivery end-to-end." },
+              { icon: DollarSign, t: "You earn 30%", d: "Your commission is calculated on the full project value." },
+              { icon: Clock, t: "Instant payout", d: "Paid the moment the client's deposit lands. No waiting." },
+            ].map(({ icon: Icon, t, d }, i) => (
+              <div key={t} className="bg-white/[0.05] border border-white/12 rounded-sm p-5 hover:border-[#0078D4]/60 transition-colors">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="w-10 h-10 bg-[#0078D4] flex items-center justify-center rounded-sm">
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">
-                    Earn 30% Commission as an Online Client Hunter
-                  </h1>
-                  <p className="text-sm text-black/65 mt-1">
-                    Bring iBK Digital Tech clients and get paid the moment they pay their project deposit. Work from anywhere, no experience required.
-                  </p>
+                  <span className="text-3xl font-black text-white/10">0{i + 1}</span>
                 </div>
+                <h3 className="font-bold text-base mb-1">{t}</h3>
+                <p className="text-xs text-white/60 leading-relaxed">{d}</p>
               </div>
+            ))}
+          </div>
 
-              {/* Stats row — matches popup branding */}
-              <div className="grid grid-cols-3 gap-2 mb-5">
-                <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
-                  <DollarSign className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
-                  <div className="text-base font-bold text-[#0078D4] leading-none">30%</div>
-                  <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Commission</div>
-                </div>
-                <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
-                  <Clock className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
-                  <div className="text-base font-bold text-[#0078D4] leading-none">Instant</div>
-                  <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Payout</div>
-                </div>
-                <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
-                  <TrendingUp className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
-                  <div className="text-base font-bold text-[#0078D4] leading-none">Unlimited</div>
-                  <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Earnings</div>
-                </div>
+          <div className="mt-8 grid md:grid-cols-3 gap-4">
+            <div className="md:col-span-2 bg-tech-yellow/10 border-l-4 border-tech-yellow px-5 py-4 text-sm leading-relaxed text-white/85">
+              <strong className="text-tech-yellow">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
+            </div>
+            <div className="bg-white/[0.05] border border-white/12 rounded-sm px-5 py-4">
+              <div className="flex items-center gap-2 mb-1.5">
+                <Globe2 className="h-4 w-4 text-[#4aa3ff]" />
+                <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
               </div>
+              <p className="text-xs text-white/65 leading-relaxed">
+                Students, freelancers, marketers, social media users — anyone with a network. Payouts via M-PESA, Bank, Binance or PayPal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Hero service preview */}
-              <div className="relative mb-5 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
-                <img src={laptopServices} alt="Services you can sell" className="w-full h-40 sm:h-48 object-contain" loading="lazy" />
-                <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-0.5 rounded-sm">
-                  Services You Can Sell
-                </div>
+      {/* ===== Application form ===== */}
+      <main id="application-form" className="bg-[#0b1220] scroll-mt-16">
+        <div className="max-w-4xl mx-auto px-4 py-12 md:py-16">
+          <div className="bg-white rounded-md border border-black/20 shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden">
+            <div className="bg-gradient-to-r from-[#0078D4] to-[#005A9E] px-5 md:px-8 py-5 text-white">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-white/20 px-2 py-0.5 rounded-sm mb-2">
+                <FileText className="h-3 w-3" /> Application Form
               </div>
+              <h2 className="text-xl md:text-2xl font-bold leading-tight">
+                Complete this form to generate your branded PDF application
+              </h2>
+              <p className="text-sm text-white/80 mt-1">
+                Your PDF carries the iBK logo, watermark and QR code. Send it to us via WhatsApp or Email.
+              </p>
+            </div>
 
-              {/* NOTE block */}
-              <div className="bg-[#fff8e1] border-l-4 border-tech-yellow px-4 py-3 mb-5 text-sm leading-relaxed">
-                <strong>NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
-              </div>
+            <div className="px-5 md:px-8 py-7 text-[#1a1a1a]">
 
-              {/* How it works */}
-              <div className="mb-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-black/55 mb-2">How It Works</h3>
-                <ul className="grid sm:grid-cols-2 gap-2 text-sm">
-                  {[
-                    "Refer businesses needing a website, app, branding or any iBK service",
-                    "We close the deal, design and deliver end-to-end",
-                    "You earn 30% the moment the deposit lands",
-                    "No cap on referrals — unlimited earnings",
-                  ].map((step, i) => (
-                    <li key={i} className="flex items-start gap-2 bg-[#f3f6fb] border border-[#0078D4]/15 rounded-sm p-2.5">
-                      <CheckCircle2 className="h-4 w-4 text-[#0078D4] mt-0.5 shrink-0" />
-                      <span className="text-black/80 text-xs leading-relaxed">{step}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="bg-[#f3f3f3] border border-black/10 rounded-sm p-3 mb-6 flex items-start gap-2.5">
-                <Users className="h-4 w-4 text-[#0078D4] mt-0.5 shrink-0" />
-                <p className="text-xs text-black/70 leading-relaxed">
-                  <strong>Who can apply:</strong> Students, freelancers, marketers, social media users — anyone with a network. Work remotely from anywhere. Payouts via M-PESA, Bank, Binance or PayPal.
-                </p>
-              </div>
-
-              <div className="border-t-2 border-[#0078D4]/20 pt-5 mb-5">
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-[#0078D4] text-white px-2 py-0.5 rounded-sm mb-2">
-                  <FileText className="h-3 w-3" /> Step 2 · Fill the Application
-                </div>
-                <h2 className="text-lg md:text-xl font-bold leading-tight">
-                  Complete this form to generate your branded PDF application
-                </h2>
-                <p className="text-sm text-black/65 mt-1">
-                  Your PDF will carry the iBK logo, watermark and QR code. Submit it to us via WhatsApp or Email.
-                </p>
-              </div>
 
               <form
                 onSubmit={(e) => {
