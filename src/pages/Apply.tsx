@@ -570,17 +570,22 @@ const Apply = () => {
               </form>
             </div>
 
-            <div className="h-7 bg-[#f3f3f3] border-t border-black/15 px-3 flex items-center justify-between text-[11px] text-black/55">
-              <span>iBK Careers · Application</span>
-              <span className="hidden sm:inline">Secure · Watermarked PDF · QR Verified</span>
+            <div className="h-9 bg-[#f3f3f3] border-t border-black/15 px-4 flex items-center justify-between text-[11px] text-black/55">
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#0078D4]" /> Secure · Watermarked PDF · QR Verified</span>
+              <span className="hidden sm:inline">iBK Careers · Application</span>
             </div>
           </div>
         </div>
       </main>
-      <div className="text-center py-6 text-xs text-white/50 border-t border-white/10">
-        © iBK Digital Tech · <a href="https://www.ibkdigitaltech.com" className="hover:text-tech-yellow">www.ibkdigitaltech.com</a>
-      </div>
+
+      <footer className="bg-[#070d18] border-t border-white/10 text-center py-8 px-4">
+        <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain mx-auto mb-3 opacity-80" />
+        <p className="text-xs text-white/50">
+          © iBK Digital Tech · Coast, Kenya · <a href="https://www.ibkdigitaltech.com" className="hover:text-tech-yellow">www.ibkdigitaltech.com</a>
+        </p>
+      </footer>
     </div>
+
   );
 };
 
