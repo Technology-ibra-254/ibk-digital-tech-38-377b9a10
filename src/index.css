@@ -69,6 +69,18 @@ html {
   animation-play-state: paused;
 }
 
+/* Hero background: continuous right-to-left (reverse) loop */
+@keyframes heroSlideRtl {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.hero-slide-rtl {
+  animation: heroSlideRtl 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-rtl { animation: none; }
+}
+
 /* Hero text "raining" entrance - drops in from top-left */
 @keyframes heroRainIn {
   0% {
