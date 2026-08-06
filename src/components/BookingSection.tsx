@@ -18,7 +18,7 @@ const BookingSection = () => {
             Ready to Start Your Project?
           </h2>
           <p className="text-foreground/70 text-lg mb-8">
-            Let's discuss your needs and turn your ideas into reality. Choose your preferred way to connect with me.
+            Let's discuss your needs and turn your ideas into reality. Choose your preferred way to connect with us.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ const BookingSection = () => {
                 Get immediate assistance and quick project consultations through WhatsApp.
               </p>
               <a
-                href="https://wa.me/254757033657?text=Hi%20IBK%20Digital%20Tech,%20I%20would%20like%20to%20book%20your%20services.%20Please%20let%20me%20know%20your%20availability."
+                href="https://wa.me/254757033657?text=Hi%20IBK%20Digital%20Tech,%20I%20would%20like%20to%20book%20your%20services.%20Please%20let%20us%20know%20your%20availability."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full"
@@ -90,7 +90,7 @@ const BookingSection = () => {
                 Send detailed project requirements and receive comprehensive proposals via email.
               </p>
               <a
-                href="mailto:ibrahktech@gmail.com?subject=Service%20Booking%20-%20IBK%20Digital%20Tech&body=Hello%20IBK%20Digital%20Tech,%0A%0AI%20would%20like%20to%20inquire%20about%20your%20services.%20Please%20find%20my%20project%20details%20below:%0A%0AProject%20Type:%20%0ATimeline:%20%0ABudget:%20%0AAdditional%20Details:%20%0A%0AThank%20you%20for%20your%20time.%0A%0ABest%20regards"
+                href="mailto:ibrahktech@gmail.com?subject=Service%20Booking%20-%20IBK%20Digital%20Tech&body=Hello%20IBK%20Digital%20Tech,%0A%0AI%20would%20like%20to%20inquire%20about%20your%20services.%20Please%20find%20our%20project%20details%20below:%0A%0AProject%20Type:%20%0ATimeline:%20%0ABudget:%20%0AAdditional%20Details:%20%0A%0AThank%20you%20for%20your%20time.%0A%0ABest%20regards"
                 className="block w-full"
               >
                 <Button 

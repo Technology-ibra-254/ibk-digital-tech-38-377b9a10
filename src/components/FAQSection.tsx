@@ -8,27 +8,27 @@ const FAQSection = () => {
   const faqs = [
     {
       question: "What types of websites do you create?",
-      answer: "I create a wide range of websites including personal brand websites, corporate websites, e-commerce stores, and custom web applications. All my websites are responsive, SEO-optimized, and built with modern technologies."
+      answer: "We create a wide range of websites including personal brand websites, corporate websites, e-commerce stores, and custom web applications. All our websites are responsive, SEO-optimized, and built with modern technologies."
     },
     {
       question: "How long does it take to complete a website project?",
-      answer: "The timeline depends on the complexity of the project. A simple personal website typically takes 1-2 weeks, while complex e-commerce solutions may take 4-6 weeks. I provide detailed timelines during my initial consultation."
+      answer: "The timeline depends on the complexity of the project. A simple personal website typically takes 1-2 weeks, while complex e-commerce solutions may take 4-6 weeks. We provide detailed timelines during our initial consultation."
     },
     {
       question: "Do you provide hosting and domain services?",
-      answer: "Yes, I offer comprehensive hosting solutions with 24/7 support, SSL certificates, regular backups, and optimal performance. I can also help you secure and manage your domain name."
+      answer: "Yes, We offer comprehensive hosting solutions with 24/7 support, SSL certificates, regular backups, and optimal performance. We can also help you secure and manage your domain name."
     },
     {
       question: "What's included in your branding packages?",
-      answer: "My branding packages include logo design, color palette, typography selection, brand guidelines, business cards, letterheads, and other marketing materials. I create cohesive brand identities that reflect your business values."
+      answer: "Our branding packages include logo design, color palette, typography selection, brand guidelines, business cards, letterheads, and other marketing materials. We create cohesive brand identities that reflect your business values."
     },
     {
       question: "Can you help with digital marketing and SEO?",
-      answer: "Absolutely! I provide comprehensive digital marketing services including SEO optimization, social media management, content creation, and online advertising strategies to help grow your online presence."
+      answer: "Absolutely! We provide comprehensive digital marketing services including SEO optimization, social media management, content creation, and online advertising strategies to help grow your online presence."
     },
     {
       question: "Do you offer ongoing support and maintenance?",
-      answer: "Yes, I provide ongoing support and maintenance packages to keep your website secure, updated, and performing optimally. This includes regular updates, security monitoring, and technical support."
+      answer: "Yes, We provide ongoing support and maintenance packages to keep your website secure, updated, and performing optimally. This includes regular updates, security monitoring, and technical support."
     }
   ];
 
@@ -47,7 +47,7 @@ const FAQSection = () => {
             </span>
           </h2>
           <p className="text-xl text-foreground/70 max-w-2xl mx-auto font-sora">
-            Get answers to common questions about my services and processes.
+            Get answers to common questions about our services and processes.
           </p>
         </div>
 

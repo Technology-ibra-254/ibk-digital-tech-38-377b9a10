@@ -48,7 +48,7 @@ const FloatingChatbot = () => {
   const [messages, setMessages] = React.useState<Message[]>([
     {
       id: '1',
-      text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. I\'m here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
+      text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. We\'re here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
       isBot: true,
       timestamp: new Date(),
       options: [
@@ -145,7 +145,7 @@ const FloatingChatbot = () => {
     
     if (message === 'professional resume design') {
       return {
-        text: '📄 Professional Resume Design\n\nStand out with professionally designed resumes:\n• Modern templates\n• ATS-friendly formats\n• Professional layouts\n• Industry-specific designs\n• Quick turnaround\n• Unlimited revisions\n\nPrice: KES 500\n\nLet me help you create an impressive resume!',
+        text: '📄 Professional Resume Design\n\nStand out with professionally designed resumes:\n• Modern templates\n• ATS-friendly formats\n• Professional layouts\n• Industry-specific designs\n• Quick turnaround\n• Unlimited revisions\n\nPrice: KES 500\n\nLet us help you create an impressive resume!',
         options: ['Order Now', 'Resume Samples', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
@@ -201,7 +201,7 @@ const FloatingChatbot = () => {
     
     if (message === 'request a quote' || message === 'request quote') {
       return {
-        text: '💰 Request a Quote\n\nTo provide you with an accurate quote, I need to understand your project better. Our quotes include:\n• Detailed cost breakdown\n• Timeline estimates\n• Project specifications\n• Deliverables outline\n\nPlease contact us directly via WhatsApp or email to discuss your specific needs and get a personalized quote.',
+        text: '💰 Request a Quote\n\nTo provide you with an accurate quote, We need to understand your project better. Our quotes include:\n• Detailed cost breakdown\n• Timeline estimates\n• Project specifications\n• Deliverables outline\n\nPlease contact us directly via WhatsApp or email to discuss your specific needs and get a personalized quote.',
         options: ['WhatsApp Quote', 'Email Quote', 'Back to Services', 'View Pricing', 'Chat with Assistant']
       };
     }
@@ -309,7 +309,7 @@ const FloatingChatbot = () => {
     // Default responses for common queries
     if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
       return {
-        text: 'Hello! 👋 Great to see you here. How can I help you with your digital needs today?',
+        text: 'Hello! 👋 Great to see you here. How can We help you with your digital needs today?',
         options: [
           'View Our Services',
           'Get Contact Information',
@@ -338,14 +338,14 @@ const FloatingChatbot = () => {
     
     if (message.includes('thank') || message.includes('thanks')) {
       return {
-        text: 'You\'re very welcome! 😊 Is there anything else I can help you with today?',
+        text: 'You\'re very welcome! 😊 Is there anything else We can help you with today?',
         options: ['Back to Services', 'Contact Information', 'Request Quote', 'Close Chat', 'Chat with Assistant']
       };
     }
     
     // Default response
     return {
-      text: 'I\'m here to help you with IBK Digital Tech services! You can ask me about our digital solutions, get contact information, or request a quote. What would you like to know?',
+      text: 'We\'re here to help you with IBK Digital Tech services! You can ask us about our digital solutions, get contact information, or request a quote. What would you like to know?',
       options: [
         'View Our Services',
         'Get Contact Information', 
@@ -380,7 +380,7 @@ const FloatingChatbot = () => {
 
         const botResponse: Message = {
           id: (Date.now() + 1).toString(),
-          text: data.message || 'Sorry, I could not process your request.',
+          text: data.message || 'Sorry, We could not process your request.',
           isBot: true,
           timestamp: new Date()
         };
@@ -433,7 +433,7 @@ const FloatingChatbot = () => {
       setIsAiChatMode(true);
       const welcomeMessage: Message = {
         id: Date.now().toString(),
-        text: 'Great! You can now ask me anything about IBK Digital Tech services. I\'ll provide personalized answers to your questions.\n\nType your question below to get started!',
+        text: 'Great! You can now ask us anything about IBK Digital Tech services. We\'ll provide personalized answers to your questions.\n\nType your question below to get started!',
         isBot: true,
         timestamp: new Date()
       };
@@ -452,7 +452,7 @@ const FloatingChatbot = () => {
 
     if (whatsappOptions.includes(option)) {
       const phoneNumber = '254757033657';
-      const message = `Hi Ibrahim! I'm interested in ${option === 'Order Now' ? 'ordering a service' : 'getting a quote'} from IBK Digital Tech. Could you help me with more information?`;
+      const message = `Hi Ibrahim! We're interested in ${option === 'Order Now' ? 'ordering a service' : 'getting a quote'} from IBK Digital Tech. Could you help me with more information?`;
       const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
       return;

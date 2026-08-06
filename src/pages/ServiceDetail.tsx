@@ -27,7 +27,7 @@ const serviceData: Record<string, ServiceInfo> = {
     aboutTitle: "Build Your Digital Identity",
     featuresTitle: "Everything You Get",
     layoutStyle: "steps",
-    fullDescription: "Create a stunning personal brand website that showcases your unique identity and professional presence. My custom websites feature modern, responsive designs that adapt seamlessly across all devices, ensuring your brand looks perfect everywhere. I incorporate SEO optimization to boost your online visibility, integrated content management for easy updates, and professional layouts that highlight your skills and achievements. Each website includes domain setup, hosting configuration, and ongoing support to ensure your digital presence remains strong.",
+    fullDescription: "Create a stunning personal brand website that showcases your unique identity and professional presence. Our custom websites feature modern, responsive designs that adapt seamlessly across all devices, ensuring your brand looks perfect everywhere. We incorporate SEO optimization to boost your online visibility, integrated content management for easy updates, and professional layouts that highlight your skills and achievements. Each website includes domain setup, hosting configuration, and ongoing support to ensure your digital presence remains strong.",
     features: [
       "Modern responsive design that works on all devices",
       "Professional layouts tailored to your brand",
@@ -49,14 +49,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
     whatsappMessage: "Hi! I'm interested in the Personal Brand Website service. Can you provide more details and a custom quote?",
-    extraContent: "Your website is your 24/7 salesperson. I make sure it represents you at your best — with fast load times, clean design, and clear messaging that converts visitors into clients."
+    extraContent: "Your website is your 24/7 salesperson. We make sure it represents you at your best — with fast load times, clean design, and clear messaging that converts visitors into clients."
   },
   "mobile-app-development": {
     title: "Mobile App Development",
     aboutTitle: "From Concept to App Store",
     featuresTitle: "The Development Process",
     layoutStyle: "timeline",
-    fullDescription: "Transform your ideas into powerful mobile applications that engage users and drive results. My mobile app development services cover both iOS and Android platforms using cutting-edge cross-platform technologies. I focus on creating intuitive, user-friendly interfaces combined with robust backend systems to deliver exceptional mobile experiences. From concept to deployment, I handle every aspect of your app development journey, including design, development, testing, and app store submission.",
+    fullDescription: "Transform your ideas into powerful mobile applications that engage users and drive results. Our mobile app development services cover both iOS and Android platforms using cutting-edge cross-platform technologies. We focus on creating intuitive, user-friendly interfaces combined with robust backend systems to deliver exceptional mobile experiences. From concept to deployment, We handle every aspect of your app development journey, including design, development, testing, and app store submission.",
     features: [
       "Discovery & Planning — Understanding your vision and goals",
       "UI/UX Design — Crafting intuitive, beautiful interfaces",
@@ -79,14 +79,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/mobile-app-food-ui-new.png",
     whatsappMessage: "Hi! I'm interested in Mobile App Development services. Can you provide more details and a custom quote?",
-    extraContent: "I build apps that users love — fast, reliable, and designed for real-world use. Every app goes through rigorous testing before launch."
+    extraContent: "We build apps that users love — fast, reliable, and designed for real-world use. Every app goes through rigorous testing before launch."
   },
   "e-commerce-solutions": {
     title: "E-Commerce Solutions",
     aboutTitle: "Your Online Store, Built to Sell",
     featuresTitle: "Platform Capabilities",
     layoutStyle: "cards",
-    fullDescription: "Launch your online store with my comprehensive e-commerce solutions designed to maximize sales and enhance customer experience. I build fully-featured online stores with secure payment processing, inventory management, and customer relationship tools. My e-commerce platforms are optimized for conversions, mobile-friendly, and equipped with all the features you need to run a successful online business. From product catalogs to order fulfillment, I've got you covered.",
+    fullDescription: "Launch your online store with our comprehensive e-commerce solutions designed to maximize sales and enhance customer experience. We build fully-featured online stores with secure payment processing, inventory management, and customer relationship tools. Our e-commerce platforms are optimized for conversions, mobile-friendly, and equipped with all the features you need to run a successful online business. From product catalogs to order fulfillment, We've got you covered.",
     features: [
       "Complete product catalog management",
       "Secure payment gateway integration (M-Pesa, cards, etc.)",
@@ -115,7 +115,7 @@ const serviceData: Record<string, ServiceInfo> = {
     aboutTitle: "Stand Out from the Crowd",
     featuresTitle: "What's in Your Package",
     layoutStyle: "checklist",
-    fullDescription: "Stand out from the competition with professionally designed resumes that showcase your skills and experience effectively. My resume designs are ATS-friendly, ensuring they pass through applicant tracking systems while maintaining visual appeal. I offer modern templates tailored to your industry, with unlimited revisions to ensure your complete satisfaction. Whether you're a fresh graduate or an experienced professional, I'll create a resume that opens doors to opportunities.",
+    fullDescription: "Stand out from the competition with professionally designed resumes that showcase your skills and experience effectively. Our resume designs are ATS-friendly, ensuring they pass through applicant tracking systems while maintaining visual appeal. We offer modern templates tailored to your industry, with unlimited revisions to ensure your complete satisfaction. Whether you're a fresh graduate or an experienced professional, We'll create a resume that opens doors to opportunities.",
     features: [
       "Modern, professional templates",
       "ATS-friendly formatting",
@@ -137,14 +137,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
     whatsappMessage: "Hi! I'm interested in Professional Resume Design. Can you provide more details?",
-    extraContent: "A great resume gets you interviews. I design resumes that pass ATS filters AND impress human recruiters — the best of both worlds."
+    extraContent: "A great resume gets you interviews. We design resumes that pass ATS filters AND impress human recruiters — the best of both worlds."
   },
   "business-logo-branding": {
     title: "Business Logo & Branding",
     aboutTitle: "Crafting Your Brand Story",
     featuresTitle: "Deliverables",
     layoutStyle: "highlight",
-    fullDescription: "Create a memorable and impactful brand identity that resonates with your target audience. My branding services go beyond just logo design – I develop comprehensive brand guidelines that ensure consistency across all your marketing materials. From color palettes to typography, I craft every element to reflect your brand's personality and values. My designs are versatile, scalable, and timeless, ensuring your brand stands out in today's competitive market.",
+    fullDescription: "Create a memorable and impactful brand identity that resonates with your target audience. Our branding services go beyond just logo design – We develop comprehensive brand guidelines that ensure consistency across all your marketing materials. From color palettes to typography, We craft every element to reflect your brand's personality and values. Our designs are versatile, scalable, and timeless, ensuring your brand stands out in today's competitive market.",
     features: [
       "Custom logo design with multiple concepts",
       "Complete brand color scheme development",
@@ -166,14 +166,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
     whatsappMessage: "Hi! I'm interested in Business Logo & Branding services. Can you provide more details?",
-    extraContent: "Your logo is the face of your business. I design logos that are memorable, scalable, and tell your brand's story at a glance."
+    extraContent: "Your logo is the face of your business. We design logos that are memorable, scalable, and tell your brand's story at a glance."
   },
   "marketing-materials": {
     title: "Marketing Materials",
     aboutTitle: "Designs That Drive Action",
-    featuresTitle: "What I Create for You",
+    featuresTitle: "What We Create for You",
     layoutStyle: "grid",
-    fullDescription: "Promote your business effectively with professionally designed marketing materials that capture attention and drive action. From business cards to large-format banners, I create print-ready designs that maintain brand consistency while achieving your marketing goals. My designs are optimized for both digital and print use, ensuring versatility across all your promotional channels. I understand the importance of first impressions and create materials that leave lasting impact.",
+    fullDescription: "Promote your business effectively with professionally designed marketing materials that capture attention and drive action. From business cards to large-format banners, We create print-ready designs that maintain brand consistency while achieving your marketing goals. Our designs are optimized for both digital and print use, ensuring versatility across all your promotional channels. We understand the importance of first impressions and create materials that leave lasting impact.",
     features: [
       "Business card design and printing coordination",
       "Eye-catching posters and flyers",
@@ -199,9 +199,9 @@ const serviceData: Record<string, ServiceInfo> = {
   "online-it-services": {
     title: "Online IT Services",
     aboutTitle: "Hassle-Free Government Services",
-    featuresTitle: "Services I Handle",
+    featuresTitle: "Services We Handle",
     layoutStyle: "process",
-    fullDescription: "Simplify your business registration and compliance needs with my comprehensive online IT services. I handle all government digital services including KRA registration, company formation, and various licensing requirements. I ensure fast, accurate processing of your documentation with professional guidance throughout the process. I understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
+    fullDescription: "Simplify your business registration and compliance needs with our comprehensive online IT services. We handle all government digital services including KRA registration, company formation, and various licensing requirements. We ensure fast, accurate processing of your documentation with professional guidance throughout the process. We understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
     features: [
       "KRA PIN registration and certificates",
       "Complete eCitizen services assistance",
@@ -223,14 +223,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?",
-    extraContent: "Don't waste hours navigating government portals. I handle the entire process — from application to delivery — so you can focus on running your business."
+    extraContent: "Don't waste hours navigating government portals. We handle the entire process — from application to delivery — so you can focus on running your business."
   },
   "online-services": {
     title: "Online Services",
     aboutTitle: "Hassle-Free Government Services",
-    featuresTitle: "Services I Handle",
+    featuresTitle: "Services We Handle",
     layoutStyle: "process",
-    fullDescription: "Simplify your business registration and compliance needs with my comprehensive online IT services. I handle all government digital services including KRA registration, company formation, and various licensing requirements. I ensure fast, accurate processing of your documentation with professional guidance throughout the process. I understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
+    fullDescription: "Simplify your business registration and compliance needs with our comprehensive online IT services. We handle all government digital services including KRA registration, company formation, and various licensing requirements. We ensure fast, accurate processing of your documentation with professional guidance throughout the process. We understand Kenyan business requirements and navigate the bureaucracy efficiently, saving you time and hassle while ensuring full compliance.",
     features: [
       "KRA PIN registration and certificates",
       "Complete eCitizen services assistance",
@@ -252,14 +252,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?",
-    extraContent: "Don't waste hours navigating government portals. I handle the entire process — from application to delivery — so you can focus on running your business."
+    extraContent: "Don't waste hours navigating government portals. We handle the entire process — from application to delivery — so you can focus on running your business."
   },
   "online-stream-service": {
     title: "Online Stream Service",
     aboutTitle: "Premium Entertainment Access",
     featuresTitle: "What You Enjoy",
     layoutStyle: "split",
-    fullDescription: "Access premium sports channels and entertainment content with my comprehensive streaming platform. Enjoy high-quality streaming across multiple devices with 24/7 availability. My service provides reliable access to live sports events, matches, and entertainment content, ensuring you never miss your favorite games and shows. I offer flexible subscription plans to match your viewing needs and budget.",
+    fullDescription: "Access premium sports channels and entertainment content with our comprehensive streaming platform. Enjoy high-quality streaming across multiple devices with 24/7 availability. Our service provides reliable access to live sports events, matches, and entertainment content, ensuring you never miss your favorite games and shows. We offer flexible subscription plans to match your viewing needs and budget.",
     features: [
       "Premium sports channels access",
       "Live streaming of major sports events",

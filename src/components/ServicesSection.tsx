@@ -140,7 +140,7 @@ const ServicesSection = () => {
     {
       icon: iconStream,
       title: "Online Stream Service",
-      description: "Enjoy premium sports and entertainment channels on my comprehensive streaming platform.",
+      description: "Enjoy premium sports and entertainment channels on our comprehensive streaming platform.",
       isSpecial: true,
       images: [],
       backgroundImage: "/lovable-uploads/online-stream-bg.jpg"
@@ -162,7 +162,7 @@ const ServicesSection = () => {
       {/* Title above carousel */}
       <div className="container mx-auto px-4 py-8 text-left md:text-center">
         <h2 className="text-3xl md:text-5xl font-black text-foreground font-archivo uppercase tracking-tight">
-          What I Offer
+          What We Offer
         </h2>
         <p className="text-foreground/70 mt-2 text-base md:text-lg font-cormorant italic text-xl md:text-2xl">
           Digital solutions crafted to elevate your brand and grow your business
@@ -194,7 +194,7 @@ const ServicesSection = () => {
       {/* Description below carousel */}
       <div className="container mx-auto px-4 mb-12 text-left md:text-center">
         <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl mx-auto">
-          From custom websites and mobile apps to stunning logos, professional resumes, and seamless online government services — I deliver end-to-end digital solutions tailored to your unique needs. My goal is to transform your ideas into reality while ensuring quality, affordability, and timely delivery.
+          From custom websites and mobile apps to stunning logos, professional resumes, and seamless online government services — We deliver end-to-end digital solutions tailored to your unique needs. Our goal is to transform your ideas into reality while ensuring quality, affordability, and timely delivery.
         </p>
       </div>
 

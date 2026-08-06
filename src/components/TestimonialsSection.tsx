@@ -32,7 +32,7 @@ const testimonials: Testimonial[] = [
     name: "Amason Kadenge",
     company: "Pokoloko Photography",
     projectType: "Photography Portfolio",
-    testimonial: "Incredible portfolio website that beautifully displays my photography work. The design is elegant, user-friendly, and has helped attract more clients. Exceptional attention to detail!",
+    testimonial: "Incredible portfolio website that beautifully displays our photography work. The design is elegant, user-friendly, and has helped attract more clients. Exceptional attention to detail!",
     avatar: "/lovable-uploads/amason-kadenge.jpg"
   },
   {

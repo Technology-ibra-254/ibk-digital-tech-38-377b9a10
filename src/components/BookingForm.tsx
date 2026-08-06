@@ -25,7 +25,7 @@ Service: ${formData.service || 'Not specified'}
 Subject: ${formData.subject || 'Not specified'}
 Message: ${formData.message || 'Not specified'}
 
-Please contact me to discuss my project.`;
+Please contact us to discuss the project.`;
 
     if (formData.preferredContact === "whatsapp") {
       window.open(`https://wa.me/254757033657?text=${encodeURIComponent(message)}`, '_blank');
@@ -49,7 +49,7 @@ ${formData.name}`;
             <span className="text-foreground dark:bg-gradient-to-r dark:from-primary dark:via-tech-accent dark:to-tech-violet dark:bg-clip-text dark:text-transparent">Send a Message</span>
           </h2>
           <p className="text-foreground/70 text-lg">
-            Ready to start your project? Fill out the form below and choose how you'd like to receive my response.
+            Ready to start your project? Fill out the form below and choose how you'd like to receive our response.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ ${formData.name}`;
           <Card className="bg-white dark:bg-white border border-border/30 hover:border-border/60 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300">
             <CardHeader>
               <CardTitle className="text-xl text-gray-900">Project Inquiry</CardTitle>
-              <CardDescription className="text-gray-600">Tell me about your project and I'll get back to you</CardDescription>
+              <CardDescription className="text-gray-600">Tell us about your project and We'll get back to you</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">

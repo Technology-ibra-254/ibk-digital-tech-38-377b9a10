@@ -1,8 +1,11 @@
 import * as React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Minus, Square, X, ChevronLeft, ChevronRight, Monitor } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import heroWelcomeIbk from "@/assets/hero-welcome-ibk.jpg";
+import heroAgreement from "@/assets/hero-agreement.png";
 
-const heroWelcome = "/lovable-uploads/booking-hero-slide.jpg";
+const heroFounder = "/lovable-uploads/booking-hero-slide.jpg";
+const heroBadge = "/lovable-uploads/ibk-badge-hero.jpg";
 
 type Slide = {
   image: string;
@@ -16,37 +19,37 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: "/lovable-uploads/ibk-badge-hero.jpg",
+    image: heroWelcomeIbk,
     kicker: "iBK Digital Tech",
     heading: "Welcome",
-    sub: "Innovation & Technology — engineered from Coast, Kenya, delivered worldwide.",
+    sub: "Innovation & Technology — engineered by our team from Coast, Kenya, delivered worldwide.",
     cta: { label: "Explore services", to: "/", scrollId: "services" },
     accent: "bg-tech-blue",
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
   },
   {
-    image: heroWelcome,
+    image: heroFounder,
     kicker: "Book a Service",
     heading: "Your Idea. Our Desk.",
-    sub: "Reserve a build slot and let iBK Digital Tech engineer it for you, end to end.",
+    sub: "Reserve a build slot and let our engineers deliver it for you, end to end.",
     cta: { label: "Start a project", to: "/booking" },
     accent: "bg-tech-yellow",
     ctaClass: "bg-tech-yellow text-tech-navy hover:bg-white",
   },
   {
-    image: "/lovable-uploads/booking-hero-slide.jpg",
+    image: heroAgreement,
     kicker: "Service Agreement",
     heading: "Clear Terms. Honest Work.",
-    sub: "Scope, timelines, deliverables and ownership — all in plain language.",
+    sub: "Scope, timelines, deliverables and ownership — all written in plain language before we start.",
     cta: { label: "View our terms", to: "/terms-of-service" },
     accent: "bg-tech-red",
     ctaClass: "bg-white text-tech-navy hover:bg-tech-yellow",
   },
   {
-    image: "/lovable-uploads/ibk-badge-hero.jpg",
+    image: heroBadge,
     kicker: "Our Portfolio",
     heading: "12+ Projects Shipped",
-    sub: "Construction, e-commerce, streaming, fintech and healthcare — explore the work.",
+    sub: "Construction, e-commerce, streaming, fintech and healthcare — explore the work we've delivered.",
     cta: { label: "View all projects", to: "/store" },
     accent: "bg-tech-blue",
     ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
@@ -77,12 +80,8 @@ const WindowsHero = () => {
   const handleCta = (e: React.MouseEvent) => {
     e.preventDefault();
     const cta = slide.cta;
-    if (cta.scrollId) {
-      if (location.pathname === "/") {
-        document.getElementById(cta.scrollId)?.scrollIntoView({ behavior: "smooth" });
-      } else {
-        navigate(cta.to);
-      }
+    if (cta.scrollId && location.pathname === "/") {
+      document.getElementById(cta.scrollId)?.scrollIntoView({ behavior: "smooth" });
     } else {
       navigate(cta.to);
     }
@@ -90,24 +89,9 @@ const WindowsHero = () => {
 
   return (
     <section id="home" className="relative bg-[#eef2f7] dark:bg-background px-3 sm:px-6 lg:px-10 py-5 md:py-8">
-      <div className="mx-auto max-w-6xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#0d1626] shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]">
-        {/* ===== Title bar ===== */}
-        <div className="h-9 bg-[#f3f3f3] dark:bg-[#111c2e] border-b border-black/10 dark:border-white/10 flex items-center justify-between px-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <Monitor className="h-3.5 w-3.5 text-tech-blue shrink-0" />
-            <span className="text-[11px] font-poppins text-black/70 dark:text-white/70 truncate">
-              iBK Digital Tech — {slide.kicker}
-            </span>
-          </div>
-          <div className="flex items-center gap-3 text-black/50 dark:text-white/50">
-            <Minus className="h-3 w-3" />
-            <Square className="h-2.5 w-2.5" />
-            <X className="h-3 w-3" />
-          </div>
-        </div>
-
+      <div className="mx-auto max-w-6xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0d1626] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] overflow-hidden">
         {/* ===== Viewport with reverse-looping background ===== */}
-        <div className="relative h-[46vh] sm:h-[52vh] md:h-[62vh] overflow-hidden bg-tech-navy">
+        <div className="relative h-[52vh] sm:h-[56vh] md:h-[64vh] overflow-hidden bg-tech-navy">
           {slides.map((s, i) => (
             <div
               key={i}
@@ -155,49 +139,40 @@ const WindowsHero = () => {
               </a>
             </div>
           </div>
-        </div>
 
-        {/* ===== Taskbar ===== */}
-        <div className="bg-[#f3f3f3] dark:bg-[#111c2e] border-t border-black/10 dark:border-white/10 px-3 py-2 flex items-center gap-3">
-          <button
-            onClick={() => setActive((a) => (a - 1 + slides.length) % slides.length)}
-            aria-label="Previous slide"
-            className="w-8 h-8 border border-black/20 dark:border-white/20 flex items-center justify-center text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
+          {/* Minimal controls */}
+          <div className="absolute bottom-5 right-5 z-30 flex items-center gap-2">
+            <button
+              onClick={() => setActive((a) => (a - 1 + slides.length) % slides.length)}
+              aria-label="Previous slide"
+              className="w-9 h-9 border border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-tech-navy transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setActive((a) => (a + 1) % slides.length)}
+              aria-label="Next slide"
+              className="w-9 h-9 border border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-tech-navy transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
 
-          <div className="flex-1 flex items-center gap-1.5">
+          <div className="absolute bottom-7 left-6 md:left-12 z-30 flex items-center gap-2">
             {slides.map((s, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
                 aria-label={s.kicker}
-                className={`relative flex-1 h-8 px-2 border text-[10px] md:text-[11px] font-poppins truncate transition-colors ${
-                  i === active
-                    ? "border-tech-blue bg-tech-blue/10 text-tech-blue dark:text-white"
-                    : "border-black/15 dark:border-white/15 text-black/60 dark:text-white/60 hover:bg-black/5 dark:hover:bg-white/10"
-                }`}
-              >
-                <span className="hidden sm:inline">{s.kicker}</span>
-                <span className="sm:hidden">{i + 1}</span>
-                {i === active && (
-                  <span
-                    className="absolute left-0 bottom-0 h-[2px] bg-tech-blue"
-                    style={{ width: `${progress * 100}%` }}
-                  />
-                )}
-              </button>
+                className={`h-1.5 transition-all ${i === active ? "w-10 bg-tech-yellow" : "w-4 bg-white/45 hover:bg-white/70"}`}
+              />
             ))}
           </div>
+        </div>
 
-          <button
-            onClick={() => setActive((a) => (a + 1) % slides.length)}
-            aria-label="Next slide"
-            className="w-8 h-8 border border-black/20 dark:border-white/20 flex items-center justify-center text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+        {/* progress line */}
+        <div className="h-[3px] bg-black/10 dark:bg-white/10">
+          <div className="h-full bg-tech-blue transition-[width] duration-100" style={{ width: `${progress * 100}%` }} />
         </div>
       </div>
     </section>

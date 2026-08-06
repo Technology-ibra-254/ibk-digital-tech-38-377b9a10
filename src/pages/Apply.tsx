@@ -172,7 +172,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   doc.setFontSize(10);
   doc.setTextColor(40, 40, 40);
   const decl = doc.splitTextToSize(
-    "I hereby apply for the Online Client Hunter role at iBK Digital Tech and agree to earn 30% commission per successful referred and paid project. I confirm all information provided is true. Payouts will be released the moment the referred client pays their project deposit.",
+    "We hereby apply for the Online Client Hunter role at iBK Digital Tech and agree to earn 30% commission per successful referred and paid project. We confirm all information provided is true. Payouts will be released the moment the referred client pays their project deposit.",
     pageW - 80
   );
   doc.text(decl, 40, y);
@@ -244,7 +244,7 @@ const Apply = () => {
 
   const sendViaWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded — I will attach it here in WhatsApp. Please confirm receipt.`
+      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded — We will attach it here in WhatsApp. Please confirm receipt.`
     );
     window.open(`https://wa.me/254757033657?text=${text}`, "_blank");
   };
@@ -252,7 +252,7 @@ const Apply = () => {
   const sendViaEmail = () => {
     const subject = encodeURIComponent("Online Client Hunter Application — " + (form.fullName || ""));
     const body = encodeURIComponent(
-      `Hi iBK Digital Tech,\n\nPlease find attached my Online Client Hunter application PDF (downloaded from your site).\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\nPreferred Payout: ${form.payoutMethod}\n\nMotivation:\n${form.motivation}\n\nKind regards,\n${form.fullName}`
+      `Hi iBK Digital Tech,\n\nPlease find attached our Online Client Hunter application PDF (downloaded from your site).\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\nPreferred Payout: ${form.payoutMethod}\n\nMotivation:\n${form.motivation}\n\nKind regards,\n${form.fullName}`
     );
     window.open(`mailto:ibrahktech@gmail.com?subject=${subject}&body=${body}`, "_blank");
   };
@@ -289,6 +289,13 @@ const Apply = () => {
 
       {/* ===== Hero ===== */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] border-b border-white/10">
+        <img
+          src="/lovable-uploads/booking-hero-slide.jpg"
+          alt="iBK Digital Tech team at work"
+          className="absolute inset-0 w-full h-full object-cover object-top opacity-25"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#001a5c]/95 via-tech-navy/85 to-[#000a2e]/70" aria-hidden="true" />
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
@@ -526,7 +533,7 @@ const Apply = () => {
                     className="mt-1 h-4 w-4 accent-[#0078D4]"
                   />
                   <span className="text-black/80 leading-relaxed">
-                    I agree to the 30% commission terms and confirm the information provided is true. I understand payouts are released the moment the referred client pays their project deposit.
+                    We agree to the 30% commission terms and confirm the information provided is true. We understand payouts are released the moment the referred client pays their project deposit.
                   </span>
                 </label>
 
