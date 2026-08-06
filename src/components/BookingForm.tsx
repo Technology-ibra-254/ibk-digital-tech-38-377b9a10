@@ -57,7 +57,7 @@ ${formData.name}`;
           <Card className="bg-white dark:bg-white border border-border/30 hover:border-border/60 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300">
             <CardHeader>
               <CardTitle className="text-xl text-gray-900">Project Inquiry</CardTitle>
-              <CardDescription className="text-gray-600">Tell me about your project and We'll get back to you</CardDescription>
+              <CardDescription className="text-gray-600">Tell us about your project and We'll get back to you</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
