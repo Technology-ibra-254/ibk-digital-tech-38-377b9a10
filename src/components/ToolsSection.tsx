@@ -111,7 +111,7 @@ const ToolsSection = () => {
           title: "JavaScript",
           description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
           heroImage: "/lovable-uploads/javascript-hero-new.png",
-          buttonText: "My JS Work",
+          buttonText: "Our JS Work",
           accentColor: "text-yellow-500"
         },
         {
@@ -119,7 +119,7 @@ const ToolsSection = () => {
           title: "Java",
           description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
           heroImage: "/lovable-uploads/java-hero-new.jpg",
-          buttonText: "How I Use Java",
+          buttonText: "How We Use Java",
           accentColor: "text-orange-600"
         },
         {
@@ -127,7 +127,7 @@ const ToolsSection = () => {
           title: "PHP",
           description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
           heroImage: "/lovable-uploads/php-hero.jpg",
-          buttonText: "My PHP Projects",
+          buttonText: "Our PHP Projects",
           accentColor: "text-purple-600"
         },
         {
@@ -135,7 +135,7 @@ const ToolsSection = () => {
           title: "React.js",
           description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
           heroImage: "/lovable-uploads/react-hero.jpg",
-          buttonText: "My React Apps",
+          buttonText: "Our React Apps",
           accentColor: "text-cyan-500"
         },
         {
@@ -167,7 +167,7 @@ const ToolsSection = () => {
           title: "Bootstrap",
           description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
           heroImage: "/lovable-uploads/bootstrap-hero.png",
-          buttonText: "My Approach",
+          buttonText: "Our Approach",
           accentColor: "text-purple-700"
         },
         {
@@ -203,7 +203,7 @@ const ToolsSection = () => {
           title: "Canva",
           description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
           heroImage: "/lovable-uploads/canva-hero-new.webp",
-          buttonText: "My Designs",
+          buttonText: "Our Designs",
           accentColor: "text-cyan-400"
         },
         {
@@ -227,7 +227,7 @@ const ToolsSection = () => {
           title: "Photoshop",
           description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
           heroImage: "/lovable-uploads/photoshop-hero.jpeg",
-          buttonText: "My Graphics",
+          buttonText: "Our Graphics",
           accentColor: "text-blue-600"
         },
         {
@@ -270,7 +270,7 @@ const ToolsSection = () => {
           title: "Github",
           description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows.",
           heroImage: "/lovable-uploads/github-hero.jpeg",
-          buttonText: "My Repositories",
+          buttonText: "Our Repositories",
           accentColor: "text-gray-900"
         },
         {

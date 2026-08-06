@@ -172,7 +172,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   doc.setFontSize(10);
   doc.setTextColor(40, 40, 40);
   const decl = doc.splitTextToSize(
-    "I hereby apply for the Online Client Hunter role at iBK Digital Tech and agree to earn 30% commission per successful referred and paid project. I confirm all information provided is true. Payouts will be released the moment the referred client pays their project deposit.",
+    "We hereby apply for the Online Client Hunter role at iBK Digital Tech and agree to earn 30% commission per successful referred and paid project. We confirm all information provided is true. Payouts will be released the moment the referred client pays their project deposit.",
     pageW - 80
   );
   doc.text(decl, 40, y);
@@ -244,7 +244,7 @@ const Apply = () => {
 
   const sendViaWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded — I will attach it here in WhatsApp. Please confirm receipt.`
+      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded — We will attach it here in WhatsApp. Please confirm receipt.`
     );
     window.open(`https://wa.me/254757033657?text=${text}`, "_blank");
   };
@@ -252,7 +252,7 @@ const Apply = () => {
   const sendViaEmail = () => {
     const subject = encodeURIComponent("Online Client Hunter Application — " + (form.fullName || ""));
     const body = encodeURIComponent(
-      `Hi iBK Digital Tech,\n\nPlease find attached my Online Client Hunter application PDF (downloaded from your site).\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\nPreferred Payout: ${form.payoutMethod}\n\nMotivation:\n${form.motivation}\n\nKind regards,\n${form.fullName}`
+      `Hi iBK Digital Tech,\n\nPlease find attached our Online Client Hunter application PDF (downloaded from your site).\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\nPreferred Payout: ${form.payoutMethod}\n\nMotivation:\n${form.motivation}\n\nKind regards,\n${form.fullName}`
     );
     window.open(`mailto:ibrahktech@gmail.com?subject=${subject}&body=${body}`, "_blank");
   };
@@ -533,7 +533,7 @@ const Apply = () => {
                     className="mt-1 h-4 w-4 accent-[#0078D4]"
                   />
                   <span className="text-black/80 leading-relaxed">
-                    I agree to the 30% commission terms and confirm the information provided is true. I understand payouts are released the moment the referred client pays their project deposit.
+                    We agree to the 30% commission terms and confirm the information provided is true. We understand payouts are released the moment the referred client pays their project deposit.
                   </span>
                 </label>
 

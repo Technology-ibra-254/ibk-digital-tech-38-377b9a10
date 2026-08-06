@@ -75,7 +75,7 @@ const techData: Record<string, TechInfo> = {
       "Powerful component system",
       "Excellent performance with virtual DOM"
     ],
-    myExperience: "I've worked with Vue.js to build dynamic and responsive user interfaces. Its intuitive API and component-based architecture make it a pleasure to work with for creating maintainable applications.",
+    myExperience: "We've worked with Vue.js to build dynamic and responsive user interfaces. Its intuitive API and component-based architecture make it a pleasure to work with for creating maintainable applications.",
     projects: [
       "Built a real-time analytics dashboard using Vue.js with reactive data visualization",
       "Developed a full-featured e-commerce SPA with Vue Router and Vuex state management"
@@ -106,7 +106,7 @@ const techData: Record<string, TechInfo> = {
       "Quick turnaround for projects",
       "Affordable pricing options"
     ],
-    myExperience: "I use Canva extensively for rapid prototyping of marketing materials and social media content. It's my go-to tool for client presentations and quick design iterations. The platform's collaborative features make it easy to work with clients in real-time.",
+    myExperience: "We use Canva extensively for rapid prototyping of marketing materials and social media content. It's our go-to tool for client presentations and quick design iterations. The platform's collaborative features make it easy to work with clients in real-time.",
     projects: [
       "Social media campaigns for multiple clients",
       "Marketing materials for product launches",
@@ -138,7 +138,7 @@ const techData: Record<string, TechInfo> = {
       "Developer handoff with code export",
       "Version history and branching"
     ],
-    myExperience: "Figma is my primary tool for all UI/UX design work. I've built complete design systems and interactive prototypes for web and mobile applications. The collaboration features have streamlined my workflow with developers and clients significantly.",
+    myExperience: "Figma is our primary tool for all UI/UX design work. We've built complete design systems and interactive prototypes for web and mobile applications. The collaboration features have streamlined our workflow with developers and clients significantly.",
     projects: [
       "Complete website redesigns with interactive prototypes",
       "Mobile app UI/UX for iOS and Android",
@@ -170,7 +170,7 @@ const techData: Record<string, TechInfo> = {
       "Voice prototyping capabilities",
       "Co-editing and shared cloud documents"
     ],
-    myExperience: "I use Adobe XD for creating interactive prototypes and design systems that integrate seamlessly with other Adobe tools. Its auto-animate feature is excellent for demonstrating complex interactions and micro-animations.",
+    myExperience: "We use Adobe XD for creating interactive prototypes and design systems that integrate seamlessly with other Adobe tools. Its auto-animate feature is excellent for demonstrating complex interactions and micro-animations.",
     projects: [
       "Mobile app prototypes with advanced interactions",
       "Responsive web design systems",
@@ -202,7 +202,7 @@ const techData: Record<string, TechInfo> = {
       "Support for various file formats",
       "Integration with Adobe Creative Cloud"
     ],
-    myExperience: "I leverage Photoshop for all high-end image editing, creating custom graphics, and preparing assets for web and print. My expertise includes photo manipulation, color correction, and creating polished marketing visuals.",
+    myExperience: "We leverage Photoshop for all high-end image editing, creating custom graphics, and preparing assets for web and print. Our expertise includes photo manipulation, color correction, and creating polished marketing visuals.",
     projects: [
       "Product photography editing for e-commerce",
       "Marketing campaign visuals and hero images",
@@ -234,7 +234,7 @@ const techData: Record<string, TechInfo> = {
       "Reduces operational costs through automation",
       "Continuous learning and improvement"
     ],
-    myExperience: "I integrate AI technologies into web applications to create intelligent, adaptive solutions. My work includes implementing chatbots, recommendation systems, and leveraging AI APIs for enhanced functionality.",
+    myExperience: "We integrate AI technologies into web applications to create intelligent, adaptive solutions. Our work includes implementing chatbots, recommendation systems, and leveraging AI APIs for enhanced functionality.",
     projects: [
       "AI-powered chatbot for customer service",
       "Intelligent content recommendation engine",
@@ -266,7 +266,7 @@ const techData: Record<string, TechInfo> = {
       "Mobile-responsive designs",
       "App marketplace for extended functionality"
     ],
-    myExperience: "I use WIX for clients who need quick deployment and easy content management. It's excellent for small businesses that want professional websites without the complexity of custom development.",
+    myExperience: "We use WIX for clients who need quick deployment and easy content management. It's excellent for small businesses that want professional websites without the complexity of custom development.",
     projects: [
       "Business websites for local companies",
       "Portfolio sites for creative professionals",
@@ -298,7 +298,7 @@ const techData: Record<string, TechInfo> = {
       "Canvas and SVG support",
       "Offline application support"
     ],
-    myExperience: "HTML5 is the foundation of all my web development projects. I use semantic HTML to create well-structured, accessible, and SEO-friendly websites. My expertise includes leveraging HTML5 APIs for advanced functionality.",
+    myExperience: "HTML5 is the foundation of all our web development projects. We use semantic HTML to create well-structured, accessible, and SEO-friendly websites. Our expertise includes leveraging HTML5 APIs for advanced functionality.",
     projects: [
       "Progressive web applications",
       "Responsive websites with semantic markup",
@@ -330,7 +330,7 @@ const techData: Record<string, TechInfo> = {
       "Custom properties (variables)",
       "Browser support and compatibility"
     ],
-    myExperience: "I'm proficient in modern CSS3, including advanced layout techniques with Grid and Flexbox. I create responsive, mobile-first designs and leverage CSS animations for engaging user experiences.",
+    myExperience: "We're proficient in modern CSS3, including advanced layout techniques with Grid and Flexbox. We create responsive, mobile-first designs and leverage CSS animations for engaging user experiences.",
     projects: [
       "Responsive websites with complex layouts",
       "Animated UI components and interactions",
@@ -362,7 +362,7 @@ const techData: Record<string, TechInfo> = {
       "Event-driven architecture",
       "Extensive library and framework support"
     ],
-    myExperience: "JavaScript is my primary programming language for web development. I use modern ES6+ features, async/await patterns, and functional programming principles to build robust applications.",
+    myExperience: "JavaScript is our primary programming language for web development. We use modern ES6+ features, async/await patterns, and functional programming principles to build robust applications.",
     projects: [
       "Interactive web applications with dynamic content",
       "Real-time data visualization dashboards",
@@ -394,7 +394,7 @@ const techData: Record<string, TechInfo> = {
       "Simplified AJAX operations",
       "Quick prototyping capabilities"
     ],
-    myExperience: "I use jQuery primarily for maintaining legacy projects and for rapid prototyping. It's excellent for adding quick interactions without the overhead of larger frameworks.",
+    myExperience: "We use jQuery primarily for maintaining legacy projects and for rapid prototyping. It's excellent for adding quick interactions without the overhead of larger frameworks.",
     projects: [
       "Legacy website maintenance and updates",
       "Quick prototypes and proof-of-concepts",
@@ -420,13 +420,13 @@ const techData: Record<string, TechInfo> = {
     ],
     advantages: [
       "JavaScript on both client and server",
-      "Non-blocking I/O for high performance",
+      "Non-blocking We/O for high performance",
       "Large npm package ecosystem",
       "Excellent for real-time applications",
       "Scalable and efficient",
       "Active community support"
     ],
-    myExperience: "I build robust backend services with Node.js, specializing in RESTful APIs, authentication systems, and real-time applications. I'm experienced with Express.js and various Node.js frameworks.",
+    myExperience: "We build robust backend services with Node.js, specializing in RESTful APIs, authentication systems, and real-time applications. We're experienced with Express.js and various Node.js frameworks.",
     projects: [
       "RESTful APIs for web and mobile apps",
       "Real-time chat and notification systems",
@@ -458,7 +458,7 @@ const techData: Record<string, TechInfo> = {
       "Extensive documentation",
       "Large community and resources"
     ],
-    myExperience: "I use Bootstrap for rapid prototyping and building responsive layouts quickly. It's my framework of choice for admin dashboards and internal tools where speed of development is crucial.",
+    myExperience: "We use Bootstrap for rapid prototyping and building responsive layouts quickly. It's our framework of choice for admin dashboards and internal tools where speed of development is crucial.",
     projects: [
       "Admin dashboards and control panels",
       "Business websites and portfolios",
@@ -490,7 +490,7 @@ const techData: Record<string, TechInfo> = {
       "Active development and community",
       "JIT compiler for optimal output"
     ],
-    myExperience: "Tailwind CSS is my preferred framework for modern web development. I use it to build custom, responsive designs efficiently. This very portfolio is built with Tailwind CSS, showcasing its power and flexibility.",
+    myExperience: "Tailwind CSS is our preferred framework for modern web development. We use it to build custom, responsive designs efficiently. This very portfolio is built with Tailwind CSS, showcasing its power and flexibility.",
     projects: [
       "Modern web applications and SPAs",
       "Custom design systems",
@@ -522,7 +522,7 @@ const techData: Record<string, TechInfo> = {
       "Modular file structure",
       "Better code maintainability"
     ],
-    myExperience: "I use SASS to structure complex stylesheets with variables, mixins, and modular architecture. It's essential for maintaining large projects and creating flexible design systems.",
+    myExperience: "We use SASS to structure complex stylesheets with variables, mixins, and modular architecture. It's essential for maintaining large projects and creating flexible design systems.",
     projects: [
       "Design systems with theming",
       "Large-scale web applications",
@@ -554,7 +554,7 @@ const techData: Record<string, TechInfo> = {
       "Server-side rendering support",
       "Strong developer tools"
     ],
-    myExperience: "React is my primary framework for building modern web applications. I'm proficient with React Hooks, state management, and performance optimization. This portfolio is built entirely with React, demonstrating my expertise.",
+    myExperience: "React is our primary framework for building modern web applications. We're proficient with React Hooks, state management, and performance optimization. This portfolio is built entirely with React, demonstrating our expertise.",
     projects: [
       "Single-page applications",
       "E-commerce platforms",
@@ -586,7 +586,7 @@ const techData: Record<string, TechInfo> = {
       "Excellent performance",
       "Large enterprise ecosystem"
     ],
-    myExperience: "I use Java for building robust backend systems and enterprise applications. My experience includes Spring Boot for microservices and Java for Android development.",
+    myExperience: "We use Java for building robust backend systems and enterprise applications. Our experience includes Spring Boot for microservices and Java for Android development.",
     projects: [
       "Enterprise backend systems",
       "RESTful API services",
@@ -601,7 +601,7 @@ const techData: Record<string, TechInfo> = {
     category: "Development Skill",
     description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
     heroImage: "/lovable-uploads/api-hero.jpg",
-    detailedDescription: "APIs (Application Programming Interfaces) are the backbone of modern web development, enabling different applications to communicate and share data. I specialize in both consuming third-party APIs and building custom APIs for various applications.",
+    detailedDescription: "APIs (Application Programming Interfaces) are the backbone of modern web development, enabling different applications to communicate and share data. We specialize in both consuming third-party APIs and building custom APIs for various applications.",
     useCases: [
       "Third-party service integration",
       "Microservices communication",
@@ -618,7 +618,7 @@ const techData: Record<string, TechInfo> = {
       "Data standardization",
       "Efficient development"
     ],
-    myExperience: "I have extensive experience building RESTful APIs and integrating various third-party services including payment gateways, social media APIs, and cloud services. I focus on security, performance, and proper documentation.",
+    myExperience: "We have extensive experience building RESTful APIs and integrating various third-party services including payment gateways, social media APIs, and cloud services. We focus on security, performance, and proper documentation.",
     projects: [
       "Custom RESTful API development",
       "Payment gateway integrations",
@@ -650,7 +650,7 @@ const techData: Record<string, TechInfo> = {
       "Mature ecosystem",
       "Cost-effective development"
     ],
-    myExperience: "I use PHP for custom web applications, WordPress development, and building dynamic websites. My expertise includes modern PHP practices with frameworks and custom CMS development.",
+    myExperience: "We use PHP for custom web applications, WordPress development, and building dynamic websites. Our expertise includes modern PHP practices with frameworks and custom CMS development.",
     projects: [
       "Custom WordPress themes and plugins",
       "E-commerce websites",
@@ -682,7 +682,7 @@ const techData: Record<string, TechInfo> = {
       "Strong data integrity",
       "Mature and reliable"
     ],
-    myExperience: "I'm proficient in SQL database design, query optimization, and data management. I work with MySQL and PostgreSQL for building efficient, scalable database solutions.",
+    myExperience: "We're proficient in SQL database design, query optimization, and data management. We work with MySQL and PostgreSQL for building efficient, scalable database solutions.",
     projects: [
       "Database schema design and optimization",
       "Complex query development",
@@ -714,7 +714,7 @@ const techData: Record<string, TechInfo> = {
       "Project management tools",
       "Free for public repositories"
     ],
-    myExperience: "I use GitHub daily for version control, collaboration, and project management. I'm proficient with Git workflows, branching strategies, and GitHub Actions for continuous integration.",
+    myExperience: "We use GitHub daily for version control, collaboration, and project management. We're proficient with Git workflows, branching strategies, and GitHub Actions for continuous integration.",
     projects: [
       "All development projects with version control",
       "Open source contributions",
@@ -746,7 +746,7 @@ const techData: Record<string, TechInfo> = {
       "Project management tools",
       "Container registry included"
     ],
-    myExperience: "I use GitLab for enterprise projects requiring comprehensive DevOps workflows. I'm experienced with GitLab CI/CD pipelines, merge requests, and project management features.",
+    myExperience: "We use GitLab for enterprise projects requiring comprehensive DevOps workflows. We're experienced with GitLab CI/CD pipelines, merge requests, and project management features.",
     projects: [
       "Enterprise development workflows",
       "Automated CI/CD pipelines",
@@ -773,7 +773,7 @@ const TechDetail = () => {
   const accentColor = techId ? techColors[techId] || "#001F3F" : "#001F3F"; // Default to tech-navy
 
   const handleWhatsAppContact = () => {
-    const message = encodeURIComponent(`Hi! I'm interested in discussing ${tech?.title} for my project.`);
+    const message = encodeURIComponent(`Hi! We're interested in discussing ${tech?.title} for our project.`);
     window.open(`https://wa.me/254758444760?text=${message}`, '_blank');
     setIsDialogOpen(false);
   };
@@ -895,7 +895,7 @@ const TechDetail = () => {
             <div className="scroll-reveal stagger-3">
               {tech.category.includes('Framework') || tech.category.includes('Library') ? (
                 <>
-                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">What I Build With It</h2>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">What We Build With It</h2>
                   <div className="space-y-3">
                     {tech.useCases.map((useCase, index) => (
                       <div key={index} className="flex items-start gap-4 p-3" style={{ backgroundColor: index % 2 === 0 ? `${accentColor}08` : 'transparent' }}>
@@ -909,7 +909,7 @@ const TechDetail = () => {
                 </>
               ) : tech.category.includes('Design') ? (
                 <>
-                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Where I Use {tech.title}</h2>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Where We Use {tech.title}</h2>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {tech.useCases.map((useCase, index) => (
                       <div key={index} className="p-4 text-center border border-border/20 hover:shadow-md transition-shadow">
@@ -961,7 +961,7 @@ const TechDetail = () => {
                 </>
               ) : tech.category.includes('Design') ? (
                 <>
-                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Why I Recommend It</h2>
+                  <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Why We Recommend It</h2>
                   <div className="space-y-2">
                     {tech.advantages.map((advantage, index) => (
                       <div key={index} className="flex items-center gap-3 p-3 border-b border-border/10">
@@ -988,9 +988,9 @@ const TechDetail = () => {
               )}
             </div>
 
-            {/* My Experience */}
+            {/* Our Experience */}
             <div className="scroll-reveal stagger-5">
-              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">My Experience</h2>
+              <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">Our Experience</h2>
               <div className="border p-6" style={{ 
                 backgroundColor: `${accentColor}0D`,
                 borderColor: `${accentColor}33`

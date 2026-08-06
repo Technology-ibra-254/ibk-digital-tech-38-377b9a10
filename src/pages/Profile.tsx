@@ -71,10 +71,10 @@ const Profile = () => {
             </h2>
             <div className="font-nunito text-base md:text-lg text-tech-navy/85 space-y-4 leading-relaxed">
               <p>
-                I'm K. Ibrahim, a full-stack software engineer and Human-Computer Interaction specialist based on the coast of Kenya. I founded iBK Digital Tech to bring world-class digital products to founders, brands and businesses who deserve more than a template.
+                We're K. Ibrahim, a full-stack software engineer and Human-Computer Interaction specialist based on the coast of Kenya. We founded iBK Digital Tech to bring world-class digital products to founders, brands and businesses who deserve more than a template.
               </p>
               <p>
-                My focus is engineering websites, mobile apps and brand systems that load fast, rank on search, and convert visitors into customers — backed by 24/7 technical support and a personal commitment to every project I take on.
+                Our focus is engineering websites, mobile apps and brand systems that load fast, rank on search, and convert visitors into customers — backed by 24/7 technical support and a personal commitment to every project We take on.
               </p>
             </div>
 

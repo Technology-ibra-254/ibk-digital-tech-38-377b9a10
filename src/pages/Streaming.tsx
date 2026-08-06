@@ -205,7 +205,7 @@ const Streaming = () => {
                 <span className="text-white">Ready to Get Started?</span>
               </h2>
               <p className="text-white mb-6 text-lg">
-                Subscribe now and enjoy unlimited access to all my premium streaming content.
+                Subscribe now and enjoy unlimited access to all our premium streaming content.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

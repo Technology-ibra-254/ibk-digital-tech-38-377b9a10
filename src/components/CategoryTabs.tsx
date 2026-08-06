@@ -49,7 +49,7 @@ const CategoryTabs = () => {
     { id: 'services', label: 'Services', icon: Server },
     { id: 'booking', label: 'Booking', icon: Calendar },
     { id: 'faq', label: 'FAQ', icon: HelpCircle },
-    { id: 'projects', label: 'My Projects', icon: Folder },
+    { id: 'projects', label: 'Our Projects', icon: Folder },
     { id: 'message', label: 'Send a Message', icon: MessageCircle }
   ];
 

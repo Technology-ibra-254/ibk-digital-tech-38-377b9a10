@@ -25,7 +25,7 @@ const Services = () => {
   const services = [
     {
       title: "Website Development",
-      description: "Professional, responsive websites built with modern technologies. From business sites to e-commerce platforms, I deliver solutions that drive results.",
+      description: "Professional, responsive websites built with modern technologies. From business sites to e-commerce platforms, We deliver solutions that drive results.",
       icon: Globe,
       features: ["Custom Design", "Mobile Responsive", "SEO Optimized", "Fast Loading"],
       href: "/service/personal-brand-website",
@@ -83,7 +83,7 @@ const Services = () => {
               <span className="block text-tech-yellow mt-2">That Deliver Results</span>
             </h1>
             <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
-              From web development to graphics design, I offer comprehensive digital services 
+              From web development to graphics design, We offer comprehensive digital services 
               tailored to help your business grow and succeed online.
             </p>
           </div>
@@ -220,7 +220,7 @@ const Services = () => {
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-poppins">Additional Services</h2>
             <p className="text-muted-foreground max-w-xl mx-auto text-lg">
-              Beyond our core offerings, I provide specialized solutions to meet your unique needs.
+              Beyond our core offerings, We provide specialized solutions to meet your unique needs.
             </p>
           </div>
           
@@ -251,7 +251,7 @@ const Services = () => {
             Ready to Start Your Project?
           </h2>
           <p className="text-white/70 max-w-xl mx-auto mb-8">
-            Let's discuss how I can help bring your ideas to life with professional digital solutions.
+            Let's discuss how We can help bring your ideas to life with professional digital solutions.
           </p>
           <Link to="/booking">
             <Button size="lg" className="bg-tech-yellow text-tech-navy hover:bg-tech-yellow/90 font-bold uppercase tracking-wide px-8">

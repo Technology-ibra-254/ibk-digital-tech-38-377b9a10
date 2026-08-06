@@ -90,7 +90,7 @@ const BookingSection = () => {
                 Send detailed project requirements and receive comprehensive proposals via email.
               </p>
               <a
-                href="mailto:ibrahktech@gmail.com?subject=Service%20Booking%20-%20IBK%20Digital%20Tech&body=Hello%20IBK%20Digital%20Tech,%0A%0AI%20would%20like%20to%20inquire%20about%20your%20services.%20Please%20find%20my%20project%20details%20below:%0A%0AProject%20Type:%20%0ATimeline:%20%0ABudget:%20%0AAdditional%20Details:%20%0A%0AThank%20you%20for%20your%20time.%0A%0ABest%20regards"
+                href="mailto:ibrahktech@gmail.com?subject=Service%20Booking%20-%20IBK%20Digital%20Tech&body=Hello%20IBK%20Digital%20Tech,%0A%0AI%20would%20like%20to%20inquire%20about%20your%20services.%20Please%20find%20our%20project%20details%20below:%0A%0AProject%20Type:%20%0ATimeline:%20%0ABudget:%20%0AAdditional%20Details:%20%0A%0AThank%20you%20for%20your%20time.%0A%0ABest%20regards"
                 className="block w-full"
               >
                 <Button 
