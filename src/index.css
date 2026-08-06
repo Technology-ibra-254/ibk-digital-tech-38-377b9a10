@@ -1154,3 +1154,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .promo-marquee { animation: none; }
 }
+
+/* ===== Scroll animations disabled site-wide (content always visible) ===== */
+.scroll-reveal,
+.scroll-reveal-up,
+.scroll-reveal-left,
+.scroll-reveal-right,
+.scroll-reveal-scale,
+.scroll-reveal-fade,
+.scroll-zoom-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+html, body {
+  scroll-snap-type: none !important;
+}
