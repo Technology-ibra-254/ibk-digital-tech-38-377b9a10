@@ -289,6 +289,13 @@ const Apply = () => {
 
       {/* ===== Hero ===== */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] border-b border-white/10">
+        <img
+          src="/lovable-uploads/booking-hero-slide.jpg"
+          alt="iBK Digital Tech team at work"
+          className="absolute inset-0 w-full h-full object-cover object-top opacity-25"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#001a5c]/95 via-tech-navy/85 to-[#000a2e]/70" aria-hidden="true" />
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
