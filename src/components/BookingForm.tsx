@@ -25,7 +25,7 @@ Service: ${formData.service || 'Not specified'}
 Subject: ${formData.subject || 'Not specified'}
 Message: ${formData.message || 'Not specified'}
 
-Please contact me to discuss our project.`;
+Please contact us to discuss the project.`;
 
     if (formData.preferredContact === "whatsapp") {
       window.open(`https://wa.me/254757033657?text=${encodeURIComponent(message)}`, '_blank');

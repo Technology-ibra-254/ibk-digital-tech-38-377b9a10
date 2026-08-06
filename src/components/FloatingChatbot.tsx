@@ -48,7 +48,7 @@ const FloatingChatbot = () => {
   const [messages, setMessages] = React.useState<Message[]>([
     {
       id: '1',
-      text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. We\'m here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
+      text: 'Hi 👋 welcome to IBK Digital Tech, here\'s Ibrahim\'s assistant. We\'re here to help you learn about our comprehensive digital solutions and answer any questions you might have.\n\nTo get started, please select one of our services below:',
       isBot: true,
       timestamp: new Date(),
       options: [
@@ -145,7 +145,7 @@ const FloatingChatbot = () => {
     
     if (message === 'professional resume design') {
       return {
-        text: '📄 Professional Resume Design\n\nStand out with professionally designed resumes:\n• Modern templates\n• ATS-friendly formats\n• Professional layouts\n• Industry-specific designs\n• Quick turnaround\n• Unlimited revisions\n\nPrice: KES 500\n\nLet me help you create an impressive resume!',
+        text: '📄 Professional Resume Design\n\nStand out with professionally designed resumes:\n• Modern templates\n• ATS-friendly formats\n• Professional layouts\n• Industry-specific designs\n• Quick turnaround\n• Unlimited revisions\n\nPrice: KES 500\n\nLet us help you create an impressive resume!',
         options: ['Order Now', 'Resume Samples', 'Contact Information', 'Back to Services', 'Chat with Assistant']
       };
     }
@@ -345,7 +345,7 @@ const FloatingChatbot = () => {
     
     // Default response
     return {
-      text: 'We\'m here to help you with IBK Digital Tech services! You can ask me about our digital solutions, get contact information, or request a quote. What would you like to know?',
+      text: 'We\'re here to help you with IBK Digital Tech services! You can ask us about our digital solutions, get contact information, or request a quote. What would you like to know?',
       options: [
         'View Our Services',
         'Get Contact Information', 
@@ -433,7 +433,7 @@ const FloatingChatbot = () => {
       setIsAiChatMode(true);
       const welcomeMessage: Message = {
         id: Date.now().toString(),
-        text: 'Great! You can now ask me anything about IBK Digital Tech services. We\'ll provide personalized answers to your questions.\n\nType your question below to get started!',
+        text: 'Great! You can now ask us anything about IBK Digital Tech services. We\'ll provide personalized answers to your questions.\n\nType your question below to get started!',
         isBot: true,
         timestamp: new Date()
       };

@@ -18,7 +18,7 @@ const BookingSection = () => {
             Ready to Start Your Project?
           </h2>
           <p className="text-foreground/70 text-lg mb-8">
-            Let's discuss your needs and turn your ideas into reality. Choose your preferred way to connect with me.
+            Let's discuss your needs and turn your ideas into reality. Choose your preferred way to connect with us.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ const BookingSection = () => {
                 Get immediate assistance and quick project consultations through WhatsApp.
               </p>
               <a
-                href="https://wa.me/254757033657?text=Hi%20IBK%20Digital%20Tech,%20I%20would%20like%20to%20book%20your%20services.%20Please%20let%20me%20know%20your%20availability."
+                href="https://wa.me/254757033657?text=Hi%20IBK%20Digital%20Tech,%20I%20would%20like%20to%20book%20your%20services.%20Please%20let%20us%20know%20your%20availability."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full"
