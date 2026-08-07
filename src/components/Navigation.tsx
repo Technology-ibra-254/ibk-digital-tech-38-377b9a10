@@ -81,83 +81,61 @@ const Navigation = () => {
   return (
     <>
       <PromoBanner />
-      <nav className="fixed top-9 w-full z-[300] shadow-md bg-white">
+      <nav className="fixed top-9 w-full z-[300] bg-white dark:bg-[#0b1220] border-b border-black/5 dark:border-white/10">
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex items-center relative h-20">
-              <img 
-                src="/lovable-uploads/ibk-logo-light.png" 
-                alt="IBK Digital Tech" 
-                className="h-14 md:h-16 w-auto object-contain"
+              <img
+                src="/lovable-uploads/ibk-logo-light.png"
+                alt="IBK Digital Tech"
+                className="h-12 md:h-14 w-auto object-contain dark:hidden"
+              />
+              <img
+                src="/lovable-uploads/ibk-logo-dark.png"
+                alt="IBK Digital Tech"
+                className="h-12 md:h-14 w-auto object-contain hidden dark:block"
               />
             </div>
 
-            {/* Desktop Navigation - Professional with Capital Letters */}
-            <div className="hidden md:flex items-center space-x-10">
-              <button
-                onClick={() => scrollToSection('home')}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-bold text-sm uppercase tracking-wider"
-              >
-                HOME
-              </button>
-              <button
-                onClick={() => scrollToSection('services')}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-bold text-sm uppercase tracking-wider"
-              >
-                SERVICES
-              </button>
-              <button
-                onClick={() => window.location.href = '/streaming'}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-bold text-sm uppercase tracking-wider"
-              >
-                STREAMING HUB
-              </button>
-              <button
-                onClick={() => window.location.href = '/store'}
-                className="text-black dark:text-white hover:text-tech-orange transition-colors font-bold text-sm uppercase tracking-wider"
-              >
-                PROJECTS
-              </button>
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-8 lg:gap-10">
+              {[
+                { label: "Services", action: () => scrollToSection('services') },
+                { label: "Projects", action: () => handleNavigation('/store') },
+                { label: "Profile", action: () => handleNavigation('/profile') },
+                { label: "Booking", action: () => handleNavigation('/booking') },
+                { label: "FAQs", action: () => handleNavigation('/faq') },
+                { label: "Terms", action: () => handleNavigation('/terms-of-service') },
+              ].map((item) => (
+                <button
+                  key={item.label}
+                  onClick={item.action}
+                  className="font-poppins text-[15px] font-medium text-tech-navy dark:text-white/85 hover:text-tech-blue transition-colors"
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
 
-            {/* Contact Bar - Professional styling */}
-            <div className="hidden lg:flex items-center space-x-6 text-sm">
-              <a
-                href="https://wa.me/254757033657"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center space-x-2 text-black dark:text-white hover:text-tech-orange transition-colors font-semibold uppercase tracking-wide"
-              >
-                <Phone className="h-4 w-4" />
-                <span>+254757033657</span>
-              </a>
-              <a
-                href="mailto:ibrahktech@gmail.com"
-                className="flex items-center space-x-2 text-black dark:text-white hover:text-tech-orange transition-colors font-semibold uppercase tracking-wide"
-              >
-                <Mail className="h-4 w-4" />
-                <span>CONTACT</span>
-              </a>
-              <ThemeToggle />
-            </div>
-
-            {/* Mobile Menu Toggle - Windows Grid Style */}
-            <div className="flex items-center space-x-3 md:hidden">
-              <ThemeToggle />
+            {/* Right controls */}
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl border border-black/10 dark:border-white/15 flex items-center justify-center">
+                <ThemeToggle />
+              </div>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-12 h-12 flex items-center justify-center transition-all duration-200"
+                className="w-11 h-11 rounded-xl bg-tech-blue text-white flex items-center justify-center hover:bg-tech-blue/90 transition-colors"
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
-                  <ChevronUp className="h-6 w-6 text-foreground" />
+                  <ChevronUp className="h-5 w-5" />
                 ) : (
-                  <div className="grid grid-cols-2 gap-1">
-                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
-                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
-                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
-                    <span className="block w-2.5 h-2.5 bg-tech-blue" />
+                  <div className="grid grid-cols-2 gap-[3px]">
+                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
+                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
+                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
+                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
                   </div>
                 )}
               </button>
