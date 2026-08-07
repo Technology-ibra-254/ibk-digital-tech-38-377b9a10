@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowRight as ArrowR, PlayCircle, UsersRound, Timer, ShieldCheck, LayoutGrid, Smartphone, Cloud, Shield } from "lucide-react";
 import heroWelcomeIbk from "@/assets/hero-welcome-ibk.jpg";
 import heroAgreement from "@/assets/hero-agreement.png";
 
@@ -10,76 +10,81 @@ const heroBadge = "/lovable-uploads/ibk-badge-hero.jpg";
 type Slide = {
   image: string;
   kicker: string;
-  heading: string;
+  headingTop: string;
+  headingBottom: string;
   sub: string;
   cta: { label: string; to: string; scrollId?: string };
-  accent: string;
-  ctaClass: string;
+  secondary: { label: string; to: string; scrollId?: string };
 };
 
 const slides: Slide[] = [
   {
-    image: heroWelcomeIbk,
-    kicker: "iBK Digital Tech",
-    heading: "Welcome",
-    sub: "Innovation & Technology — engineered by our team from Coast, Kenya, delivered worldwide.",
-    cta: { label: "Explore services", to: "/", scrollId: "services" },
-    accent: "bg-tech-blue",
-    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
-  },
-  {
     image: heroFounder,
     kicker: "Book a Service",
-    heading: "Your Idea. Our Desk.",
+    headingTop: "Your Idea.",
+    headingBottom: "Our Desk.",
     sub: "Reserve a build slot and let our engineers deliver it for you, end to end.",
     cta: { label: "Start a project", to: "/booking" },
-    accent: "bg-tech-yellow",
-    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-white",
+    secondary: { label: "How it works", to: "/", scrollId: "services" },
+  },
+  {
+    image: heroWelcomeIbk,
+    kicker: "iBK Digital Tech",
+    headingTop: "Innovation &",
+    headingBottom: "Technology.",
+    sub: "Websites, mobile apps, branding and tech support — engineered from Coast, Kenya, delivered worldwide.",
+    cta: { label: "Explore services", to: "/", scrollId: "services" },
+    secondary: { label: "View projects", to: "/store" },
   },
   {
     image: heroAgreement,
     kicker: "Service Agreement",
-    heading: "Clear Terms. Honest Work.",
+    headingTop: "Clear Terms.",
+    headingBottom: "Honest Work.",
     sub: "Scope, timelines, deliverables and ownership — all written in plain language before we start.",
     cta: { label: "View our terms", to: "/terms-of-service" },
-    accent: "bg-tech-red",
-    ctaClass: "bg-white text-tech-navy hover:bg-tech-yellow",
+    secondary: { label: "Talk to us", to: "/booking" },
   },
   {
     image: heroBadge,
     kicker: "Our Portfolio",
-    heading: "12+ Projects Shipped",
+    headingTop: "12+ Projects",
+    headingBottom: "Shipped.",
     sub: "Construction, e-commerce, streaming, fintech and healthcare — explore the work we've delivered.",
     cta: { label: "View all projects", to: "/store" },
-    accent: "bg-tech-blue",
-    ctaClass: "bg-tech-blue text-white hover:bg-tech-blue/90",
+    secondary: { label: "Start a project", to: "/booking" },
   },
+];
+
+const trust = [
+  { icon: UsersRound, title: "Expert Engineers", sub: "Skilled & Verified" },
+  { icon: Timer, title: "On-Time Delivery", sub: "We respect deadlines" },
+  { icon: ShieldCheck, title: "Secure & Reliable", sub: "Your data is safe" },
+];
+
+const pillars = [
+  { icon: LayoutGrid, title: "Custom Solutions", sub: "Tailored software and web solutions to fit your business." },
+  { icon: Smartphone, title: "Mobile Development", sub: "High performance mobile apps for Android and iOS." },
+  { icon: Cloud, title: "Cloud & DevOps", sub: "Scalable, secure and reliable cloud infrastructure." },
+  { icon: Shield, title: "Support & Maintenance", sub: "We stay with you even after delivery. Always available." },
 ];
 
 const SLIDE_DURATION = 9000;
 
 const WindowsHero = () => {
   const [active, setActive] = React.useState(0);
-  const [progress, setProgress] = React.useState(0);
   const navigate = useNavigate();
   const location = useLocation();
 
   React.useEffect(() => {
-    setProgress(0);
-    const start = Date.now();
-    const tick = setInterval(() => {
-      const p = Math.min((Date.now() - start) / SLIDE_DURATION, 1);
-      setProgress(p);
-      if (p >= 1) setActive((a) => (a + 1) % slides.length);
-    }, 50);
-    return () => clearInterval(tick);
+    const t = setTimeout(() => setActive((a) => (a + 1) % slides.length), SLIDE_DURATION);
+    return () => clearTimeout(t);
   }, [active]);
 
   const slide = slides[active];
 
-  const handleCta = (e: React.MouseEvent) => {
+  const go = (e: React.MouseEvent, cta: { to: string; scrollId?: string }) => {
     e.preventDefault();
-    const cta = slide.cta;
     if (cta.scrollId && location.pathname === "/") {
       document.getElementById(cta.scrollId)?.scrollIntoView({ behavior: "smooth" });
     } else {
@@ -88,91 +93,114 @@ const WindowsHero = () => {
   };
 
   return (
-    <section id="home" className="relative bg-[#eef2f7] dark:bg-background px-3 sm:px-6 lg:px-10 py-5 md:py-8">
-      <div className="mx-auto max-w-6xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0d1626] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] overflow-hidden">
-        {/* ===== Viewport with reverse-looping background ===== */}
-        <div className="relative h-[52vh] sm:h-[56vh] md:h-[64vh] overflow-hidden bg-tech-navy">
+    <section id="home" className="relative bg-[#f4f7fb] dark:bg-background px-3 sm:px-5 lg:px-8 pt-4 pb-24 md:pb-28">
+      <div className="mx-auto max-w-6xl">
+        {/* ===== Hero card ===== */}
+        <div className="relative rounded-[22px] overflow-hidden bg-[#0a1628] min-h-[560px] md:min-h-[620px]">
           {slides.map((s, i) => (
             <div
               key={i}
               aria-hidden={i !== active}
-              className={`absolute inset-0 transition-opacity duration-1000 ${
-                i === active ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-              }`}
+              className={`absolute inset-0 transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}
             >
-              {/* doubled track sliding right-to-left, looping forever */}
-              <div className={`absolute inset-y-0 left-0 flex w-[200%] ${i === active ? "hero-slide-rtl" : ""}`}>
-                <img src={s.image} alt={s.heading} loading="lazy" className="w-1/2 h-full object-cover object-top" />
-                <img src={s.image} alt="" aria-hidden className="w-1/2 h-full object-cover object-top" />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent" />
+              <img src={s.image} alt={s.headingTop} loading="lazy" className="w-full h-full object-cover object-top" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#050d1a] via-[#050d1a]/85 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050d1a]/70 via-transparent to-transparent" />
             </div>
           ))}
 
-          <div className="absolute inset-0 z-20 flex items-center">
-            <div className="px-6 md:px-12 max-w-2xl text-white">
-              <div key={`k-${active}`} className="hero-rain-in inline-flex items-center gap-2 mb-4">
-                <span className={`w-5 h-5 ${slide.accent}`} aria-hidden />
-                <span className="font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow">
-                  {slide.kicker}
-                </span>
-              </div>
-              <h1
-                key={`h-${active}`}
-                className="hero-rain-in hero-rain-in-delay-1 font-syne text-3xl sm:text-4xl md:text-6xl font-black leading-[1.05] drop-shadow-lg"
-              >
-                {slide.heading}
-              </h1>
-              <p
-                key={`s-${active}`}
-                className="hero-rain-in hero-rain-in-delay-2 font-nunito text-sm md:text-lg mt-4 text-white/90 max-w-lg"
-              >
-                {slide.sub}
-              </p>
+          {/* content */}
+          <div className="relative z-10 px-6 sm:px-10 md:px-14 pt-14 md:pt-20 pb-40 md:pb-44 max-w-2xl text-white">
+            <div key={`k-${active}`} className="inline-flex items-center gap-3 mb-6">
+              <span className="grid grid-cols-2 gap-[3px]" aria-hidden>
+                <span className="w-2.5 h-2.5 bg-tech-blue rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-tech-blue rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-tech-blue rounded-[2px]" />
+                <span className="w-2.5 h-2.5 bg-tech-blue rounded-[2px]" />
+              </span>
+              <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 font-poppins text-[11px] font-semibold uppercase tracking-[0.18em]">
+                {slide.kicker}
+              </span>
+            </div>
+
+            <h1 key={`h-${active}`} className="font-syne text-4xl sm:text-5xl md:text-6xl font-black leading-[1.02] tracking-tight">
+              {slide.headingTop}
+              <br />
+              {slide.headingBottom}
+              <span className="text-tech-blue">.</span>
+            </h1>
+
+            <p key={`s-${active}`} className="font-nunito text-base md:text-lg mt-6 text-white/80 max-w-md leading-relaxed">
+              {slide.sub}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                key={`c-${active}`}
                 href={slide.cta.to}
-                onClick={handleCta}
-                className={`hero-rain-in hero-rain-in-delay-3 mt-7 inline-flex items-center justify-center px-8 py-3.5 text-sm md:text-base font-bold font-poppins transition-colors ${slide.ctaClass}`}
+                onClick={(e) => go(e, slide.cta)}
+                className="inline-flex items-center gap-3 rounded-xl bg-tech-blue px-7 py-4 font-poppins text-sm md:text-base font-semibold text-white hover:bg-tech-blue/90 transition-colors"
               >
                 {slide.cta.label}
+                <ArrowR className="w-4 h-4" />
               </a>
+              <a
+                href={slide.secondary.to}
+                onClick={(e) => go(e, slide.secondary)}
+                className="inline-flex items-center gap-3 rounded-xl border border-white/25 px-7 py-4 font-poppins text-sm md:text-base font-semibold text-white hover:bg-white/10 transition-colors"
+              >
+                <PlayCircle className="w-4 h-4" />
+                {slide.secondary.label}
+              </a>
+            </div>
+
+            {/* trust row */}
+            <div className="mt-12 border-t border-white/15 pt-6 flex flex-wrap gap-x-10 gap-y-5">
+              {trust.map((t) => (
+                <div key={t.title} className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center">
+                    <t.icon className="w-4 h-4 text-white" />
+                  </span>
+                  <span>
+                    <span className="block font-poppins text-sm font-semibold text-white">{t.title}</span>
+                    <span className="block font-nunito text-xs text-white/70">{t.sub}</span>
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Minimal controls */}
-          <div className="absolute bottom-5 right-5 z-30 flex items-center gap-2">
+          {/* arrows */}
+          <div className="absolute bottom-1/2 right-5 md:right-8 z-20 flex items-center gap-3 translate-y-1/2 md:translate-y-0 md:bottom-44">
             <button
               onClick={() => setActive((a) => (a - 1 + slides.length) % slides.length)}
               aria-label="Previous slide"
-              className="w-9 h-9 border border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-tech-navy transition-colors"
+              className="w-11 h-11 rounded-lg border border-white/30 text-white flex items-center justify-center hover:bg-white hover:text-tech-navy transition-colors"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => setActive((a) => (a + 1) % slides.length)}
               aria-label="Next slide"
-              className="w-9 h-9 border border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-tech-navy transition-colors"
+              className="w-11 h-11 rounded-lg border border-white/30 bg-white/10 text-white flex items-center justify-center hover:bg-white hover:text-tech-navy transition-colors"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" />
             </button>
-          </div>
-
-          <div className="absolute bottom-7 left-6 md:left-12 z-30 flex items-center gap-2">
-            {slides.map((s, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                aria-label={s.kicker}
-                className={`h-1.5 transition-all ${i === active ? "w-10 bg-tech-yellow" : "w-4 bg-white/45 hover:bg-white/70"}`}
-              />
-            ))}
           </div>
         </div>
 
-        {/* progress line */}
-        <div className="h-[3px] bg-black/10 dark:bg-white/10">
-          <div className="h-full bg-tech-blue transition-[width] duration-100" style={{ width: `${progress * 100}%` }} />
+        {/* ===== Overlapping pillars card ===== */}
+        <div className="relative z-20 -mt-24 md:-mt-28 mx-3 sm:mx-8 md:mx-12 rounded-[20px] bg-white dark:bg-[#0f172a] border border-black/5 dark:border-white/10 shadow-[0_30px_60px_-35px_rgba(2,12,30,0.45)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/5 dark:divide-white/10">
+            {pillars.map((p) => (
+              <div key={p.title} className="px-6 py-8 text-center">
+                <span className="mx-auto mb-4 flex w-12 h-12 items-center justify-center rounded-xl bg-tech-blue/10">
+                  <p.icon className="w-5 h-5 text-tech-blue" />
+                </span>
+                <h3 className="font-poppins text-sm font-bold text-tech-navy dark:text-white">{p.title}</h3>
+                <p className="mt-2 font-nunito text-sm leading-relaxed text-tech-navy/60 dark:text-white/60">{p.sub}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
