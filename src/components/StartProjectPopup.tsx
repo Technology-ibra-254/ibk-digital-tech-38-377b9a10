@@ -61,7 +61,7 @@ const StartProjectPopup = () => {
 
   return (
     <div
-      className={`fixed inset-0 z-[500] flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] ${
+      className={`fixed inset-0 z-[500] flex items-center justify-center p-4 bg-black/55 ${
         closing ? "animate-out fade-out duration-200" : "animate-in fade-in duration-200"
       }`}
       onClick={close}
@@ -158,7 +158,7 @@ const StartProjectPopup = () => {
               Services You Can Sell
             </div>
             <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
-              <div className="bg-black/70 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-sm truncate">
+              <div className="bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-sm truncate">
                 {SLIDES[slide].name}
               </div>
               <div className="flex items-center gap-1">

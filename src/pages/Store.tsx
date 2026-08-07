@@ -106,14 +106,14 @@ const Store = () => {
                 ))}
                 <button
                   onClick={() => setAdIdx((i) => (i - 1 + ads.length) % ads.length)}
-                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
                   aria-label="Previous ad"
                 >
                   <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
                 </button>
                 <button
                   onClick={() => setAdIdx((i) => (i + 1) % ads.length)}
-                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
                   aria-label="Next ad"
                 >
                   <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
@@ -139,7 +139,7 @@ const Store = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search apps, websites and tools…"
-                  className="w-full pl-11 pr-4 py-3 bg-white/10 border border-white/15 rounded-lg text-white font-manrope text-sm placeholder:text-white/50 focus:outline-none focus:border-tech-yellow focus:bg-white/15 transition-colors backdrop-blur-sm"
+                  className="w-full pl-11 pr-4 py-3 bg-white/10 border border-white/15 rounded-lg text-white font-manrope text-sm placeholder:text-white/50 focus:outline-none focus:border-tech-yellow focus:bg-white/15 transition-colors"
                 />
               </div>
 
