@@ -3,8 +3,9 @@ import SubpageFooter from "@/components/SubpageFooter";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Calendar, Clock, MapPin, ArrowRight, CheckCircle2, ChevronLeft } from "lucide-react";
-import bookingHeroAsset from "@/assets/founder-booking-real.jpg.asset.json";
+import bookingHeroAsset from "@/assets/founder-booking-desk.jpg.asset.json";
 const bookingHero = bookingHeroAsset.url;
+
 
 const Booking = () => {
   useScrollReveal();
@@ -42,7 +43,7 @@ const Booking = () => {
 
           <div className="container mx-auto px-4 max-w-6xl py-10 md:py-14 relative">
             {/* Windows-style application window */}
-            <div className="rounded-md overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.45)] border border-white/15 bg-white/[0.03] backdrop-blur-[2px]">
+            <div className="rounded-md overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.45)] border border-white/15 bg-white/[0.03]">
               {/* Title bar */}
               <div className="flex items-center justify-between h-9 px-3 bg-gradient-to-b from-[#0000A3] to-[#000073] border-b border-black/40">
                 <div className="flex items-center gap-2 min-w-0">

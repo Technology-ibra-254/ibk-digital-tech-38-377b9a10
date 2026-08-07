@@ -64,7 +64,7 @@ const AboutSection = () => {
                     key={index}
                     className="flex items-start space-x-4 p-4 rounded-lg bg-card/50 border border-tech-violet/20 hover:border-tech-violet/40 transition-all duration-300 hover:bg-card/70"
                   >
-                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-tech-violet/10">
+                    <div className="inline-flex items-center justify-center w-10 h-10">
                       <IconComponent className="h-5 w-5 text-tech-violet" />
                     </div>
                     <div>

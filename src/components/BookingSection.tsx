@@ -68,7 +68,7 @@ const BookingSection = () => {
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-tech-accent/10 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
             <CardHeader className="relative">
               <div className="flex items-center space-x-3 mb-4">
-                <div className="p-3 rounded-lg bg-tech-accent/10">
+                <div className="p-1">
                   <Mail className="h-6 w-6 text-tech-accent" />
                 </div>
                 <div>

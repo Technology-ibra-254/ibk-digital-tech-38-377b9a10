@@ -92,10 +92,11 @@ const Navigation = () => {
                 className="h-12 md:h-14 w-auto object-contain dark:hidden"
               />
               <img
-                src="/lovable-uploads/ibk-logo-dark.png"
+                src="/lovable-uploads/ibk-logo-white.png"
                 alt="IBK Digital Tech"
                 className="h-12 md:h-14 w-auto object-contain hidden dark:block"
               />
+
             </div>
 
             {/* Desktop Navigation */}
@@ -120,26 +121,27 @@ const Navigation = () => {
 
             {/* Right controls */}
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl border border-black/10 dark:border-white/15 flex items-center justify-center">
+              <div className="w-11 h-11 border border-black/10 dark:border-white/15 flex items-center justify-center">
                 <ThemeToggle />
               </div>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-11 h-11 rounded-xl bg-tech-blue text-white flex items-center justify-center hover:bg-tech-blue/90 transition-colors"
+                className="w-11 h-11 bg-tech-blue text-white flex items-center justify-center hover:bg-tech-blue/90 transition-colors"
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
-                  <ChevronUp className="h-5 w-5" />
+                  <ChevronUp className="h-5 w-5" strokeWidth={2.75} />
                 ) : (
                   <div className="grid grid-cols-2 gap-[3px]">
-                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
-                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
-                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
-                    <span className="block w-2 h-2 bg-white rounded-[2px]" />
+                    <span className="block w-2 h-2 bg-white" />
+                    <span className="block w-2 h-2 bg-white" />
+                    <span className="block w-2 h-2 bg-white" />
+                    <span className="block w-2 h-2 bg-white" />
                   </div>
                 )}
               </button>
             </div>
+
           </div>
         </div>
       </nav>
