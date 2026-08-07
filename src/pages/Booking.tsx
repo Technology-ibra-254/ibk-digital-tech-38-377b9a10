@@ -3,8 +3,9 @@ import SubpageFooter from "@/components/SubpageFooter";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Calendar, Clock, MapPin, ArrowRight, CheckCircle2, ChevronLeft } from "lucide-react";
-import bookingHeroAsset from "@/assets/founder-booking-real.jpg.asset.json";
+import bookingHeroAsset from "@/assets/founder-booking-desk.jpg.asset.json";
 const bookingHero = bookingHeroAsset.url;
+
 
 const Booking = () => {
   useScrollReveal();
