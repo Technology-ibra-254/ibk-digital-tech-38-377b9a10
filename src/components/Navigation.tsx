@@ -27,8 +27,8 @@ const Navigation = () => {
   }
 
   const scrollToSection = (id: string) => {
-    if (window.location.pathname !== '/') {
-      navigate('/');
+    if (window.location.pathname !== '/home') {
+      navigate('/home');
       setTimeout(() => {
         const element = document.getElementById(id);
         if (element) {

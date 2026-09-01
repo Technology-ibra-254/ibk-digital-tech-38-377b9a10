@@ -269,7 +269,7 @@ const Apply = () => {
       {/* ===== Top bar ===== */}
       <header className="sticky top-0 z-50 h-14 bg-gradient-to-r from-[#0078D4] via-[#106EBE] to-[#005A9E] border-b border-black/30 shadow-lg">
         <div className="max-w-7xl mx-auto h-full px-4 flex items-center justify-between gap-3">
-          <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 bg-white/15 hover:bg-white/25 border border-white/25 rounded-sm text-xs font-bold transition">
+          <Link to="/home" className="inline-flex items-center gap-2 h-9 px-3 bg-white/15 hover:bg-white/25 border border-white/25 rounded-sm text-xs font-bold transition">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to site
           </Link>
           <div className="flex items-center gap-2 min-w-0">
