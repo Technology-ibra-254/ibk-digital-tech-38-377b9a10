@@ -15,7 +15,7 @@ const Booking = () => {
       {/* Compact top strip — replaces main site nav for a fully own layout */}
       <div className="fixed top-0 left-0 right-0 z-[200] bg-[#000073] text-white border-b-2 border-tech-yellow">
         <div className="container mx-auto px-4 h-12 flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-bold hover:text-tech-yellow transition-colors">
+          <Link to="/home" className="inline-flex items-center gap-1.5 text-sm font-bold hover:text-tech-yellow transition-colors">
             <ChevronLeft className="h-4 w-4" /> Home
           </Link>
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-tech-yellow">Book a Service</span>

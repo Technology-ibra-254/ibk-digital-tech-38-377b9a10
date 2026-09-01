@@ -43,7 +43,7 @@ const StoreHeader = ({ showBack = false }: StoreHeaderProps) => {
               Browse
             </Link>
             <Link
-              to="/"
+              to="/home"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-tech-yellow text-tech-navy hover:bg-white transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
