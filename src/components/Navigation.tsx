@@ -56,7 +56,7 @@ const Navigation = () => {
   };
 
   const menuItems = [
-    { label: "HOME", action: () => scrollToSection('home') },
+    { label: "HOME", action: () => handleNavigation('/home') },
     {
       label: "SERVICES",
       dropdown: [

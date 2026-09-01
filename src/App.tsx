@@ -15,6 +15,7 @@ import { NProgressProvider } from "./hooks/useNProgress";
 
 // Lazy load all pages
 const Index = React.lazy(() => import("./pages/Index"));
+const Landing = React.lazy(() => import("./pages/Landing"));
 const Streaming = React.lazy(() => import("./pages/Streaming"));
 
 const NotFound = React.lazy(() => import("./pages/NotFound"));
@@ -44,7 +45,8 @@ const AppContent = () => {
       <div>
         <React.Suspense fallback={null}>
           <Routes>
-            <Route path="/" element={<LazyPage><Index /></LazyPage>} />
+            <Route path="/" element={<LazyPage><Landing /></LazyPage>} />
+            <Route path="/home" element={<LazyPage><Index /></LazyPage>} />
             <Route path="/tools" element={<LazyPage><Tools /></LazyPage>} />
             <Route path="/services" element={<LazyPage><Services /></LazyPage>} />
             <Route path="/service/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />
