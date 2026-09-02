@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Navigation from "@/components/Navigation";
+import MsHero from "@/components/MsHero";
 
 import ToolsSection from "@/components/ToolsSection";
 import ServicesSection from "@/components/ServicesSection";
@@ -35,6 +36,7 @@ const Index = () => {
       <StartProjectPopup />
       
       <main className="pt-[9.75rem] md:pt-[7.25rem]">
+        <MsHero />
         {/* Services — soft warm canvas */}
         <section
           id="services"
