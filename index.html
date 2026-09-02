@@ -97,15 +97,17 @@
     </style>
     <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
     <script>
-      NProgress.configure({ 
-        showSpinner: false, 
-        minimum: 0.08,
-        easing: 'ease',
-        speed: 500,
-        trickle: true,
-        trickleSpeed: 200
+      document.addEventListener('DOMContentLoaded', function () {
+        NProgress.configure({
+          showSpinner: false,
+          minimum: 0.08,
+          easing: 'ease',
+          speed: 500,
+          trickle: true,
+          trickleSpeed: 200
+        });
+        NProgress.start();
       });
-      NProgress.start();
     </script>
   </head>
 
