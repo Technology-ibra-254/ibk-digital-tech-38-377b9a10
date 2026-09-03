@@ -122,13 +122,29 @@ const Landing = () => {
                 onClick={enter}
                 className="inline-flex items-center gap-2 font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white transition-colors"
               >
-                Scroll to enter
+                Tap to enter
                 <ChevronDown className="w-4 h-4 animate-bounce" strokeWidth={2.75} />
               </button>
             </div>
           </div>
+
+          {/* Sliding marquee of what's inside the site */}
+          <div className="bg-tech-red overflow-hidden">
+            <div className="flex w-max animate-marquee-rtl py-2.5">
+              {[...marqueeItems, ...marqueeItems].map((item, i) => (
+                <span
+                  key={`${item}-${i}`}
+                  className="flex items-center gap-3 px-5 font-poppins text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-white whitespace-nowrap"
+                >
+                  {item}
+                  <span className="w-1.5 h-1.5 bg-white" aria-hidden />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+
     </main>
   );
 };
