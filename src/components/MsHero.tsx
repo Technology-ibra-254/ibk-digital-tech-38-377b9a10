@@ -31,18 +31,26 @@ const slides: Slide[] = [
   {
     image: "/lovable-uploads/ecommerce-development-hero.jpg",
     title: "12+ projects shipped",
-    sub: "Construction, e-commerce, streaming, fintech and healthcare — explore the work we have delivered.",
+    sub: "School and college design, construction, e-commerce, streaming, fintech and healthcare — explore the work we have delivered.",
     cta: "View projects",
     action: "/store",
     panel: "from-[#f6e9e9] to-[#e7c9c9] dark:from-[#2a0f10] dark:to-[#160708]",
   },
   {
-    image: "/lovable-uploads/technical-support-hero.jpg",
+    image: "/lovable-uploads/agreement-hero-slide.jpg",
     title: "Clear terms. Honest work.",
-    sub: "Scope, timelines, deliverables and ownership — written in plain language before we start.",
+    sub: "Scope, timelines, deliverables and ownership — written in plain language and signed before we start.",
     cta: "View our terms",
     action: "/terms-of-service",
     panel: "from-[#eef3ea] to-[#d5e2cd] dark:from-[#101a0f] dark:to-[#070d07]",
+  },
+  {
+    image: "/lovable-uploads/ibk-badge-hero.jpg",
+    title: "The engineers behind the work",
+    sub: "Led by K. Ibrahim — full-stack engineering and HCI design, backed by 24/7 support and a sub-10-minute response.",
+    cta: "View our profile",
+    action: "/profile",
+    panel: "from-[#f4efe4] to-[#e2d6bd] dark:from-[#1c1608] dark:to-[#0d0a04]",
   },
 ];
 
