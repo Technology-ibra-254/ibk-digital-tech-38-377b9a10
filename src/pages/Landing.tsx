@@ -8,6 +8,19 @@ const trust = [
   { icon: ShieldCheck, title: "Secure & Reliable" },
 ];
 
+const marqueeItems = [
+  "Website Development",
+  "Mobile App Development",
+  "E-Commerce Stores",
+  "Branding & Graphic Design",
+  "Streaming Platforms",
+  "Technical Support 24/7",
+  "Online Government Services",
+  "CV & Resume Design",
+  "12+ Projects Shipped",
+  "Coast, Kenya — Delivered Worldwide",
+];
+
 const Landing = () => {
   const [leaving, setLeaving] = React.useState(false);
   const navigate = useNavigate();
@@ -20,33 +33,6 @@ const Landing = () => {
     });
   }, [navigate]);
 
-  // Any scroll gesture fades the landing page into the homepage
-  React.useEffect(() => {
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) > 4) enter();
-    };
-    let startY = 0;
-    const onTouchStart = (e: TouchEvent) => {
-      startY = e.touches[0].clientY;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (Math.abs(e.touches[0].clientY - startY) > 24) enter();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (["ArrowDown", "ArrowUp", "PageDown", "Space", " "].includes(e.key)) enter();
-    };
-    window.addEventListener("wheel", onWheel, { passive: true });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: true });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [enter]);
-
   return (
     <main
       className={`bg-[#050d1a] text-white h-screen overflow-hidden transition-opacity duration-700 ${
@@ -58,12 +44,13 @@ const Landing = () => {
         <img
           src="/lovable-uploads/welcome-hero.jpg"
           alt="Welcome to iBK Digital Tech — K. Ibrahim presenting the iBK Digital Tech logo"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[70%_top] sm:object-center"
           loading="eager"
         />
         {/* Legibility scrims */}
         <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#03080f]/85 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-[#050d1a] via-[#050d1a]/85 to-transparent" />
+
 
         <header className="absolute inset-x-0 top-0 px-5 sm:px-10 lg:px-16 pt-6 flex items-center justify-between">
           <img
@@ -135,13 +122,29 @@ const Landing = () => {
                 onClick={enter}
                 className="inline-flex items-center gap-2 font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white transition-colors"
               >
-                Scroll to enter
+                Tap to enter
                 <ChevronDown className="w-4 h-4 animate-bounce" strokeWidth={2.75} />
               </button>
             </div>
           </div>
+
+          {/* Sliding marquee of what's inside the site */}
+          <div className="bg-tech-red overflow-hidden">
+            <div className="flex w-max animate-marquee-rtl py-2.5">
+              {[...marqueeItems, ...marqueeItems].map((item, i) => (
+                <span
+                  key={`${item}-${i}`}
+                  className="flex items-center gap-3 px-5 font-poppins text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-white whitespace-nowrap"
+                >
+                  {item}
+                  <span className="w-1.5 h-1.5 bg-white" aria-hidden />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+
     </main>
   );
 };
