@@ -56,23 +56,23 @@ const Landing = () => {
               engineered from Coast, Kenya, delivered worldwide.
             </p>
 
-            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-3 md:mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
               <button
                 onClick={enter}
-                className="w-[16rem] max-w-full inline-flex items-center justify-center gap-3 bg-tech-red px-8 py-4 font-poppins text-base font-bold text-white hover:opacity-90 transition-opacity"
+                className="w-[16rem] max-w-full inline-flex items-center justify-center gap-3 bg-tech-red px-8 py-3 md:py-4 font-poppins text-base font-bold text-white hover:opacity-90 transition-opacity"
               >
                 Enter website
                 <ArrowRight className="w-5 h-5" strokeWidth={2.75} />
               </button>
               <button
                 onClick={() => navigate("/booking")}
-                className="w-[16rem] max-w-full inline-flex items-center justify-center bg-white border-2 border-[#0a1628] px-8 py-4 font-poppins text-base font-bold text-[#0a1628] hover:bg-[#0a1628] hover:text-white transition-colors"
+                className="w-[16rem] max-w-full inline-flex items-center justify-center bg-white border-2 border-[#0a1628] px-8 py-3 md:py-4 font-poppins text-base font-bold text-[#0a1628] hover:bg-[#0a1628] hover:text-white transition-colors"
               >
                 Start a project
               </button>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 max-w-lg">
+            <div className="mt-3 md:mt-6 flex flex-wrap gap-x-6 gap-y-2 max-w-lg">
               {trust.map((t) => (
                 <div key={t.title} className="flex items-center gap-2">
                   <t.icon className="w-5 h-5 text-tech-red shrink-0" strokeWidth={2.75} />
@@ -81,7 +81,7 @@ const Landing = () => {
               ))}
             </div>
 
-            <div className="mt-6 flex justify-center sm:justify-start">
+            <div className="mt-2 md:mt-6 flex justify-center sm:justify-start">
               <button
                 onClick={enter}
                 className="inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-[0.2em] text-[#0a1628] hover:text-tech-red transition-colors"
