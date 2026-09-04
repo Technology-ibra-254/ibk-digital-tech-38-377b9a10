@@ -26,31 +26,33 @@ const Landing = () => {
         leaving ? "opacity-0" : "opacity-100"
       }`}
     >
-      <section className="relative h-screen overflow-hidden">
-        {/* Welcome picture — full-screen background */}
-        <img
-          src="/lovable-uploads/welcome-hero.jpg"
-          alt="Welcome to iBK Digital Tech — K. Ibrahim presenting the iBK Digital Tech logo"
-          className="absolute inset-0 w-full h-full object-cover object-top"
-          loading="eager"
-        />
-        {/* Light legibility scrim so black copy reads over the wall */}
-        <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-white via-white/85 to-transparent" />
-        <div className="absolute inset-y-0 left-0 w-[72%] bg-gradient-to-r from-white/90 via-white/45 to-transparent sm:from-white/70 sm:via-white/20" />
+      <section className="relative h-screen overflow-hidden flex flex-col md:block">
+        {/* Welcome picture — full-bleed on desktop, top panel on mobile */}
+        <div className="relative w-full h-[56%] md:h-full shrink-0 overflow-hidden">
+          <img
+            src="/lovable-uploads/welcome-hero.jpg"
+            alt="Welcome to iBK Digital Tech — K. Ibrahim presenting the iBK Digital Tech logo"
+            className="absolute inset-0 w-full h-full object-cover object-top"
+            loading="eager"
+          />
+          {/* Light legibility scrims — desktop only */}
+          <div className="hidden md:block absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-white via-white/85 to-transparent" />
+          <div className="hidden md:block absolute inset-y-0 left-0 w-[72%] bg-gradient-to-r from-white/90 via-white/45 to-transparent sm:from-white/70 sm:via-white/20" />
+        </div>
 
-        {/* Copy — overlaid on the background */}
-        <div className="absolute inset-x-0 bottom-0">
-          <div className="px-6 sm:px-10 lg:px-16 pb-6 md:pb-10 max-w-6xl mx-auto w-full">
-            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight text-[#0a1628] max-w-[16ch]">
+        {/* Copy — solid panel below the photo on mobile, overlaid on desktop */}
+        <div className="relative bg-white flex-1 md:flex-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent">
+          <div className="px-6 sm:px-10 lg:px-16 pb-4 md:pb-10 pt-5 md:pt-0 max-w-6xl mx-auto w-full">
+            <h1 className="font-syne text-3xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight text-[#0a1628] max-w-[16ch]">
               Welcome to
               <br />
               iBK Digital Tech
             </h1>
 
-            <p className="font-nunito text-lg sm:text-xl md:text-2xl mt-4 font-semibold text-[#0a1628] max-w-[22ch] sm:max-w-2xl leading-snug">
+            <p className="font-nunito text-base sm:text-xl md:text-2xl mt-2 md:mt-4 font-semibold text-[#0a1628] max-w-[22ch] sm:max-w-2xl leading-snug">
               Websites, mobile apps, branding and tech support — engineered...
             </p>
-            <p className="font-nunito text-sm sm:text-base mt-2 text-[#0a1628]/80 max-w-2xl">
+            <p className="font-nunito text-xs sm:text-base mt-1 md:mt-2 text-[#0a1628]/80 max-w-2xl">
               engineered from Coast, Kenya, delivered worldwide.
             </p>
 
