@@ -31,7 +31,7 @@ const Landing = () => {
         <img
           src="/lovable-uploads/welcome-hero.jpg"
           alt="Welcome to iBK Digital Tech — K. Ibrahim presenting the iBK Digital Tech logo"
-          className="absolute inset-0 w-full h-full object-cover object-[78%_top] sm:object-center"
+          className="absolute inset-0 w-full h-full object-cover object-top"
           loading="eager"
         />
         {/* Light legibility scrim so black copy reads over the wall */}
