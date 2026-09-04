@@ -8,19 +8,6 @@ const trust = [
   { icon: ShieldCheck, title: "Secure & Reliable" },
 ];
 
-const marqueeItems = [
-  "Website Development",
-  "Mobile App Development",
-  "E-Commerce Stores",
-  "Branding & Graphic Design",
-  "Streaming Platforms",
-  "Technical Support 24/7",
-  "Online Government Services",
-  "CV & Resume Design",
-  "12+ Projects Shipped",
-  "Coast, Kenya — Delivered Worldwide",
-];
-
 const Landing = () => {
   const [leaving, setLeaving] = React.useState(false);
   const navigate = useNavigate();
@@ -35,116 +22,75 @@ const Landing = () => {
 
   return (
     <main
-      className={`bg-[#050d1a] text-white h-screen overflow-hidden transition-opacity duration-700 ${
+      className={`bg-white h-screen overflow-hidden transition-opacity duration-700 ${
         leaving ? "opacity-0" : "opacity-100"
       }`}
     >
       <section className="relative h-screen overflow-hidden">
-        {/* Welcome picture — full-screen background, no sliding */}
+        {/* Welcome picture — full-screen background */}
         <img
           src="/lovable-uploads/welcome-hero.jpg"
           alt="Welcome to iBK Digital Tech — K. Ibrahim presenting the iBK Digital Tech logo"
           className="absolute inset-0 w-full h-full object-cover object-[78%_top] sm:object-center"
           loading="eager"
         />
-        {/* Legibility scrims */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#03080f]/85 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-[#050d1a] via-[#050d1a]/85 to-transparent" />
-
-
-        <header className="absolute inset-x-0 top-0 px-5 sm:px-10 lg:px-16 pt-6 flex items-center justify-between">
-          <img
-            src="/lovable-uploads/ibk-logo-white.png"
-            alt="iBK Digital Tech"
-            className="h-12 md:h-14 w-auto object-contain"
-          />
-          <button
-            onClick={enter}
-            className="hidden sm:inline-flex items-center gap-2 bg-white px-5 py-2.5 font-poppins text-xs font-bold uppercase tracking-[0.14em] text-[#050d1a] hover:bg-white/90 transition-colors"
-          >
-            Skip intro
-          </button>
-        </header>
+        {/* Light legibility scrim so black copy reads over the wall */}
+        <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-white via-white/85 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-[72%] bg-gradient-to-r from-white/90 via-white/45 to-transparent sm:from-white/70 sm:via-white/20" />
 
         {/* Copy — overlaid on the background */}
         <div className="absolute inset-x-0 bottom-0">
-          <div className="px-5 sm:px-10 lg:px-16 pt-6 pb-5 md:pt-8 md:pb-6 max-w-6xl mx-auto w-full">
-            <div className="inline-flex items-center gap-3 mb-3 md:mb-4">
-              <span className="grid grid-cols-2 gap-[3px]" aria-hidden>
-                <span className="w-2.5 h-2.5 bg-tech-red" />
-                <span className="w-2.5 h-2.5 bg-tech-red" />
-                <span className="w-2.5 h-2.5 bg-tech-red" />
-                <span className="w-2.5 h-2.5 bg-tech-red" />
-              </span>
-              <span className="bg-tech-red px-4 py-1.5 font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-                Welcome
-              </span>
-            </div>
-
-            <h1 className="font-syne text-3xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight">
+          <div className="px-6 sm:px-10 lg:px-16 pb-6 md:pb-10 max-w-6xl mx-auto w-full">
+            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight text-[#0a1628] max-w-[16ch]">
               Welcome to
               <br />
               iBK Digital Tech
-              <span className="text-tech-red">.</span>
             </h1>
 
-            <p className="font-nunito text-sm sm:text-base md:text-lg mt-3 md:mt-4 text-white/80 max-w-2xl leading-relaxed">
-              Websites, mobile apps, branding and tech support — engineered from Coast, Kenya, delivered worldwide.
+            <p className="font-nunito text-lg sm:text-xl md:text-2xl mt-4 font-semibold text-[#0a1628] max-w-[22ch] sm:max-w-2xl leading-snug">
+              Websites, mobile apps, branding and tech support — engineered...
+            </p>
+            <p className="font-nunito text-sm sm:text-base mt-2 text-[#0a1628]/80 max-w-2xl">
+              engineered from Coast, Kenya, delivered worldwide.
             </p>
 
-            <div className="mt-5 md:mt-6 flex flex-wrap items-center gap-3 md:gap-4">
+            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
               <button
                 onClick={enter}
-                className="inline-flex items-center gap-3 bg-tech-red px-7 md:px-8 py-3.5 md:py-4 font-poppins text-sm md:text-base font-semibold text-white hover:opacity-90 transition-opacity"
+                className="w-[16rem] max-w-full inline-flex items-center justify-center gap-3 bg-tech-red px-8 py-4 font-poppins text-base font-bold text-white hover:opacity-90 transition-opacity"
               >
                 Enter website
-                <ArrowRight className="w-4 h-4" strokeWidth={2.75} />
+                <ArrowRight className="w-5 h-5" strokeWidth={2.75} />
               </button>
               <button
                 onClick={() => navigate("/booking")}
-                className="inline-flex items-center gap-3 bg-white px-7 md:px-8 py-3.5 md:py-4 font-poppins text-sm md:text-base font-semibold text-[#050d1a] hover:bg-white/90 transition-colors"
+                className="w-[16rem] max-w-full inline-flex items-center justify-center bg-white border-2 border-[#0a1628] px-8 py-4 font-poppins text-base font-bold text-[#0a1628] hover:bg-[#0a1628] hover:text-white transition-colors"
               >
                 Start a project
               </button>
             </div>
 
-            <div className="mt-5 md:mt-7 flex flex-wrap items-center justify-between gap-3 md:gap-4">
-              <div className="flex flex-wrap gap-x-6 md:gap-x-8 gap-y-2 md:gap-y-3">
-                {trust.map((t) => (
-                  <div key={t.title} className="flex items-center gap-2 md:gap-3">
-                    <t.icon className="w-5 h-5 md:w-6 md:h-6 text-tech-red shrink-0" strokeWidth={2.5} />
-                    <span className="font-poppins text-xs md:text-sm font-semibold text-white">{t.title}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 max-w-lg">
+              {trust.map((t) => (
+                <div key={t.title} className="flex items-center gap-2">
+                  <t.icon className="w-5 h-5 text-tech-red shrink-0" strokeWidth={2.75} />
+                  <span className="font-poppins text-sm font-bold text-[#0a1628]">{t.title}</span>
+                </div>
+              ))}
+            </div>
 
+            <div className="mt-6 flex justify-center sm:justify-start">
               <button
                 onClick={enter}
-                className="inline-flex items-center gap-2 font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-[0.2em] text-[#0a1628] hover:text-tech-red transition-colors"
               >
                 Tap to enter
                 <ChevronDown className="w-4 h-4 animate-bounce" strokeWidth={2.75} />
               </button>
             </div>
           </div>
-
-          {/* Sliding marquee of what's inside the site */}
-          <div className="bg-tech-red overflow-hidden">
-            <div className="flex w-max animate-marquee-rtl py-2.5">
-              {[...marqueeItems, ...marqueeItems].map((item, i) => (
-                <span
-                  key={`${item}-${i}`}
-                  className="flex items-center gap-3 px-5 font-poppins text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-white whitespace-nowrap"
-                >
-                  {item}
-                  <span className="w-1.5 h-1.5 bg-white" aria-hidden />
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
-
     </main>
   );
 };
