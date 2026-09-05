@@ -32,7 +32,7 @@ const Landing = () => {
           <img
             src="/lovable-uploads/welcome-hero.jpg"
             alt="K. Ibrahim of iBK Digital Tech holding a laptop at the iBK Digital Tech offices"
-            className="absolute inset-0 w-full h-full object-cover object-top md:h-[115%] md:-translate-y-[7%]"
+            className="absolute inset-0 w-full h-full object-cover object-top md:h-[125%] md:-translate-y-[14%]"
             loading="eager"
           />
           {/* Dark blue overlay */}
