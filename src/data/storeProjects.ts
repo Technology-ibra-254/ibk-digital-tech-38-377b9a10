@@ -9,7 +9,7 @@ const iblixSs1 = { url: "/lovable-uploads/iblix-ss1.png" };
 const iblixSs2 = { url: "/lovable-uploads/iblix-ss2.png" };
 const iblixSs3 = { url: "/lovable-uploads/iblix-ss3.png" };
 const iblixSs4 = { url: "/lovable-uploads/iblix-ss4.png" };
-import iblixApk from "@/assets/iblix-app-v2.apk.asset.json";
+import iblixApk from "@/assets/iblix-app-v3.apk.asset.json";
 
 export type StoreProject = {
   id: string;
