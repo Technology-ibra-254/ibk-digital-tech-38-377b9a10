@@ -173,19 +173,36 @@ const ApkDownloadModal = ({
     };
   }, [blobUrl]);
 
-  // Auto-open the Android install dialog as soon as the file is ready
+  // Auto-open the Android install dialog as soon as the file is ready.
+  // A blob URL with the APK MIME type lets Android Chrome route it straight
+  // to the package installer instead of only saving it to Downloads.
   useEffect(() => {
     if (status !== "ready" || saved) return;
-    const href = blobUrl || directUrl || url;
-    if (!href) return;
     const t = setTimeout(() => {
-      const a = document.createElement("a");
-      a.href = href;
-      a.download = filename;
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      if (blobUrl) {
+        // Prefer opening the local blob — this triggers the install/update prompt.
+        const newWindow = window.open(blobUrl, "_blank");
+        if (!newWindow) {
+          // Pop-up blocked or unsupported: fall back to a regular download.
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = filename;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      } else {
+        const href = directUrl || url;
+        if (!href) return;
+        const a = document.createElement("a");
+        a.href = href;
+        a.download = filename;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
       setSaved(true);
       toast.success("Opening Android installer…");
     }, 400);
@@ -202,9 +219,19 @@ const ApkDownloadModal = ({
     onClose();
   };
 
-  // User-gesture save — reliable on mobile browsers (unlike auto-click)
+  // User-gesture install — try to open the APK installer first, then fall
+  // back to a plain download if the browser blocks the open.
   const handleInstall = () => {
     const href = blobUrl || directUrl || url;
+    if (!href) return;
+    if (blobUrl) {
+      const newWindow = window.open(blobUrl, "_blank");
+      if (newWindow) {
+        setSaved(true);
+        toast.success("Opening Android installer…");
+        return;
+      }
+    }
     const a = document.createElement("a");
     a.href = href;
     a.download = filename;
@@ -213,7 +240,7 @@ const ApkDownloadModal = ({
     a.click();
     a.remove();
     setSaved(true);
-    toast.success("Opening Android installer…");
+    toast.success("Saved APK — open it from your downloads to install");
   };
 
   return (
