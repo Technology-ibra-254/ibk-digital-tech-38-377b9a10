@@ -4,8 +4,8 @@ import { ArrowRight, UsersRound, Timer, ShieldCheck, ChevronDown } from "lucide-
 
 const trust = [
   { icon: UsersRound, title: "Expert Engineers" },
-  { icon: Timer, title: "On-Time Delivery" },
   { icon: ShieldCheck, title: "Secure & Reliable" },
+  { icon: Timer, title: "On-Time Delivery" },
 ];
 
 const Landing = () => {
@@ -26,69 +26,73 @@ const Landing = () => {
         leaving ? "opacity-0" : "opacity-100"
       }`}
     >
-      <section className="relative h-screen overflow-hidden flex flex-col">
-        {/* Welcome picture — full-bleed */}
-        <div className="relative w-full h-[52%] md:h-full shrink-0 overflow-hidden">
+      <section className="relative h-screen overflow-hidden">
+        {/* Welcome picture — full-bleed on all screens; lifted up on desktop so head-to-centre shows */}
+        <div className="absolute inset-0 overflow-hidden">
           <img
             src="/lovable-uploads/welcome-hero.jpg"
-            alt="K. Ibrahim of iBK Digital Tech working on a laptop at the iBK Digital Tech offices"
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            alt="K. Ibrahim of iBK Digital Tech holding a laptop at the iBK Digital Tech offices"
+            className="absolute inset-0 w-full h-full object-cover object-top md:h-[125%] md:-translate-y-[14%]"
             loading="eager"
           />
-          {/* Dark blue overlay — strong on desktop, light on mobile panel */}
-          <div className="absolute inset-0 bg-[#0a1628]/25 md:bg-[#0a1628]/60" />
-          <div className="hidden md:block absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#0a1628] via-[#0a1628]/40 to-transparent" />
-          <div className="hidden md:block absolute inset-y-0 left-0 w-[70%] bg-gradient-to-r from-[#0a1628]/80 via-[#0a1628]/30 to-transparent" />
+          {/* Dark blue overlay */}
+          <div className="absolute inset-0 bg-[#0a1628]/70" />
+          <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-[#0a1628] via-[#0a1628]/50 to-transparent" />
         </div>
 
-        {/* Copy — white panel on mobile, overlaid on desktop */}
-        <div className="relative bg-white flex-1 md:flex-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent">
-          <div className="px-6 sm:px-10 lg:px-16 pb-4 md:pb-12 pt-6 md:pt-0 max-w-6xl mx-auto w-full">
-            <p className="hidden md:block font-poppins text-xs font-bold uppercase tracking-[0.25em] text-tech-yellow mb-4">
-              iBK Digital Tech — Coast, Kenya
-            </p>
-            <h1 className="font-syne text-3xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight text-[#0a1628] md:text-white max-w-[16ch]">
+        {/* Copy — overlaid at the bottom on all screens */}
+        <div className="absolute inset-x-0 bottom-0">
+          <div className="px-6 sm:px-10 lg:px-16 pb-8 md:pb-12 max-w-6xl mx-auto w-full">
+            <p className="font-poppins text-xs font-bold uppercase tracking-[0.25em] text-tech-red mb-3 md:mb-4 flex items-center gap-2">
+              <span className="inline-block w-2 h-2 bg-tech-red" />
               Welcome to
-              <br />
+            </p>
+            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight text-white max-w-[16ch]">
               iBK Digital Tech
             </h1>
 
-            <p className="font-nunito text-base sm:text-xl md:text-2xl mt-2 md:mt-4 font-semibold text-[#0a1628] md:text-white max-w-[22ch] sm:max-w-2xl leading-snug">
-              Websites, mobile apps, branding and tech support —
+            <p className="font-nunito text-lg sm:text-xl md:text-2xl mt-3 font-semibold text-white max-w-[22ch] sm:max-w-2xl leading-snug">
+              Websites, mobile apps, branding and tech support
             </p>
-            <p className="font-nunito text-xs sm:text-base mt-1 md:mt-2 text-[#0a1628]/80 md:text-white/80 max-w-2xl">
-              engineered from Coast, Kenya, delivered worldwide.
+            <div className="w-8 h-px bg-white/60 my-3" />
+            <p className="font-nunito text-sm sm:text-base text-white/80 max-w-2xl">
+              Engineered from the Coast of Kenya, delivered worldwide.
             </p>
 
-            <div className="mt-4 md:mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-6 md:mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4 max-w-md sm:max-w-none">
               <button
                 onClick={enter}
-                className="w-[16rem] max-w-full inline-flex items-center justify-center gap-3 bg-tech-red px-8 py-3 md:py-4 font-poppins text-base font-bold text-white hover:opacity-90 transition-opacity"
+                className="sm:w-[16rem] inline-flex items-center justify-center gap-3 bg-tech-red px-8 py-4 font-poppins text-base font-bold text-white hover:opacity-90 transition-opacity"
               >
-                Enter website
+                Explore Our Services
                 <ArrowRight className="w-5 h-5" strokeWidth={2.75} />
               </button>
               <button
                 onClick={() => navigate("/booking")}
-                className="w-[16rem] max-w-full inline-flex items-center justify-center bg-white border-2 border-[#0a1628] md:border-white px-8 py-3 md:py-4 font-poppins text-base font-bold text-[#0a1628] hover:bg-[#0a1628] hover:text-white transition-colors"
+                className="sm:w-[16rem] inline-flex items-center justify-center border-2 border-white px-8 py-4 font-poppins text-base font-bold text-white hover:bg-white hover:text-[#0a1628] transition-colors"
               >
-                Start a project
+                Start a Project
               </button>
             </div>
 
-            <div className="mt-4 md:mt-8 flex flex-wrap gap-x-6 gap-y-2 max-w-lg">
-              {trust.map((t) => (
-                <div key={t.title} className="flex items-center gap-2">
-                  <t.icon className="w-5 h-5 text-tech-red md:text-tech-yellow shrink-0" strokeWidth={2.75} />
-                  <span className="font-poppins text-sm font-bold text-[#0a1628] md:text-white">{t.title}</span>
+            <div className="mt-6 md:mt-8 bg-white/5 border border-white/10 px-4 py-4 grid grid-cols-3 max-w-lg">
+              {trust.map((t, i) => (
+                <div
+                  key={t.title}
+                  className={`flex flex-col items-center gap-2 text-center ${
+                    i > 0 ? "border-l border-white/15" : ""
+                  }`}
+                >
+                  <t.icon className="w-6 h-6 text-tech-red shrink-0" strokeWidth={2.75} />
+                  <span className="font-poppins text-xs font-bold text-white leading-tight">{t.title}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-3 md:mt-8 flex justify-center sm:justify-start">
+            <div className="mt-5 md:mt-8 flex justify-center">
               <button
                 onClick={enter}
-                className="inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-[0.2em] text-[#0a1628] md:text-white/80 hover:text-tech-red md:hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-[0.25em] text-white/80 hover:text-white transition-colors"
               >
                 Tap to enter
                 <ChevronDown className="w-4 h-4 animate-bounce" strokeWidth={2.75} />
