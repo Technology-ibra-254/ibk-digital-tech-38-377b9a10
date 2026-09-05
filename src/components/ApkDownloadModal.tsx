@@ -219,9 +219,19 @@ const ApkDownloadModal = ({
     onClose();
   };
 
-  // User-gesture save — reliable on mobile browsers (unlike auto-click)
+  // User-gesture install — try to open the APK installer first, then fall
+  // back to a plain download if the browser blocks the open.
   const handleInstall = () => {
     const href = blobUrl || directUrl || url;
+    if (!href) return;
+    if (blobUrl) {
+      const newWindow = window.open(blobUrl, "_blank");
+      if (newWindow) {
+        setSaved(true);
+        toast.success("Opening Android installer…");
+        return;
+      }
+    }
     const a = document.createElement("a");
     a.href = href;
     a.download = filename;
@@ -230,7 +240,7 @@ const ApkDownloadModal = ({
     a.click();
     a.remove();
     setSaved(true);
-    toast.success("Opening Android installer…");
+    toast.success("Saved APK — open it from your downloads to install");
   };
 
   return (
