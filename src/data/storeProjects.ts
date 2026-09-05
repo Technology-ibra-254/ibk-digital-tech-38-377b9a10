@@ -244,7 +244,7 @@ export const storeProjects: StoreProject[] = [
     reviews: '—',
     size: 'App',
     type: 'app',
-    icon: iblixLogo.url,
+    icon: '/lovable-uploads/iblix-logo-new.jpg',
     banner: iblixLogo.url,
     shortDescription: 'Movie streaming & discovery.',
     description:
