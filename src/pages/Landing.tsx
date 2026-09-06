@@ -83,9 +83,9 @@ const Landing = () => {
   const enter = () => navigate("/home");
 
   return (
-    <main className="bg-[#0a1628] text-white">
+    <main className="bg-white text-[#0a1628]">
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen flex flex-col overflow-hidden">
+      <section className="relative min-h-screen flex flex-col overflow-hidden text-white">
         <div className="absolute inset-0">
           <img
             src="/lovable-uploads/welcome-hero.jpg"
@@ -200,20 +200,20 @@ const Landing = () => {
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0a1628]/10 border border-[#0a1628]/10">
             {services.map((s) => (
               <button
                 key={s.title}
                 onClick={() => navigate(s.path)}
-                className="landing-reveal group relative bg-[#0d1c33] p-6 text-left hover:bg-[#122544] transition-colors"
+                className="landing-reveal group relative bg-white p-6 text-left hover:bg-[#f8fafc] transition-colors"
               >
                 <span className={`absolute top-0 left-0 w-full h-1 ${s.bar}`} />
-                <s.icon className="w-8 h-8 text-white" strokeWidth={2} />
-                <h3 className="font-poppins text-base font-bold mt-4 text-white group-hover:text-tech-yellow transition-colors">
+                <s.icon className="w-8 h-8 text-[#0a1628]" strokeWidth={2} />
+                <h3 className="font-poppins text-base font-bold mt-4 text-[#0a1628] group-hover:text-tech-red transition-colors">
                   {s.title}
                 </h3>
-                <p className="font-nunito text-sm text-white/70 mt-2 leading-relaxed">{s.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-white/60 group-hover:text-white transition-colors">
+                <p className="font-nunito text-sm text-[#0a1628]/70 mt-2 leading-relaxed">{s.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-[#0a1628]/60 group-hover:text-tech-red transition-colors">
                   Learn more <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </button>
@@ -223,15 +223,15 @@ const Landing = () => {
       </section>
 
       {/* ================= STATS ================= */}
-      <section id="landing-work" className="border-y border-white/10 bg-[#0d1c33]">
+      <section id="landing-work" className="border-y border-[#0a1628]/10 bg-[#f8fafc]">
         <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
             <div
               key={s.label}
-              className={`landing-reveal px-6 py-10 text-center ${i > 0 ? "border-l border-white/10" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-white/10" : ""} ${i === 2 ? "max-lg:border-l-0" : ""}`}
+              className={`landing-reveal px-6 py-10 text-center ${i > 0 ? "border-l border-[#0a1628]/10" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-[#0a1628]/10" : ""} ${i === 2 ? "max-lg:border-l-0" : ""}`}
             >
-              <p className={`font-syne text-3xl md:text-4xl font-black ${s.color}`}>{s.value}</p>
-              <p className="font-poppins text-xs font-bold uppercase tracking-wider text-white/70 mt-2">{s.label}</p>
+              <p className={`font-syne text-3xl md:text-4xl font-black ${s.color === "text-white" ? "text-tech-navy" : s.color}`}>{s.value}</p>
+              <p className="font-poppins text-xs font-bold uppercase tracking-wider text-[#0a1628]/60 mt-2">{s.label}</p>
             </div>
           ))}
         </div>
@@ -252,13 +252,13 @@ const Landing = () => {
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {testimonials.map((t) => (
-              <figure key={t.name} className="landing-reveal bg-white/5 border border-white/10 p-8">
+              <figure key={t.name} className="landing-reveal bg-white border border-[#0a1628]/10 p-8">
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-tech-yellow text-tech-yellow" />
                   ))}
                 </div>
-                <blockquote className="font-nunito text-base md:text-lg text-white/85 leading-relaxed">
+                <blockquote className="font-nunito text-base md:text-lg text-[#0a1628]/85 leading-relaxed">
                   "{t.quote}"
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
@@ -266,8 +266,8 @@ const Landing = () => {
                     {t.name.charAt(0)}
                   </span>
                   <span>
-                    <span className="block font-poppins text-sm font-bold text-white">{t.name}</span>
-                    <span className="block font-nunito text-xs text-white/60">{t.role}</span>
+                    <span className="block font-poppins text-sm font-bold text-[#0a1628]">{t.name}</span>
+                    <span className="block font-nunito text-xs text-[#0a1628]/60">{t.role}</span>
                   </span>
                 </figcaption>
               </figure>
@@ -284,7 +284,7 @@ const Landing = () => {
             </button>
             <button
               onClick={enter}
-              className="inline-flex items-center justify-center gap-3 border-2 border-white/30 px-8 py-4 font-poppins text-sm font-bold text-white hover:border-white transition-colors"
+              className="inline-flex items-center justify-center gap-3 border-2 border-[#0a1628]/30 px-8 py-4 font-poppins text-sm font-bold text-[#0a1628] hover:border-[#0a1628] transition-colors"
             >
               Enter Full Website
             </button>
@@ -293,7 +293,7 @@ const Landing = () => {
       </section>
 
       {/* ================= CONTACT CTA ================= */}
-      <section id="landing-contact" className="bg-tech-navy border-t border-white/10">
+      <section id="landing-contact" className="bg-[#f8fafc] border-t border-[#0a1628]/10">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-16 md:py-20">
           <div className="landing-reveal grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
@@ -304,18 +304,18 @@ const Landing = () => {
               <h2 className="font-syne text-3xl sm:text-4xl font-black tracking-tight">
                 Ready to start your project?
               </h2>
-              <p className="font-nunito text-white/80 mt-4 max-w-md leading-relaxed">
+              <p className="font-nunito text-[#0a1628]/80 mt-4 max-w-md leading-relaxed">
                 Tell us what you're building — we respond in under 10 minutes, 24/7.
               </p>
               <div className="mt-6 space-y-3">
-                <a href="tel:+254757033657" className="flex items-center gap-3 font-poppins text-sm font-bold text-white/90 hover:text-tech-yellow transition-colors">
+                <a href="tel:+254757033657" className="flex items-center gap-3 font-poppins text-sm font-bold text-[#0a1628]/90 hover:text-tech-red transition-colors">
                   <Phone className="w-4 h-4 text-tech-red" /> +254 757 033657
                 </a>
-                <a href="mailto:ibrahktech@gmail.com" className="flex items-center gap-3 font-poppins text-sm font-bold text-white/90 hover:text-tech-yellow transition-colors">
+                <a href="mailto:ibrahktech@gmail.com" className="flex items-center gap-3 font-poppins text-sm font-bold text-[#0a1628]/90 hover:text-tech-red transition-colors">
                   <Mail className="w-4 h-4 text-tech-yellow" /> ibrahktech@gmail.com
                 </a>
-                <p className="flex items-center gap-3 font-poppins text-sm font-bold text-white/90">
-                  <MapPin className="w-4 h-4 text-white" /> Coast, Kenya
+                <p className="flex items-center gap-3 font-poppins text-sm font-bold text-[#0a1628]/90">
+                  <MapPin className="w-4 h-4 text-tech-navy" /> Coast, Kenya
                 </p>
               </div>
             </div>
@@ -342,7 +342,7 @@ const Landing = () => {
       </section>
 
       {/* Mini footer strip */}
-      <div className="bg-[#060d1a] border-t border-white/10">
+      <div className="bg-[#0a1628] border-t border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-poppins text-xs text-white/50">
             © {new Date().getFullYear()} iBK Digital Tech — Coast, Kenya
