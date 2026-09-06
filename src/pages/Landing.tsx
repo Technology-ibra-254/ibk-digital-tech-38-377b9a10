@@ -46,7 +46,7 @@ const services = [
 const stats = [
   { value: "12+", label: "Projects shipped", color: "text-tech-red" },
   { value: "24/7", label: "Tech support", color: "text-tech-yellow" },
-  { value: "<10 min", label: "Response time", color: "text-tech-navy" },
+  { value: "<10 min", label: "Response time", color: "text-white" },
   { value: "100%", label: "Client focus", color: "text-white" },
 ];
 
