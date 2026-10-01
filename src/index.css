@@ -1173,17 +1173,3 @@ html, body {
   scroll-snap-type: none !important;
 }
 
-/* ===== Landing page scroll reveal (landing page only) ===== */
-.landing-reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  will-change: opacity, transform;
-}
-.landing-reveal.landing-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-reveal { opacity: 1; transform: none; transition: none; }
-}

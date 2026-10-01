@@ -27,8 +27,8 @@ const Navigation = () => {
   }
 
   const scrollToSection = (id: string) => {
-    if (window.location.pathname !== '/home') {
-      navigate('/home');
+    if (window.location.pathname !== '/') {
+      navigate('/');
       setTimeout(() => {
         const element = document.getElementById(id);
         if (element) {
@@ -56,7 +56,7 @@ const Navigation = () => {
   };
 
   const menuItems = [
-    { label: "HOME", action: () => handleNavigation('/home') },
+    { label: "HOME", action: () => handleNavigation('/') },
     {
       label: "SERVICES",
       dropdown: [

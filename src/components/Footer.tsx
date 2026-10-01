@@ -73,7 +73,7 @@ const Footer = () => {
             
             {/* Brand Column */}
             <div className="lg:col-span-1">
-              <Link to="/home" className="inline-block mb-7">
+              <Link to="/" className="inline-block mb-7">
                 <img src={ibkLogo} alt="iBK Digital Tech" className="h-20 w-auto" />
               </Link>
               <p className="text-white/80 text-base leading-relaxed mb-7 font-medium tracking-wide">

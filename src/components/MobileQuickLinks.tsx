@@ -9,7 +9,7 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
   const location = useLocation();
 
   const links = [
-    { label: "Services", path: "/home", scrollId: "services" },
+    { label: "Services", path: "/", scrollId: "services" },
     { label: "Projects", path: "/store" },
     { label: "Profile", path: "/profile" },
     { label: "Booking", path: "/booking" },
@@ -19,14 +19,14 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
 
   const handleClick = (link: typeof links[0]) => {
     if (link.scrollId) {
-      if (location.pathname === "/home") {
+      if (location.pathname === "/") {
         const el = document.getElementById(link.scrollId);
         if (el) {
           el.scrollIntoView({ behavior: "smooth" });
           return;
         }
       } else {
-        navigate("/home");
+        navigate("/");
         setTimeout(() => {
           const el = document.getElementById(link.scrollId!);
           if (el) el.scrollIntoView({ behavior: "smooth" });
