@@ -247,33 +247,34 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Default light mode colors - Enhanced */
-    --background: 220 40% 97%;
-    --foreground: 220 20% 10%;
+    /* Editorial: cream paper, navy ink, red accent */
+    --background: 42 38% 94%;
+    --foreground: 216 60% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 25% 10%;
+    --card: 42 45% 97%;
+    --card-foreground: 216 60% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 100% 6%;
+    --popover: 42 45% 97%;
+    --popover-foreground: 216 60% 10%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 216 60% 10%;
+    --primary-foreground: 42 38% 94%;
 
-    --secondary: 204 94% 94%;
-    --secondary-foreground: 220 25% 15%;
+    --secondary: 40 25% 88%;
+    --secondary-foreground: 216 60% 10%;
 
-    --muted: 220 20% 92%;
-    --muted-foreground: 220 15% 40%;
+    --muted: 40 22% 89%;
+    --muted-foreground: 45 7% 50%;
 
-    --accent: 199 89% 48%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 69% 50%;
+    --accent-foreground: 42 38% 96%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 69% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 20% 88%;
-    --input: 220 18% 92%;
-    --ring: 262 83% 58%;
+    --border: 40 15% 78%;
+    --input: 40 15% 82%;
+    --ring: 216 60% 10%;
 
     /* iBi Digital Tech brand colors - Complete palette */
     --tech-red: 0 85% 40%;            /* Dark red */
@@ -340,33 +341,33 @@ All colors MUST be HSL.
 
   .dark {
     /* Dark mode colors - Enhanced with subtle color */
-    --background: 0 2% 10%;
-    --foreground: 0 0% 98%;
+    --background: 216 60% 7%;
+    --foreground: 42 38% 92%;
 
-    --card: 240 10% 10%;
-    --card-foreground: 0 0% 98%;
+    --card: 216 50% 10%;
+    --card-foreground: 42 38% 92%;
 
-    --popover: 240 10% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 216 50% 10%;
+    --popover-foreground: 42 38% 92%;
 
-    --primary: 262 83% 70%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 42 38% 92%;
+    --primary-foreground: 216 60% 8%;
 
-    --secondary: 240 8% 18%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 216 35% 15%;
+    --secondary-foreground: 42 38% 92%;
 
-    --muted: 240 6% 15%;
-    --muted-foreground: 240 5% 70%;
+    --muted: 216 35% 14%;
+    --muted-foreground: 42 10% 65%;
 
-    --accent: 199 89% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 69% 55%;
+    --accent-foreground: 42 38% 96%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 69% 55%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 6% 22%;
-    --input: 240 8% 14%;
-    --ring: 262 83% 70%;
+    --border: 216 25% 22%;
+    --input: 216 30% 16%;
+    --ring: 42 38% 92%;
 
     /* iBi Digital Tech brand colors - Complete palette (Dark mode optimized) */
     --tech-red: 0 85% 55%;            /* Dark red (lighter for dark bg) */
@@ -432,6 +433,26 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
+
+  /* Editorial minimalist typography */
+  body {
+    font-family: 'Poppins', 'Nunito Sans', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    letter-spacing: 0.005em;
+    line-height: 1.7;
+  }
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', Georgia, serif !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  h4, h5, h6, small, label {
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  h2 + p, h1 + p { color: hsl(var(--muted-foreground)); }
+  section { border-color: hsl(var(--border)); }
 
   /* Enhanced 3D text effects for card titles */
   .text-shadow-3d {
