@@ -81,7 +81,7 @@ const Navigation = () => {
   return (
     <>
       <PromoBanner />
-      <nav className="fixed top-9 w-full z-[300] bg-white dark:bg-[#0b1220] border-b border-black/5 dark:border-white/10">
+      <nav className="fixed top-9 w-full z-[300] bg-background border-b border-border">
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -112,7 +112,7 @@ const Navigation = () => {
                 <button
                   key={item.label}
                   onClick={item.action}
-                  className="font-poppins text-[15px] font-medium text-tech-navy dark:text-white/85 hover:text-tech-blue transition-colors"
+                  className="text-sm font-normal text-foreground hover:text-primary hover:underline underline-offset-4 transition-colors"
                 >
                   {item.label}
                 </button>
@@ -121,12 +121,12 @@ const Navigation = () => {
 
             {/* Right controls */}
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 border border-black/10 dark:border-white/15 flex items-center justify-center">
+              <div className="w-9 h-9 flex items-center justify-center hover:bg-muted rounded-sm">
                 <ThemeToggle />
               </div>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-11 h-11 bg-tech-blue text-white flex items-center justify-center hover:bg-tech-blue/90 transition-colors"
+                className="w-9 h-9 rounded-sm bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-opacity"
                 aria-label="Toggle menu"
               >
                 {isMenuOpen ? (
