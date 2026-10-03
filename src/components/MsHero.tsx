@@ -64,117 +64,65 @@ const MsHero = () => {
 
   const s = slides[active];
 
+  const side = [slides[(active + 1) % slides.length], slides[(active + 2) % slides.length]];
+
   return (
-    <section className="relative w-full overflow-hidden bg-background py-5 md:py-10">
-      <div className="mx-auto w-full max-w-6xl bg-card border-y-8 border-tech-navy">
-        <div className="flex gap-1.5 bg-tech-navy px-4 pt-3" aria-label={`Slide ${active + 1} of ${slides.length}`}>
-          {slides.map((sl, i) => (
-            <button
-              key={sl.image}
-              onClick={() => setActive(i)}
-              aria-label={`Show slide ${i + 1}`}
-              className="h-1 flex-1 bg-primary-foreground/30"
-            >
-              <span className={`block h-full transition-all duration-500 ${i === active ? "w-full bg-tech-red" : "w-0"}`} />
+    <section className="w-full bg-background px-4 py-6 md:px-8 md:py-10">
+      <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-3">
+        <div className="overflow-hidden rounded-lg bg-band lg:col-span-2">
+          <div className="grid md:grid-cols-2">
+            <div className="order-2 flex flex-col justify-center p-6 md:order-1 md:p-10">
+              <p className="text-sm font-semibold text-primary">iBK Digital Tech</p>
+              <h1 key={`t-${active}`} className="mt-2 text-3xl md:text-[2.5rem] animate-fade-in">{s.title}</h1>
+              <p key={`p-${active}`} className="mt-3 text-base text-muted-foreground">{s.sub}</p>
+              <div className="mt-6">
+                <Button onClick={() => navigate(s.action)} className="h-10 rounded px-6 font-semibold">
+                  {s.cta}
+                </Button>
+              </div>
+            </div>
+            <div className="relative order-1 aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[380px]">
+              {slides.map((sl, i) => (
+                <img
+                  key={sl.image}
+                  src={sl.image}
+                  alt={i === active ? sl.title : ""}
+                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-center gap-3 border-t border-border/60 py-3">
+            <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setActive((a) => (a - 1 + slides.length) % slides.length)} aria-label="Previous slide">
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            {slides.map((sl, i) => (
+              <button key={sl.image} onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}`}
+                className={`h-2.5 w-2.5 rounded-full border border-foreground/60 ${i === active ? "bg-foreground" : ""}`} />
+            ))}
+            <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setActive((a) => (a + 1) % slides.length)} aria-label="Next slide">
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
+              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid gap-4">
+          {side.map((sl) => (
+            <button key={sl.image} onClick={() => navigate(sl.action)}
+              className="group flex overflow-hidden rounded-lg border border-border bg-card text-left shadow-sm transition-shadow hover:shadow-md">
+              <img src={sl.image} alt="" className="w-2/5 object-cover object-top" loading="lazy" />
+              <div className="flex flex-col justify-center p-5">
+                <h3 className="text-lg">{sl.title}</h3>
+                <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:underline">
+                  {sl.cta} <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </button>
           ))}
-        </div>
-
-        <header className="bg-card px-5 py-7 text-center md:px-10 md:py-9">
-          <p className="font-poppins text-[clamp(3.3rem,10vw,7.5rem)] font-black uppercase leading-[0.78] text-tech-red">
-            iBK
-          </p>
-          <p className="mt-4 font-poppins text-sm font-extrabold uppercase text-tech-navy md:text-xl">
-            Digital Tech · Innovation &amp; Technology
-          </p>
-        </header>
-
-        <div className="relative min-h-[420px] overflow-hidden border-t-8 border-tech-navy md:min-h-[570px]">
-          {slides.map((sl, i) => (
-            <img
-              key={sl.image}
-              src={sl.image}
-              alt={i === active ? sl.title : ""}
-              className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1400ms] ease-in-out ${
-                i === active ? "opacity-100" : "opacity-0"
-              }`}
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-tech-navy via-tech-navy/35 to-transparent" />
-
-          <div className="absolute inset-x-0 bottom-0 px-5 pb-32 pt-24 md:px-10 md:pb-36">
-            <p className="mb-4 inline-block bg-tech-red px-4 py-2 font-poppins text-sm font-extrabold uppercase text-primary-foreground md:text-base">
-              0{active + 1} / 0{slides.length}
-            </p>
-            <h1
-              key={`t-${active}`}
-              className="max-w-4xl font-poppins text-4xl font-black uppercase leading-[0.92] text-primary-foreground sm:text-5xl md:text-7xl"
-            >
-              {s.title}
-            </h1>
-          </div>
-
-          <div className="absolute inset-x-4 bottom-0 z-10 translate-y-[58%] bg-tech-red px-5 py-5 md:inset-x-auto md:left-10 md:w-[72%] md:px-8 md:py-7">
-            <p
-              key={`p-${active}`}
-              className="font-poppins text-lg font-extrabold leading-snug text-primary-foreground md:text-2xl"
-            >
-              {s.sub}
-            </p>
-          </div>
-        </div>
-
-        <div className="h-28 bg-card md:h-32" />
-
-        <footer className="flex items-center justify-between gap-3 border-t border-border bg-card px-4 py-4 md:px-8 md:py-5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid shrink-0 grid-cols-2 gap-0.5" aria-hidden>
-              <span className="h-2.5 w-2.5 bg-tech-red" />
-              <span className="h-2.5 w-2.5 bg-tech-yellow" />
-              <span className="h-2.5 w-2.5 bg-tech-blue" />
-              <span className="h-2.5 w-2.5 bg-tech-navy" />
-            </span>
-            <span className="truncate font-poppins text-sm font-black uppercase text-tech-navy md:text-xl">iBK Digital Tech</span>
-          </div>
-          <Button
-            onClick={() => navigate(s.action)}
-            className="h-12 shrink-0 bg-tech-navy px-5 font-poppins text-sm font-black uppercase text-primary-foreground hover:bg-tech-navy/90 md:px-9 md:text-base"
-          >
-            {s.cta}
-          </Button>
-        </footer>
-
-        <div className="flex items-center justify-between border-t border-border bg-card px-4 py-3 md:px-8">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setActive((a) => (a - 1 + slides.length) % slides.length)}
-            aria-label="Previous slide"
-            className="h-11 w-11 rounded-none border-tech-navy text-tech-navy"
-          >
-            <ArrowLeft className="w-5 h-5" strokeWidth={2.5} />
-          </Button>
-
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-            className="h-11 w-11 rounded-none border-tech-navy text-tech-navy"
-          >
-            {playing ? <Pause className="w-5 h-5" strokeWidth={2.5} /> : <Play className="w-5 h-5" strokeWidth={2.5} />}
-          </Button>
-
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setActive((a) => (a + 1) % slides.length)}
-            aria-label="Next slide"
-            className="h-11 w-11 rounded-none border-tech-navy text-tech-navy"
-          >
-            <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
-          </Button>
         </div>
       </div>
     </section>

@@ -26,7 +26,7 @@ const Index = () => {
   }, [showSplash]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-background overflow-hidden">
+    <div className="min-h-screen bg-background overflow-x-clip">
       <SplashScreen isVisible={showSplash} onComplete={() => setShowSplash(false)} />
       
       
@@ -37,23 +37,20 @@ const Index = () => {
       
       <main className="pt-[9.75rem] md:pt-[7.25rem]">
         <MsHero />
+        <nav className="sticky top-[7.25rem] z-40 bg-background/100 border-b border-border">
+          <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 md:px-8 text-sm whitespace-nowrap">
+            {[["services","Services"],["tools","Tools"],["store","Projects"],["testimonials","Testimonials"],["faq","FAQ"],["contact","Contact"]].map(([id,l])=>(
+              <a key={id} href={`#${id}`} className="py-3 border-b-2 border-transparent hover:border-primary hover:text-primary transition-colors">{l}</a>
+            ))}
+          </div>
+        </nav>
         {/* Services — soft warm canvas */}
-        <section
-          id="services"
-          className="relative bg-[#f5f1ea] dark:bg-[#0d1017] border-y border-black/10 dark:border-white/10"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 0% 0%, hsl(var(--tech-yellow) / 0.08), transparent 40%), radial-gradient(circle at 100% 100%, hsl(var(--tech-blue) / 0.08), transparent 40%)',
-          }}
-        >
+        <section id="services" className="bg-band/60 border-y border-border">
           <ServicesSection />
         </section>
 
         {/* Tools — diagonal navy band */}
-        <section
-          id="tools"
-          className="relative bg-gradient-to-br from-[#eef2f7] via-white to-[#e6ecf3] dark:from-[#0a1220] dark:via-[#0d1626] dark:to-[#0a1220] border-b border-black/10 dark:border-white/10"
-        >
+        <section id="tools" className="bg-background border-b border-border">
           <ToolsSection />
         </section>
 
@@ -61,19 +58,12 @@ const Index = () => {
         <section id="store" className="border-b border-black/10 dark:border-white/10">
           <HomeStoreSection />
         </section>
-        <section className="relative bg-tech-navy/[0.03] dark:bg-white/[0.02] border-y border-border/40">
+        <section id="testimonials" className="bg-band/60 border-y border-border">
           <TestimonialsSection />
         </section>
 
         {/* FAQ — clean paper */}
-        <section
-          id="faq"
-          className="relative bg-[#fafaf7] dark:bg-[#0b0d12] border-b border-black/10 dark:border-white/10"
-          style={{
-            backgroundImage:
-              'linear-gradient(180deg, transparent, hsl(var(--tech-red) / 0.04))',
-          }}
-        >
+        <section id="faq" className="bg-background border-b border-border">
           <FAQSection />
         </section>
 
