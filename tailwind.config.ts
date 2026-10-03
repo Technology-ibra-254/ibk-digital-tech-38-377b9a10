@@ -36,6 +36,7 @@ export default {
 				cormorant: ['"Cormorant Garamond"', 'serif'],
 			},
 			colors: {
+				band: "hsl(var(--band))",
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
