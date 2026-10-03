@@ -20,7 +20,7 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['Poppins', 'Nunito Sans', 'sans-serif'],
-				poppins: ['Poppins', 'sans-serif'],
+				poppins: ['Segoe UI', 'Segoe UI Variable', 'system-ui', 'Arial', 'sans-serif'],
 				nunito: ['Nunito Sans', 'sans-serif'],
 				space: ['"Space Grotesk"', 'sans-serif'],
 				playfair: ['"Playfair Display"', 'serif'],
@@ -36,6 +36,7 @@ export default {
 				cormorant: ['"Cormorant Garamond"', 'serif'],
 			},
 			colors: {
+				band: "hsl(var(--band))",
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
