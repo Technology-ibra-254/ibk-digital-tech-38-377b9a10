@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Star, Grid3x3, ArrowRight } from "lucide-react";
+import { Star, ArrowRight } from "lucide-react";
 import { storeProjects } from "@/data/storeProjects";
 
 const HomeStoreSection = () => {
