@@ -1,5 +1,3 @@
-import { Quote } from "lucide-react";
-
 interface TestimonialCardProps {
   name: string;
   company: string;
@@ -9,61 +7,21 @@ interface TestimonialCardProps {
   index: number;
 }
 
-const TestimonialCard = ({ name, company, projectType, testimonial, avatar, index }: TestimonialCardProps) => {
-  const scrollClass = index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right';
-  
-  // Define 4 different color schemes with visible text
-  const colorSchemes = [
-    { bg: 'bg-black', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
-    { bg: 'bg-tech-navy', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
-    { bg: 'bg-tech-red', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
-    { bg: 'bg-tech-yellow', border: 'border-border', hoverBorder: 'hover:border-border', text: 'text-white', iconBg: 'bg-muted' },
-  ];
-  
-  const colorScheme = colorSchemes[index % 4];
-  
+const TestimonialCard = ({ name, company, projectType, testimonial, avatar }: TestimonialCardProps) => {
   return (
-    <div className={`w-full aspect-square p-2 ${scrollClass}`} style={{ transitionDelay: `${index * 0.15}s` }}>
-      <div className={`border ${colorScheme.border} ${colorScheme.bg} p-5 transition-all duration-300 h-full flex flex-col ${colorScheme.hoverBorder} hover:shadow-lg`}>
-        {/* Quote Icon */}
-        <div className="mb-3 flex-shrink-0">
-          <div className={`w-10 h-10 flex items-center justify-center ${colorScheme.iconBg} rounded-lg`}>
-            <Quote className={`w-5 h-5 ${colorScheme.text}`} />
-          </div>
-        </div>
-
-        {/* Testimonial Text - scrollable if needed */}
-        <div className="flex-grow overflow-hidden mb-3">
-          <p className={`text-sm font-normal leading-relaxed line-clamp-6 ${colorScheme.text}`}>
-            "{testimonial}"
-          </p>
-        </div>
-
-        {/* Client Info */}
-        <div className={`flex items-center gap-3 pt-3 border-t ${colorScheme.border} flex-shrink-0`}>
-          {/* Avatar */}
+    <div className="h-full p-2">
+      <div className="h-full flex flex-col bg-card border border-border rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-3">{projectType}</p>
+        <p className="flex-grow text-base leading-relaxed text-foreground line-clamp-6">"{testimonial}"</p>
+        <div className="flex items-center gap-3 pt-5 mt-5 border-t border-border">
           {avatar ? (
-            <img 
-              src={avatar} 
-              alt={name}
-              className="w-10 h-10 object-cover flex-shrink-0 rounded-lg"
-            />
+            <img src={avatar} alt={name} className="w-10 h-10 object-cover rounded-full flex-shrink-0" />
           ) : (
-            <div className={`w-10 h-10 flex items-center justify-center font-normal text-base flex-shrink-0 ${colorScheme.iconBg} ${colorScheme.text} rounded-lg`}>
-              {name.charAt(0)}
-            </div>
+            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-semibold">{name.charAt(0)}</div>
           )}
-          
-          <div className="flex-1 min-w-0">
-            <h4 className={`font-normal text-sm truncate ${colorScheme.text}`}>
-              {name}
-            </h4>
-            <p className={`text-xs font-normal truncate ${colorScheme.text} opacity-80`}>
-              {company}
-            </p>
-            <p className={`text-xs font-normal mt-0.5 truncate ${colorScheme.text} opacity-70`}>
-              {projectType}
-            </p>
+          <div className="min-w-0">
+            <p className="font-semibold text-sm text-foreground truncate">{name}</p>
+            <p className="text-xs text-muted-foreground truncate">{company}</p>
           </div>
         </div>
       </div>

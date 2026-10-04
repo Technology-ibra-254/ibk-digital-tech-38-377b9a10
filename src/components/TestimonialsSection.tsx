@@ -68,22 +68,12 @@ const TestimonialsSection = () => {
   }, [api]);
 
   return (
-    <section className="py-20 bg-gradient-to-br from-background via-background to-muted/20 relative overflow-hidden scroll-reveal-up">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 right-20 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-80 h-80 bg-secondary rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Section Header */}
-        <div className="text-left md:text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-5xl font-black text-foreground mb-6 font-playfair italic">
-            What clients say
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl font-outfit">
-            Trusted by businesses to deliver exceptional digital solutions
-          </p>
+    <section className="py-16 md:py-20">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl mb-10">
+          <p className="text-sm font-semibold text-primary mb-2">Testimonials</p>
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">What clients say</h2>
+          <p className="text-lg text-muted-foreground">Trusted by businesses to deliver dependable digital solutions.</p>
         </div>
 
         {/* Testimonials Carousel */}
