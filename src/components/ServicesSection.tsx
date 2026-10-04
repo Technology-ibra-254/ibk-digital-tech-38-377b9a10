@@ -158,44 +158,25 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="pt-0 pb-8 bg-transparent relative overflow-hidden">
-      {/* Title above carousel */}
-      <div className="container mx-auto px-4 py-8 text-left md:text-center">
-        <h2 className="text-3xl md:text-5xl font-black text-foreground font-archivo uppercase tracking-tight">
-          What We Offer
-        </h2>
-        <p className="text-foreground/70 mt-2 text-base md:text-lg font-cormorant italic text-xl md:text-2xl">
-          Digital solutions crafted to elevate your brand and grow your business
-        </p>
-      </div>
-
-      {/* Sliding Hero Images */}
-      <div className="relative mb-8 animate-slide-in w-screen -ml-[calc((100vw-100%)/2)] overflow-hidden">
-        <div className="relative w-full h-56 md:h-72 lg:h-80 overflow-hidden">
+    <section id="services" className="py-16 md:py-20">
+      <div className="container mx-auto px-4 mb-10 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p className="text-sm font-semibold text-primary mb-2">Services</p>
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">What we offer</h2>
+          <p className="text-lg text-muted-foreground">
+            From custom websites and mobile apps to logos, resumes and online government services — we deliver end-to-end digital solutions with quality, affordability and timely delivery.
+          </p>
+        </div>
+        <div className="relative h-56 md:h-72 overflow-hidden rounded-lg">
           {heroImages.map((image, index) => (
-            <img 
+            <img
               key={index}
-              src={image} 
+              src={image}
               alt={`Service ${index + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out ${
-                index === currentSlide 
-                  ? 'opacity-100 translate-x-0' 
-                  : index < currentSlide || (currentSlide === 0 && index === heroImages.length - 1 && currentSlide !== index)
-                    ? 'opacity-0 -translate-x-full'
-                    : 'opacity-0 translate-x-full'
-              }`}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
         </div>
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-      </div>
-
-      {/* Description below carousel */}
-      <div className="container mx-auto px-4 mb-12 text-left md:text-center">
-        <p className="text-lg lg:text-xl text-foreground/80 max-w-3xl mx-auto">
-          From custom websites and mobile apps to stunning logos, professional resumes, and seamless online government services — We deliver end-to-end digital solutions tailored to your unique needs. Our goal is to transform your ideas into reality while ensuring quality, affordability, and timely delivery.
-        </p>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
