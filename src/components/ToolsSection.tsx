@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { ArrowRight } from "lucide-react";
 
 const CategoryCarousel = ({
   images,
@@ -21,7 +22,7 @@ const CategoryCarousel = ({
   }, [images.length]);
 
   return (
-    <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8 relative overflow-hidden h-[250px] md:h-[350px]">
+    <div className="mb-8 relative overflow-hidden rounded-lg h-[220px] md:h-[320px]">
       <div
         className="flex h-full transition-transform duration-1000 ease-in-out"
         style={{ transform: `translate3d(-${currentSlide * 100}%, 0, 0)` }}
@@ -41,30 +42,15 @@ const CategoryCarousel = ({
   );
 };
 
-const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more', accentColor = 'text-tech-navy' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
+const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
   return (
     <Link to={`/tech/${techId}`} className="scroll-reveal-up" style={{ transitionDelay: `${index * 0.08}s` }}>
-      <div className="relative bg-background border border-border/20 rounded-lg p-6 hover:border-tech-navy/50 transition-all duration-300 hover:shadow-lg cursor-pointer group overflow-hidden">
-        {/* Background Image */}
-        {heroImage && (
-          <div 
-            className="absolute inset-0 z-0 opacity-10 group-hover:opacity-20 transition-opacity duration-300"
-            style={{
-              backgroundImage: `url(${heroImage})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-background via-background/80 to-transparent"></div>
-          </div>
-        )}
-        
+      <div className="relative bg-card border border-border rounded-lg p-6 hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer group overflow-hidden h-full">
         {/* Content */}
         <div className="relative z-10">
           {/* Logo Icon */}
           {heroImage && (
-            <div className="mb-4 w-16 h-16 rounded-xl overflow-hidden border border-border/30 bg-background">
+            <div className="mb-4 w-14 h-14 rounded-md overflow-hidden border border-border bg-background">
               <img 
                 src={heroImage} 
                 alt={`${title} logo`}
@@ -72,11 +58,11 @@ const TechCard = ({ title, description, techId, heroImage, index, buttonText = '
               />
             </div>
           )}
-          <h3 className="text-xl font-bold text-foreground mb-3 font-space group-hover:text-tech-navy transition-colors">{title}</h3>
-          <p className="text-foreground/70 leading-relaxed font-manrope">{description}</p>
-          <div className={`mt-4 ${accentColor} text-base font-bold flex items-center gap-2 font-mono uppercase tracking-wide`}>
+          <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">{title}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+          <div className="mt-4 text-primary text-sm font-semibold flex items-center gap-1.5">
             {buttonText}
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
       </div>
@@ -88,7 +74,6 @@ const ToolsSection = () => {
   const techCategories = [
     {
       category: "Programming Languages & Frameworks",
-      categoryColor: "text-tech-navy",
       technologies: [
         {
           id: "html5",
@@ -96,7 +81,6 @@ const ToolsSection = () => {
           description: "The latest markup language standard for structuring web content, providing semantic elements and multimedia support.",
           heroImage: "/lovable-uploads/html5-hero-new.jpg",
           buttonText: "Markup Skills",
-          accentColor: "text-orange-500"
         },
         {
           id: "css",
@@ -104,7 +88,6 @@ const ToolsSection = () => {
           description: "Styling language that controls the visual presentation of web pages, including layouts, colors, fonts, and animations.",
           heroImage: "/lovable-uploads/css-hero.jpeg",
           buttonText: "Styling Expertise",
-          accentColor: "text-blue-500"
         },
         {
           id: "javascript",
@@ -112,7 +95,6 @@ const ToolsSection = () => {
           description: "Powerful programming language that adds interactivity and dynamic functionality to websites and web applications.",
           heroImage: "/lovable-uploads/javascript-hero-new.png",
           buttonText: "Our JS Work",
-          accentColor: "text-yellow-500"
         },
         {
           id: "java",
@@ -120,7 +102,6 @@ const ToolsSection = () => {
           description: "Object-oriented programming language used for building enterprise applications, Android apps, and backend systems.",
           heroImage: "/lovable-uploads/java-hero-new.jpg",
           buttonText: "How We Use Java",
-          accentColor: "text-orange-600"
         },
         {
           id: "php",
@@ -128,7 +109,6 @@ const ToolsSection = () => {
           description: "Server-side scripting language for building dynamic websites, content management systems, and web applications.",
           heroImage: "/lovable-uploads/php-hero.jpg",
           buttonText: "Our PHP Projects",
-          accentColor: "text-purple-600"
         },
         {
           id: "react",
@@ -136,7 +116,6 @@ const ToolsSection = () => {
           description: "Modern JavaScript library for building user interfaces with reusable components and efficient rendering.",
           heroImage: "/lovable-uploads/react-hero.jpg",
           buttonText: "Our React Apps",
-          accentColor: "text-cyan-500"
         },
         {
           id: "vue",
@@ -144,7 +123,6 @@ const ToolsSection = () => {
           description: "Progressive JavaScript framework for building user interfaces",
           heroImage: "/lovable-uploads/vue-hero.jpg",
           buttonText: "Vue Projects",
-          accentColor: "text-green-600"
         },
         {
           id: "nodejs",
@@ -152,7 +130,6 @@ const ToolsSection = () => {
           description: "JavaScript runtime environment for building fast, scalable server-side applications and backend services.",
           heroImage: "/lovable-uploads/nodejs-hero-new.png",
           buttonText: "Backend Solutions",
-          accentColor: "text-green-700"
         },
         {
           id: "jquery",
@@ -160,7 +137,6 @@ const ToolsSection = () => {
           description: "JavaScript library that simplifies DOM manipulation, event handling, and AJAX operations for faster development.",
           heroImage: "/lovable-uploads/jquery-hero.jpg",
           buttonText: "jQuery in Action",
-          accentColor: "text-blue-600"
         },
         {
           id: "bootstrap",
@@ -168,7 +144,6 @@ const ToolsSection = () => {
           description: "Popular CSS framework providing pre-built responsive components and grid system for rapid web development.",
           heroImage: "/lovable-uploads/bootstrap-hero.png",
           buttonText: "Our Approach",
-          accentColor: "text-purple-700"
         },
         {
           id: "tailwind",
@@ -176,7 +151,6 @@ const ToolsSection = () => {
           description: "Utility-first CSS framework for building custom designs quickly with low-level utility classes.",
           heroImage: "/lovable-uploads/tailwind-css-hero.jpeg",
           buttonText: "Design System",
-          accentColor: "text-cyan-600"
         },
         {
           id: "sass",
@@ -184,13 +158,11 @@ const ToolsSection = () => {
           description: "CSS preprocessor that adds variables, nesting, and functions for more maintainable and organized stylesheets.",
           heroImage: "/lovable-uploads/sass-hero.png",
           buttonText: "Advanced CSS",
-          accentColor: "text-pink-600"
         }
       ]
     },
     {
       category: "Design Tools",
-      categoryColor: "text-tech-red",
       heroImages: [
         "/lovable-uploads/design-hero-1.jpg",
         "/lovable-uploads/design-hero-2.jpg",
@@ -204,7 +176,6 @@ const ToolsSection = () => {
           description: "Quick graphic design tool for creating social media posts, presentations, and marketing materials with drag-and-drop simplicity.",
           heroImage: "/lovable-uploads/canva-hero-new.webp",
           buttonText: "Our Designs",
-          accentColor: "text-cyan-400"
         },
         {
           id: "figma",
@@ -212,7 +183,6 @@ const ToolsSection = () => {
           description: "Collaborative interface design tool for creating wireframes, prototypes, and high-fidelity UI/UX designs with real-time team collaboration.",
           heroImage: "/lovable-uploads/figma-hero.jpg",
           buttonText: "UI/UX Work",
-          accentColor: "text-purple-500"
         },
         {
           id: "adobe-xd",
@@ -220,7 +190,6 @@ const ToolsSection = () => {
           description: "All-in-one UX/UI design platform for designing websites and mobile apps, creating interactive prototypes, and sharing designs with teams.",
           heroImage: "/lovable-uploads/adobe-xd-hero.jpg",
           buttonText: "Design Work",
-          accentColor: "text-pink-500"
         },
         {
           id: "photoshop",
@@ -228,7 +197,6 @@ const ToolsSection = () => {
           description: "Professional image editing and manipulation software for creating stunning visuals, photo retouching, and digital artwork.",
           heroImage: "/lovable-uploads/photoshop-hero.jpeg",
           buttonText: "Our Graphics",
-          accentColor: "text-blue-600"
         },
         {
           id: "ai",
@@ -236,13 +204,11 @@ const ToolsSection = () => {
           description: "Leveraging AI technologies and machine learning for intelligent automation, data analysis, and innovative solutions.",
           heroImage: "/lovable-uploads/ai-hero.jpeg",
           buttonText: "AI Integration",
-          accentColor: "text-purple-400"
         }
       ]
     },
     {
       category: "Database Tools",
-      categoryColor: "text-tech-yellow",
       heroImages: [
         "/lovable-uploads/database-hero-1.jpg",
         "/lovable-uploads/database-hero-2.png",
@@ -255,7 +221,6 @@ const ToolsSection = () => {
           description: "Database query language for managing and manipulating relational databases, storing and retrieving data efficiently.",
           heroImage: "/lovable-uploads/sql-hero.png",
           buttonText: "Database Work",
-          accentColor: "text-blue-500"
         },
         {
           id: "api",
@@ -263,7 +228,6 @@ const ToolsSection = () => {
           description: "Application Programming Interfaces that enable different software systems to communicate and share data seamlessly.",
           heroImage: "/lovable-uploads/api-hero.jpg",
           buttonText: "Integration Work",
-          accentColor: "text-green-500"
         },
         {
           id: "github",
@@ -271,7 +235,6 @@ const ToolsSection = () => {
           description: "Version control platform for hosting code repositories, collaborating with teams, and managing project workflows.",
           heroImage: "/lovable-uploads/github-hero.jpeg",
           buttonText: "Our Repositories",
-          accentColor: "text-gray-900"
         },
         {
           id: "gitlab",
@@ -279,7 +242,6 @@ const ToolsSection = () => {
           description: "DevOps platform providing version control, CI/CD pipelines, and project management tools in one unified system.",
           heroImage: "/lovable-uploads/gitlab-hero.jpg",
           buttonText: "DevOps Projects",
-          accentColor: "text-orange-600"
         }
       ]
     }
@@ -303,64 +265,50 @@ const ToolsSection = () => {
   }, []);
 
   return (
-    <section className="pt-8 pb-20 bg-transparent relative overflow-hidden">
-      {/* Header above image */}
-      <div className="container mx-auto px-4 mb-6">
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground font-bebas tracking-wide text-left md:text-center uppercase">
-          Tech Stack &amp; Skills
-        </h2>
-      </div>
-
-      {/* Sliding Hero Images */}
-      <div className="w-full mb-8 relative overflow-hidden h-[250px] md:h-[350px]">
-        <div
-          className="flex h-full transition-transform duration-1000 ease-in-out"
-          style={{ transform: `translate3d(-${mainHeroSlide * 100}%, 0, 0)` }}
-        >
-          {mainHeroImages.map((img, imgIndex) => (
-            <div key={imgIndex} className="h-full flex-[0_0_100%]">
-              <img
-                src={img}
-                alt={`Tech Stack Hero ${imgIndex + 1}`}
-                className="h-full w-full object-cover"
-                loading={imgIndex === 0 ? "eager" : "lazy"}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
+    <section className="py-16 md:py-20 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        {/* Description below image */}
-        <div className="text-left md:text-center mb-12">
-          <p className="text-lg text-foreground/70 max-w-2xl leading-relaxed font-manrope">
+        {/* Header */}
+        <div className="max-w-7xl mx-auto mb-10">
+          <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-2">Tech stack</p>
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
+            Tools &amp; skills
+          </h2>
+          <p className="text-base text-muted-foreground max-w-2xl leading-relaxed">
             Mastering industry-leading tools and programming languages to deliver 
             exceptional digital solutions tailored to your needs.
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto space-y-16">
+        {/* Sliding Hero Images */}
+        <div className="max-w-7xl mx-auto mb-12 relative overflow-hidden rounded-lg h-[220px] md:h-[340px]">
+          <div
+            className="flex h-full transition-transform duration-1000 ease-in-out"
+            style={{ transform: `translate3d(-${mainHeroSlide * 100}%, 0, 0)` }}
+          >
+            {mainHeroImages.map((img, imgIndex) => (
+              <div key={imgIndex} className="h-full flex-[0_0_100%]">
+                <img
+                  src={img}
+                  alt={`Tech Stack Hero ${imgIndex + 1}`}
+                  className="h-full w-full object-cover"
+                  loading={imgIndex === 0 ? "eager" : "lazy"}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto space-y-14">
           {techCategories.map((category, categoryIndex) => (
             <div key={categoryIndex}>
-              {/* Category Hero Image - Full Width */}
-              {'heroImage' in category && typeof category.heroImage === 'string' && (
-                <div className="w-screen -ml-[calc((100vw-100%)/2)] mb-8">
-                  <img 
-                    src={category.heroImage} 
-                    alt={`${category.category} hero`}
-                    className="w-full h-auto object-cover"
-                    style={{ display: 'block' }}
-                  />
-                </div>
-              )}
               {/* Sliding Hero Images */}
               {category.heroImages && category.heroImages.length > 0 && (
                 <CategoryCarousel images={category.heroImages} categoryName={category.category} />
               )}
-              <h3 className={`text-2xl md:text-3xl font-bold ${category.categoryColor} mb-8 text-left font-dmserif`}>
+              <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-6">
                 {category.category}
               </h3>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {category.technologies.map((tech, index) => (
                   <TechCard 
                     key={tech.id} 
@@ -370,7 +318,6 @@ const ToolsSection = () => {
                     heroImage={tech.heroImage}
                     index={index}
                     buttonText={tech.buttonText}
-                    accentColor={tech.accentColor}
                   />
                 ))}
               </div>

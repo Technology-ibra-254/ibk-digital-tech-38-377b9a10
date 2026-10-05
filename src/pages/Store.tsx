@@ -43,53 +43,31 @@ const Store = () => {
 
       <main className="pt-14 md:pt-16">
 
-        {/* ===== Cinematic hero with background + ad slider ===== */}
-        <section className="relative overflow-hidden">
-          {/* Background image */}
-          <div className="absolute inset-0">
-            <img
-              src="/lovable-uploads/store-hero-bg.jpg"
-              alt=""
-              className="w-full h-full object-cover"
-              width={1920}
-              height={1088}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/85 via-[#0a1628]/75 to-[#0a1628]" />
-            <div
-              className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-              }}
-            />
-          </div>
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tech-red/20 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-tech-blue/20 blur-3xl pointer-events-none" />
-
-          <div className="relative container mx-auto max-w-6xl px-4 py-12 md:py-20">
+        {/* ===== Hero with ad slider ===== */}
+        <section className="bg-band border-b border-border">
+          <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
             {/* Heading */}
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-4">
               <img
                 src="/lovable-uploads/ibk-store-logo.jpg"
                 alt="iBK Store"
-                className="w-14 h-14 md:w-16 md:h-16 rounded-2xl object-cover ring-2 ring-white/20 shadow-2xl"
+                className="w-12 h-12 md:w-14 md:h-14 rounded-lg object-cover border border-border"
               />
-              <div className="inline-flex items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-tech-yellow">
+              <p className="text-sm font-semibold text-primary uppercase tracking-wide">
                 iBK Project Store
-              </div>
+              </p>
             </div>
-            <h1 className="font-archivo text-4xl md:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.95] text-white mb-4 max-w-3xl">
-              Every project. <span className="text-tech-yellow">One</span> catalogue.
+            <h1 className="text-3xl md:text-5xl font-semibold text-foreground mb-4 max-w-2xl leading-tight">
+              Every project. One catalogue.
             </h1>
-            <p className="font-outfit text-sm md:text-lg text-white/70 max-w-2xl leading-relaxed mb-8">
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
               A curated shelf of every app, website and platform built by iBK Digital Tech.
               Tap any tile to launch the live product or read the build story.
             </p>
 
             {/* Sliding ad banners */}
-            <div className="relative rounded-2xl overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/10 mb-8">
-              <div className="relative aspect-[5/2] md:aspect-[16/5] bg-black">
+            <div className="relative rounded-lg overflow-hidden border border-border shadow-sm mb-8">
+              <div className="relative aspect-[5/2] md:aspect-[16/5] bg-muted">
                 {ads.map((ad, i) => (
                   <a
                     key={ad.title}
@@ -106,24 +84,24 @@ const Store = () => {
                 ))}
                 <button
                   onClick={() => setAdIdx((i) => (i - 1 + ads.length) % ads.length)}
-                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
+                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-sm bg-background/90 hover:bg-background text-foreground border border-border flex items-center justify-center transition-colors"
                   aria-label="Previous ad"
                 >
-                  <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setAdIdx((i) => (i + 1) % ads.length)}
-                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
+                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-sm bg-background/90 hover:bg-background text-foreground border border-border flex items-center justify-center transition-colors"
                   aria-label="Next ad"
                 >
-                  <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+                  <ChevronRight className="w-4 h-4" />
                 </button>
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
                   {ads.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setAdIdx(i)}
-                      className={`h-1.5 rounded-full transition-all ${i === adIdx ? 'w-6 bg-tech-yellow' : 'w-1.5 bg-white/60'}`}
+                      className={`h-1.5 rounded-full transition-all ${i === adIdx ? 'w-6 bg-primary' : 'w-1.5 bg-white/70'}`}
                       aria-label={`Go to slide ${i + 1}`}
                     />
                   ))}
@@ -134,12 +112,12 @@ const Store = () => {
             {/* Search + chips */}
             <div className="space-y-4">
               <div className="relative max-w-2xl">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search apps, websites and tools…"
-                  className="w-full pl-11 pr-4 py-3 bg-white/10 border border-white/15 rounded-lg text-white font-manrope text-sm placeholder:text-white/50 focus:outline-none focus:border-tech-yellow focus:bg-white/15 transition-colors"
+                  className="w-full pl-11 pr-4 py-2.5 bg-card border border-border rounded-sm text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                 />
               </div>
 
@@ -149,10 +127,10 @@ const Store = () => {
                     <button
                       key={c}
                       onClick={() => setActive(c)}
-                      className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors font-mono rounded-full border ${
+                      className={`px-3.5 py-1.5 text-xs font-semibold transition-colors rounded-sm border ${
                         active === c
-                          ? 'bg-tech-yellow text-tech-navy border-tech-yellow'
-                          : 'bg-white/5 text-white/80 border-white/15 hover:border-tech-yellow hover:text-tech-yellow'
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'bg-card text-foreground border-border hover:border-primary hover:text-primary'
                       }`}
                     >
                       {c}
@@ -164,18 +142,14 @@ const Store = () => {
           </div>
         </section>
 
-
-
-
-
         {/* ===== Grid ===== */}
-        <section className="py-10 bg-[#fafaf7] dark:bg-[#0b0d12]">
+        <section className="py-10 md:py-14 bg-background">
           <div className="container mx-auto px-4">
             <div className="flex items-baseline justify-between mb-6">
-              <h2 className="font-bebas text-2xl md:text-3xl tracking-wide text-foreground">
-                {active === 'All' ? 'All Projects' : active}
+              <h2 className="text-xl md:text-2xl font-semibold text-foreground">
+                {active === 'All' ? 'All projects' : active}
               </h2>
-              <span className="text-xs font-mono text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
               </span>
             </div>
@@ -187,7 +161,7 @@ const Store = () => {
                   to={`/store/${p.id}`}
                   className="group flex flex-col items-center text-center"
                 >
-                  <div className={`relative w-full aspect-square overflow-hidden rounded-2xl ${p.iconBg} mb-2 transition-transform duration-200 group-active:scale-95 shadow-md`}>
+                  <div className={`relative w-full aspect-square overflow-hidden rounded-lg ${p.iconBg} mb-2 border border-border transition-shadow duration-200 group-hover:shadow-md`}>
                     <img
                       src={p.icon}
                       alt={p.title}
@@ -195,10 +169,10 @@ const Store = () => {
                       loading="lazy"
                     />
                   </div>
-                  <h3 className="font-poppins text-xs font-semibold text-foreground line-clamp-1 w-full">
+                  <h3 className="text-xs font-semibold text-foreground line-clamp-1 w-full group-hover:text-primary transition-colors">
                     {p.title}
                   </h3>
-                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground font-mono">
+                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
                     <Star className="w-2.5 h-2.5 fill-tech-yellow text-tech-yellow" />
                     {p.rating}
                   </div>
@@ -207,7 +181,7 @@ const Store = () => {
             </div>
 
             {filtered.length === 0 && (
-              <p className="text-center text-muted-foreground font-manrope py-12">No projects match your search.</p>
+              <p className="text-center text-muted-foreground py-12">No projects match your search.</p>
             )}
           </div>
         </section>
