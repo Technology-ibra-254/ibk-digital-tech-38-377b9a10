@@ -2,6 +2,11 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import webWorkspace from "@/assets/hero-web-workspace.jpg";
+import projectPlanning from "@/assets/hero-project-planning.jpg";
+import digitalProjects from "@/assets/hero-digital-projects.jpg";
+import serviceAgreement from "@/assets/hero-service-agreement.jpg";
+import founderPhoto from "@/assets/hero-founder.jpg";
 
 type Slide = {
   image: string;
@@ -13,35 +18,35 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: "/lovable-uploads/website-development-hero.jpg",
+    image: webWorkspace,
     title: "Websites that win you clients",
     sub: "Mobile-first, fast and secure websites engineered from Coast, Kenya and delivered worldwide.",
     cta: "See services",
     action: "/services",
   },
   {
-    image: "/lovable-uploads/booking-hero-slide.jpg",
+    image: projectPlanning,
     title: "Your idea. Our desk.",
     sub: "Reserve a build slot and let our engineers deliver your project end to end.",
     cta: "Book a service",
     action: "/booking",
   },
   {
-    image: "/lovable-uploads/ecommerce-development-hero.jpg",
+    image: digitalProjects,
     title: "12+ projects shipped",
     sub: "School and college design, construction, e-commerce, streaming, fintech and healthcare — explore the work we have delivered.",
     cta: "View projects",
     action: "/store",
   },
   {
-    image: "/lovable-uploads/agreement-hero-slide.jpg",
+    image: serviceAgreement,
     title: "Clear terms. Honest work.",
     sub: "Scope, timelines, deliverables and ownership — written in plain language and signed before we start.",
     cta: "View our terms",
     action: "/terms-of-service",
   },
   {
-    image: "/lovable-uploads/ibk-badge-hero.jpg",
+    image: founderPhoto,
     title: "The engineers behind the work",
     sub: "Led by K. Ibrahim — full-stack engineering and HCI design, backed by 24/7 support and a sub-10-minute response.",
     cta: "View our profile",
@@ -86,6 +91,8 @@ const MsHero = () => {
                 <img
                   key={sl.image}
                   src={sl.image}
+                   width={1280}
+                   height={960}
                   alt={i === active ? sl.title : ""}
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
                   loading={i === 0 ? "eager" : "lazy"}
@@ -98,8 +105,10 @@ const MsHero = () => {
               <ArrowLeft className="h-4 w-4" />
             </Button>
             {slides.map((sl, i) => (
-              <button key={sl.image} onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}`}
-                className={`h-2.5 w-2.5 rounded-full border border-foreground/60 ${i === active ? "bg-foreground" : ""}`} />
+               <Button variant="ghost" size="icon" key={sl.image} onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}`} aria-pressed={i === active}
+                 className="h-7 w-7 rounded">
+                 <span className={`h-2.5 w-2.5 rounded-full border border-foreground/60 ${i === active ? "bg-foreground" : ""}`} />
+               </Button>
             ))}
             <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setActive((a) => (a + 1) % slides.length)} aria-label="Next slide">
               <ArrowRight className="h-4 w-4" />
@@ -112,16 +121,16 @@ const MsHero = () => {
 
         <div className="grid gap-4">
           {side.map((sl) => (
-            <button key={sl.image} onClick={() => navigate(sl.action)}
-              className="group flex overflow-hidden rounded-lg border border-border bg-card text-left shadow-sm transition-shadow hover:shadow-md">
-              <img src={sl.image} alt="" className="w-2/5 object-cover object-top" loading="lazy" />
+             <Button variant="ghost" key={sl.image} onClick={() => navigate(sl.action)}
+               className="group flex h-auto items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-lg border border-border bg-card p-0 text-left text-card-foreground hover:bg-muted">
+               <img src={sl.image} alt="" width={1280} height={960} className="w-2/5 object-cover object-top" loading="lazy" />
               <div className="flex flex-col justify-center p-5">
                 <h3 className="text-lg">{sl.title}</h3>
                 <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:underline">
                   {sl.cta} <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </button>
+             </Button>
           ))}
         </div>
       </div>

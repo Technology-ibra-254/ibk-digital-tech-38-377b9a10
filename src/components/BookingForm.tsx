@@ -42,48 +42,49 @@ ${formData.name}`;
   };
 
   return (
-    <section id="booking" className="py-20 bg-transparent">
+    <section id="booking" className="py-12 md:py-16 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
-            <span className="text-foreground dark:bg-gradient-to-r dark:from-primary dark:via-tech-accent dark:to-tech-violet dark:bg-clip-text dark:text-transparent">Send a Message</span>
+            <span className="text-foreground">Send a Message</span>
           </h2>
-          <p className="text-foreground/70 text-lg">
+          <p className="text-muted-foreground text-lg">
             Ready to start your project? Fill out the form below and choose how you'd like to receive our response.
           </p>
         </div>
 
         <div className="max-w-2xl mx-auto">
-          <Card className="bg-white dark:bg-white border border-border/30 hover:border-border/60 shadow-3d-card hover:shadow-3d-card-hover transition-all duration-300">
+          <Card className="bg-card text-card-foreground rounded-lg border border-border shadow-none">
             <CardHeader>
-              <CardTitle className="text-xl text-gray-900">Project Inquiry</CardTitle>
-              <CardDescription className="text-gray-600">Tell us about your project and We'll get back to you</CardDescription>
+              <CardTitle className="text-xl text-foreground">Project Inquiry</CardTitle>
+              <CardDescription className="text-muted-foreground">Tell us about your project and We'll get back to you</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">
+                  <label htmlFor="booking-name" className="block text-sm font-medium text-foreground mb-2">
                     Full Name *
                   </label>
                   <Input
+                    id="booking-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     placeholder="Your full name"
-                    className="bg-white border-gray-300"
+                    className="bg-background border-input rounded-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     Service Needed
                   </label>
                   <Select 
                     value={formData.service} 
                     onValueChange={(value) => setFormData({...formData, service: value})}
                   >
-                    <SelectTrigger className="bg-white border-gray-300">
+                    <SelectTrigger className="bg-background border-input rounded-sm">
                       <SelectValue placeholder="Select a service (optional)" />
                     </SelectTrigger>
                     <SelectContent>
@@ -107,7 +108,7 @@ ${formData.name}`;
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     Subject
                   </label>
                   <Input
@@ -115,43 +116,43 @@ ${formData.name}`;
                     value={formData.subject}
                     onChange={(e) => setFormData({...formData, subject: e.target.value})}
                     placeholder="Subject of your inquiry (optional)"
-                    className="bg-white border-gray-300"
+                    className="bg-background border-input rounded-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     Message
                   </label>
                   <Textarea
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                     placeholder="Describe your project requirements (optional)..."
-                    className="bg-white border-gray-300 min-h-24"
+                    className="bg-background border-input rounded-sm min-h-24"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-2">
                     Preferred Contact Method
                   </label>
                   <Select 
                     value={formData.preferredContact} 
                     onValueChange={(value) => setFormData({...formData, preferredContact: value})}
                   >
-                    <SelectTrigger className="bg-white border-gray-300">
+                    <SelectTrigger className="bg-background border-input rounded-sm">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="whatsapp">
                         <div className="flex items-center space-x-2">
-                          <MessageCircle className="h-4 w-4 text-green-500" />
+                          <MessageCircle className="h-4 w-4 text-primary" />
                           <span>WhatsApp</span>
                         </div>
                       </SelectItem>
                       <SelectItem value="email">
                         <div className="flex items-center space-x-2">
-                          <Mail className="h-4 w-4 text-tech-accent" />
+                          <Mail className="h-4 w-4 text-primary" />
                           <span>Email</span>
                         </div>
                       </SelectItem>
@@ -161,7 +162,7 @@ ${formData.name}`;
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium rounded-full py-3"
+                  className="w-full rounded-sm font-semibold"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Send Message via {formData.preferredContact === 'whatsapp' ? 'WhatsApp' : 'Email'}
@@ -173,9 +174,9 @@ ${formData.name}`;
 
         {/* Contact Info */}
         <div className="text-center mt-12">
-          <p className="text-gray-600 text-sm">
+          <p className="text-muted-foreground text-sm">
             Available 24/7 | 
-            <span className="text-gray-900 font-medium"> +254757033657</span>
+            <span className="text-foreground font-medium"> +254757033657</span>
           </p>
         </div>
       </div>

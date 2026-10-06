@@ -9,14 +9,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-tech hover:scale-105 transition-all duration-300",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 transition-colors",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:shadow-lg hover:scale-105 transition-all duration-300",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors",
         outline:
-          "border-2 border-primary/30 bg-background hover:bg-primary/5 hover:border-primary hover:shadow-glow hover:scale-105 text-foreground transition-all duration-300",
+          "border border-input bg-background hover:bg-muted hover:border-primary text-foreground transition-colors",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-card hover:scale-105 transition-all duration-300",
-        ghost: "hover:bg-accent/10 hover:text-accent-foreground hover:scale-105 transition-all duration-300",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors",
+        ghost: "hover:bg-muted hover:text-foreground transition-colors",
         link: "text-primary underline-offset-4 hover:underline hover:text-accent transition-colors duration-300",
         gradient: "bg-gradient-primary text-white hover:shadow-glow hover:scale-110 transition-all duration-300 font-semibold",
         tech: "bg-gradient-card border-2 border-tech-violet/40 text-foreground hover:border-tech-accent hover:shadow-tech hover:scale-105 transition-all duration-300",

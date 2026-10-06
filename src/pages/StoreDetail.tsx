@@ -1,11 +1,12 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
-import { Star, Download, ExternalLink, Share2, Check, ChevronLeft, X } from "lucide-react";
+import { Star, Download, ExternalLink, Share2, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import StoreHeader from "@/components/StoreHeader";
 import SubpageFooter from "@/components/SubpageFooter";
 import ApkDownloadModal from "@/components/ApkDownloadModal";
 import { storeProjects } from "@/data/storeProjects";
+import { Button } from "@/components/ui/button";
 
 
 const StoreDetail = () => {
@@ -22,8 +23,8 @@ const StoreDetail = () => {
         <StoreHeader showBack />
         <main className="pt-14 md:pt-16 container mx-auto px-4 py-20 text-center">
 
-          <h1 className="font-archivo text-3xl uppercase mb-4">Project not found</h1>
-          <Link to="/store" className="text-tech-blue font-bold underline">Back to store</Link>
+          <h1 className="text-3xl mb-4">Project not found</h1>
+          <Button asChild><Link to="/store">Browse projects</Link></Button>
         </main>
       </div>
     );
@@ -50,46 +51,38 @@ const StoreDetail = () => {
       <main className="pt-14 md:pt-16">
 
         {/* ===== Banner ===== */}
-        <section className="relative h-48 md:h-64 overflow-hidden bg-tech-navy">
-          <img src={project.banner} alt="" className="w-full h-full object-cover opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-        </section>
-
-        {/* ===== Header card ===== */}
-        <section className="container mx-auto px-4 -mt-16 relative z-10">
-          <Link to="/store" className="inline-flex items-center gap-1 text-sm font-bold text-foreground/70 hover:text-tech-blue mb-4 font-mono">
-            <ChevronLeft className="w-4 h-4" /> STORE
-          </Link>
-
-          <div className="flex flex-col md:flex-row gap-6 items-start">
+        <section className="bg-band border-b border-border">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 md:px-8 md:py-16 lg:grid-cols-2">
+          <div className="flex flex-col gap-6 items-start">
             {/* Icon */}
-            <div className={`w-28 h-28 md:w-36 md:h-36 ${project.iconBg} overflow-hidden flex-shrink-0 shadow-xl`}>
+            <div className={`w-20 h-20 md:w-24 md:h-24 ${project.iconBg} overflow-hidden flex-shrink-0 rounded-lg border border-border`}>
               <img src={project.icon} alt={project.title} className="w-full h-full object-cover" />
             </div>
 
             {/* Title block */}
             <div className="flex-1 min-w-0">
-              <h1 className="font-archivo text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight leading-tight text-foreground mb-2 break-words">
+              <p className="mb-3 text-sm font-semibold text-primary">iBK Store / {project.category}</p>
+              <h1 className="text-3xl md:text-4xl leading-tight text-foreground mb-2 break-words">
                 {project.title}
               </h1>
-              <p className="font-outfit text-tech-blue font-bold text-sm mb-4 break-words">{project.developer}</p>
+              <p className="text-muted-foreground text-base mb-4 break-words">{project.developer}</p>
 
               {/* Stats row */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground/70 font-mono">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Star className="w-4 h-4 fill-tech-yellow text-tech-yellow" />
                   <strong className="text-foreground">{project.rating}</strong>
                   <span className="text-xs">({project.reviews})</span>
                 </span>
                 <span><strong className="text-foreground">{project.category}</strong></span>
-                <span className="px-2 py-0.5 bg-muted text-foreground text-xs uppercase">{project.size}</span>
+                <span className="text-sm">{project.size}</span>
               </div>
 
               {/* Action buttons */}
               <div className="flex flex-wrap gap-3 mt-5">
-                <button
+                <Button
                   onClick={handleAction}
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-tech-blue text-white font-bold font-poppins hover:bg-tech-blue/90 transition-colors"
+                  className="rounded-sm px-6"
                 >
                   {isApp ? (
                     <>
@@ -102,30 +95,36 @@ const StoreDetail = () => {
                       {project.link === '#' ? 'Coming Soon' : 'Open Live'}
                     </>
                   )}
-                </button>
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(window.location.href);
-                    toast.success('Link copied');
+                </Button>
+                <Button variant="outline"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(window.location.href);
+                      toast.success('Link copied');
+                    } catch {
+                      toast.error('Unable to copy the link. Please share the address from your browser.');
+                    }
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-3 border-2 border-foreground/20 text-foreground font-bold font-poppins hover:border-tech-blue hover:text-tech-blue transition-colors"
+                  className="rounded-sm"
                 >
                   <Share2 className="w-4 h-4" /> Share
-                </button>
+                </Button>
               </div>
             </div>
+          </div>
+          <img src={project.banner} alt={`${project.title} preview`} className="aspect-video w-full rounded-lg object-contain bg-card" />
           </div>
         </section>
 
         {/* ===== About + Features ===== */}
-        <section className="container mx-auto px-4 py-12">
+        <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
           <div className="grid md:grid-cols-3 gap-10">
             <div className="md:col-span-2">
-              <h2 className="font-bebas text-2xl tracking-wide text-foreground mb-3">ABOUT THIS {isApp ? 'APP' : 'PROJECT'}</h2>
-              <p className="font-manrope text-foreground/80 leading-relaxed text-base mb-8 break-words">{project.description}</p>
+              <h2 className="text-2xl text-foreground mb-4">About this {isApp ? 'app' : 'project'}</h2>
+              <p className="text-muted-foreground leading-relaxed text-base mb-10 break-words">{project.description}</p>
 
-              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">
-                {project.screenshots && project.screenshots.length > 1 ? 'SCREENSHOTS' : 'SCREENSHOT'}
+              <h3 className="text-xl text-foreground mb-4">
+                {project.screenshots && project.screenshots.length > 1 ? 'Screenshots' : 'Screenshot'}
               </h3>
               {(() => {
                 const shots = project.screenshots && project.screenshots.length > 0
@@ -134,21 +133,21 @@ const StoreDetail = () => {
                 // Duplicate for seamless RTL marquee when more than 1
                 const loop = shots.length > 1 ? [...shots, ...shots] : shots;
                 return (
-                  <div className="relative overflow-hidden border border-border bg-muted">
+                  <div className="relative overflow-hidden">
                     <div
-                      className={shots.length > 1 ? "flex gap-3 p-3 animate-marquee-rtl" : "flex gap-3 p-3"}
+                      className={shots.length > 1 ? "flex w-max gap-4 animate-marquee-rtl motion-reduce:animate-none" : "flex gap-4"}
                       style={shots.length > 1 ? { width: 'max-content' } : undefined}
                     >
                       {loop.map((src, i) => (
                         <div
                           key={src + i}
-                          className="flex-shrink-0 w-40 sm:w-48 md:w-56 aspect-[9/16] overflow-hidden border border-border bg-background"
+                          className="flex-shrink-0 w-40 sm:w-48 md:w-56 aspect-[9/16] overflow-hidden rounded-lg border border-border bg-muted"
                         >
                           <img
                             src={src}
                             alt={`${project.title} screenshot ${i + 1}`}
                             loading="lazy"
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
                           />
                         </div>
                       ))}
@@ -159,26 +158,26 @@ const StoreDetail = () => {
             </div>
 
             <aside>
-              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">FEATURES</h3>
+              <h3 className="text-xl text-foreground mb-4">Features</h3>
               <ul className="space-y-2 mb-8">
                 {project.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 font-outfit text-sm text-foreground/80">
-                    <Check className="w-4 h-4 text-tech-blue mt-0.5 flex-shrink-0" />
+                  <li key={f} className="flex items-start gap-3 text-base text-muted-foreground">
+                    <Check className="w-4 h-4 text-primary mt-1 flex-shrink-0" />
                     {f}
                   </li>
                 ))}
               </ul>
 
-              <h3 className="font-bebas text-xl tracking-wide text-foreground mb-3">TAGS</h3>
+              <h3 className="text-xl text-foreground mb-4">Tags</h3>
               <div className="flex flex-wrap gap-2 mb-8">
                 {project.tags.map((t) => (
-                  <span key={t} className="px-2.5 py-1 bg-muted text-foreground text-xs font-mono uppercase">{t}</span>
+                  <span key={t} className="rounded-sm px-3 py-1 bg-muted text-muted-foreground text-sm">{t}</span>
                 ))}
               </div>
 
-              <div className="bg-muted p-4 border-l-4 border-tech-blue">
-                <p className="text-xs font-mono uppercase text-muted-foreground mb-1">Developer</p>
-                <p className="font-poppins font-bold text-foreground">{project.developer}</p>
+              <div className="border-t border-border pt-6">
+                <p className="text-sm text-muted-foreground mb-1">Developer</p>
+                <p className="font-semibold text-foreground">{project.developer}</p>
                 <p className="text-xs text-muted-foreground mt-1">Coast, Kenya</p>
               </div>
             </aside>
@@ -189,33 +188,32 @@ const StoreDetail = () => {
       </main>
 
       {previewOpen && project.link !== '#' && (
-        <div className="fixed inset-0 z-[400] bg-black/90 flex flex-col">
-          <div className="flex items-center justify-between gap-3 px-4 py-3 bg-tech-navy text-white">
+        <div role="dialog" aria-modal="true" aria-label={`${project.title} live preview`} className="fixed inset-0 z-[400] bg-background flex flex-col">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border bg-background text-foreground">
             <div className="min-w-0">
               <p className="text-sm font-bold truncate">{project.title}</p>
             </div>
             <div className="flex items-center gap-2">
-              <a
+              <Button asChild variant="outline" size="sm" className="hidden rounded-sm sm:inline-flex"><a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" /> Open in new tab
-              </a>
-              <button
+              </a></Button>
+              <Button variant="ghost" size="icon"
                 onClick={() => setPreviewOpen(false)}
                 aria-label="Close preview"
-                className="w-9 h-9 flex items-center justify-center bg-tech-red hover:bg-tech-red/80 transition-colors"
+                className="h-9 w-9 rounded-sm"
               >
                 <X className="w-5 h-5" />
-              </button>
+              </Button>
             </div>
           </div>
           <iframe
             src={project.link}
             title={project.title}
-            className="flex-1 w-full bg-white"
+            className="min-h-0 flex-1 w-full bg-background"
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
           />
         </div>
