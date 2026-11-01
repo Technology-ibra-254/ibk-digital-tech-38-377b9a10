@@ -19,9 +19,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Poppins', 'Nunito Sans', 'sans-serif'],
-				poppins: ['Segoe UI', 'Segoe UI Variable', 'system-ui', 'Arial', 'sans-serif'],
-				nunito: ['Nunito Sans', 'sans-serif'],
+				sans: ['Manrope', 'sans-serif'],
+				poppins: ['Manrope', 'sans-serif'],
+				nunito: ['Manrope', 'sans-serif'],
 				space: ['"Space Grotesk"', 'sans-serif'],
 				playfair: ['"Playfair Display"', 'serif'],
 				bebas: ['"Bebas Neue"', 'sans-serif'],
