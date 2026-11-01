@@ -18,35 +18,35 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: webWorkspace,
+    image: webWorkspace.url,
     title: "Websites that win you clients",
     sub: "Mobile-first, fast and secure websites engineered from Coast, Kenya and delivered worldwide.",
     cta: "See services",
     action: "/services",
   },
   {
-    image: projectPlanning,
+    image: projectPlanning.url,
     title: "Your idea. Our desk.",
     sub: "Reserve a build slot and let our engineers deliver your project end to end.",
     cta: "Book a service",
     action: "/booking",
   },
   {
-    image: digitalProjects,
+    image: digitalProjects.url,
     title: "12+ projects shipped",
     sub: "School and college design, construction, e-commerce, streaming, fintech and healthcare — explore the work we have delivered.",
     cta: "View projects",
     action: "/store",
   },
   {
-    image: serviceAgreement,
+    image: serviceAgreement.url,
     title: "Clear terms. Honest work.",
     sub: "Scope, timelines, deliverables and ownership — written in plain language and signed before we start.",
     cta: "View our terms",
     action: "/terms-of-service",
   },
   {
-    image: founderPhoto,
+    image: founderPhoto.url,
     title: "The engineers behind the work",
     sub: "Led by K. Ibrahim — full-stack engineering and HCI design, backed by 24/7 support and a sub-10-minute response.",
     cta: "View our profile",
