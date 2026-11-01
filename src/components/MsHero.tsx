@@ -94,7 +94,7 @@ const MsHero = () => {
                    width={1280}
                    height={960}
                   alt={i === active ? sl.title : ""}
-                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  className={`absolute inset-0 h-full w-full object-contain bg-card transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               ))}
