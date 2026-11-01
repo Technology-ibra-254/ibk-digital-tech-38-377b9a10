@@ -2,11 +2,11 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import webWorkspace from "@/assets/hero-web-workspace.jpg";
-import projectPlanning from "@/assets/hero-project-planning.jpg";
-import digitalProjects from "@/assets/hero-digital-projects.jpg";
-import serviceAgreement from "@/assets/hero-service-agreement.jpg";
-import founderPhoto from "@/assets/hero-founder.jpg";
+import webWorkspace from "@/assets/hero-digital-presence.jpg";
+import projectPlanning from "@/assets/hero-booking-service.png";
+import digitalProjects from "@/assets/hero-tech-projects.png";
+import serviceAgreement from "@/assets/hero-agreement-poster.jpg";
+import founderPhoto from "@/assets/hero-expert-dev.jpg";
 
 type Slide = {
   image: string;
@@ -94,7 +94,7 @@ const MsHero = () => {
                    width={1280}
                    height={960}
                   alt={i === active ? sl.title : ""}
-                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  className={`absolute inset-0 h-full w-full object-contain bg-card transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               ))}
