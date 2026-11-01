@@ -2,11 +2,11 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import webWorkspace from "@/assets/hero-digital-presence.jpg.asset.json";
-import projectPlanning from "@/assets/hero-booking-service.png.asset.json";
-import digitalProjects from "@/assets/hero-tech-projects.png.asset.json";
-import serviceAgreement from "@/assets/hero-agreement-poster.jpg.asset.json";
-import founderPhoto from "@/assets/hero-expert-dev.jpg.asset.json";
+import webWorkspace from "@/assets/hero-digital-presence.jpg";
+import projectPlanning from "@/assets/hero-booking-service.png";
+import digitalProjects from "@/assets/hero-tech-projects.png";
+import serviceAgreement from "@/assets/hero-agreement-poster.jpg";
+import founderPhoto from "@/assets/hero-expert-dev.jpg";
 
 type Slide = {
   image: string;
