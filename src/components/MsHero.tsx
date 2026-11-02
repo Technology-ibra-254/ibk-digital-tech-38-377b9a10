@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import webWorkspace from "@/assets/hero-digital-presence.jpg";
-import projectPlanning from "@/assets/hero-booking-service.png";
+import projectPlanning from "@/assets/hero-booking-service.jpg";
 import digitalProjects from "@/assets/hero-tech-projects.png";
 import serviceAgreement from "@/assets/hero-agreement-poster.jpg";
 import founderPhoto from "@/assets/hero-expert-dev.jpg";
