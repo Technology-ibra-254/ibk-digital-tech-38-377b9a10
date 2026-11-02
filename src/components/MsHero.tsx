@@ -72,9 +72,9 @@ const MsHero = () => {
   const side = [slides[(active + 1) % slides.length], slides[(active + 2) % slides.length]];
 
   return (
-    <section className="w-full bg-background px-4 py-6 md:px-8 md:py-10">
+    <section className="w-full bg-background px-0 py-6 md:px-8 md:py-10">
       <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-3">
-        <div className="overflow-hidden rounded-lg bg-band lg:col-span-2">
+        <div className="overflow-hidden rounded-none bg-band lg:col-span-2 md:rounded-lg">
           <div className="grid md:grid-cols-2">
             <div className="order-2 flex flex-col justify-center p-6 md:order-1 md:p-10">
               <p className="text-sm font-semibold text-primary">iBK Digital Tech</p>
@@ -86,7 +86,7 @@ const MsHero = () => {
                 </Button>
               </div>
             </div>
-            <div className="relative order-1 aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[380px]">
+            <div className="relative order-1 grid md:order-2 md:block md:aspect-auto md:min-h-[380px]">
               {slides.map((sl, i) => (
                 <img
                   key={sl.image}
@@ -94,7 +94,7 @@ const MsHero = () => {
                    width={1280}
                    height={960}
                   alt={i === active ? sl.title : ""}
-                  className={`absolute inset-0 h-full w-full object-contain bg-card transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  className={`relative col-start-1 row-start-1 w-full h-auto object-contain bg-card transition-opacity duration-700 md:absolute md:inset-0 md:h-full ${i === active ? "opacity-100" : "opacity-0"}`}
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               ))}
