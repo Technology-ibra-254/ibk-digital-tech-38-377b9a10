@@ -86,18 +86,24 @@ const MsHero = () => {
                 </Button>
               </div>
             </div>
-            <div className="relative order-1 grid md:order-2 md:block md:aspect-auto md:min-h-[380px]">
-              {slides.map((sl, i) => (
-                <img
-                  key={sl.image}
-                  src={sl.image}
-                   width={1280}
-                   height={960}
-                  alt={i === active ? sl.title : ""}
-                  className={`relative col-start-1 row-start-1 w-full h-auto object-contain bg-card transition-opacity duration-700 md:absolute md:inset-0 md:h-full ${i === active ? "opacity-100" : "opacity-0"}`}
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
-              ))}
+            <div className="relative order-1 overflow-hidden md:order-2 md:block md:min-h-[380px]">
+              <div
+                className="flex transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:h-full"
+                style={{ transform: `translateX(-${active * 100}%)` }}
+              >
+                {slides.map((sl, i) => (
+                  <div key={sl.image} className="w-full shrink-0 md:h-full">
+                    <img
+                      src={sl.image}
+                      width={1280}
+                      height={960}
+                      alt={i === active ? sl.title : ""}
+                      className={`mx-auto block h-auto w-full object-contain bg-card transition-transform duration-[1400ms] ease-out md:h-full md:object-cover ${i === active ? "scale-100" : "scale-[1.05]"}`}
+                      loading={i === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-3 border-t border-border/60 py-3">
