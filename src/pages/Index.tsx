@@ -14,12 +14,40 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const SPLASH_KEY = "ibk_splash_shown";
 
+const SECTIONS: [string, string][] = [
+  ["services", "Services"],
+  ["tools", "Tools"],
+  ["store", "Projects"],
+  ["testimonials", "Testimonials"],
+  ["faq", "FAQ"],
+  ["contact", "Contact"],
+];
+
 const Index = () => {
   useScrollReveal();
   const [showSplash, setShowSplash] = useState(() => {
     if (typeof window === "undefined") return false;
     return !sessionStorage.getItem(SPLASH_KEY);
   });
+  const [activeSection, setActiveSection] = useState<string>("services");
+
+  // Windows Insider-style scroll spy: the sticky nav underlines the section
+  // currently in view with a 3px accent rule.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -60% 0px", threshold: 0 }
+    );
+    SECTIONS.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (showSplash) sessionStorage.setItem(SPLASH_KEY, "1");
@@ -39,9 +67,20 @@ const Index = () => {
         <MsHero />
         <nav className="sticky top-[7.25rem] z-40 bg-background/100 border-b border-border">
           <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 md:px-8 text-sm whitespace-nowrap">
-            {[["services","Services"],["tools","Tools"],["store","Projects"],["testimonials","Testimonials"],["faq","FAQ"],["contact","Contact"]].map(([id,l])=>(
-              <a key={id} href={`#${id}`} className="py-3 border-b-2 border-transparent hover:border-primary hover:text-primary transition-colors">{l}</a>
-            ))}
+          {SECTIONS.map(([id, l]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={activeSection === id ? "true" : undefined}
+              className={`py-3 border-b-[3px] transition-colors ${
+                activeSection === id
+                  ? "border-primary text-primary"
+                  : "border-transparent hover:border-primary hover:text-primary"
+              }`}
+            >
+              {l}
+            </a>
+          ))}
           </div>
         </nav>
         {/* Services — soft warm canvas */}
