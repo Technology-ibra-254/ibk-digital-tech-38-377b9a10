@@ -70,7 +70,7 @@ const TestimonialsSection = () => {
   return (
     <section className="py-16 md:py-20">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mb-10">
+        <div className="scroll-reveal-up max-w-3xl mb-10">
           <p className="text-sm font-semibold text-primary mb-2">Testimonials</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">What clients say</h2>
           <p className="text-lg text-muted-foreground">Trusted by businesses to deliver dependable digital solutions.</p>
@@ -83,7 +83,7 @@ const TestimonialsSection = () => {
             align: "center",
             loop: true,
           }}
-          className="w-full max-w-5xl mx-auto"
+          className="reveal-left-to-right w-full max-w-5xl mx-auto"
         >
           <CarouselContent>
             {testimonials.map((testimonial, index) => (

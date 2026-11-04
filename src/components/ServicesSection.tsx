@@ -160,14 +160,14 @@ const ServicesSection = () => {
   return (
     <section id="services" className="py-16 md:py-20">
       <div className="container mx-auto px-4 mb-10 grid lg:grid-cols-2 gap-10 items-center">
-        <div>
+        <div className="scroll-reveal-up">
           <p className="text-sm font-semibold text-primary mb-2">Services</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">What we offer</h2>
           <p className="text-lg text-muted-foreground">
             From custom websites and mobile apps to logos, resumes and online government services — we deliver end-to-end digital solutions with quality, affordability and timely delivery.
           </p>
         </div>
-        <div className="relative h-56 md:h-72 overflow-hidden rounded-lg">
+        <div className="scroll-reveal-up relative h-56 md:h-72 overflow-hidden rounded-lg">
           {heroImages.map((image, index) => (
             <img
               key={index}
@@ -186,8 +186,8 @@ const ServicesSection = () => {
             const price = priceByTitle[service.title as keyof typeof priceByTitle];
             const colors = ['red', 'yellow', 'blue', 'navy', 'red', 'blue', 'yellow'];
             return (
+              <div key={index} className="reveal-left-to-right w-full" style={{ transitionDelay: `${Math.min(index * 0.08, 0.4)}s` }}>
               <ServiceCard
-                key={index}
                 icon={service.icon}
                 title={service.title}
                 description={service.description}
@@ -199,6 +199,7 @@ const ServicesSection = () => {
                 buttonText={service.buttonText}
                 backgroundImage={service.backgroundImage}
               />
+              </div>
             );
           })}
         </div>

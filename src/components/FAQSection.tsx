@@ -39,12 +39,12 @@ const FAQSection = () => {
   return (
     <section className="py-16 md:py-20">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mb-10">
+        <div className="scroll-reveal-up max-w-3xl mb-10">
           <p className="text-sm font-semibold text-primary mb-2">FAQ</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">Frequently asked questions</h2>
           <p className="text-lg text-muted-foreground">Answers to common questions about our services and process.</p>
         </div>
-        <div className="max-w-4xl border-t border-border">
+        <div className="scroll-reveal-up max-w-4xl border-t border-border">
           {faqs.map((faq, index) => (
             <div key={index} className="border-b border-border">
               <button

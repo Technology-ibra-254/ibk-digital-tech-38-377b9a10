@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import bookingHeroAsset from "@/assets/founder-booking-desk.jpg.asset.json";
+import bookingHero from "@/assets/founder-booking-desk.jpg";
 
 const Booking = () => (
   <div className="min-h-screen bg-background text-foreground">
@@ -25,7 +25,7 @@ const Booking = () => (
               ))}
             </ul>
           </div>
-          <img src={bookingHeroAsset.url} alt="iBK Digital Tech — book a project" className="aspect-[4/3] w-full rounded-lg bg-card object-contain" />
+          <img src={bookingHero} alt="iBK Digital Tech — book a project" className="aspect-[4/3] w-full rounded-lg bg-card object-contain" />
         </div>
       </section>
       <BookingForm />

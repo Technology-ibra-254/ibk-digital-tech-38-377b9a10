@@ -67,9 +67,20 @@ const Index = () => {
         <MsHero />
         <nav className="sticky top-[7.25rem] z-40 bg-background/100 border-b border-border">
           <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 md:px-8 text-sm whitespace-nowrap">
-            {[["services","Services"],["tools","Tools"],["store","Projects"],["testimonials","Testimonials"],["faq","FAQ"],["contact","Contact"]].map(([id,l])=>(
-              <a key={id} href={`#${id}`} className="py-3 border-b-2 border-transparent hover:border-primary hover:text-primary transition-colors">{l}</a>
-            ))}
+          {SECTIONS.map(([id, l]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={activeSection === id ? "true" : undefined}
+              className={`py-3 border-b-[3px] transition-colors ${
+                activeSection === id
+                  ? "border-primary text-primary"
+                  : "border-transparent hover:border-primary hover:text-primary"
+              }`}
+            >
+              {l}
+            </a>
+          ))}
           </div>
         </nav>
         {/* Services — soft warm canvas */}

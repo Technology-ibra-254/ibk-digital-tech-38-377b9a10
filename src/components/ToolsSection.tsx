@@ -44,7 +44,7 @@ const CategoryCarousel = ({
 
 const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
   return (
-    <Link to={`/tech/${techId}`} className="scroll-reveal-up" style={{ transitionDelay: `${index * 0.08}s` }}>
+    <Link to={`/tech/${techId}`} className="reveal-left-to-right" style={{ transitionDelay: `${index * 0.08}s` }}>
       <div className="relative bg-card border border-border rounded-lg p-6 hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer group overflow-hidden h-full">
         {/* Content */}
         <div className="relative z-10">
