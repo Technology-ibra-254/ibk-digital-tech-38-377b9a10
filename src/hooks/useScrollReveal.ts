@@ -21,7 +21,7 @@ export const useScrollReveal = () => {
 
     const observe = () => {
       const elements = document.querySelectorAll(
-        '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-up, .scroll-reveal-fade, .scroll-zoom-in'
+        '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-up, .scroll-reveal-fade, .scroll-zoom-in, .reveal-left-to-right'
       );
       elements.forEach((el) => observer.observe(el));
     };
