@@ -224,6 +224,48 @@ All colors MUST be HSL.
   transform: translateY(0) scale(1);
 }
 
+/* Text inside cards: headings and body copy rise a second beat after the card settles
+   (Windows Insider cards animate their inner text after the reveal) */
+.scroll-reveal-card h3,
+.scroll-reveal-card p,
+.scroll-reveal-card span,
+.scroll-zoom-in h3,
+.scroll-zoom-in p,
+.scroll-zoom-in span,
+.scroll-zoom-in strong {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease-in-out,
+              transform 0.6s ease-in-out;
+}
+
+.scroll-reveal-card.visible h3,
+.scroll-reveal-card.visible p,
+.scroll-reveal-card.visible span,
+.scroll-zoom-in.visible h3,
+.scroll-zoom-in.visible p,
+.scroll-zoom-in.visible span,
+.scroll-zoom-in.visible strong {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-card.visible h3,
+.scroll-zoom-in.visible h3 {
+  transition-delay: 0.15s;
+}
+
+.scroll-reveal-card.visible p,
+.scroll-zoom-in.visible p,
+.scroll-zoom-in.visible strong {
+  transition-delay: 0.24s;
+}
+
+.scroll-reveal-card.visible span,
+.scroll-zoom-in.visible span {
+  transition-delay: 0.32s;
+}
+
 /* Stagger delays for children */
 .scroll-reveal-stagger > *:nth-child(1) { transition-delay: 0.1s; }
 .scroll-reveal-stagger > *:nth-child(2) { transition-delay: 0.2s; }
