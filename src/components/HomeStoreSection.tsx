@@ -30,7 +30,7 @@ const HomeStoreSection = () => {
               key={p.id}
               to={`/store/${p.id}`}
               style={{ transitionDelay: `${Math.min(index * 0.05, 0.5)}s` }}
-              className="reveal-left-to-right group flex flex-col items-center text-center bg-card border border-border rounded-lg p-3 hover:shadow-md transition-shadow"
+              className="scroll-reveal-card group flex flex-col items-center text-center bg-card border border-border rounded-lg p-3 hover:shadow-md transition-shadow"
             >
               <div className={`w-full aspect-square overflow-hidden rounded-lg ${p.iconBg} mb-2`}>
                 <img src={p.icon} alt={p.title} className="w-full h-full object-cover object-top" loading="lazy" />

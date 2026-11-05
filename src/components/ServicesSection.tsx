@@ -208,17 +208,17 @@ const ServicesSection = () => {
         <div className="mt-8">
           {services.filter(s => s.isSpecial).map((service, index) => (
             <div key={`special-${index}`} className="scroll-zoom-in-strong">
-            <ServiceCard
-              key={`special-${index}`}
-              icon={service.icon}
-              title={service.title}
-              description={service.description}
-              images={service.images}
-              isSpecial={service.isSpecial}
-              index={7}
-              buttonText={service.buttonText}
-              backgroundImage={service.backgroundImage}
-            />
+              <ServiceCard
+                icon={service.icon}
+                title={service.title}
+                description={service.description}
+                images={service.images}
+                isSpecial={service.isSpecial}
+                index={7}
+                buttonText={service.buttonText}
+                backgroundImage={service.backgroundImage}
+              />
+            </div>
           ))}
         </div>
 
