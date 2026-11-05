@@ -167,7 +167,7 @@ const ServicesSection = () => {
             From custom websites and mobile apps to logos, resumes and online government services — we deliver end-to-end digital solutions with quality, affordability and timely delivery.
           </p>
         </div>
-        <div className="scroll-reveal-up relative h-56 md:h-72 overflow-hidden rounded-lg">
+        <div className="scroll-zoom-settle relative h-56 md:h-72 overflow-hidden rounded-lg">
           {heroImages.map((image, index) => (
             <img
               key={index}
@@ -186,7 +186,7 @@ const ServicesSection = () => {
             const price = priceByTitle[service.title as keyof typeof priceByTitle];
             const colors = ['red', 'yellow', 'blue', 'navy', 'red', 'blue', 'yellow'];
             return (
-              <div key={index} className="reveal-left-to-right w-full" style={{ transitionDelay: `${Math.min(index * 0.08, 0.4)}s` }}>
+              <div key={index} className="scroll-reveal-card w-full" style={{ transitionDelay: `${Math.min(index * 0.08, 0.4)}s` }}>
               <ServiceCard
                 icon={service.icon}
                 title={service.title}
@@ -207,17 +207,18 @@ const ServicesSection = () => {
         {/* Featured Service - Full Width */}
         <div className="mt-8">
           {services.filter(s => s.isSpecial).map((service, index) => (
-            <ServiceCard
-              key={`special-${index}`}
-              icon={service.icon}
-              title={service.title}
-              description={service.description}
-              images={service.images}
-              isSpecial={service.isSpecial}
-              index={7}
-              buttonText={service.buttonText}
-              backgroundImage={service.backgroundImage}
-            />
+            <div key={`special-${index}`} className="scroll-zoom-in-strong">
+              <ServiceCard
+                icon={service.icon}
+                title={service.title}
+                description={service.description}
+                images={service.images}
+                isSpecial={service.isSpecial}
+                index={7}
+                buttonText={service.buttonText}
+                backgroundImage={service.backgroundImage}
+              />
+            </div>
           ))}
         </div>
 

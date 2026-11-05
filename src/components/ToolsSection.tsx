@@ -22,7 +22,7 @@ const CategoryCarousel = ({
   }, [images.length]);
 
   return (
-    <div className="mb-8 relative overflow-hidden rounded-lg h-[220px] md:h-[320px]">
+    <div className="scroll-zoom-settle mb-8 relative overflow-hidden rounded-lg h-[220px] md:h-[320px]">
       <div
         className="flex h-full transition-transform duration-1000 ease-in-out"
         style={{ transform: `translate3d(-${currentSlide * 100}%, 0, 0)` }}
@@ -44,7 +44,7 @@ const CategoryCarousel = ({
 
 const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
   return (
-    <Link to={`/tech/${techId}`} className="reveal-left-to-right" style={{ transitionDelay: `${index * 0.08}s` }}>
+    <Link to={`/tech/${techId}`} className="scroll-zoom-in" style={{ transitionDelay: `${index * 0.08}s` }}>
       <div className="relative bg-card border border-border rounded-lg p-6 hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer group overflow-hidden h-full">
         {/* Content */}
         <div className="relative z-10">
@@ -268,7 +268,7 @@ const ToolsSection = () => {
     <section className="py-16 md:py-20 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="max-w-7xl mx-auto mb-10">
+        <div className="scroll-reveal-up max-w-7xl mx-auto mb-10">
           <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-2">Tech stack</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
             Tools &amp; skills
@@ -280,7 +280,7 @@ const ToolsSection = () => {
         </div>
 
         {/* Sliding Hero Images */}
-        <div className="max-w-7xl mx-auto mb-12 relative overflow-hidden rounded-lg h-[220px] md:h-[340px]">
+        <div className="scroll-zoom-settle max-w-7xl mx-auto mb-12 relative overflow-hidden rounded-lg h-[220px] md:h-[340px]">
           <div
             className="flex h-full transition-transform duration-1000 ease-in-out"
             style={{ transform: `translate3d(-${mainHeroSlide * 100}%, 0, 0)` }}
@@ -305,7 +305,7 @@ const ToolsSection = () => {
               {category.heroImages && category.heroImages.length > 0 && (
                 <CategoryCarousel images={category.heroImages} categoryName={category.category} />
               )}
-              <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-6">
+              <h3 className="scroll-reveal-up text-xl md:text-2xl font-semibold text-foreground mb-6">
                 {category.category}
               </h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
