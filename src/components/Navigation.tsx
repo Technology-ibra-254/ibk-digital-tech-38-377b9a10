@@ -3,7 +3,6 @@ import { Phone, Mail, ChevronDown, ChevronUp, Facebook, Instagram, Linkedin } fr
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/contexts/ChatbotContext";
-import ThemeToggle from "./ThemeToggle";
 import MobileQuickLinks from "./MobileQuickLinks";
 import PromoBanner from "./PromoBanner";
 
@@ -89,12 +88,7 @@ const Navigation = () => {
               <img
                 src="/lovable-uploads/ibk-logo-light.png"
                 alt="IBK Digital Tech"
-                className="h-12 md:h-14 w-auto object-contain dark:hidden"
-              />
-              <img
-                src="/lovable-uploads/ibk-logo-white.png"
-                alt="IBK Digital Tech"
-                className="h-12 md:h-14 w-auto object-contain hidden dark:block"
+                className="h-12 md:h-14 w-auto object-contain"
               />
 
             </div>
@@ -121,9 +115,6 @@ const Navigation = () => {
 
             {/* Right controls */}
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 flex items-center justify-center hover:bg-muted rounded-sm">
-                <ThemeToggle />
-              </div>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="w-9 h-9 rounded-sm bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-opacity"

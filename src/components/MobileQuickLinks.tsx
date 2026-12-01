@@ -43,12 +43,12 @@ const MobileQuickLinks = ({ inline = false }: MobileQuickLinksProps) => {
         inline ? '' : 'fixed top-[7.25rem] left-0 right-0 z-[290]'
       }`}
     >
-      <div className="flex items-center justify-center gap-1 px-2 py-2 overflow-x-auto scrollbar-hide">
+      <div className="flex items-center justify-start md:justify-center gap-0 px-1 md:px-2 py-2 overflow-x-auto scrollbar-hide">
         {links.map((link) => (
           <button
             key={link.label}
             onClick={() => handleClick(link)}
-            className="text-white text-xs font-semibold whitespace-nowrap px-3 py-1.5 hover:bg-white/20 rounded transition-colors duration-200 tracking-wide"
+            className="text-white text-xs font-semibold whitespace-nowrap px-2 py-1.5 md:px-3 hover:bg-white/20 rounded transition-colors duration-200 tracking-wide"
           >
             {link.label}
           </button>

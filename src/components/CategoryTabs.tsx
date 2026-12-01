@@ -55,9 +55,9 @@ const CategoryTabs = () => {
 
   return (
     <>
-      <div className="fixed top-20 left-1/2 -translate-x-1/2 flex justify-center py-3 z-[250] animate-fade-in">
-          <div className="bg-background dark:bg-background rounded-full border border-border/50 px-2 py-2 shadow-tech transition-all duration-300">
-          <div className="flex items-center space-x-1">
+      <div className="w-full flex justify-center px-2 py-3 animate-fade-in">
+          <div className="max-w-full overflow-x-auto scrollbar-hide bg-background rounded-full border border-border/50 px-2 py-2 shadow-tech transition-all duration-300">
+          <div className="flex w-max mx-auto items-center space-x-1">
             {tabs.map((tab) => {
               const IconComponent = tab.icon;
               const isActive = activeTab === tab.id;
@@ -66,6 +66,7 @@ const CategoryTabs = () => {
                 <button
                   key={tab.id}
                   onClick={() => handleTabClick(tab)}
+                  aria-label={tab.label}
                   className={`p-3 rounded-full transition-all duration-300 group relative cursor-pointer transform hover:scale-110 active:scale-95 ${
                     isActive
                       ? 'bg-foreground text-background shadow-lg'
@@ -76,7 +77,7 @@ const CategoryTabs = () => {
                   <IconComponent className="h-5 w-5 transition-all duration-300" />
                   
                   {/* Enhanced Tooltip */}
-                  <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-foreground text-background text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap border border-border/20 shadow-lg scale-95 group-hover:scale-100">
+                  <div className="hidden md:block absolute -top-12 left-1/2 transform -translate-x-1/2 bg-foreground text-background text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap border border-border/20 shadow-lg scale-95 group-hover:scale-100">
                     {tab.label}
                   </div>
                 </button>
