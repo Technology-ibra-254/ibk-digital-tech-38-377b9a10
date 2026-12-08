@@ -1,5 +1,12 @@
 import { Button } from "@/components/ui/button";
 import promoBanner from "@/assets/promo-banner-website.jpg";
+import slideWebsite from "@/assets/popup-slide-website.png";
+import slideMobile from "@/assets/popup-slide-mobile.png";
+import slideEcommerce from "@/assets/popup-slide-ecommerce.png";
+import slideBranding from "@/assets/popup-slide-branding.png";
+import slideMarketing from "@/assets/popup-slide-marketing.png";
+import slideStreaming from "@/assets/popup-slide-streaming.png";
+import laptopServices from "@/assets/popup-laptop-services.png";
 import iconWebsite from "@/assets/svc-icon-website.png";
 import iconMobile from "@/assets/svc-icon-mobile.png";
 import iconEcommerce from "@/assets/svc-icon-ecommerce.png";
@@ -37,105 +44,49 @@ const ServicesSection = () => {
       title: "Personal Brand Website",
       description: "Build your digital presence with stunning, mobile-first websites that convert visitors into clients.",
       buttonText: "View Details",
-      images: [
-        "/lovable-uploads/card-banner-website.jpg",
-        "/lovable-uploads/personal-brand-website-display.jpg",
-        "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png",
-        "/lovable-uploads/52fd1f69-c460-4ae0-8992-4897140e601d.png",
-        "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png"
-      ]
+      images: [slideWebsite]
     },
     {
       icon: iconMobile,
       title: "Mobile App Development",
       description: "Transform your ideas into powerful mobile apps with intuitive interfaces and smooth performance.",
       buttonText: "Explore More",
-      images: [
-        "/lovable-uploads/card-banner-mobile.jpg",
-        "/lovable-uploads/mobile-app-display.jpg",
-        "/lovable-uploads/mobile-app-food-ui-new.png",
-        "/lovable-uploads/f7e40f50-1c5d-4c76-9144-4884e1d92ff3.png",
-        "/lovable-uploads/186db623-5bbc-4bd2-ba71-d5d972a3f379.png",
-        "/lovable-uploads/2b147351-496c-4dcf-b302-f4025f81a4a7.png"
-      ]
+      images: [slideMobile]
     },
     {
       icon: iconEcommerce,
       title: "E-Commerce Solutions",
       description: "Launch your online store with secure payment integration and seamless customer experience.",
       buttonText: "See Details",
-      images: [
-        "/lovable-uploads/card-banner-ecommerce.jpg",
-        "/lovable-uploads/ecommerce-display.jpg",
-        "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
-        "/lovable-uploads/d8e09b11-25a4-4584-b585-d778a1c8bf9e.png",
-        "/lovable-uploads/638b1116-4fd1-471a-b9dd-dce5ef49ac33.png",
-        "/lovable-uploads/cf6e3bcf-02db-42cd-b747-c04e70ee669d.png",
-        "/lovable-uploads/809a108d-fc7f-40f4-b91b-077f9b8e3770.png",
-        "/lovable-uploads/9cb728d1-fa33-4b03-996b-f61cccf35997.png"
-      ]
+      images: [slideEcommerce]
     },
     {
       icon: iconResume,
       title: "Professional Resume Design",
       description: "Get hired faster with ATS-friendly resumes that showcase your unique value and expertise.",
       buttonText: "Discover More",
-      images: [
-        "/lovable-uploads/card-banner-resume.jpg",
-        "/lovable-uploads/resume-design-display.jpg",
-        "/lovable-uploads/721bab05-c6ae-46f3-aed4-b89160a83a06.png",
-        "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
-        "/lovable-uploads/604c1831-5f7c-4ae1-ba49-9079deb00b55.png",
-        "/lovable-uploads/bfcce9bf-ed8a-45d4-b783-cbe096192286.png"
-      ]
+      images: [laptopServices]
     },
     {
       icon: iconBranding,
       title: "Business Logo & Branding",
       description: "Create a lasting impression with unique logos and cohesive brand identity that stands out.",
       buttonText: "Check It Out",
-      images: [
-        "/lovable-uploads/card-banner-branding.jpg",
-        "/lovable-uploads/logo-branding-display.jpg",
-        "/lovable-uploads/ebd6cf4c-ad01-468a-abd0-eee2743f305c.png",
-        "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
-        "/lovable-uploads/2f1227ec-d7bf-4149-b2cc-484019dca876.png",
-        "/lovable-uploads/a623589c-f6d8-4b6f-889b-f5c3974209cb.png",
-        "/lovable-uploads/629ba67f-6be2-42ee-b733-26e3b314f7c0.png",
-        "/lovable-uploads/6d5e7483-c8fa-494d-b24a-a82609b4212b.png",
-        "/lovable-uploads/a14c4bc7-09a7-4612-83e9-f064e66001f2.png"
-      ]
+      images: [slideBranding]
     },
     {
       icon: iconMarketing,
       title: "Marketing Materials",
       description: "Elevate your brand with eye-catching posters, flyers, business cards and promotional designs.",
       buttonText: "View Samples",
-      images: [
-        "/lovable-uploads/card-banner-marketing.jpg",
-        "/lovable-uploads/327bc82f-c8b5-4a46-a7ee-5eb64fe161a3.png",
-        "/lovable-uploads/70f64047-2774-4825-9ebc-eb89358aed3c.png",
-        "/lovable-uploads/44f5a9ea-b5af-4953-a994-4156d8fb1282.png",
-        "/lovable-uploads/921017d4-51f2-4104-94fc-a3db1aebc903.png",
-        "/lovable-uploads/1d077a7d-65fb-4f75-9500-46c1b9f1fea8.png",
-        "/lovable-uploads/6e28d49f-3f0f-45a7-b776-199e06001156.png",
-        "/lovable-uploads/4e0eb110-0e0f-4c4c-962f-4ced04437e61.png"
-      ]
+      images: [slideMarketing]
     },
     {
       icon: iconGovt,
       title: "Online Services",
       description: "Fast, reliable government services: KRA PIN, eCitizen, company registration, AGPO, NCA licenses & tax compliance.",
       buttonText: "Get Started",
-      images: [
-        "/lovable-uploads/card-banner-online-services.jpg",
-        "/lovable-uploads/online-services-display.jpg",
-        "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
-        "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
-        "/lovable-uploads/4e378a88-a7ad-4d84-970e-ee2ba1425519.png",
-        "/lovable-uploads/d29274fe-9308-460f-95d7-37deb7bdd5f9.png",
-        "/lovable-uploads/fe6c0da9-6903-48de-a526-7822dd45ac5c.png"
-      ]
+      images: [laptopServices]
     },
     {
       icon: iconStream,
@@ -143,7 +94,7 @@ const ServicesSection = () => {
       description: "Enjoy premium sports and entertainment channels on our comprehensive streaming platform.",
       isSpecial: true,
       images: [],
-      backgroundImage: "/lovable-uploads/online-stream-bg.jpg"
+      backgroundImage: slideStreaming
     }
 ];
 
