@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Mail, Phone, Briefcase, GraduationCap, Award, Code2, Heart, Globe } from "lucide-react";
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-import profileHeroImage from "@/assets/profile-hero.jpg.asset.json";
+import profileHeroImage from "@/assets/profile-founder.jpg.asset.json";
 
 const Profile = () => {
   return (
@@ -19,14 +19,14 @@ const Profile = () => {
         <section className="relative isolate overflow-hidden border-b border-border bg-band">
           <img
             src={profileHeroImage.url}
-            alt="K. Ibrahim working at his laptop"
+            alt="K. Ibrahim wearing an iBK Digital Tech shirt"
             className="absolute inset-0 h-full w-full object-cover object-[68%_68%] md:left-auto md:right-0 md:w-[58%] md:object-contain md:object-right-bottom"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10 md:via-background/95 md:to-background/5" />
           <div className="container relative mx-auto flex min-h-[38rem] items-center px-6 py-12 md:min-h-[36rem] md:px-10 md:py-16">
             <div className="max-w-2xl">
                 <span className="inline-block bg-muted text-foreground text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 font-poppins">
-                  Founder &amp; CEO
+                  Founder and Lead Developer
                 </span>
                 <h1 className="text-3xl md:text-4xl leading-tight mb-3">
                   K. Ibrahim
