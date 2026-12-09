@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Mail, Phone, Briefcase, GraduationCap, Award, Code2, Heart, Globe } from "lucide-react";
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-
-const founderPortraitImage = "/lovable-uploads/founder-portrait.jpg";
+import profileHeroImage from "@/assets/profile-hero.jpg.asset.json";
 
 const Profile = () => {
   return (
@@ -17,17 +16,15 @@ const Profile = () => {
 
       <main className="pt-[10rem] md:pt-[7.5rem]">
         {/* Hero */}
-        <section className="bg-band border-b border-border">
-          <div className="container mx-auto px-6 md:px-10 py-12 md:py-20 relative">
-            <div className="grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center max-w-5xl">
-              <div className="w-40 h-40 md:w-56 md:h-56 rounded-lg overflow-hidden border border-border bg-card">
-                <img
-                  src={founderPortraitImage}
-                  alt="K. Ibrahim"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div>
+        <section className="relative isolate overflow-hidden border-b border-border bg-band">
+          <img
+            src={profileHeroImage.url}
+            alt="K. Ibrahim working at his laptop"
+            className="absolute inset-0 h-full w-full object-cover object-[68%_68%] md:left-auto md:right-0 md:w-[58%] md:object-contain md:object-right-bottom"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10 md:via-background/95 md:to-background/5" />
+          <div className="container relative mx-auto flex min-h-[38rem] items-center px-6 py-12 md:min-h-[36rem] md:px-10 md:py-16">
+            <div className="max-w-2xl">
                 <span className="inline-block bg-muted text-foreground text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 font-poppins">
                   Founder &amp; CEO
                 </span>
@@ -48,7 +45,6 @@ const Profile = () => {
                     24/7 Tech Support
                   </span>
                 </div>
-              </div>
             </div>
           </div>
         </section>
