@@ -25,7 +25,12 @@ const Profile = () => {
             className="absolute inset-0 h-full w-full object-cover object-[68%_55%]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-tech-navy/95 via-tech-navy/85 to-tech-navy/60" />
-          <div className="container relative mx-auto grid min-h-[38rem] items-center gap-8 px-6 py-12 md:min-h-[36rem] md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.75fr)] md:px-10 md:py-16">
+          <div className="container relative mx-auto flex min-h-[38rem] flex-col items-center justify-center gap-6 px-6 py-12 text-center md:min-h-[36rem] md:px-10 md:py-16">
+            <img
+              src={profilePortraitImage.url}
+              alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech"
+              className="aspect-[4/5] w-full max-w-[14rem] border border-border object-cover object-center md:max-w-[16rem]"
+            />
             <div className="max-w-2xl text-tech-white">
                 <span className="inline-block bg-tech-white text-tech-navy text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 font-poppins">
                   Founder and Lead Developer
@@ -36,7 +41,7 @@ const Profile = () => {
                 <p className="font-nunito text-lg md:text-xl text-tech-white/90 mb-5 max-w-2xl">
                   Full-stack Software Engineer &amp; HCI specialist — building digital experiences that perform from day one at iBK Digital Tech.
                 </p>
-                <div className="flex flex-wrap gap-3 text-sm font-poppins">
+                <div className="flex flex-wrap justify-center gap-3 text-sm font-poppins">
                   <span className="inline-flex items-center gap-1.5 bg-tech-white text-tech-navy px-3 py-1.5">
                     <MapPin className="w-4 h-4" /> Coast, Kenya
                   </span>
@@ -48,11 +53,6 @@ const Profile = () => {
                   </span>
                 </div>
             </div>
-            <img
-              src={profilePortraitImage.url}
-              alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech"
-              className="mx-auto aspect-[4/5] w-full max-w-[17rem] border border-border object-cover object-center md:max-w-[21rem]"
-            />
           </div>
         </section>
 
