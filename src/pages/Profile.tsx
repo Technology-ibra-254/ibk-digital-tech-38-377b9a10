@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Mail, Phone, Briefcase, GraduationCap, Award, Code2, Heart, Globe } from "lucide-react";
 import { SiWhatsapp, SiX, SiTiktok } from "react-icons/si";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-import profileHeroImage from "@/assets/profile-founder.jpg.asset.json";
+import profileBackgroundImage from "@/assets/profile-hero.jpg.asset.json";
+import profilePortraitImage from "@/assets/profile-founder.jpg.asset.json";
 
 const Profile = () => {
   return (
@@ -18,12 +19,13 @@ const Profile = () => {
         {/* Hero */}
         <section className="relative isolate overflow-hidden border-b border-border bg-band">
           <img
-            src={profileHeroImage.url}
-            alt="K. Ibrahim wearing an iBK Digital Tech shirt"
-            className="absolute inset-0 h-full w-full object-cover object-[68%_68%] md:left-auto md:right-0 md:w-[58%] md:object-contain md:object-right-bottom"
+            src={profileBackgroundImage.url}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover object-[68%_55%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10 md:via-background/95 md:to-background/5" />
-          <div className="container relative mx-auto flex min-h-[38rem] items-center px-6 py-12 md:min-h-[36rem] md:px-10 md:py-16">
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/55" />
+          <div className="container relative mx-auto grid min-h-[38rem] items-center gap-8 px-6 py-12 md:min-h-[36rem] md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.75fr)] md:px-10 md:py-16">
             <div className="max-w-2xl">
                 <span className="inline-block bg-muted text-foreground text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 font-poppins">
                   Founder and Lead Developer
@@ -46,6 +48,11 @@ const Profile = () => {
                   </span>
                 </div>
             </div>
+            <img
+              src={profilePortraitImage.url}
+              alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech"
+              className="mx-auto aspect-[4/5] w-full max-w-[17rem] border border-border object-cover object-center md:max-w-[21rem]"
+            />
           </div>
         </section>
 
