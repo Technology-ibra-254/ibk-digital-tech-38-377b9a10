@@ -42,8 +42,8 @@ const LoadingAnimation = () => {
             <div className="absolute inset-2 bg-gray-900 rounded overflow-hidden">
               {/* Editor Header */}
               <div className="flex items-center gap-1.5 px-3 py-2 bg-gray-800 border-b border-gray-700">
-                <div className="w-2.5 h-2.5 rounded-full bg-tech-red"></div>
-                <div className="w-2.5 h-2.5 rounded-full bg-tech-yellow"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
                 <span className="ml-3 text-[10px] text-gray-400 font-mono">index.tsx</span>
               </div>
@@ -102,7 +102,7 @@ const LoadingAnimation = () => {
           <span className="text-tech-navy font-semibold text-sm">Loading</span>
           <div className="flex gap-1">
             <div className="w-1.5 h-1.5 rounded-full bg-tech-blue animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-1.5 h-1.5 rounded-full bg-tech-red animate-bounce" style={{ animationDelay: '150ms' }}></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style={{ animationDelay: '150ms' }}></div>
             <div className="w-1.5 h-1.5 rounded-full bg-tech-navy animate-bounce" style={{ animationDelay: '300ms' }}></div>
           </div>
         </div>

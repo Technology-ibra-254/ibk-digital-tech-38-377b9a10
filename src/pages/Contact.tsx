@@ -1,5 +1,4 @@
 import Navigation from "@/components/Navigation";
-import CategoryTabs from "@/components/CategoryTabs";
 import SubpageFooter from "@/components/SubpageFooter";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -11,10 +10,8 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <div className="pt-[10rem] md:pt-[7.5rem] pb-3">
-        <CategoryTabs />
-      </div>
-      <main id="contact" className="scroll-zoom-in">
+      <div className="pt-[8.75rem] md:pt-[6.25rem]" />
+      <main id="contact" className="scroll-reveal-up">
         <section className="container mx-auto px-4 py-10 md:py-16">
           <div className="max-w-6xl mx-auto">
             <p className="scroll-reveal-up text-sm font-bold uppercase tracking-wider text-primary mb-3">Contact iBK Digital Tech</p>

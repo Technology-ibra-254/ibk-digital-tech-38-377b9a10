@@ -44,17 +44,17 @@ const CategoryCarousel = ({
 
 const TechCard = ({ title, description, techId, heroImage, index, buttonText = 'Learn more' }: { title: string; description: string; techId: string; heroImage?: string; index: number; buttonText?: string; accentColor?: string }) => {
   return (
-    <Link to={`/tech/${techId}`} className="scroll-zoom-in" style={{ transitionDelay: `${index * 0.08}s` }}>
+    <Link to={`/tech/${techId}`} className="scroll-reveal-up" style={{ transitionDelay: `${index * 0.08}s` }}>
       <div className="relative bg-card border border-border rounded-lg p-6 hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer group overflow-hidden h-full">
         {/* Content */}
         <div className="relative z-10">
           {/* Logo Icon */}
           {heroImage && (
-            <div className="mb-4 w-14 h-14 rounded-md overflow-hidden border border-border bg-background">
+            <div className="mb-4 w-14 h-14 overflow-hidden">
               <img 
                 src={heroImage} 
                 alt={`${title} logo`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
           )}
@@ -269,7 +269,7 @@ const ToolsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <div className="scroll-reveal-up max-w-7xl mx-auto mb-10">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-2">Tech stack</p>
+          <p className="section-tab">Tech stack</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
             Tools &amp; skills
           </h2>

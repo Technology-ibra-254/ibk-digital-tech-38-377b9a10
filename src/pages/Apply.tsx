@@ -1,8 +1,9 @@
+import SlideGradients, { DEEP_GRADIENTS } from "@/components/SlideGradients";
 import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 import { Link } from "react-router-dom";
-import { Briefcase, Download, Mail, FileText, CheckCircle2, DollarSign, Clock, TrendingUp, Users, ArrowLeft, ChevronLeft, ChevronRight, ShieldCheck, Globe2, Zap } from "lucide-react";
+import { X, Square, Minus, Briefcase, Download, Mail, FileText, CheckCircle2, DollarSign, Clock, TrendingUp, Users, ArrowLeft, ChevronLeft, ChevronRight, ShieldCheck, Globe2, Zap } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
 const ibkLogo = "/lovable-uploads/ibk-logo-light.png";
@@ -258,29 +259,28 @@ const Apply = () => {
   };
 
   const inputCls =
-    "w-full h-11 px-3 bg-white border border-black/20 rounded-sm text-sm text-[#1a1a1a] focus:outline-none focus:border-[#0078D4] focus:ring-2 focus:ring-[#0078D4]/20 transition";
+    "w-full h-11 px-3 bg-white border border-black/20 rounded-sm text-sm text-[#1a1a1a] focus:outline-none focus:border-[#0067b8] focus:ring-2 focus:ring-[#0067b8]/20 transition";
   const labelCls = "block text-xs font-bold uppercase tracking-wider text-black/65 mb-1.5";
 
   return (
     <div
       className="min-h-screen bg-white text-[#101828] dark:bg-[#0b1220] dark:text-white"
-      style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}
     >
       {/* ===== Top bar ===== */}
-      <header className="sticky top-0 z-50 h-14 bg-gradient-to-r from-[#0078D4] via-[#106EBE] to-[#005A9E] border-b border-black/30 shadow-lg">
+      <header className="sticky top-0 z-50 h-14 bg-[#0067b8] text-white">
         <div className="max-w-7xl mx-auto h-full px-4 flex items-center justify-between gap-3">
-          <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 bg-white/15 hover:bg-white/25 border border-white/25 rounded-sm text-xs font-bold transition">
+          <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 border border-white hover:bg-[#005294] rounded-sm text-xs font-bold transition">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to site
           </Link>
           <div className="flex items-center gap-2 min-w-0">
-            <img src={ibkLogo} alt="iBK Digital Tech" className="h-8 w-auto object-contain" />
+            <img src="/lovable-uploads/ibk-logo-header.png" alt="iBK Digital Tech" className="h-11 w-auto object-contain bg-white rounded px-1" />
             <span className="hidden sm:block text-sm font-bold tracking-tight truncate">
               Careers · Online Client Hunter
             </span>
           </div>
           <a
             href="#application-form"
-            className="inline-flex items-center gap-1.5 h-9 px-3 bg-tech-yellow text-tech-navy text-xs font-bold uppercase tracking-wider rounded-sm hover:brightness-95 transition"
+            className="inline-flex items-center gap-1.5 h-9 px-3 bg-white text-[#005a9e] text-xs font-bold uppercase tracking-wider rounded-sm hover:brightness-95 transition"
           >
             <FileText className="h-3.5 w-3.5" /> Apply
           </a>
@@ -288,29 +288,18 @@ const Apply = () => {
       </header>
 
       {/* ===== Hero ===== */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#001a5c] via-tech-navy to-[#000a2e] border-b border-white/10">
-        <img
-          src="/lovable-uploads/booking-hero-slide.jpg"
-          alt="iBK Digital Tech team at work"
-          className="absolute inset-0 w-full h-full object-cover object-top opacity-25"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#001a5c]/95 via-tech-navy/85 to-[#000a2e]/70" aria-hidden="true" />
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
-          aria-hidden="true"
-        />
+      <section className="relative isolate text-white">
+        <SlideGradients gradients={DEEP_GRADIENTS} active={slide} />
         <div className="relative max-w-7xl mx-auto px-4 py-12 md:py-16 grid lg:grid-cols-2 gap-10 items-center">
           {/* Left — copy */}
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] bg-tech-yellow text-tech-navy px-2.5 py-1 rounded-sm mb-4">
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] bg-white text-[#005a9e] px-2.5 py-1 rounded mb-4">
               <Briefcase className="h-3 w-3" /> We&apos;re Hiring · Remote · Worldwide
             </div>
-            <h1 className="text-3xl md:text-5xl font-black leading-[1.05] tracking-tight">
-              Earn <span className="text-tech-yellow">30% Commission</span> as an Online Client Hunter
+            <h1 className="text-white text-3xl md:text-5xl font-semibold leading-[1.1] tracking-tight">
+              Earn 30% Commission as an Online Client Hunter
             </h1>
-            <p className="mt-4 text-white/75 text-sm md:text-base leading-relaxed max-w-xl">
+            <p className="mt-4 text-white text-sm md:text-base leading-relaxed max-w-xl">
               Bring iBK Digital Tech clients and get paid the moment they pay their project deposit.
               Work from anywhere, at your own pace — no experience required.
             </p>
@@ -321,10 +310,10 @@ const Apply = () => {
                 { icon: Clock, value: "Instant", label: "Payout" },
                 { icon: TrendingUp, value: "Unlimited", label: "Earnings" },
               ].map(({ icon: Icon, value, label }) => (
-                <div key={label} className="bg-white/[0.06] border border-white/15 rounded-sm p-3 text-center">
-                  <Icon className="h-4 w-4 text-tech-yellow mx-auto mb-1.5" />
-                  <div className="text-base md:text-lg font-black leading-none">{value}</div>
-                  <div className="text-[10px] text-white/60 uppercase tracking-wide mt-1">{label}</div>
+                <div key={label} className="min-w-0 px-1 py-3 text-center">
+                  <Icon className="h-7 w-7 text-white mx-auto mb-1.5" />
+                  <div className="text-white text-sm md:text-lg font-bold leading-none">{value}</div>
+                  <div className="text-[10px] text-white uppercase tracking-wide mt-1">{label}</div>
                 </div>
               ))}
             </div>
@@ -332,13 +321,13 @@ const Apply = () => {
             <div className="flex flex-wrap gap-3 mt-7">
               <a
                 href="#application-form"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#0078D4] hover:bg-[#005A9E] text-white text-sm font-bold rounded-sm shadow-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-[#eaf4fc] text-[#005a9e] text-sm font-semibold rounded shadow-md transition-colors"
               >
                 <FileText className="h-4 w-4" /> Start Application
               </a>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-bold rounded-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 border border-white hover:bg-white/15 text-white text-sm font-semibold rounded transition-colors"
               >
                 How It Works
               </a>
@@ -346,7 +335,16 @@ const Apply = () => {
           </div>
 
           {/* Right — sliding services showcase */}
-          <div className="relative bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-md border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+          <div className="bg-white rounded-lg shadow-[0_24px_60px_rgba(0,0,0,0.35)] overflow-hidden">
+            <div className="flex items-center justify-between h-9 pl-3 bg-[#f3f3f3] text-[#1a1a1a] border-b border-[#ddd]">
+              <span className="text-xs">iBK Careers</span>
+              <span className="flex" aria-hidden="true">
+                <Minus className="h-3.5 w-3.5 mx-3" />
+                <Square className="h-3 w-3 mx-3 self-center" />
+                <X className="h-3.5 w-3.5 mx-3" />
+              </span>
+            </div>
+            <div className="relative">
             <div className="relative h-56 sm:h-72 lg:h-80">
               {SLIDES.map((s, i) => (
                 <img
@@ -360,7 +358,7 @@ const Apply = () => {
                 />
               ))}
             </div>
-            <div className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-1 rounded-sm">
+            <div className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-[#0067b8] text-white px-2 py-1 rounded-sm">
               Services You Can Sell
             </div>
             <div className="absolute top-3 right-3 flex gap-1">
@@ -368,32 +366,33 @@ const Apply = () => {
                 <button
                   key={i}
                   onClick={() => setSlide(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === slide ? "w-5 bg-[#0078D4]" : "w-1.5 bg-black/25 hover:bg-black/40"}`}
+                  className={`h-1.5 rounded-full transition-all ${i === slide ? "w-5 bg-[#0067b8]" : "w-1.5 bg-black/25 hover:bg-black/40"}`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
               ))}
             </div>
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-              <div className="bg-black/75 text-white text-xs font-bold px-3 py-1.5 rounded-sm truncate">
+              <div className="bg-[#1e1e1e] text-white text-xs font-bold px-3 py-1.5 rounded-sm truncate">
                 {SLIDES[slide].name}
               </div>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
-                  className="w-7 h-7 bg-white/95 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  className="w-7 h-7 bg-white hover:bg-[#eaf4fc] text-[#0067b8] rounded-sm flex items-center justify-center shadow"
                   aria-label="Previous slide"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}
-                  className="w-7 h-7 bg-white/95 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  className="w-7 h-7 bg-white hover:bg-[#eaf4fc] text-[#0067b8] rounded-sm flex items-center justify-center shadow"
                   aria-label="Next slide"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -412,10 +411,10 @@ const Apply = () => {
               { icon: DollarSign, t: "You earn 30%", d: "Your commission is calculated on the full project value." },
               { icon: Clock, t: "Instant payout", d: "Paid the moment the client's deposit lands. No waiting." },
             ].map(({ icon: Icon, t, d }, i) => (
-              <div key={t} className="bg-white border border-black/10 shadow-sm dark:bg-white/[0.05] dark:border-white/12 dark:shadow-none rounded-sm p-5 hover:border-[#0078D4]/60 transition-colors">
+              <div key={t} className="bg-white border border-black/10 shadow-sm rounded-sm p-5 hover:border-[#0067b8]/60 transition-colors">
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 bg-[#0078D4] text-white flex items-center justify-center rounded-sm">
-                    <Icon className="h-5 w-5" />
+                  <div className="text-[#0067b8]">
+                    <Icon className="h-8 w-8" />
                   </div>
                   <span className="text-3xl font-black text-black/10 dark:text-white/10">0{i + 1}</span>
                 </div>
@@ -426,12 +425,12 @@ const Apply = () => {
           </div>
 
           <div className="mt-8 grid md:grid-cols-3 gap-4">
-            <div className="md:col-span-2 bg-tech-yellow/15 dark:bg-tech-yellow/10 border-l-4 border-tech-yellow px-5 py-4 text-sm leading-relaxed text-black/80 dark:text-white/85">
-              <strong className="text-[#a37800] dark:text-tech-yellow">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
+            <div className="md:col-span-2 bg-[#eaf4fc] border-l-4 border-[#0067b8] px-5 py-4 text-sm leading-relaxed text-black/80 dark:text-white/85">
+              <strong className="text-[#005a9e]">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
             </div>
-            <div className="bg-white border border-black/10 shadow-sm dark:bg-white/[0.05] dark:border-white/12 dark:shadow-none rounded-sm px-5 py-4">
+            <div className="bg-white border border-black/10 shadow-sm rounded-sm px-5 py-4">
               <div className="flex items-center gap-2 mb-1.5">
-                <Globe2 className="h-4 w-4 text-[#0078D4] dark:text-[#4aa3ff]" />
+                <Globe2 className="h-4 w-4 text-[#0067b8] dark:text-[#4aa3ff]" />
                 <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
               </div>
               <p className="text-xs text-black/65 dark:text-white/65 leading-relaxed">
@@ -446,8 +445,8 @@ const Apply = () => {
       <main id="application-form" className="bg-white dark:bg-[#0b1220] scroll-mt-16">
         <div className="max-w-4xl mx-auto px-4 py-12 md:py-16">
           <div className="bg-white rounded-md border border-black/15 shadow-[0_14px_40px_rgba(0,0,0,0.12)] dark:border-black/20 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden">
-            <div className="bg-gradient-to-r from-[#0078D4] to-[#005A9E] px-5 md:px-8 py-5 text-white">
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-white/20 px-2 py-0.5 rounded-sm mb-2">
+            <div className="bg-gradient-to-r from-[#0067b8] to-[#005294] px-5 md:px-8 py-5 text-white">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-[#005294] px-2 py-0.5 rounded-sm mb-2">
                 <FileText className="h-3 w-3" /> Application Form
               </div>
               <h2 className="text-xl md:text-2xl font-bold leading-tight">
@@ -517,7 +516,7 @@ const Apply = () => {
                   <div className="md:col-span-2">
                     <label className={labelCls}>Why should we hire you?</label>
                     <textarea
-                      className="w-full min-h-[110px] px-3 py-2.5 bg-white border border-black/20 rounded-sm text-sm text-[#1a1a1a] focus:outline-none focus:border-[#0078D4] focus:ring-2 focus:ring-[#0078D4]/20 transition resize-y"
+                      className="w-full min-h-[110px] px-3 py-2.5 bg-white border border-black/20 rounded-sm text-sm text-[#1a1a1a] focus:outline-none focus:border-[#0067b8] focus:ring-2 focus:ring-[#0067b8]/20 transition resize-y"
                       value={form.motivation}
                       onChange={(e) => set("motivation", e.target.value)}
                       placeholder="Tell us briefly about yourself, your network, and how you plan to bring clients."
@@ -525,12 +524,12 @@ const Apply = () => {
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2.5 text-sm bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-3 cursor-pointer">
+                <label className="flex items-start gap-2.5 text-sm bg-[#f3f6fb] border border-[#0067b8]/20 rounded-sm p-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.agree}
                     onChange={(e) => set("agree", e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#0078D4]"
+                    className="mt-1 h-4 w-4 accent-[#0067b8]"
                   />
                   <span className="text-black/80 leading-relaxed">
                     We agree to the 30% commission terms and confirm the information provided is true. We understand payouts are released the moment the referred client pays their project deposit.
@@ -541,7 +540,7 @@ const Apply = () => {
                   <button
                     type="submit"
                     disabled={generating}
-                    className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 bg-[#0078D4] hover:bg-[#005A9E] disabled:opacity-60 text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 bg-[#0067b8] hover:bg-[#005294] disabled:opacity-60 text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
                   >
                     <Download className="h-4 w-4" />
                     {generating ? "Generating PDF…" : "Generate & Download PDF"}
@@ -578,7 +577,7 @@ const Apply = () => {
             </div>
 
             <div className="h-9 bg-[#f3f3f3] border-t border-black/15 px-4 flex items-center justify-between text-[11px] text-black/55">
-              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#0078D4]" /> Secure · Watermarked PDF · QR Verified</span>
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#0067b8]" /> Secure · Watermarked PDF · QR Verified</span>
               <span className="hidden sm:inline">iBK Careers · Application</span>
             </div>
           </div>
@@ -588,7 +587,7 @@ const Apply = () => {
       <footer className="bg-[#0b1220] border-t border-white/10 text-center py-8 px-4 dark:bg-[#070d18]">
         <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain mx-auto mb-3 opacity-80" />
         <p className="text-xs text-white/50">
-          © iBK Digital Tech · Coast, Kenya · <a href="https://www.ibkdigitaltech.com" className="hover:text-tech-yellow">www.ibkdigitaltech.com</a>
+          © iBK Digital Tech · Coast, Kenya · <a href="https://www.ibkdigitaltech.com" className="hover:underline">www.ibkdigitaltech.com</a>
         </p>
       </footer>
     </div>

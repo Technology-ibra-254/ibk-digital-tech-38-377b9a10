@@ -65,65 +65,23 @@ const TechTips = () => {
       <Navigation />
       
       {/* Hero Section with Full Visible Background Image */}
-      <section className="pt-[10rem] md:pt-[7.5rem] relative overflow-hidden scroll-zoom-in">
-        {/* Full visible background image */}
-        <div className="relative w-full">
-          <img 
-            src="/lovable-uploads/tech-tips-hero.jpg" 
-            alt="Tech Tips Hero"
-            className="w-full h-auto object-cover"
-          />
-          {/* Bottom-only gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-          
-          {/* Text content positioned at bottom with animations */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-            <div className="container mx-auto">
-              <div className="max-w-2xl">
-                <span 
-                  className={`inline-block px-4 py-1.5 bg-tech-yellow border border-border text-tech-navy text-sm font-medium mb-4 rounded-full transition-all duration-700 ease-out ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-                  }`}
-                >
-                  Learn & Grow
-                </span>
-                <h1 
-                  className={`text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 transition-all duration-700 ease-out delay-100 ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-                  }`}
-                >
-                  Tech <span className="text-tech-yellow">Tips</span>
-                </h1>
-                <p 
-                  className={`text-white/90 text-lg md:text-xl max-w-lg transition-all duration-700 ease-out delay-200 ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-                  }`}
-                >
-                  Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.
-                </p>
-                <p 
-                  className={`text-white/70 text-sm mt-3 flex items-center gap-2 transition-all duration-700 ease-out delay-300 ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-                  }`}
-                >
-                  <Lightbulb className="h-4 w-4 text-tech-yellow" />
-                  {techTips.length} tips available
-                </p>
-              </div>
-            </div>
-          </div>
+      <section className="win-blue pt-[8.75rem] md:pt-[6.25rem]">
+        <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
+          <h1 className="font-semibold text-white mb-4">Tech Tips</h1>
+          <p className="text-lg leading-relaxed max-w-2xl">Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.</p>
+          <p className="mt-3 text-sm">{techTips.length} tips available</p>
         </div>
       </section>
 
       {/* Tips Grid */}
-      <section className="py-12 md:py-16 scroll-zoom-in">
+      <section className="py-12 md:py-16 scroll-reveal-up">
         <div className="container mx-auto px-4">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {techTips.map((tip, index) => (
               <div 
                 key={tip.id}
                 onClick={() => openLightbox(index)}
-                className="break-inside-avoid group overflow-hidden bg-card border border-border/30 transition-all duration-300 cursor-pointer relative scroll-zoom-in hover:border-tech-yellow/50 hover:scale-[1.02]"
+                className="break-inside-avoid group overflow-hidden bg-card border border-border/30 transition-all duration-300 cursor-pointer relative scroll-reveal-up hover:border-primary/50 hover:scale-[1.02]"
                 style={{ transitionDelay: `${(index % 6) * 50}ms` }}
               >
                 <div className="overflow-hidden">
@@ -198,7 +156,7 @@ const TechTips = () => {
         </div>
       )}
 
-      <section className="scroll-zoom-in">
+      <section className="scroll-reveal-up">
         <SubpageFooter />
       </section>
     </div>

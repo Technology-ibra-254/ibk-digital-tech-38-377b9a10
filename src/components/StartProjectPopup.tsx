@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { X, Briefcase, CheckCircle2, Minus, Square, DollarSign, Clock, TrendingUp, Users, ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { X, Briefcase, CheckCircle2, DollarSign, Clock, TrendingUp, Users, ChevronLeft, ChevronRight, FileText } from "lucide-react";
 
 import laptopServices from "@/assets/popup-laptop-services.png";
 import slideBranding from "@/assets/popup-slide-branding.png";
@@ -70,32 +70,19 @@ const StartProjectPopup = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-lg bg-[#f3f3f3] border border-black/20 rounded-md shadow-[0_24px_48px_rgba(0,0,0,0.45)] overflow-hidden ${
+        className={`relative w-full max-w-lg bg-white text-[#1e1e1e] border border-black/20 rounded-sm shadow-[0_24px_48px_rgba(0,0,0,0.45)] overflow-hidden ${
           closing ? "animate-out zoom-out-95 duration-200" : "animate-in zoom-in-95 duration-200"
         }`}
-        style={{ fontFamily: "'Segoe UI', system-ui, sans-serif" }}
       >
-        {/* Windows-style title bar */}
-        <div className="flex items-center justify-between h-9 px-3 bg-gradient-to-b from-[#0078D4] to-[#005A9E] text-white border-b border-black/40">
+        {/* Title bar */}
+        <div className="flex items-center justify-between h-9 px-3 bg-[#1e1e1e] text-white">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="grid grid-cols-2 gap-[2px]" aria-hidden="true">
-              <span className="block w-2 h-2 bg-white/95" />
-              <span className="block w-2 h-2 bg-white/75" />
-              <span className="block w-2 h-2 bg-white/75" />
-              <span className="block w-2 h-2 bg-white/95" />
-            </div>
             <span className="text-xs font-semibold tracking-wide truncate">
               iBK Digital Tech — Careers · Online Client Hunter
             </span>
           </div>
           <div className="flex items-center">
-            <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center" aria-label="Minimize" onClick={close}>
-              <Minus className="h-3.5 w-3.5" />
-            </button>
-            <button className="w-9 h-9 hover:bg-white/15 flex items-center justify-center" aria-label="Maximize" onClick={(e) => e.preventDefault()}>
-              <Square className="h-3 w-3" />
-            </button>
-            <button onClick={close} className="w-9 h-9 hover:bg-[#E81123] flex items-center justify-center transition-colors" aria-label="Close">
+            <button onClick={close} className="w-9 h-9 hover:bg-white/15 flex items-center justify-center transition-colors" aria-label="Close">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -104,11 +91,11 @@ const StartProjectPopup = () => {
         {/* Body */}
         <div className="bg-white px-6 py-5 text-[#1a1a1a] max-h-[75vh] overflow-y-auto">
           <div className="flex items-start gap-4 mb-4">
-            <div className="w-12 h-12 bg-[#0078D4] text-white flex items-center justify-center rounded-sm shrink-0 shadow-md">
-              <Briefcase className="h-6 w-6" />
+            <div className="text-[#0067b8] shrink-0">
+              <Briefcase className="h-9 w-9" />
             </div>
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-tech-yellow text-tech-navy px-2 py-0.5 rounded-sm mb-1.5">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-primary text-primary-foreground px-2 py-0.5 rounded-sm mb-1.5">
                 We&apos;re Hiring · Remote
               </div>
               <h2 className="text-xl md:text-2xl font-bold leading-tight tracking-tight">
@@ -122,19 +109,19 @@ const StartProjectPopup = () => {
 
           {/* Stats row */}
           <div className="grid grid-cols-3 gap-2 mb-4">
-            <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
-              <DollarSign className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#0078D4] leading-none">30%</div>
+            <div className="p-2.5 text-center">
+              <DollarSign className="h-4 w-4 text-[#0067b8] mx-auto mb-1" />
+              <div className="text-base font-bold text-[#0067b8] leading-none">30%</div>
               <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Commission</div>
             </div>
-            <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
-              <Clock className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#0078D4] leading-none">Instant</div>
+            <div className="p-2.5 text-center">
+              <Clock className="h-4 w-4 text-[#0067b8] mx-auto mb-1" />
+              <div className="text-base font-bold text-[#0067b8] leading-none">Instant</div>
               <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Payout</div>
             </div>
-            <div className="bg-[#f3f6fb] border border-[#0078D4]/20 rounded-sm p-2.5 text-center">
-              <TrendingUp className="h-4 w-4 text-[#0078D4] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#0078D4] leading-none">Unlimited</div>
+            <div className="p-2.5 text-center">
+              <TrendingUp className="h-4 w-4 text-[#0067b8] mx-auto mb-1" />
+              <div className="text-base font-bold text-[#0067b8] leading-none">Unlimited</div>
               <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Earnings</div>
             </div>
           </div>
@@ -154,7 +141,7 @@ const StartProjectPopup = () => {
                 />
               ))}
             </div>
-            <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0078D4] text-white px-2 py-0.5 rounded-sm">
+            <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0067b8] text-white px-2 py-0.5 rounded-sm">
               Services You Can Sell
             </div>
             <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
@@ -164,14 +151,14 @@ const StartProjectPopup = () => {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
-                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0067b8] rounded-sm flex items-center justify-center shadow"
                   aria-label="Previous slide"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}
-                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0078D4] rounded-sm flex items-center justify-center shadow"
+                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0067b8] rounded-sm flex items-center justify-center shadow"
                   aria-label="Next slide"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -184,7 +171,7 @@ const StartProjectPopup = () => {
                   key={i}
                   onClick={() => setSlide(i)}
                   className={`h-1.5 rounded-full transition-all ${
-                    i === slide ? "w-5 bg-[#0078D4]" : "w-1.5 bg-black/25 hover:bg-black/40"
+                    i === slide ? "w-5 bg-[#0067b8]" : "w-1.5 bg-black/25 hover:bg-black/40"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
@@ -192,7 +179,7 @@ const StartProjectPopup = () => {
             </div>
           </div>
 
-          <div className="bg-[#fff8e1] border-l-4 border-tech-yellow px-4 py-3 mb-4 text-sm leading-relaxed">
+          <div className="bg-[#fff8e1] border-l-4 border-primary px-4 py-3 mb-4 text-sm leading-relaxed">
             <strong>NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
           </div>
 
@@ -206,7 +193,7 @@ const StartProjectPopup = () => {
               "No cap on referrals — earn as much as you can hunt",
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#0078D4] mt-0.5 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-[#0067b8] mt-0.5 shrink-0" />
                 <span className="text-black/80">{step}</span>
               </li>
             ))}
@@ -215,7 +202,7 @@ const StartProjectPopup = () => {
           {/* Who can apply */}
           <div className="bg-[#f3f3f3] border border-black/10 rounded-sm p-3 mb-4">
             <div className="flex items-center gap-2 mb-1.5">
-              <Users className="h-4 w-4 text-[#0078D4]" />
+              <Users className="h-4 w-4 text-[#0067b8]" />
               <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
             </div>
             <p className="text-xs text-black/70 leading-relaxed">
@@ -234,7 +221,7 @@ const StartProjectPopup = () => {
             <Link
               to="/apply"
               onClick={close}
-              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0078D4] hover:bg-[#005A9E] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0067b8] hover:bg-[#005294] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
             >
               <FileText className="h-4 w-4" />
               Apply Now — Fill Application

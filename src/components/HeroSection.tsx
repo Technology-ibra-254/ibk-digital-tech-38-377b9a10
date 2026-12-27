@@ -61,7 +61,7 @@ const slides: Slide[] = [
     cta: { label: "Book a service", to: "/booking" },
     panelClass: "bg-tech-navy text-white",
     textClass: "text-white",
-    ctaClass: "bg-tech-yellow text-tech-navy hover:bg-white",
+    ctaClass: "bg-primary text-primary-foreground hover:bg-white",
   },
   {
     image: heroAgreement,
@@ -87,9 +87,9 @@ const slides: Slide[] = [
     description:
       "From construction and e-commerce to streaming, fintech and healthcare — explore the full collection of work we've delivered.",
     cta: { label: "View all projects", to: "/store" },
-    panelClass: "bg-tech-red text-white",
+    panelClass: "bg-primary text-white",
     textClass: "text-white",
-    ctaClass: "bg-white text-tech-red hover:bg-tech-yellow hover:text-tech-navy",
+    ctaClass: "bg-white text-primary hover:bg-primary hover:text-tech-navy",
   },
   {
     image: "/lovable-uploads/ibk-badge-hero.jpg",
@@ -104,9 +104,9 @@ const slides: Slide[] = [
     description:
       "Engineered by K. Ibrahim — a full-stack engineer and HCI specialist building digital products from the coast of Kenya to the world.",
     cta: { label: "View founder profile", to: "/profile" },
-    panelClass: "bg-tech-yellow text-tech-navy",
+    panelClass: "bg-primary text-primary-foreground",
     textClass: "text-tech-navy",
-    ctaClass: "bg-tech-navy text-white hover:bg-tech-red",
+    ctaClass: "bg-tech-navy text-white hover:bg-primary",
   },
 ];
 
@@ -189,7 +189,7 @@ const HeroSection = () => {
                         <div className="absolute inset-0 flex items-start pt-10 md:pt-16 pointer-events-none">
                           <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
                             <div key={`co-${active}-${i}`} className="max-w-xl text-left text-white">
-                              <div className={`hero-rain-in font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3 ${isActive ? '' : 'opacity-0'}`}>
+                              <div className={`hero-rain-in font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-primary mb-3 ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.kicker}
                               </div>
                               <h2 className={`hero-rain-in hero-rain-in-delay-1 ${s.imageOverlay.fontClass ?? 'font-syne'} text-2xl sm:text-3xl md:text-5xl font-black leading-[1.05] drop-shadow-lg ${isActive ? '' : 'opacity-0'}`}>
@@ -220,7 +220,7 @@ const HeroSection = () => {
                         <div className="absolute inset-0 flex items-start pt-8 md:pt-14">
                           <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
                             <div key={`io-${active}-${i}`} className="max-w-xl text-left text-white">
-                              <div className={`hero-rain-in font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-tech-yellow mb-3 ${isActive ? '' : 'opacity-0'}`}>
+                              <div className={`hero-rain-in font-poppins text-[11px] md:text-xs uppercase tracking-[0.3em] text-primary mb-3 ${isActive ? '' : 'opacity-0'}`}>
                                 {s.imageOverlay.kicker}
                               </div>
                               <h2 className={`hero-rain-in hero-rain-in-delay-1 ${s.imageOverlay.fontClass ?? 'font-syne'} text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black leading-[1.05] drop-shadow-lg ${isActive ? '' : 'opacity-0'}`}>
@@ -245,7 +245,7 @@ const HeroSection = () => {
         <div className={`relative ${slide.panelClass} transition-colors duration-500`}>
           <div className="container mx-auto px-6 md:px-10 lg:px-16 py-10 md:py-14 lg:py-16 max-w-5xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-tech-yellow' : active === 2 ? 'bg-tech-red' : 'bg-tech-yellow'}`} aria-hidden />
+              <span className={`inline-block w-6 h-6 ${active === 0 ? 'bg-tech-blue' : active === 1 ? 'bg-primary' : active === 2 ? 'bg-primary' : 'bg-primary'}`} aria-hidden />
               <span className={`text-sm md:text-base font-bold uppercase tracking-wider font-poppins ${slide.textClass}`}>
                 {slide.eyebrow}
               </span>

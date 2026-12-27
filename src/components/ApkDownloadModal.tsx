@@ -245,7 +245,7 @@ const ApkDownloadModal = ({
 
   return (
     <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-md bg-[#f3f3f3] dark:bg-[#202020] text-[#1a1a1a] dark:text-white rounded-xl shadow-2xl overflow-hidden border border-black/10 dark:border-white/10 font-[Segoe_UI,system-ui,sans-serif]">
+      <div className="w-full max-w-md bg-[#f3f3f3] dark:bg-[#202020] text-[#1a1a1a] dark:text-white rounded-xl shadow-2xl overflow-hidden border border-black/10 dark:border-white/10">
         {/* Title bar */}
         <div className="flex items-center justify-between px-4 h-9 bg-[#e8e8e8] dark:bg-[#2b2b2b] border-b border-black/5 dark:border-white/5">
           <div className="text-[12px] font-semibold tracking-tight">

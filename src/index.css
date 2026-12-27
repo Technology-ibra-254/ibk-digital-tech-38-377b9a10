@@ -276,16 +276,11 @@ All colors MUST be HSL.
 
 /* Page transition on navigation — the whole page content fades up once, then
    the transform is cleared so fixed headers keep working */
-.page-fade-in {
-  opacity: 0;
-  transform: translateY(60px);
-  animation: pageFadeIn 0.8s ease-in-out forwards;
-}
+.page-fade-in { animation: pageFadeIn .35s cubic-bezier(.1,.9,.2,1) both; }
+.page-fade-in section:first-of-type > .container { animation: pageRise .5s cubic-bezier(.1,.9,.2,1) both; }
 
-@keyframes pageFadeIn {
-  0% { opacity: 0; transform: translateY(60px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
+@keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pageRise { from { transform: translateY(24px); } to { transform: none; } }
 
 /* Hero zoom-in animation - elements zoom in on launch */
 .hero-zoom-in {
@@ -328,39 +323,39 @@ All colors MUST be HSL.
     /* Default light mode colors - Enhanced */
     /* Editorial: cream paper, navy ink, red accent */
     --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    --foreground: 0 0% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 0 0% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
+    --popover-foreground: 0 0% 12%;
 
-    --primary: 206 100% 42%;
+    --primary: 206 100% 36%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 206 70% 96%;
+    --secondary: 206 80% 96%;
     --secondary-foreground: 0 0% 9%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 38%;
+    --muted: 180 4% 97%;
+    --muted-foreground: 210 4% 34%;
 
-    --accent: 206 100% 42%;
+    --accent: 206 100% 36%;
     --accent-foreground: 0 0% 100%;
-    --band: 206 80% 95%;
+    --band: 180 4% 97%;
 
     --destructive: 0 69% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 70%;
-    --ring: 206 100% 42%;
+    --border: 0 0% 87%;
+    --input: 0 0% 58%;
+    --ring: 206 100% 36%;
 
     /* iBi Digital Tech brand colors - Complete palette */
     --tech-red: 0 85% 40%;            /* Dark red */
     --tech-yellow: 45 95% 40%;        /* Dark yellow/gold */
-    --tech-blue: 217 91% 60%;         /* Bright blue */
-    --tech-navy: 217 91% 25%;         /* Dark navy blue */
+    --tech-blue: 206 100% 36%;         /* Bright blue */
+    --tech-navy: 0 0% 12%;         /* Dark navy blue */
     --tech-black: 0 0% 0%;            /* Pure black */
     --tech-white: 0 0% 100%;          /* Pure white */
     
@@ -407,7 +402,7 @@ All colors MUST be HSL.
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-    --radius: 0.75rem;
+    --radius: 8px;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -427,33 +422,33 @@ All colors MUST be HSL.
     --card: 0 0% 11%;
     --card-foreground: 0 0% 96%;
 
-    --popover: 216 50% 10%;
-    --popover-foreground: 42 38% 92%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 96%;
 
-    --primary: 206 100% 60%;
+    --primary: 206 100% 65%;
     --primary-foreground: 0 0% 4%;
 
-    --secondary: 216 35% 15%;
-    --secondary-foreground: 42 38% 92%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 216 35% 14%;
-    --muted-foreground: 42 10% 65%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 68%;
 
-    --accent: 206 100% 60%;
+    --accent: 206 100% 65%;
     --accent-foreground: 0 0% 4%;
-    --band: 210 30% 12%;
+    --band: 0 0% 10%;
 
     --destructive: 0 69% 55%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 216 25% 22%;
-    --input: 216 30% 16%;
-    --ring: 42 38% 92%;
+    --border: 0 0% 22%;
+    --input: 0 0% 30%;
+    --ring: 206 100% 65%;
 
     /* iBi Digital Tech brand colors - Complete palette (Dark mode optimized) */
     --tech-red: 0 85% 55%;            /* Dark red (lighter for dark bg) */
     --tech-yellow: 45 95% 50%;        /* Dark yellow/gold (lighter for dark bg) */
-    --tech-blue: 217 91% 65%;         /* Bright blue (lighter for dark bg) */
+    --tech-blue: 206 100% 65%;         /* Bright blue (lighter for dark bg) */
     --tech-navy: 217 91% 30%;         /* Dark navy blue */
     --tech-black: 0 0% 0%;            /* Pure black */
     --tech-white: 0 0% 100%;          /* Pure white */
@@ -517,15 +512,16 @@ All colors MUST be HSL.
 
   /* Editorial minimalist typography */
   body {
-    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     line-height: 1.5;
   }
   h1, h2, h3 {
-    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
+    font-family: 'Archivo', system-ui, sans-serif !important;
     font-weight: 700 !important;
-    letter-spacing: -0.01em;
+    font-stretch: 122%;
+    letter-spacing: -0.02em;
     line-height: 1.2;
   }
   h4, h5, h6, small, label {
@@ -626,38 +622,21 @@ All colors MUST be HSL.
 
   body {
     color: hsl(var(--foreground));
-    background: #FDFDF8;
+    background: hsl(var(--background));
     font-family: inherit;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
     position: relative;
   }
 
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('/textures/noise.png');
-    background-repeat: repeat;
-    background-size: 200px 200px;
-    opacity: 0.15;
-    pointer-events: none;
-    z-index: -1;
-  }
 
   .dark body {
     margin: 0;
     color: hsl(0 0% 98%);
-    background: hsl(0 2% 18%);
+    background: hsl(var(--background));
     font-family: inherit;
   }
 
-  .dark body::before {
-    opacity: 0.25;
-  }
 
   .dark input,
   .dark textarea {
@@ -1262,3 +1241,69 @@ html, body {
   scroll-snap-type: none !important;
 }
 
+
+/* Finishing: wide bold headings, flat surfaces */
+h1 { font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.1; }
+main h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.15; }
+
+
+/* Rounded cards and soft gradient hero */
+.ms-hero { background: linear-gradient(135deg, #e8f4fd 0%, #f3eefc 55%, #fdf0f5 100%); }
+main .bg-card.border, main article { border-radius: 16px; overflow: hidden; }
+
+/* Windows-blue sections: white text outside, normal colours inside white cards */
+.win-blue {
+  --foreground: 0 0% 100%; --muted-foreground: 0 0% 100%; --primary: 0 0% 100%;
+  --primary-foreground: 206 100% 28%; --background: 206 100% 35%; --border: 0 0% 100%;
+  --accent: 0 0% 100%;
+  background-color: #0067b8 !important;
+  background-image: var(--hero-grad, linear-gradient(135deg, #0078d4 0%, #005a9e 100%)) !important;
+  color: #fff;
+}
+.win-blue .bg-card {
+  --foreground: 0 0% 12%; --muted-foreground: 210 4% 34%; --primary: 206 100% 36%;
+  --primary-foreground: 0 0% 100%; --background: 0 0% 100%; --border: 0 0% 87%;
+  color: #1e1e1e;
+}
+
+/* Windows-style controls: quick, soft motion shared by every page */
+a, button, input, select, textarea, .bg-card {
+  transition-timing-function: cubic-bezier(.1,.9,.2,1);
+}
+main button, main a[class*="inline-flex"], section button, section a[class*="inline-flex"] { border-radius: 4px; }
+button:active { filter: brightness(.95); }
+:focus-visible { outline: 2px solid #0067b8; outline-offset: 2px; }
+.win-blue :focus-visible { outline-color: #fff; }
+@media (hover: hover) {
+  main .bg-card.border { transition: box-shadow .2s, transform .2s; }
+  main .bg-card.border:hover { box-shadow: 0 8px 20px rgba(0,0,0,.10); transform: translateY(-2px); }
+}
+.menu-row { display: block; width: 100%; text-align: left; padding: .6rem .75rem; border-radius: 4px; border-left: 3px solid transparent; transition: background-color .15s, border-color .15s; }
+.menu-row:hover, .menu-row:focus-visible { background: #f0f0f0; border-left-color: #0067b8; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Wide letterforms across the whole site */
+body { font-stretch: 112%; }
+button, input, select, textarea { font-stretch: inherit; }
+h1, h2, h3 { overflow-wrap: break-word; }
+h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
+
+/* Tabbed feature sections: soft colour wash, fading label bar, outlined side word */
+.tone { position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 25%, var(--wash) 100%) !important; }
+.tone > section { background: transparent !important; }
+.tone::after { content: attr(data-word); position: absolute; z-index: -1; top: 5rem; right: -0.12em;
+  writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(5rem, 16vw, 10rem); font-weight: 800;
+  font-stretch: 122%; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.9); pointer-events: none; white-space: nowrap; }
+.section-tab { position: relative; isolation: isolate; display: table; padding: 0.7rem 7rem 0.7rem 0;
+  margin-bottom: 1.25rem; font-size: 1rem; font-weight: 500; color: #1a1a1a; }
+.section-tab::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; left: -50vw;
+  background: linear-gradient(90deg, var(--tab, #ff8a50) 0%, var(--tab, #ff8a50) 55%, transparent 100%); }
+.tone-orange { --tab: #ff8a50; --wash: #ffdfb8; }
+.tone-blue   { --tab: #6fbbf7; --wash: #cbe6fd; }
+.tone-violet { --tab: #b9a0f8; --wash: #e4d9fd; }
+.tone-teal   { --tab: #5fd6c4; --wash: #c6f0e9; }
+.tone-pink   { --tab: #ff93bd; --wash: #fdd9e8; }

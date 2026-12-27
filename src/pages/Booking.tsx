@@ -8,8 +8,8 @@ import bookingHero from "@/assets/founder-booking-desk.jpg";
 const Booking = () => (
   <div className="min-h-screen bg-background text-foreground">
     <Navigation />
-    <main className="pt-[10rem] md:pt-[7.5rem]">
-      <section className="border-b border-border bg-band">
+    <main className="pt-[8.75rem] md:pt-[6.25rem]">
+      <section className="win-blue border-b border-border">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:px-8 md:py-16 lg:grid-cols-2">
           <div>
             <p className="mb-4 text-sm font-semibold text-primary">Book a Service</p>

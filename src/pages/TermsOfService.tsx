@@ -33,7 +33,7 @@ const TermsOfService = () => {
 
 
       {/* Hero with agreement download */}
-      <section className="bg-band border-b border-border pt-[10rem] md:pt-[8.5rem] pb-12 px-4 md:px-8">
+      <section className="bg-band border-b border-border pt-[8.75rem] md:pt-[7.25rem] pb-12 px-4 md:px-8">
         <div className="relative container mx-auto max-w-5xl">
           <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
             <div>
@@ -54,8 +54,8 @@ const TermsOfService = () => {
               onClick={downloadAgreement}
               className="group inline-flex flex-col items-center gap-3 bg-card border border-border hover:border-primary rounded-lg px-7 py-6 transition-colors cursor-pointer"
             >
-              <div className="w-14 h-14 bg-primary text-primary-foreground flex items-center justify-center rounded-sm shadow-lg">
-                <FileText className="h-7 w-7" />
+              <div className="text-primary">
+                <FileText className="h-12 w-12" />
               </div>
               <div className="text-center">
                 <div className="text-primary font-bold text-sm uppercase tracking-wider">Service Agreement</div>
@@ -83,7 +83,7 @@ const TermsOfService = () => {
               <a
                 href={AGREEMENT_PDF}
                 onClick={downloadAgreement}
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-primary text-primary-foreground text-sm font-semibold rounded-sm hover:bg-tech-yellow/90 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-primary text-primary-foreground text-sm font-semibold rounded-sm hover:bg-primary/90 transition-colors cursor-pointer"
               >
                 <Download className="h-4 w-4" /> Download PDF
               </a>

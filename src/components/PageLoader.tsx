@@ -3,10 +3,10 @@ import * as React from 'react';
 const PageLoader = () => {
   const dotColors = [
     'bg-tech-blue',
-    'bg-tech-red',
+    'bg-primary',
     'bg-foreground',
     'bg-tech-blue',
-    'bg-tech-red',
+    'bg-primary',
   ];
 
   return (

@@ -11,7 +11,7 @@ const HomeStoreSection = () => {
       <div className="container mx-auto max-w-7xl px-4 md:px-8">
         <div className="scroll-reveal-up mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <div className="max-w-2xl">
-            <p className="mb-2 text-sm font-semibold text-primary">Projects</p>
+            <p className="section-tab">Projects</p>
             <h2 className="mb-3 text-3xl font-semibold text-foreground md:text-4xl">Apps &amp; web projects</h2>
             <p className="text-base text-muted-foreground md:text-lg">
               Open any project to view details, launch it live or download the app.
@@ -50,7 +50,7 @@ const HomeStoreSection = () => {
                     {p.title}
                   </h3>
                   <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
-                    <Star aria-hidden="true" className="h-3.5 w-3.5 fill-tech-yellow text-tech-yellow" />
+                    <Star aria-hidden="true" className="h-3.5 w-3.5 fill-tech-yellow text-primary" />
                     {p.rating}
                   </span>
                 </div>

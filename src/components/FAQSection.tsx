@@ -40,7 +40,7 @@ const FAQSection = () => {
     <section className="py-16 md:py-20">
       <div className="container mx-auto px-4">
         <div className="scroll-reveal-up max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-primary mb-2">FAQ</p>
+          <p className="section-tab">FAQ</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">Frequently asked questions</h2>
           <p className="text-lg text-muted-foreground">Answers to common questions about our services and process.</p>
         </div>

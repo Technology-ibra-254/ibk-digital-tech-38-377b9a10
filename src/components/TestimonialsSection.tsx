@@ -68,7 +68,7 @@ const TestimonialsSection = () => {
   }, [api]);
 
   return (
-    <section className="py-16 md:py-20">
+    <section className="win-blue py-16 md:py-20">
       <div className="container mx-auto px-4">
         <div className="scroll-reveal-up max-w-3xl mb-10">
           <p className="text-sm font-semibold text-primary mb-2">Testimonials</p>
@@ -83,7 +83,7 @@ const TestimonialsSection = () => {
             align: "center",
             loop: true,
           }}
-          className="reveal-left-to-right w-full max-w-5xl mx-auto"
+          className="w-full max-w-5xl mx-auto"
         >
           <CarouselContent>
             {testimonials.map((testimonial, index) => (

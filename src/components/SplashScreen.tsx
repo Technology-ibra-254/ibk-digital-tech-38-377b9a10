@@ -66,7 +66,7 @@ const SplashScreen = ({ isVisible, onComplete }: SplashScreenProps) => {
           <span className="watermark-text">Powered by</span>{' '}
           <span className="font-bold watermark-letters">
             <span className="watermark-letter letter-i text-black">i</span>
-            <span className="watermark-letter letter-b text-tech-red">B</span>
+            <span className="watermark-letter letter-b text-primary">B</span>
             <span className="watermark-letter letter-k text-tech-blue">K</span>
           </span>
         </p>

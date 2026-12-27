@@ -70,7 +70,7 @@ const StoreDetail = () => {
               {/* Stats row */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Star className="w-4 h-4 fill-tech-yellow text-tech-yellow" />
+                  <Star className="w-4 h-4 fill-tech-yellow text-primary" />
                   <strong className="text-foreground">{project.rating}</strong>
                   <span className="text-xs">({project.reviews})</span>
                 </span>

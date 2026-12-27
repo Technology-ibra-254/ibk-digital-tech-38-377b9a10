@@ -25,6 +25,7 @@ const FAQ = React.lazy(() => import("./pages/FAQ"));
 const Contact = React.lazy(() => import("./pages/Contact"));
 
 const ServiceDetail = React.lazy(() => import("./pages/ServiceDetail"));
+const Training = React.lazy(() => import("./pages/Training"));
 const TechDetail = React.lazy(() => import("./pages/TechDetail"));
 const TechTips = React.lazy(() => import("./pages/TechTips"));
 const PrivacyPolicy = React.lazy(() => import("./pages/PrivacyPolicy"));
@@ -47,6 +48,7 @@ const AppContent = () => {
             <Route path="/" element={<LazyPage><Index /></LazyPage>} />
             <Route path="/tools" element={<LazyPage><Tools /></LazyPage>} />
             <Route path="/services" element={<LazyPage><Services /></LazyPage>} />
+            <Route path="/training" element={<LazyPage><Training /></LazyPage>} />
             <Route path="/service/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />
             <Route path="/services/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />
             <Route path="/tech/:techId" element={<LazyPage><TechDetail /></LazyPage>} />

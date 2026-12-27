@@ -1,11 +1,11 @@
+import { DEEP_GRADIENTS } from "@/components/SlideGradients";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, CheckCircle, Zap, Shield, Star, Clock, Target, Layers, Users, Palette, Monitor } from "lucide-react";
+import { ArrowLeft, ArrowRight, Minus, Square, X } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import CrossfadeSlideshow from "@/components/CrossfadeSlideshow";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 interface ServiceInfo {
   title: string;
@@ -283,158 +283,26 @@ const serviceData: Record<string, ServiceInfo> = {
 };
 
 // Unique feature rendering per layout style
-const renderFeatures = (service: ServiceInfo, accentColor: string, layoutStyle: string) => {
-  switch (layoutStyle) {
-    case 'steps':
+const renderFeatures = (features: string[]) => (
+  <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {features.map((feature, index) => {
+      const [title, ...rest] = feature.split(" — ");
       return (
-        <div className="space-y-4">
-          {service.features.map((feature, index) => (
-            <div key={index} className="flex items-start gap-4">
-              <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center font-bold text-white font-poppins" style={{ backgroundColor: accentColor }}>
-                {index + 1}
-              </div>
-              <div className="pt-2">
-                <span className="text-foreground/80 font-nunito">{feature}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <li key={feature} className="bg-card border border-border rounded-2xl p-5 shadow-sm">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground mb-3">
+            {index + 1}
+          </span>
+          <p className="font-semibold text-foreground leading-snug">{title}</p>
+          {rest.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{rest.join(" — ")}</p>}
+        </li>
       );
-
-    case 'timeline':
-      return (
-        <div className="relative pl-8 border-l-2" style={{ borderColor: accentColor }}>
-          {service.features.map((feature, index) => {
-            const parts = feature.split(' — ');
-            return (
-              <div key={index} className="mb-6 relative">
-                <div className="absolute -left-[2.55rem] top-1 w-4 h-4 rounded-full border-2 bg-background" style={{ borderColor: accentColor }} />
-                {parts.length > 1 ? (
-                  <>
-                    <h4 className="font-bold text-foreground font-poppins text-sm">{parts[0]}</h4>
-                    <p className="text-foreground/70 font-nunito text-sm mt-1">{parts[1]}</p>
-                  </>
-                ) : (
-                  <span className="text-foreground/80 font-nunito">{feature}</span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      );
-
-    case 'cards':
-      return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {service.features.map((feature, index) => (
-            <div key={index} className="p-4 border border-border/30 bg-background hover:shadow-md transition-shadow">
-              <div className="flex items-start gap-3">
-                <Zap className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
-                <span className="text-foreground/80 font-nunito text-sm">{feature}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      );
-
-    case 'checklist':
-      return (
-        <div className="space-y-3">
-          {service.features.map((feature, index) => (
-            <div key={index} className="flex items-center gap-3 p-3 bg-background border-b border-border/10">
-              <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: accentColor }} />
-              <span className="text-foreground/80 font-nunito">{feature}</span>
-            </div>
-          ))}
-        </div>
-      );
-
-    case 'highlight':
-      return (
-        <div className="space-y-3">
-          {service.features.map((feature, index) => (
-            <div key={index} className="flex items-start gap-3 p-3 border-l-3" style={{ borderLeftWidth: '3px', borderColor: index % 2 === 0 ? accentColor : `${accentColor}80`, backgroundColor: index % 2 === 0 ? `${accentColor}08` : 'transparent' }}>
-              <Star className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
-              <span className="text-foreground/80 font-nunito">{feature}</span>
-            </div>
-          ))}
-        </div>
-      );
-
-    case 'grid':
-      return (
-        <div className="grid grid-cols-2 gap-4">
-          {service.features.map((feature, index) => (
-            <div key={index} className="text-center p-4 border border-border/20">
-              <div className="w-8 h-8 mx-auto mb-2 flex items-center justify-center font-bold text-xs text-white" style={{ backgroundColor: accentColor }}>
-                {String.fromCharCode(65 + index)}
-              </div>
-              <span className="text-foreground/80 font-nunito text-sm">{feature}</span>
-            </div>
-          ))}
-        </div>
-      );
-
-    case 'process':
-      return (
-        <div className="space-y-4">
-          {service.features.map((feature, index) => (
-            <div key={index} className="flex items-start gap-4 p-3" style={{ backgroundColor: index % 2 === 0 ? `${accentColor}08` : 'transparent' }}>
-              <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: accentColor }}>
-                {index + 1}
-              </div>
-              <div className="pt-1.5">
-                <span className="text-foreground/80 font-nunito">{feature}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      );
-
-    case 'split':
-      return (
-        <div className="space-y-2">
-          {service.features.map((feature, index) => (
-            <div key={index} className="flex items-center gap-3 p-3 border border-border/10">
-              <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: accentColor }} />
-              <span className="text-foreground/80 font-nunito">{feature}</span>
-            </div>
-          ))}
-        </div>
-      );
-
-    default:
-      return (
-        <ul className="space-y-3">
-          {service.features.map((feature, index) => (
-            <li key={index} className="flex items-start">
-              <div className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0" style={{ backgroundColor: accentColor }} />
-              <span className="text-foreground/80 font-nunito">{feature}</span>
-            </li>
-          ))}
-        </ul>
-      );
-  }
-};
+    })}
+  </ol>
+);
 
 const ServiceDetail = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const navigate = useNavigate();
-  useScrollReveal();
-
-  const serviceColors: Record<string, string> = {
-    "personal-brand-website": "#8B0000",
-    "mobile-app-development": "#B8860B",
-    "e-commerce-solutions": "#1E3A8A",
-    "professional-resume-design": "rgba(0, 31, 63, 0.95)",
-    "business-logo-branding": "#8B0000",
-    "marketing-materials": "#1E3A8A",
-    "online-it-services": "#B8860B",
-    "online-services": "#B8860B",
-    "online-stream-service": "#8B0000",
-  };
-
-  const accentColor = serviceId ? serviceColors[serviceId] || "#8B0000" : "#8B0000";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -458,138 +326,93 @@ const ServiceDetail = () => {
     );
   }
 
+  const [lead, ...more] = service.fullDescription.split(/(?<=\.)\s+/);
+  const isStream = serviceId === "online-stream-service";
+  const whatsappUrl = `https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`;
+
+  const actions = (
+    <div className="flex flex-wrap gap-3">
+      <Button size="lg" asChild>
+        <Link to={isStream ? "/streaming" : "/booking"}>
+          {isStream ? "Visit Streaming Hub" : "Book this service"}
+          <ArrowRight className="h-4 w-4 ml-2" />
+        </Link>
+      </Button>
+      <Button size="lg" variant="outline" asChild>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </Button>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="pt-[10rem] md:pt-[8.5rem] pb-16 relative overflow-hidden scroll-reveal-up">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${service.heroImage})` }}
-        >
-          <div className="absolute inset-0 bg-black/60"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
-              {service.title}
-            </h1>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Section */}
-      <section className="py-10 md:py-14 scroll-reveal-up" style={{ backgroundColor: accentColor }}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
-              <div>
-                <p className="text-white/80 text-sm uppercase tracking-widest mb-2 font-bold">Starting From</p>
-                <p className="text-3xl md:text-4xl font-bold text-white font-poppins">
-                  {service.price}
-                </p>
-              </div>
-              <div className="hidden md:block w-px h-16 bg-white/30" />
-              <div className="text-left max-w-md">
-                <p className="text-white/90 text-sm leading-relaxed mb-2">
-                  <strong>Flexible Payment Options:</strong> Pay via M-Pesa, bank transfer, or card. Deposits accepted to start your project.
-                </p>
-                <p className="text-white/70 text-xs">
-                  Contact us for custom quotes and payment plans tailored to your needs.
-                </p>
-              </div>
+      <section
+        className="win-blue pt-[8.75rem] md:pt-[6.25rem]"
+        style={{ "--hero-grad": DEEP_GRADIENTS[Math.max(0, Object.keys(serviceData).indexOf(serviceId ?? "")) % DEEP_GRADIENTS.length] } as React.CSSProperties}
+      >
+        <div className="container mx-auto px-4 py-10 md:py-16 grid gap-10 lg:grid-cols-2 items-center">
+          <div>
+            <Link to="/services" className="inline-flex items-center gap-2 text-sm font-semibold mb-5 hover:underline">
+              <ArrowLeft className="h-4 w-4" /> All services
+            </Link>
+            <h1 className="text-white font-semibold mb-4">{service.title}</h1>
+            <p className="text-lg leading-relaxed mb-6 max-w-xl">{lead}</p>
+            <div className="bg-card rounded-lg px-5 py-4 mb-6 inline-block shadow-md">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{isStream ? "Pricing" : "Starting from"}</p>
+              <p className="text-2xl md:text-3xl font-semibold text-foreground">{service.price}</p>
             </div>
+            {actions}
           </div>
-        </div>
-      </section>
 
-      {/* Content Section */}
-      <section className="py-20 bg-background scroll-reveal-up">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-12">
-              {/* Images */}
-              {service.images.length > 0 && (
-                <div className="scroll-reveal stagger-2">
-                  <div className="rounded-lg overflow-hidden shadow-card">
-                    <CrossfadeSlideshow 
-                      images={service.images}
-                      title={service.title}
-                      autoplayDelay={4000}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Description & Features */}
-              <div className="scroll-reveal stagger-3">
-                <h2 className="text-3xl font-bold mb-6 text-foreground font-poppins">{service.aboutTitle}</h2>
-                <p className="text-lg text-foreground/80 mb-8 leading-relaxed font-nunito">
-                  {service.fullDescription}
-                </p>
-
-                {service.extraContent && (
-                  <div className="p-4 mb-8 border-l-4 bg-muted/30" style={{ borderColor: accentColor }}>
-                    <p className="text-foreground/70 font-nunito italic text-sm">{service.extraContent}</p>
-                  </div>
-                )}
-
-                <h3 className="text-2xl font-bold mb-4 text-foreground font-poppins">{service.featuresTitle}</h3>
-                {renderFeatures(service, accentColor, service.layoutStyle)}
-
-                <div className="mt-8 p-6 border-2" style={{ backgroundColor: accentColor, borderColor: `${accentColor}80` }}>
-                  {serviceId === 'online-stream-service' ? (
-                    <div className="space-y-3">
-                      <Button 
-                        size="lg"
-                        className="w-full text-white font-bold font-poppins"
-                        style={{ backgroundColor: accentColor, filter: 'brightness(1.2)' }}
-                        asChild
-                      >
-                        <Link to="/streaming">
-                          Visit Streaming Hub
-                          <ArrowRight className="h-5 w-5 ml-2" />
-                        </Link>
-                      </Button>
-                      <Button 
-                        size="lg"
-                        variant="outline"
-                        className="w-full border-white text-white hover:bg-white/10 font-bold font-poppins"
-                        asChild
-                      >
-                        <a 
-                          href={`https://wa.me/254757033657?text=${encodeURIComponent(service.whatsappMessage)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Contact on WhatsApp
-                          <ArrowRight className="h-5 w-5 ml-2" />
-                        </a>
-                      </Button>
-                    </div>
-                  ) : (
-                    <Button 
-                      size="lg"
-                      className="w-full text-white font-bold font-poppins"
-                      style={{ backgroundColor: accentColor, filter: 'brightness(1.1)' }}
-                      onClick={() => navigate('/booking')}
-                    >
-                      Book This Service
-                      <ArrowRight className="h-5 w-5 ml-2" />
-                    </Button>
-                  )}
-                </div>
-              </div>
+          <div className="bg-white rounded-lg overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+            <div className="flex items-center justify-between gap-3 h-9 px-3 bg-[#f3f3f3] border-b border-[#ddd] text-[#1a1a1a]">
+              <span className="text-xs truncate">{service.title}</span>
+              <span className="flex gap-4" aria-hidden="true">
+                <Minus className="h-3.5 w-3.5" />
+                <Square className="h-3 w-3 self-center" />
+                <X className="h-3.5 w-3.5" />
+              </span>
             </div>
+            <img src={service.heroImage} alt={service.title} className="w-full aspect-[4/3] object-contain bg-white" />
           </div>
         </div>
       </section>
 
-      <section className="scroll-reveal-up">
-        <SubpageFooter />
+      <section className="py-14 md:py-20 bg-background">
+        <div className="container mx-auto px-4 grid gap-10 md:grid-cols-2 items-center">
+          <div>
+            <h2 className="text-3xl font-semibold mb-5 text-foreground">{service.aboutTitle}</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">{more.join(" ")}</p>
+            {service.extraContent && (
+              <p className="mt-6 rounded-lg border-l-4 border-primary bg-secondary p-4 text-foreground">{service.extraContent}</p>
+            )}
+          </div>
+          {service.images.length > 0 && (
+            <div className="rounded-2xl overflow-hidden border border-border shadow-sm">
+              <CrossfadeSlideshow images={service.images} title={service.title} autoplayDelay={4000} />
+            </div>
+          )}
+        </div>
       </section>
+
+      <section className="py-14 md:py-20 bg-band border-y border-border">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-semibold mb-8 text-foreground">{service.featuresTitle}</h2>
+          {renderFeatures(service.features)}
+        </div>
+      </section>
+
+      <section className="win-blue py-14 md:py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <h2 className="text-white text-3xl font-semibold mb-3">Ready to get started?</h2>
+          <p className="mb-6">Pay via M-Pesa, bank transfer, or card. Deposits accepted to start your project. Contact us for custom quotes and payment plans.</p>
+          {actions}
+        </div>
+      </section>
+
+      <SubpageFooter />
     </div>
   );
 };

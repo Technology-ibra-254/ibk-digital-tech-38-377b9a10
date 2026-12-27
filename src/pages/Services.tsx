@@ -1,3 +1,4 @@
+import SlideGradients, { DEEP_GRADIENTS } from "@/components/SlideGradients";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -65,7 +66,8 @@ const Services = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-[10rem] md:pt-[8.5rem] pb-16 md:pb-20 bg-band border-b border-border">
+      <section className="pt-[8.75rem] md:pt-[7.25rem] pb-16 md:pb-20 win-blue relative isolate border-b border-border">
+        <SlideGradients gradients={DEEP_GRADIENTS} active={bIdx} />
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-3">Services</p>
@@ -158,8 +160,8 @@ const Services = () => {
                   {/* Card Header with Icon */}
                   <div className="p-6 md:p-8 flex-1">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <IconComponent className="w-6 h-6 text-primary" />
+                      <div className="w-12 h-12 flex items-center justify-center flex-shrink-0">
+                        <IconComponent className="w-8 h-8 text-primary" />
                       </div>
                       <div className="flex-1">
                         <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">{service.title}</h3>
@@ -211,8 +213,8 @@ const Services = () => {
                     key={index}
                     className="bg-card border border-border rounded-lg p-6 hover:shadow-md hover:border-primary/40 transition-all duration-300 group"
                   >
-                    <div className="w-11 h-11 rounded-md bg-primary/10 flex items-center justify-center mb-4">
-                      <IconComponent className="w-5 h-5 text-primary" />
+                    <div className="mb-4">
+                      <IconComponent className="w-8 h-8 text-primary" />
                     </div>
                     <h3 className="font-semibold text-foreground mb-1.5">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>

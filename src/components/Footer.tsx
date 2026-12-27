@@ -62,12 +62,12 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-muted text-foreground border-t border-border">
+    <footer className="bg-[#f2f2f2] text-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {groups.map((g) => (
             <div key={g.title}>
-              <h4 className="text-sm font-semibold mb-4 text-foreground">{g.title}</h4>
+              <h4 className="font-sans text-sm font-semibold mb-4 text-foreground">{g.title}</h4>
               <ul className="space-y-3">
                 {g.links.map((l) => (
                   <li key={l.name}>
@@ -81,7 +81,7 @@ const Footer = () => {
           ))}
 
           <div>
-            <h4 className="text-sm font-semibold mb-4">Contact</h4>
+            <h4 className="font-sans text-sm font-semibold mb-4">Contact</h4>
             <ul className="space-y-3 text-[13px] text-muted-foreground">
               <li><a href="mailto:ibrahktech@gmail.com" className="flex items-center gap-2 hover:text-primary hover:underline"><Mail className="h-4 w-4" />ibrahktech@gmail.com</a></li>
               <li><a href="tel:+254757033657" className="flex items-center gap-2 hover:text-primary hover:underline"><Phone className="h-4 w-4" />+254 757 033 657</a></li>
@@ -91,7 +91,7 @@ const Footer = () => {
           </div>
 
           <div className="col-span-2 lg:col-span-1">
-            <h4 className="text-sm font-semibold mb-4">Send us a message</h4>
+            <h4 className="font-sans text-sm font-semibold mb-4">Send us a message</h4>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -125,10 +125,10 @@ const Footer = () => {
         <div className="mt-12 pt-6 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-6 flex-wrap">
             <span className="text-xs text-muted-foreground">We accept</span>
-            <img src={payMpesa} alt="M-PESA" className="h-8 w-auto object-contain" loading="lazy" />
-            <img src={payBinance} alt="Binance" className="h-8 w-auto object-contain" loading="lazy" />
-            <img src={payCard} alt="Visa & Mastercard" className="h-8 w-auto object-contain" loading="lazy" />
-            <SiPaypal className="h-6 w-6 text-[#003087]" aria-label="PayPal" />
+            <img src={payMpesa} alt="M-PESA" className="h-8 w-auto object-contain bg-white rounded-sm px-1" loading="lazy" />
+            <img src={payBinance} alt="Binance" className="h-8 w-auto object-contain bg-white rounded-sm px-1" loading="lazy" />
+            <img src={payCard} alt="Visa & Mastercard" className="h-8 w-auto object-contain bg-white rounded-sm px-1" loading="lazy" />
+            <SiPaypal className="h-6 w-6 text-foreground" aria-label="PayPal" />
           </div>
           <div className="flex items-center gap-4">
             {socials.map((s) => (

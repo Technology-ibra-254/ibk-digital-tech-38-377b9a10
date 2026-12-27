@@ -770,7 +770,7 @@ const TechDetail = () => {
   }, [techId]);
 
   const tech = techId ? techData[techId] : null;
-  const accentColor = techId ? techColors[techId] || "#001F3F" : "#001F3F"; // Default to tech-navy
+  const accentColor = "#0067b8"; // Default to tech-navy
 
   const handleWhatsAppContact = () => {
     const message = encodeURIComponent(`Hi! We're interested in discussing ${tech?.title} for our project.`);
@@ -809,40 +809,11 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-[10rem] md:pt-[8.5rem] pb-16 relative overflow-hidden scroll-reveal-up">
-        {/* Background Image */}
-        {tech.heroImage && (
-          <div 
-            className="absolute inset-0 z-0"
-            style={{
-              backgroundImage: `url(${tech.heroImage})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
-          >
-            {/* Black and blue gradient overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-br from-black/50 to-black/50" style={{ backgroundColor: `${accentColor}40` }}></div>
-          </div>
-        )}
-        
-        {/* Fallback gradient if no hero image */}
-        {!tech.heroImage && (
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-black to-black" style={{ backgroundColor: accentColor }}></div>
-        )}
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-block px-4 py-2 rounded-full mb-6" style={{ backgroundColor: `${accentColor}33` }}>
-              <span className="font-semibold font-nunito" style={{ color: accentColor }}>{tech.category}</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins drop-shadow-lg">
-              {tech.title}
-            </h1>
-            <p className="text-xl text-white/90 font-nunito drop-shadow-md">
-              {tech.description}
-            </p>
-          </div>
+      <section className="win-blue pt-[8.75rem] md:pt-[6.25rem]">
+        <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
+          <h1 className="font-semibold text-white mb-4">{tech.title}</h1>
+          <p className="text-lg leading-relaxed max-w-2xl">{tech.description}</p>
+          <p className="mt-3 text-sm">{tech.category}</p>
         </div>
       </section>
 

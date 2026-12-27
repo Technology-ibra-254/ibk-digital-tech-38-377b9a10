@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import SlideGradients from "@/components/SlideGradients";
 import { Button } from "@/components/ui/button";
 import webWorkspace from "@/assets/hero-digital-presence.jpg";
 import projectPlanning from "@/assets/hero-booking-service.jpg";
@@ -56,6 +57,15 @@ const slides: Slide[] = [
 
 const DURATION = 7000;
 
+// Windows 11-style washes, one per slide
+const WASHES = [
+  "linear-gradient(135deg, #cde8ff 0%, #8ec5fc 55%, #b7c6ff 100%)",
+  "linear-gradient(135deg, #eadcff 0%, #c3a6fb 55%, #f4bfee 100%)",
+  "linear-gradient(135deg, #d2f7ee 0%, #86dfcd 55%, #a8d8ff 100%)",
+  "linear-gradient(135deg, #ffe9c7 0%, #ffbe8a 55%, #ff9f9f 100%)",
+  "linear-gradient(135deg, #ffdcec 0%, #ffa6cb 55%, #d3b0ff 100%)",
+];
+
 const MsHero = () => {
   const navigate = useNavigate();
   const [active, setActive] = React.useState(0);
@@ -74,12 +84,13 @@ const MsHero = () => {
   return (
     <section className="w-full bg-background px-0 py-6 md:px-8 md:py-10">
       <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-3">
-        <div className="overflow-hidden rounded-none bg-band lg:col-span-2 md:rounded-lg">
+        <div className="relative isolate overflow-hidden rounded-none md:rounded-2xl lg:col-span-2">
+          <SlideGradients gradients={WASHES} active={active} />
           <div className="grid md:grid-cols-2">
             <div className="order-2 flex flex-col justify-center p-6 md:order-1 md:p-10">
-              <p className="text-sm font-semibold text-primary">iBK Digital Tech</p>
+              <p className="text-sm font-semibold text-foreground">iBK Digital Tech</p>
               <h1 key={`t-${active}`} className="mt-2 text-3xl md:text-[2.5rem] animate-fade-in">{s.title}</h1>
-              <p key={`p-${active}`} className="mt-3 text-base text-muted-foreground">{s.sub}</p>
+              <p key={`p-${active}`} className="mt-3 text-base text-foreground/80">{s.sub}</p>
               <div className="mt-6">
                 <Button onClick={() => navigate(s.action)} className="h-10 rounded px-6 font-semibold">
                   {s.cta}
@@ -128,7 +139,7 @@ const MsHero = () => {
         <div className="grid gap-4">
           {side.map((sl) => (
              <Button variant="ghost" key={sl.image} onClick={() => navigate(sl.action)}
-               className="group flex h-auto items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-lg border border-border bg-card p-0 text-left text-card-foreground hover:bg-muted">
+               className="group flex h-auto items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-2xl overflow-hidden border border-border bg-card p-0 text-left text-card-foreground hover:bg-muted">
                <img src={sl.image} alt="" width={1280} height={960} className="w-2/5 object-cover object-top" loading="lazy" />
               <div className="flex flex-col justify-center p-5">
                 <h3 className="text-lg">{sl.title}</h3>

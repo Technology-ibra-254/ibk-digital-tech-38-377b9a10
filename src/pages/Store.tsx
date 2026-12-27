@@ -173,7 +173,7 @@ const Store = () => {
                     {p.title}
                   </h3>
                   <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                    <Star className="w-2.5 h-2.5 fill-tech-yellow text-tech-yellow" />
+                    <Star className="w-2.5 h-2.5 fill-tech-yellow text-primary" />
                     {p.rating}
                   </div>
                 </Link>

@@ -61,15 +61,15 @@ const SocialFooter = () => {
           </div>
           
           <div className="flex justify-center items-center flex-wrap gap-4 text-sm text-white/70">
-            <a href="/privacy-policy" className="hover:text-tech-orange transition-colors duration-300 hover:underline">
+            <a href="/privacy-policy" className="hover:text-primary transition-colors duration-300 hover:underline">
               Privacy Policy
             </a>
             <span className="text-white/30">•</span>
-            <a href="/terms-of-service" className="hover:text-tech-orange transition-colors duration-300 hover:underline">
+            <a href="/terms-of-service" className="hover:text-primary transition-colors duration-300 hover:underline">
               Terms of Service
             </a>
             <span className="text-white/30">•</span>
-            <a href="mailto:ibrahktech@gmail.com" className="hover:text-tech-orange transition-colors duration-300 hover:underline">
+            <a href="mailto:ibrahktech@gmail.com" className="hover:text-primary transition-colors duration-300 hover:underline">
               Support & Help
             </a>
           </div>

@@ -19,9 +19,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Manrope', 'sans-serif'],
-				poppins: ['Manrope', 'sans-serif'],
-				nunito: ['Manrope', 'sans-serif'],
+				sans: ['Archivo', 'sans-serif'],
+				poppins: ['Archivo', 'sans-serif'],
+				nunito: ['Archivo', 'sans-serif'],
 				space: ['"Space Grotesk"', 'sans-serif'],
 				playfair: ['"Playfair Display"', 'serif'],
 				bebas: ['"Bebas Neue"', 'sans-serif'],
@@ -32,7 +32,7 @@ export default {
 				mono: ['"JetBrains Mono"', 'monospace'],
 				anton: ['Anton', 'sans-serif'],
 				sora: ['Sora', 'sans-serif'],
-				manrope: ['Manrope', 'sans-serif'],
+				manrope: ['Archivo', 'sans-serif'],
 				cormorant: ['"Cormorant Garamond"', 'serif'],
 			},
 			colors: {
@@ -114,9 +114,9 @@ export default {
 				'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)'
 			},
 			borderRadius: {
-				lg: '0px',
-				md: '0px',
-				sm: '0px'
+				lg: '12px',
+				md: '8px',
+				sm: '4px'
 			},
 			keyframes: {
 				'accordion-down': {

@@ -63,9 +63,9 @@ const Index = () => {
       </div>
       <StartProjectPopup />
       
-      <main className="pt-[9.75rem] md:pt-[7.25rem]">
+      <main className="pt-[8.75rem] md:pt-[6.25rem]">
         <MsHero />
-        <nav className="sticky top-[7.25rem] z-40 bg-background/100 border-b border-border">
+        <nav className="hidden md:block sticky top-[6.25rem] z-40 bg-background/100 border-b border-border">
           <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 md:px-8 text-sm whitespace-nowrap">
           {SECTIONS.map(([id, l]) => (
             <a
@@ -84,17 +84,17 @@ const Index = () => {
           </div>
         </nav>
         {/* Services — soft warm canvas */}
-        <section id="services" className="bg-band/60 border-y border-border">
+        <section id="services" className="tone tone-orange" data-word="Services">
           <ServicesSection />
         </section>
 
         {/* Tools — diagonal navy band */}
-        <section id="tools" className="bg-background border-b border-border">
+        <section id="tools" className="tone tone-blue" data-word="Skills">
           <ToolsSection />
         </section>
 
         {/* Project Store */}
-        <section id="store" className="border-b border-black/10 dark:border-white/10">
+        <section id="store" className="tone tone-violet" data-word="Projects">
           <HomeStoreSection />
         </section>
         <section id="testimonials" className="bg-band/60 border-y border-border">
@@ -102,7 +102,7 @@ const Index = () => {
         </section>
 
         {/* FAQ — clean paper */}
-        <section id="faq" className="bg-background border-b border-border">
+        <section id="faq" className="tone tone-teal" data-word="Answers">
           <FAQSection />
         </section>
 

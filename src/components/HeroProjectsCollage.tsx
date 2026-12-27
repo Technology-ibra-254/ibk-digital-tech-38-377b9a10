@@ -41,7 +41,7 @@ const HeroProjectsCollage = () => {
         <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-5xl">
           <div className="max-w-xl">
             <div className="flex items-center gap-3 mb-3">
-              <span className="inline-block w-6 h-6 bg-tech-yellow" aria-hidden />
+              <span className="inline-block w-6 h-6 bg-primary" aria-hidden />
               <span className="text-sm md:text-base font-bold uppercase tracking-wider font-poppins text-white">
                 Our Portfolio
               </span>
@@ -54,7 +54,7 @@ const HeroProjectsCollage = () => {
             </p>
             <Link
               to="/store"
-              className="inline-flex items-center gap-2 bg-tech-yellow text-tech-navy hover:bg-white px-5 py-2.5 text-sm md:text-base font-bold font-poppins transition-colors"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-white px-5 py-2.5 text-sm md:text-base font-bold font-poppins transition-colors"
             >
               View all projects <ArrowRight className="w-4 h-4" />
             </Link>

@@ -109,10 +109,10 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-16 md:py-20">
+    <section className="py-16 md:py-20">
       <div className="container mx-auto px-4 mb-10 grid lg:grid-cols-2 gap-10 items-center">
         <div className="scroll-reveal-up">
-          <p className="text-sm font-semibold text-primary mb-2">Services</p>
+          <p className="section-tab">Services</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">What we offer</h2>
           <p className="text-lg text-muted-foreground">
             From custom websites and mobile apps to logos, resumes and online government services — we deliver end-to-end digital solutions with quality, affordability and timely delivery.
@@ -158,7 +158,7 @@ const ServicesSection = () => {
         {/* Featured Service - Full Width */}
         <div className="mt-8">
           {services.filter(s => s.isSpecial).map((service, index) => (
-            <div key={`special-${index}`} className="scroll-zoom-in-strong">
+            <div key={`special-${index}`} className="scroll-reveal-up-strong">
               <ServiceCard
                 icon={service.icon}
                 title={service.title}

@@ -74,49 +74,15 @@ const Streaming = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-[10rem] md:pt-[7.5rem] pb-12 relative overflow-hidden scroll-zoom-in">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/lovable-uploads/streaming-hero-bg.jpg)' }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center space-x-2 text-tech-orange mb-6">
-              <Play className="h-6 w-6" />
-              <span className="text-sm font-medium tracking-wide uppercase font-nunito">Premium Streaming</span>
-            </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white font-poppins">
-              Online Streaming Hub
-            </h1>
-            
-            <p className="text-lg md:text-xl text-white/90 mb-6 leading-relaxed font-nunito">
-              Access Premium Live & On-Demand Content Instantly
-            </p>
-
-            <div className="flex items-center justify-center space-x-8 text-sm text-white/80 mb-8">
-              <div className="flex items-center space-x-2">
-                <Users className="h-5 w-5 text-tech-orange" />
-                <span className="font-nunito">Thousands of Channels</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Star className="h-5 w-5 text-tech-orange" />
-                <span className="font-nunito">Premium Quality</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Clock className="h-5 w-5 text-tech-orange" />
-                <span className="font-nunito">24/7 Access</span>
-              </div>
-            </div>
-          </div>
+      <section className="win-blue pt-[8.75rem] md:pt-[6.25rem]">
+        <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
+          <h1 className="font-semibold text-white mb-4">Online Streaming Hub</h1>
+          <p className="text-lg leading-relaxed max-w-2xl">Access Premium Live &amp; On-Demand Content Instantly</p>
+          <p className="mt-3 text-sm">Thousands of channels · Premium quality · 24/7 access</p>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-20 bg-transparent relative scroll-zoom-in">
+      <section className="py-20 bg-transparent relative scroll-reveal-up">
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
@@ -130,12 +96,12 @@ const Streaming = () => {
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {streamingServices.map((service, index) => {
               const IconComponent = service.icon;
-              const cardColors = ['bg-tech-navy', 'bg-tech-red', 'bg-black'];
+              const cardColors = ['bg-tech-navy', 'bg-primary', 'bg-black'];
               const cardColor = cardColors[index % cardColors.length];
               return (
                 <div 
                   key={index}
-                  className={`${cardColor} border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 scroll-zoom-in`}
+                  className={`${cardColor} border border-border overflow-hidden shadow-card hover:shadow-tech transition-all duration-300 group hover:scale-105 cursor-pointer hover:border-foreground/20 scroll-reveal-up`}
                   style={{ transitionDelay: `${index * 100}ms` }}
                 >
                   {/* Service Header */}
@@ -145,7 +111,7 @@ const Streaming = () => {
                     </div>
                     <div className="relative z-10">
                       <div className="flex items-center space-x-3 mb-3">
-                        <div className="p-3 bg-background rounded-lg border border-border">
+                        <div>
                           <IconComponent className="h-8 w-8 text-white" />
                         </div>
                         <div>
@@ -199,7 +165,7 @@ const Streaming = () => {
           </div>
 
           {/* CTA Section */}
-          <div className="text-center mt-16 scroll-zoom-in">
+          <div className="text-center mt-16 scroll-reveal-up">
             <div className="p-8 border border-border max-w-2xl mx-auto shadow-card hover:border-foreground/20 transition-all duration-300 bg-tech-navy">
               <h2 className="text-3xl font-bold mb-4 text-white">
                 <span className="text-white">Ready to Get Started?</span>
@@ -237,7 +203,7 @@ const Streaming = () => {
         </div>
       </section>
 
-      <section className="scroll-zoom-in">
+      <section className="scroll-reveal-up">
         <SubpageFooter />
       </section>
     </div>
