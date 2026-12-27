@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import SlideGradients from "@/components/SlideGradients";
 import { Button } from "@/components/ui/button";
 import webWorkspace from "@/assets/hero-digital-presence.jpg";
@@ -57,19 +57,21 @@ const slides: Slide[] = [
 
 const DURATION = 7000;
 
-// Windows 11-style washes, one per slide
-const WASHES = [
-  "linear-gradient(135deg, #cde8ff 0%, #8ec5fc 55%, #b7c6ff 100%)",
-  "linear-gradient(135deg, #eadcff 0%, #c3a6fb 55%, #f4bfee 100%)",
-  "linear-gradient(135deg, #d2f7ee 0%, #86dfcd 55%, #a8d8ff 100%)",
-  "linear-gradient(135deg, #ffe9c7 0%, #ffbe8a 55%, #ff9f9f 100%)",
-  "linear-gradient(135deg, #ffdcec 0%, #ffa6cb 55%, #d3b0ff 100%)",
+// Backdrop behind the card and the card tint, one pair per slide
+const BACKDROPS = [
+  "linear-gradient(180deg, #ab92f7 0%, #7fb4fa 100%)",
+  "linear-gradient(180deg, #6fc3f7 0%, #7fe0cf 100%)",
+  "linear-gradient(180deg, #7f9cf7 0%, #b79cf8 100%)",
+  "linear-gradient(180deg, #ffb487 0%, #f79bb4 100%)",
+  "linear-gradient(180deg, #f59ac8 0%, #a99cf7 100%)",
 ];
+const TINTS = ["#ebf5fe", "#e9f9f6", "#f0eefe", "#fff2e8", "#fdeef6"];
 
 const MsHero = () => {
   const navigate = useNavigate();
   const [active, setActive] = React.useState(0);
   const [playing, setPlaying] = React.useState(true);
+  const touchX = React.useRef<number | null>(null);
 
   React.useEffect(() => {
     if (!playing) return;
@@ -77,79 +79,81 @@ const MsHero = () => {
     return () => clearTimeout(t);
   }, [active, playing]);
 
-  const s = slides[active];
-
-  const side = [slides[(active + 1) % slides.length], slides[(active + 2) % slides.length]];
+  const step = (d: number) => setActive((a) => (a + d + slides.length) % slides.length);
+  const control = "flex h-10 w-10 items-center justify-center rounded-full text-[#111] hover:bg-white/40";
 
   return (
-    <section className="w-full bg-background px-0 py-6 md:px-8 md:py-10">
-      <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-3">
-        <div className="relative isolate overflow-hidden rounded-none md:rounded-2xl lg:col-span-2">
-          <SlideGradients gradients={WASHES} active={active} />
-          <div className="grid md:grid-cols-2">
-            <div className="order-2 flex flex-col justify-center p-6 md:order-1 md:p-10">
-              <p className="text-sm font-semibold text-foreground">iBK Digital Tech</p>
-              <h1 key={`t-${active}`} className="mt-2 text-3xl md:text-[2.5rem] animate-fade-in">{s.title}</h1>
-              <p key={`p-${active}`} className="mt-3 text-base text-foreground/80">{s.sub}</p>
-              <div className="mt-6">
-                <Button onClick={() => navigate(s.action)} className="h-10 rounded px-6 font-semibold">
-                  {s.cta}
-                </Button>
-              </div>
-            </div>
-            <div className="relative order-1 overflow-hidden md:order-2 md:block md:min-h-[560px]">
-              <div
-                className="flex transition-transform duration-[1800ms] ease-[cubic-bezier(0.65,0,0.35,1)] md:h-full"
-                style={{ transform: `translateX(-${active * 100}%)` }}
-              >
-                {slides.map((sl, i) => (
-                  <div key={sl.image} className="w-full shrink-0 md:h-full">
-                    <img
-                      src={sl.image}
-                      width={1280}
-                      height={960}
-                      alt={i === active ? sl.title : ""}
-                      className="mx-auto block h-auto w-full object-contain bg-card md:h-full"
-                      loading={i === 0 ? "eager" : "lazy"}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center justify-center gap-3 border-t border-border/60 py-3">
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setActive((a) => (a - 1 + slides.length) % slides.length)} aria-label="Previous slide">
-              <ArrowLeft className="h-4 w-4" />
-            </Button>
-            {slides.map((sl, i) => (
-               <Button variant="ghost" size="icon" key={sl.image} onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}`} aria-pressed={i === active}
-                 className="h-7 w-7 rounded">
-                 <span className={`h-2.5 w-2.5 rounded-full border border-foreground/60 ${i === active ? "bg-foreground" : ""}`} />
-               </Button>
-            ))}
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setActive((a) => (a + 1) % slides.length)} aria-label="Next slide">
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            </Button>
-          </div>
-        </div>
+    <section className="relative isolate w-full px-4 pb-5 pt-4 md:px-8 md:pt-8" aria-roledescription="carousel">
+      <SlideGradients gradients={BACKDROPS} active={active} />
 
-        <div className="grid gap-4">
-          {side.map((sl) => (
-             <Button variant="ghost" key={sl.image} onClick={() => navigate(sl.action)}
-               className="group flex h-auto items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-2xl overflow-hidden border border-border bg-card p-0 text-left text-card-foreground hover:bg-muted">
-               <img src={sl.image} alt="" width={1280} height={960} className="w-2/5 object-cover object-top" loading="lazy" />
-              <div className="flex flex-col justify-center p-5">
-                <h3 className="text-lg">{sl.title}</h3>
-                <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:underline">
-                  {sl.cta} <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+      <div
+        className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl shadow-sm"
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+          touchX.current = null;
+        }}
+      >
+        {/* Slides share one grid cell, so the card keeps the same height */}
+        {slides.map((s, i) => {
+          const Title = i === 0 ? "h1" : "h2";
+          return (
+            <article
+              key={s.image}
+              aria-hidden={i !== active}
+              className={`col-start-1 row-start-1 flex flex-col transition-[opacity,visibility] duration-700 md:grid md:grid-cols-2 ${
+                i === active ? "visible opacity-100" : "invisible opacity-0"
+              }`}
+              style={{ backgroundColor: TINTS[i] }}
+            >
+              <div className="relative md:order-2">
+                <img
+                  src={s.image}
+                  alt=""
+                  width={1254}
+                  height={1254}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="aspect-square w-full object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-10 md:inset-y-0 md:right-auto md:h-auto md:w-14"
+                  style={{ "--tint": TINTS[i] } as React.CSSProperties}
+                />
               </div>
-             </Button>
-          ))}
-        </div>
+              <div className="flex flex-1 flex-col px-6 pb-10 pt-4 text-[#111] md:order-1 md:justify-center md:p-12">
+                <Title className="text-[1.75rem] !leading-tight md:text-[2.75rem]">{s.title}</Title>
+                <p className="mt-4 text-base leading-relaxed md:text-lg">{s.sub}</p>
+                <div className="mt-7">
+                  <Button onClick={() => navigate(s.action)} className="h-12 rounded-md px-6 text-base font-semibold">
+                    {s.cta}
+                  </Button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="mt-4 flex items-center justify-center gap-1">
+        <button className={control} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[#111]">
+            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </span>
+        </button>
+        <button className={control} onClick={() => step(-1)} aria-label="Previous slide">
+          <ChevronLeft className="h-8 w-8" strokeWidth={1.25} />
+        </button>
+        {slides.map((s, i) => (
+          <button key={s.image} className="flex h-10 w-7 items-center justify-center" onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}`} aria-pressed={i === active}>
+            <span className={`h-3 w-3 rounded-full border-[1.5px] border-[#111] ${i === active ? "bg-[#111]" : ""}`} />
+          </button>
+        ))}
+        <button className={control} onClick={() => step(1)} aria-label="Next slide">
+          <ChevronRight className="h-8 w-8" strokeWidth={1.25} />
+        </button>
       </div>
     </section>
   );

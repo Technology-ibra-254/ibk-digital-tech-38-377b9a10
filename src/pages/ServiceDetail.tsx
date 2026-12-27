@@ -349,7 +349,7 @@ const ServiceDetail = () => {
       <Navigation />
 
       <section
-        className="win-blue pt-[8.75rem] md:pt-[6.25rem]"
+        className="win-blue pt-[7.5rem]"
         style={{ "--hero-grad": DEEP_GRADIENTS[Math.max(0, Object.keys(serviceData).indexOf(serviceId ?? "")) % DEEP_GRADIENTS.length] } as React.CSSProperties}
       >
         <div className="container mx-auto px-4 py-10 md:py-16 grid gap-10 lg:grid-cols-2 items-center">

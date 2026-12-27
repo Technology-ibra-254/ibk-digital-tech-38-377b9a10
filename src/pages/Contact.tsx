@@ -10,7 +10,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <div className="pt-[8.75rem] md:pt-[6.25rem]" />
+      <div className="pt-[7.5rem]" />
       <main id="contact" className="scroll-reveal-up">
         <section className="container mx-auto px-4 py-10 md:py-16">
           <div className="max-w-6xl mx-auto">

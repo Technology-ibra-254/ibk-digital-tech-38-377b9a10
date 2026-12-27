@@ -46,7 +46,7 @@ const Training = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <section className="win-blue pt-[8.75rem] md:pt-[6.25rem]">
+      <section className="win-blue pt-[7.5rem]">
         <div className="container mx-auto grid items-center gap-10 px-4 py-10 md:py-16 lg:grid-cols-2">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-wider">Computer Training Hub</p>

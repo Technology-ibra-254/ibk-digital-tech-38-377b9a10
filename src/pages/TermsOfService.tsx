@@ -33,7 +33,7 @@ const TermsOfService = () => {
 
 
       {/* Hero with agreement download */}
-      <section className="bg-band border-b border-border pt-[8.75rem] md:pt-[7.25rem] pb-12 px-4 md:px-8">
+      <section className="bg-band border-b border-border pt-[7.5rem] pb-12 px-4 md:px-8">
         <div className="relative container mx-auto max-w-5xl">
           <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
             <div>

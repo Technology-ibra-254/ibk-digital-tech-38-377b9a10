@@ -15,7 +15,7 @@ const Profile = () => {
         <Navigation />
       </div>
 
-      <main className="pt-[8.75rem] md:pt-[6.25rem]">
+      <main className="pt-[7.5rem]">
         {/* Hero */}
         <section className="relative isolate overflow-hidden border-b border-border bg-band">
           <img

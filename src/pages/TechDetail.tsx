@@ -809,7 +809,7 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="win-blue pt-[8.75rem] md:pt-[6.25rem]">
+      <section className="win-blue pt-[7.5rem]">
         <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
           <h1 className="font-semibold text-white mb-4">{tech.title}</h1>
           <p className="text-lg leading-relaxed max-w-2xl">{tech.description}</p>

@@ -66,7 +66,7 @@ const Services = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-[8.75rem] md:pt-[7.25rem] pb-16 md:pb-20 win-blue relative isolate border-b border-border">
+      <section className="pt-[7.5rem] pb-16 md:pb-20 win-blue relative isolate border-b border-border">
         <SlideGradients gradients={DEEP_GRADIENTS} active={bIdx} />
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">

@@ -9,7 +9,7 @@ const FAQ = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="pt-[8.75rem] md:pt-[6.25rem]" />
+      <div className="pt-[7.5rem]" />
       <main id="faq" className="scroll-reveal-up">
         <FAQSection />
       </main>

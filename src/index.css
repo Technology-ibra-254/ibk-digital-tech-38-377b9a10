@@ -1307,3 +1307,6 @@ h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
 .tone-violet { --tab: #b9a0f8; --wash: #e4d9fd; }
 .tone-teal   { --tab: #5fd6c4; --wash: #c6f0e9; }
 .tone-pink   { --tab: #ff93bd; --wash: #fdd9e8; }
+
+.hero-fade { background: linear-gradient(180deg, transparent, var(--tint)); }
+@media (min-width: 768px) { .hero-fade { background: linear-gradient(270deg, transparent, var(--tint)); } }

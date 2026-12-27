@@ -63,9 +63,9 @@ const Index = () => {
       </div>
       <StartProjectPopup />
       
-      <main className="pt-[8.75rem] md:pt-[6.25rem]">
+      <main className="pt-[7.5rem]">
         <MsHero />
-        <nav className="hidden md:block sticky top-[6.25rem] z-40 bg-background/100 border-b border-border">
+        <nav className="hidden md:block sticky top-[7.5rem] z-40 bg-background/100 border-b border-border">
           <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 md:px-8 text-sm whitespace-nowrap">
           {SECTIONS.map(([id, l]) => (
             <a
