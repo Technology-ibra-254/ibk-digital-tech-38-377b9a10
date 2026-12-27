@@ -87,9 +87,9 @@ const Navigation = () => {
             {/* Logo */}
             <div className="flex items-center relative h-16">
               <img
-                src="/lovable-uploads/ibk-logo-header.png"
+                src="/lovable-uploads/ibk-logo-light.png"
                 alt="IBK Digital Tech"
-                className="h-14 w-auto dark:bg-white dark:rounded-sm dark:px-1 object-contain"
+                className="h-11 md:h-12 w-auto dark:bg-white dark:rounded-sm dark:px-1 object-contain"
               />
 
             </div>

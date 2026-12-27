@@ -273,7 +273,7 @@ const Apply = () => {
             <ArrowLeft className="h-3.5 w-3.5" /> Back to site
           </Link>
           <div className="flex items-center gap-2 min-w-0">
-            <img src="/lovable-uploads/ibk-logo-header.png" alt="iBK Digital Tech" className="h-11 w-auto object-contain bg-white rounded px-1" />
+            <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain bg-white rounded px-1" />
             <span className="hidden sm:block text-sm font-bold tracking-tight truncate">
               Careers · Online Client Hunter
             </span>
