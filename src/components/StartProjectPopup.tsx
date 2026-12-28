@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { X, Briefcase, CheckCircle2, DollarSign, Clock, TrendingUp, Users, ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { X } from "lucide-react";
+import { heroButton, heroButtonOutline } from "@/components/PageHero";
 
 import laptopServices from "@/assets/popup-laptop-services.png";
 import slideBranding from "@/assets/popup-slide-branding.png";
@@ -56,183 +57,69 @@ const StartProjectPopup = () => {
     }, 180);
   };
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
+  if (!open) return null;
 
   return (
     <div
-      className={`fixed inset-0 z-[500] flex items-center justify-center p-4 bg-black/55 ${
+      className={`fixed inset-0 z-[500] flex items-center justify-center bg-black/55 p-4 ${
         closing ? "animate-out fade-out duration-200" : "animate-in fade-in duration-200"
       }`}
       onClick={close}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="hiring-title"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-lg bg-white text-[#1e1e1e] border border-black/20 rounded-sm shadow-[0_24px_48px_rgba(0,0,0,0.45)] overflow-hidden ${
-          closing ? "animate-out zoom-out-95 duration-200" : "animate-in zoom-in-95 duration-200"
+        className={`relative flex max-h-[92dvh] w-full max-w-md flex-col overflow-y-auto rounded-2xl bg-[#a8c7d8] text-[#111] ${
+          closing ? "animate-out slide-out-to-bottom-4 duration-200" : "animate-in slide-in-from-bottom-8 duration-500"
         }`}
       >
-        {/* Title bar */}
-        <div className="flex items-center justify-between h-9 px-3 bg-[#1e1e1e] text-white">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-semibold tracking-wide truncate">
-              iBK Digital Tech — Careers · Online Client Hunter
-            </span>
-          </div>
-          <div className="flex items-center">
-            <button onClick={close} className="w-9 h-9 hover:bg-white/15 flex items-center justify-center transition-colors" aria-label="Close">
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+        <button
+          onClick={close}
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#111] bg-white hover:bg-[#f2f2f2]"
+          aria-label="Close"
+        >
+          <X className="h-5 w-5" strokeWidth={1.5} />
+        </button>
 
-        {/* Body */}
-        <div className="bg-white px-6 py-5 text-[#1a1a1a] max-h-[75vh] overflow-y-auto">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="text-[#0067b8] shrink-0">
-              <Briefcase className="h-9 w-9" />
-            </div>
-            <div className="min-w-0">
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-primary text-primary-foreground px-2 py-0.5 rounded-sm mb-1.5">
-                We&apos;re Hiring · Remote
-              </div>
-              <h2 className="text-xl md:text-2xl font-bold leading-tight tracking-tight">
-                Earn 30% Commission as an Online Client Hunter
-              </h2>
-              <p className="text-sm text-black/65 mt-1">
-                Bring us clients, get paid the moment they pay their deposit. Work from anywhere, no experience required.
-              </p>
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div className="grid grid-cols-3 gap-2 mb-4">
-            <div className="p-2.5 text-center">
-              <DollarSign className="h-4 w-4 text-[#0067b8] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#0067b8] leading-none">30%</div>
-              <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Commission</div>
-            </div>
-            <div className="p-2.5 text-center">
-              <Clock className="h-4 w-4 text-[#0067b8] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#0067b8] leading-none">Instant</div>
-              <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Payout</div>
-            </div>
-            <div className="p-2.5 text-center">
-              <TrendingUp className="h-4 w-4 text-[#0067b8] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#0067b8] leading-none">Unlimited</div>
-              <div className="text-[10px] text-black/60 uppercase tracking-wide mt-1">Earnings</div>
-            </div>
-          </div>
-
-          {/* Services slideshow */}
-          <div className="relative -mx-2 mb-4 bg-gradient-to-br from-[#eaf1ff] via-white to-[#e6ecff] rounded-sm border border-black/10 overflow-hidden">
-            <div className="relative h-40 sm:h-48">
-              {SLIDES.map((s, i) => (
-                <img
-                  key={i}
-                  src={s.img}
-                  alt={s.name}
-                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-out ${
-                    i === slide ? "opacity-100" : "opacity-0"
-                  }`}
-                  loading="lazy"
-                />
-              ))}
-            </div>
-            <div className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-[#0067b8] text-white px-2 py-0.5 rounded-sm">
-              Services You Can Sell
-            </div>
-            <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
-              <div className="bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-sm truncate">
-                {SLIDES[slide].name}
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => setSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
-                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0067b8] rounded-sm flex items-center justify-center shadow"
-                  aria-label="Previous slide"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}
-                  className="w-6 h-6 bg-white/90 hover:bg-white text-[#0067b8] rounded-sm flex items-center justify-center shadow"
-                  aria-label="Next slide"
-                >
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-            <div className="absolute top-2 right-2 flex gap-1">
-              {SLIDES.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setSlide(i)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === slide ? "w-5 bg-[#0067b8]" : "w-1.5 bg-black/25 hover:bg-black/40"
-                  }`}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-[#fff8e1] border-l-4 border-primary px-4 py-3 mb-4 text-sm leading-relaxed">
-            <strong>NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
-          </div>
-
-          {/* How it works */}
-          <h3 className="text-xs font-bold uppercase tracking-wider text-black/55 mb-2">How It Works</h3>
-          <ul className="space-y-2 mb-4 text-sm">
-            {[
-              "Refer businesses or individuals who need a website, app, branding or any of our services",
-              "We close the deal, design and deliver the project end-to-end",
-              "You earn 30% of the total project value the moment the deposit lands",
-              "No cap on referrals — earn as much as you can hunt",
-            ].map((step, i) => (
-              <li key={i} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#0067b8] mt-0.5 shrink-0" />
-                <span className="text-black/80">{step}</span>
-              </li>
+        {/* Picture: the services you can sell */}
+        <div className="relative aspect-[720/455] w-full shrink-0 bg-white">
+          {SLIDES.map((s, i) => (
+            <img
+              key={s.name}
+              src={s.img}
+              alt={i === slide ? s.name : ""}
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
+          <div className="absolute inset-x-0 bottom-2 flex justify-center">
+            {SLIDES.map((s, i) => (
+              <button key={s.name} onClick={() => setSlide(i)} className="flex h-6 w-6 items-center justify-center" aria-label={`Show ${s.name}`}>
+                <span className={`h-2.5 w-2.5 rounded-full border border-[#111] ${i === slide ? "bg-[#111]" : "bg-white"}`} />
+              </button>
             ))}
-          </ul>
-
-          {/* Who can apply */}
-          <div className="bg-[#f3f3f3] border border-black/10 rounded-sm p-3 mb-4">
-            <div className="flex items-center gap-2 mb-1.5">
-              <Users className="h-4 w-4 text-[#0067b8]" />
-              <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
-            </div>
-            <p className="text-xs text-black/70 leading-relaxed">
-              Students, freelancers, marketers, social media users — anyone with a network. Work remotely from anywhere in the world. Payouts via M-PESA, Bank or Binance.
-            </p>
-          </div>
-
-          {/* Action buttons — Windows style */}
-          <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-black/10">
-            <button
-              onClick={close}
-              className="sm:flex-none inline-flex items-center justify-center h-10 px-4 bg-white border border-black/25 hover:bg-[#f3f6fb] text-[#1a1a1a] text-sm font-semibold rounded-sm transition-colors"
-            >
-              Maybe Later
-            </button>
-            <Link
-              to="/apply"
-              onClick={close}
-              className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0067b8] hover:bg-[#005294] text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
-            >
-              <FileText className="h-4 w-4" />
-              Apply Now — Fill Application
-            </Link>
           </div>
         </div>
 
-        {/* Status bar */}
-        <div className="h-7 bg-[#f3f3f3] border-t border-black/15 px-3 flex items-center justify-between text-[11px] text-black/55">
-          <span>iBK Careers · Ready</span>
-          <span className="hidden sm:inline">Response: &lt; 10 min · 24/7</span>
+        <div className="slide-text px-6 pb-8 pt-6">
+          <h2 id="hiring-title" className="text-2xl !leading-tight text-[#111]">
+            Earn 30% commission as an Online Client Hunter
+          </h2>
+          <p className="mt-3 text-base leading-relaxed">
+            We&apos;re hiring, remote and worldwide. Bring us clients and get paid the moment they pay their project deposit. No experience needed. Payouts via M-PESA, bank or Binance.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/apply" onClick={close} className={heroButton}>Apply now</Link>
+            <button onClick={close} className={heroButtonOutline}>Maybe later</button>
+          </div>
         </div>
       </div>
     </div>
