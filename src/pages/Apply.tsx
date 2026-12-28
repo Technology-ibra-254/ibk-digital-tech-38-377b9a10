@@ -1,4 +1,4 @@
-import SlideGradients, { DEEP_GRADIENTS } from "@/components/SlideGradients";
+import PageHero, { heroButton, heroButtonOutline } from "@/components/PageHero";
 import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
@@ -288,114 +288,35 @@ const Apply = () => {
       </header>
 
       {/* ===== Hero ===== */}
-      <section className="relative isolate text-white">
-        <SlideGradients gradients={DEEP_GRADIENTS} active={slide} />
-        <div className="relative max-w-7xl mx-auto px-4 py-12 md:py-16 grid lg:grid-cols-2 gap-10 items-center">
-          {/* Left — copy */}
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] bg-white text-[#005a9e] px-2.5 py-1 rounded mb-4">
-              <Briefcase className="h-3 w-3" /> We&apos;re Hiring · Remote · Worldwide
-            </div>
-            <h1 className="text-white text-3xl md:text-5xl font-semibold leading-[1.1] tracking-tight">
-              Earn 30% Commission as an Online Client Hunter
-            </h1>
-            <p className="mt-4 text-white text-sm md:text-base leading-relaxed max-w-xl">
-              Bring iBK Digital Tech clients and get paid the moment they pay their project deposit.
-              Work from anywhere, at your own pace — no experience required.
-            </p>
-
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-7 max-w-lg">
-              {[
-                { icon: DollarSign, value: "30%", label: "Commission" },
-                { icon: Clock, value: "Instant", label: "Payout" },
-                { icon: TrendingUp, value: "Unlimited", label: "Earnings" },
-              ].map(({ icon: Icon, value, label }) => (
-                <div key={label} className="min-w-0 px-1 py-3 text-center">
-                  <Icon className="h-7 w-7 text-white mx-auto mb-1.5" />
-                  <div className="text-white text-sm md:text-lg font-bold leading-none">{value}</div>
-                  <div className="text-[10px] text-white uppercase tracking-wide mt-1">{label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-3 mt-7">
-              <a
-                href="#application-form"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-[#eaf4fc] text-[#005a9e] text-sm font-semibold rounded shadow-md transition-colors"
-              >
-                <FileText className="h-4 w-4" /> Start Application
-              </a>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 border border-white hover:bg-white/15 text-white text-sm font-semibold rounded transition-colors"
-              >
-                How It Works
-              </a>
-            </div>
-          </div>
-
-          {/* Right — sliding services showcase */}
-          <div className="bg-white rounded-lg shadow-[0_24px_60px_rgba(0,0,0,0.35)] overflow-hidden">
-            <div className="flex items-center justify-between h-9 pl-3 bg-[#f3f3f3] text-[#1a1a1a] border-b border-[#ddd]">
-              <span className="text-xs">iBK Careers</span>
-              <span className="flex" aria-hidden="true">
-                <Minus className="h-3.5 w-3.5 mx-3" />
-                <Square className="h-3 w-3 mx-3 self-center" />
-                <X className="h-3.5 w-3.5 mx-3" />
-              </span>
-            </div>
-            <div className="relative">
-            <div className="relative h-56 sm:h-72 lg:h-80">
-              {SLIDES.map((s, i) => (
-                <img
-                  key={i}
-                  src={s.img}
-                  alt={s.name}
-                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-out ${
-                    i === slide ? "opacity-100" : "opacity-0"
-                  }`}
-                  loading="lazy"
-                />
-              ))}
-            </div>
-            <div className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-[#0067b8] text-white px-2 py-1 rounded-sm">
-              Services You Can Sell
-            </div>
-            <div className="absolute top-3 right-3 flex gap-1">
-              {SLIDES.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setSlide(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === slide ? "w-5 bg-[#0067b8]" : "w-1.5 bg-black/25 hover:bg-black/40"}`}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
-            </div>
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-              <div className="bg-[#1e1e1e] text-white text-xs font-bold px-3 py-1.5 rounded-sm truncate">
-                {SLIDES[slide].name}
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => setSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
-                  className="w-7 h-7 bg-white hover:bg-[#eaf4fc] text-[#0067b8] rounded-sm flex items-center justify-center shadow"
-                  aria-label="Previous slide"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => setSlide((s) => (s + 1) % SLIDES.length)}
-                  className="w-7 h-7 bg-white hover:bg-[#eaf4fc] text-[#0067b8] rounded-sm flex items-center justify-center shadow"
-                  aria-label="Next slide"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-          </div>
+      <PageHero
+        title="Earn 30% Commission as an Online Client Hunter"
+        media={
+          <>
+            {SLIDES.map((s, i) => (
+              <img
+                key={i}
+                src={s.img}
+                alt={s.name}
+                loading="lazy"
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+            <div className="absolute bottom-3 left-3 rounded bg-[#1e1e1e] px-3 py-1.5 text-xs font-bold text-white">{SLIDES[slide].name}</div>
+          </>
+        }
+      >
+        <p>Bring iBK Digital Tech clients and get paid the moment they pay their project deposit. Work from anywhere, at your own pace — no experience required.</p>
+        <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+          <span>We&apos;re hiring · Remote · Worldwide</span>
+          <span>30% commission</span>
+          <span>Instant payout</span>
+          <span>Unlimited earnings</span>
+        </p>
+        <div className="flex flex-wrap gap-3 pt-4">
+          <a href="#application-form" className={heroButton}>Start Application</a>
+          <a href="#how-it-works" className={heroButtonOutline}>How It Works</a>
         </div>
-      </section>
+      </PageHero>
 
       {/* ===== How it works ===== */}
       <section id="how-it-works" className="bg-[#f4f7fb] border-b border-black/10 dark:bg-[#0b1220] dark:border-white/10 scroll-mt-20">

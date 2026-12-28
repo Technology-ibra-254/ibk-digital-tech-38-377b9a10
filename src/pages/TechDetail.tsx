@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -809,13 +810,10 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="win-blue pt-[7.5rem]">
-        <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
-          <h1 className="font-semibold text-white mb-4">{tech.title}</h1>
-          <p className="text-lg leading-relaxed max-w-2xl">{tech.description}</p>
-          <p className="mt-3 text-sm">{tech.category}</p>
-        </div>
-      </section>
+      <PageHero className="pt-[7.5rem]" image="/lovable-uploads/professional-workspace.jpg" alt="Developer working at a desk" title={tech.title}>
+        <p>{tech.description}</p>
+        <p className="text-sm">{tech.category}</p>
+      </PageHero>
 
       {/* Content Section - Unique layout per tech category */}
       <section className="py-20 bg-background scroll-reveal-up">

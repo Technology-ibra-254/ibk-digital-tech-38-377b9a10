@@ -1,3 +1,5 @@
+import PageHero from "@/components/PageHero";
+import heroImage from "@/assets/ibk-company-hero.jpg";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { Link } from "react-router-dom";
@@ -17,44 +19,18 @@ const Profile = () => {
 
       <main className="pt-[7.5rem]">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden border-b border-border bg-band">
-          <img
-            src={profileBackgroundImage.url}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-[68%_55%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-tech-navy/95 via-tech-navy/85 to-tech-navy/60" />
-          <div className="container relative mx-auto flex min-h-[38rem] flex-col items-center justify-center gap-6 px-6 py-12 text-center md:min-h-[36rem] md:px-10 md:py-16">
-            <img
-              src={profilePortraitImage.url}
-              alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech"
-              className="aspect-[4/5] w-full max-w-[14rem] border border-border object-cover object-center md:max-w-[16rem]"
-            />
-            <div className="max-w-2xl text-tech-white">
-                <span className="inline-block bg-tech-white text-tech-navy text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 font-poppins">
-                  Founder and Lead Developer
-                </span>
-                <h1 className="text-3xl md:text-4xl leading-tight mb-3">
-                  K. Ibrahim
-                </h1>
-                <p className="font-nunito text-lg md:text-xl text-tech-white/90 mb-5 max-w-2xl">
-                  Full-stack Software Engineer &amp; HCI specialist — building digital experiences that perform from day one at iBK Digital Tech.
-                </p>
-                <div className="flex flex-wrap justify-center gap-3 text-sm font-poppins">
-                  <span className="inline-flex items-center gap-1.5 bg-tech-white text-tech-navy px-3 py-1.5">
-                    <MapPin className="w-4 h-4" /> Coast, Kenya
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 bg-tech-white text-tech-navy px-3 py-1.5">
-                    <Globe className="w-4 h-4" /> Worldwide delivery
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 bg-tech-white text-tech-navy px-3 py-1.5">
-                    24/7 Tech Support
-                  </span>
-                </div>
-            </div>
+        <PageHero image={heroImage} alt="iBK Digital Tech office" title="K. Ibrahim">
+          <div className="flex items-center gap-4">
+            <img src={profilePortraitImage.url} alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech" className="h-20 w-20 shrink-0 rounded-full object-cover" />
+            <p className="font-semibold">Founder and Lead Developer</p>
           </div>
-        </section>
+          <p>Full-stack Software Engineer &amp; HCI specialist — building digital experiences that perform from day one at iBK Digital Tech.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" /> Coast, Kenya</span>
+            <span className="inline-flex items-center gap-1.5"><Globe className="h-4 w-4" /> Worldwide delivery</span>
+            <span>24/7 Tech Support</span>
+          </p>
+        </PageHero>
 
         {/* About */}
         <section className="py-14 md:py-20 bg-background">

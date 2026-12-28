@@ -1,3 +1,5 @@
+import PageHero from "@/components/PageHero";
+import heroImage from "@/assets/popup-laptop-services.png";
 import { Link } from "react-router-dom";
 import { Search, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
@@ -43,28 +45,13 @@ const Store = () => {
 
       <main className="pt-14 md:pt-16">
 
+        <PageHero image={heroImage} alt="Laptop showing iBK services" contain title="Every project. One catalogue.">
+          <p>The iBK Project Store: a curated shelf of every app, website and platform built by iBK Digital Tech. Tap any tile to launch the live product or read the build story.</p>
+        </PageHero>
+
         {/* ===== Hero with ad slider ===== */}
         <section className="bg-band border-b border-border">
           <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
-            {/* Heading */}
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/lovable-uploads/ibk-store-logo.jpg"
-                alt="iBK Store"
-                className="w-12 h-12 md:w-14 md:h-14 rounded-lg object-cover border border-border"
-              />
-              <p className="text-sm font-semibold text-primary uppercase tracking-wide">
-                iBK Project Store
-              </p>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-semibold text-foreground mb-4 max-w-2xl leading-tight">
-              Every project. One catalogue.
-            </h1>
-            <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
-              A curated shelf of every app, website and platform built by iBK Digital Tech.
-              Tap any tile to launch the live product or read the build story.
-            </p>
-
             {/* Sliding ad banners */}
             <div className="relative rounded-lg overflow-hidden border border-border shadow-sm mb-8">
               <div className="relative aspect-[5/2] md:aspect-[16/5] bg-muted">

@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { Star, Download, ExternalLink, Share2, Check, X } from "lucide-react";
@@ -50,31 +51,25 @@ const StoreDetail = () => {
 
       <main className="pt-14 md:pt-16">
 
-        {/* ===== Banner ===== */}
-        <section className="bg-band border-b border-border">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 md:px-8 md:py-16 lg:grid-cols-2">
-          <div className="flex flex-col gap-6 items-start">
+        <PageHero image={project.banner} alt={`${project.title} preview`} contain title={project.title}>
+          <div className="flex items-center gap-3">
             {/* Icon */}
             <div className={`w-20 h-20 md:w-24 md:h-24 ${project.iconBg} overflow-hidden flex-shrink-0 rounded-lg border border-border`}>
               <img src={project.icon} alt={project.title} className="w-full h-full object-cover" />
             </div>
-
-            {/* Title block */}
-            <div className="flex-1 min-w-0">
-              <p className="mb-3 text-sm font-semibold text-primary">iBK Store / {project.category}</p>
-              <h1 className="text-3xl md:text-4xl leading-tight text-foreground mb-2 break-words">
-                {project.title}
-              </h1>
-              <p className="text-muted-foreground text-base mb-4 break-words">{project.developer}</p>
+            <p className="text-sm font-semibold">iBK Store / {project.category}</p>
+          </div>
+          <div>
+              <p className="text-[#111] text-base mb-4 break-words">{project.developer}</p>
 
               {/* Stats row */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#111]">
                 <span className="flex items-center gap-1">
                   <Star className="w-4 h-4 fill-tech-yellow text-primary" />
-                  <strong className="text-foreground">{project.rating}</strong>
+                  <strong className="text-[#111]">{project.rating}</strong>
                   <span className="text-xs">({project.reviews})</span>
                 </span>
-                <span><strong className="text-foreground">{project.category}</strong></span>
+                <span><strong className="text-[#111]">{project.category}</strong></span>
                 <span className="text-sm">{project.size}</span>
               </div>
 
@@ -82,7 +77,7 @@ const StoreDetail = () => {
               <div className="flex flex-wrap gap-3 mt-5">
                 <Button
                   onClick={handleAction}
-                  className="rounded-sm px-6"
+                  className="h-12 rounded-md px-6"
                 >
                   {isApp ? (
                     <>
@@ -105,16 +100,13 @@ const StoreDetail = () => {
                       toast.error('Unable to copy the link. Please share the address from your browser.');
                     }
                   }}
-                  className="rounded-sm"
+                  className="h-12 rounded-md border-[#111] bg-transparent"
                 >
                   <Share2 className="w-4 h-4" /> Share
                 </Button>
               </div>
-            </div>
           </div>
-          <img src={project.banner} alt={`${project.title} preview`} className="aspect-video w-full rounded-lg object-contain bg-card" />
-          </div>
-        </section>
+        </PageHero>
 
         {/* ===== About + Features ===== */}
         <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">

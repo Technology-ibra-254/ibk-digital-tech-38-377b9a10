@@ -1,4 +1,4 @@
-import { DEEP_GRADIENTS } from "@/components/SlideGradients";
+import PageHero from "@/components/PageHero";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -348,37 +348,17 @@ const ServiceDetail = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <section
-        className="win-blue pt-[7.5rem]"
-        style={{ "--hero-grad": DEEP_GRADIENTS[Math.max(0, Object.keys(serviceData).indexOf(serviceId ?? "")) % DEEP_GRADIENTS.length] } as React.CSSProperties}
-      >
-        <div className="container mx-auto px-4 py-10 md:py-16 grid gap-10 lg:grid-cols-2 items-center">
-          <div>
-            <Link to="/#services" className="inline-flex items-center gap-2 text-sm font-semibold mb-5 hover:underline">
-              <ArrowLeft className="h-4 w-4" /> All services
-            </Link>
-            <h1 className="text-white font-semibold mb-4">{service.title}</h1>
-            <p className="text-lg leading-relaxed mb-6 max-w-xl">{lead}</p>
-            <div className="bg-card rounded-lg px-5 py-4 mb-6 inline-block shadow-md">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{isStream ? "Pricing" : "Starting from"}</p>
-              <p className="text-2xl md:text-3xl font-semibold text-foreground">{service.price}</p>
-            </div>
-            {actions}
-          </div>
-
-          <div className="bg-white rounded-lg overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
-            <div className="flex items-center justify-between gap-3 h-9 px-3 bg-[#f3f3f3] border-b border-[#ddd] text-[#1a1a1a]">
-              <span className="text-xs truncate">{service.title}</span>
-              <span className="flex gap-4" aria-hidden="true">
-                <Minus className="h-3.5 w-3.5" />
-                <Square className="h-3 w-3 self-center" />
-                <X className="h-3.5 w-3.5" />
-              </span>
-            </div>
-            <img src={service.heroImage} alt={service.title} className="w-full aspect-[4/3] object-contain bg-white" />
-          </div>
-        </div>
-      </section>
+      <PageHero className="pt-[7.5rem]" image={service.heroImage} alt={service.title} contain={serviceId?.startsWith("online")} title={service.title}>
+        <p>{lead}</p>
+        <p>
+          <span className="block text-xs font-semibold uppercase tracking-wide">{isStream ? "Pricing" : "Starting from"}</span>
+          <span className="text-2xl font-semibold md:text-3xl">{service.price}</span>
+        </p>
+        <div className="pt-4">{actions}</div>
+        <Link to="/#services" className="inline-flex items-center gap-2 text-sm font-semibold hover:underline">
+          <ArrowLeft className="h-4 w-4" /> All services
+        </Link>
+      </PageHero>
 
       <section className="py-14 md:py-20 bg-background">
         <div className="container mx-auto px-4 grid gap-10 md:grid-cols-2 items-center">

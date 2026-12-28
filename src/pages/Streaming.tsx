@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -74,13 +75,9 @@ const Streaming = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="win-blue pt-[7.5rem]">
-        <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
-          <h1 className="font-semibold text-white mb-4">Online Streaming Hub</h1>
-          <p className="text-lg leading-relaxed max-w-2xl">Access Premium Live &amp; On-Demand Content Instantly</p>
-          <p className="mt-3 text-sm">Thousands of channels · Premium quality · 24/7 access</p>
-        </div>
-      </section>
+      <PageHero className="pt-[7.5rem]" image="/lovable-uploads/streaming-hero-bg.jpg" alt="Friends cheering at a live match on TV" title="Online Streaming Hub">
+        <p>Access premium live and on-demand content instantly. Thousands of channels, premium quality, 24/7 access.</p>
+      </PageHero>
 
       <section className="py-20 bg-transparent relative scroll-reveal-up">
         <div className="container mx-auto px-4 relative z-10">

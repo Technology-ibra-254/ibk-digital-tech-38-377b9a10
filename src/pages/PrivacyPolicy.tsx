@@ -1,3 +1,5 @@
+import PageHero from "@/components/PageHero";
+import heroImage from "@/assets/hero-project-planning.jpg";
 import React from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -6,12 +8,9 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <header className="win-blue pt-[7.5rem]">
-        <div className="container mx-auto px-6 md:px-8 lg:px-16 py-10 md:py-14">
-          <h1 className="font-semibold text-white">Privacy Policy</h1>
-          <p className="mt-2 text-sm">Last updated: March 5, 2026</p>
-        </div>
-      </header>
+      <PageHero className="pt-[7.5rem]" image={heroImage} alt="Planning a project on a laptop" title="Privacy Policy">
+        <p>Last updated: March 5, 2026</p>
+      </PageHero>
       <main className="container mx-auto px-6 md:px-8 lg:px-16 py-12">
         <div className="space-y-8 text-muted-foreground leading-relaxed font-nunito max-w-3xl">
           <section>

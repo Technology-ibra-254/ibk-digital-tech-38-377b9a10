@@ -1,3 +1,5 @@
+import PageHero, { heroButton } from "@/components/PageHero";
+import heroImage from "@/assets/hero-service-agreement.jpg";
 import React from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -33,41 +35,14 @@ const TermsOfService = () => {
 
 
       {/* Hero with agreement download */}
-      <section className="bg-band border-b border-border pt-[7.5rem] pb-12 px-4 md:px-8">
-        <div className="relative container mx-auto max-w-5xl">
-          <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-sm mb-4">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Legal · Service Agreement
-              </div>
-              <h1 className="text-3xl md:text-5xl font-semibold font-poppins mb-3 leading-tight">
-                Terms of Service
-              </h1>
-              <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
-                Download our official Service Agreement PDF — the same document we use with every client before starting a project.
-              </p>
-            </div>
-
-            <a
-              href={AGREEMENT_PDF}
-              onClick={downloadAgreement}
-              className="group inline-flex flex-col items-center gap-3 bg-card border border-border hover:border-primary rounded-lg px-7 py-6 transition-colors cursor-pointer"
-            >
-              <div className="text-primary">
-                <FileText className="h-12 w-12" />
-              </div>
-              <div className="text-center">
-                <div className="text-primary font-bold text-sm uppercase tracking-wider">Service Agreement</div>
-                <div className="text-muted-foreground text-xs">PDF · Official</div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground group-hover:text-primary transition-colors">
-                <Download className="h-3.5 w-3.5" /> Download Now
-              </span>
-            </a>
-          </div>
+      <PageHero className="pt-[7.5rem]" image={heroImage} alt="Handshake over a signed agreement" title="Terms of Service">
+        <p>Download our official Service Agreement PDF — the same document we use with every client before starting a project.</p>
+        <div className="pt-4">
+          <a href={AGREEMENT_PDF} onClick={downloadAgreement} className={heroButton}>
+            <Download className="h-4 w-4" /> Download agreement
+          </a>
         </div>
-      </section>
+      </PageHero>
 
       <main className="container mx-auto px-6 md:px-8 lg:px-16 pb-16">
         <p className="text-muted-foreground text-sm mb-8">Last updated: March 5, 2026</p>

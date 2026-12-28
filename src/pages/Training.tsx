@@ -1,3 +1,4 @@
+import PageHero from "@/components/PageHero";
 import { useEffect } from "react";
 import { Laptop, Code2, Brush, BarChart3, Cpu, FileText, Wrench, Award, CalendarDays, Briefcase, ExternalLink, Phone } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -46,19 +47,10 @@ const Training = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <section className="win-blue pt-[7.5rem]">
-        <div className="container mx-auto grid items-center gap-10 px-4 py-10 md:py-16 lg:grid-cols-2">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider">Computer Training Hub</p>
-            <h1 className="mb-4 font-semibold text-white">Empower your future with in-demand tech skills</h1>
-            <p className="mb-6 text-lg">Admissions are open for new batches. Limited seats available, with a certificate upon completion.</p>
-            {actions}
-          </div>
-          <a href={SITE} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg bg-white shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
-            <img src="/lovable-uploads/training-class.jpg" alt="Students learning on computers in the training room" className="w-full" />
-          </a>
-        </div>
-      </section>
+      <PageHero className="pt-[7.5rem]" image="/lovable-uploads/training-class.jpg" alt="Students learning on computers in the training room" title="Empower your future with in-demand tech skills">
+        <p>Computer Training Hub. Admissions are open for new batches, with limited seats and a certificate upon completion.</p>
+        <div className="pt-4">{actions}</div>
+      </PageHero>
 
       <section className="tone tone-pink py-14 md:py-20" data-word="Learn">
         <div className="container mx-auto px-4">

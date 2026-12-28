@@ -1,3 +1,5 @@
+import PageHero from "@/components/PageHero";
+import heroImage from "@/assets/hero-web-workspace.jpg";
 import { useState, useEffect, useRef } from "react";
 import { Lightbulb, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -65,13 +67,10 @@ const TechTips = () => {
       <Navigation />
       
       {/* Hero Section with Full Visible Background Image */}
-      <section className="win-blue pt-[7.5rem]">
-        <div className="container mx-auto px-4 py-10 md:py-16 max-w-4xl">
-          <h1 className="font-semibold text-white mb-4">Tech Tips</h1>
-          <p className="text-lg leading-relaxed max-w-2xl">Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.</p>
-          <p className="mt-3 text-sm">{techTips.length} tips available</p>
-        </div>
-      </section>
+      <PageHero className="pt-[7.5rem]" image={heroImage} alt="Website on a desktop screen" title="Tech Tips">
+        <p>Discover useful tips, tricks, and tutorials to enhance your tech skills and boost your productivity.</p>
+        <p className="text-sm">{techTips.length} tips available</p>
+      </PageHero>
 
       {/* Tips Grid */}
       <section className="py-12 md:py-16 scroll-reveal-up">
