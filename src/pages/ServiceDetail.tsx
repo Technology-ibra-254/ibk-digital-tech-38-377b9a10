@@ -354,7 +354,7 @@ const ServiceDetail = () => {
       >
         <div className="container mx-auto px-4 py-10 md:py-16 grid gap-10 lg:grid-cols-2 items-center">
           <div>
-            <Link to="/services" className="inline-flex items-center gap-2 text-sm font-semibold mb-5 hover:underline">
+            <Link to="/#services" className="inline-flex items-center gap-2 text-sm font-semibold mb-5 hover:underline">
               <ArrowLeft className="h-4 w-4" /> All services
             </Link>
             <h1 className="text-white font-semibold mb-4">{service.title}</h1>

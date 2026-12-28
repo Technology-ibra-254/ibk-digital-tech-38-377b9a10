@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingChatbot from "./components/FloatingChatbot";
@@ -19,7 +19,6 @@ const Streaming = React.lazy(() => import("./pages/Streaming"));
 
 const NotFound = React.lazy(() => import("./pages/NotFound"));
 const Tools = React.lazy(() => import("./pages/Tools"));
-const Services = React.lazy(() => import("./pages/Services"));
 const Booking = React.lazy(() => import("./pages/Booking"));
 const FAQ = React.lazy(() => import("./pages/FAQ"));
 const Contact = React.lazy(() => import("./pages/Contact"));
@@ -47,7 +46,7 @@ const AppContent = () => {
           <Routes>
             <Route path="/" element={<LazyPage><Index /></LazyPage>} />
             <Route path="/tools" element={<LazyPage><Tools /></LazyPage>} />
-            <Route path="/services" element={<LazyPage><Services /></LazyPage>} />
+            <Route path="/services" element={<Navigate to="/#services" replace />} />
             <Route path="/training" element={<LazyPage><Training /></LazyPage>} />
             <Route path="/service/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />
             <Route path="/services/:serviceId" element={<LazyPage><ServiceDetail /></LazyPage>} />

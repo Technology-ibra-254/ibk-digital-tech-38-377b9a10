@@ -67,7 +67,7 @@ const Navigation = () => {
 
   const tiles = [
     { label: "Home", action: () => handleNavigation('/') },
-    { label: "Services", action: () => handleNavigation('/services') },
+    { label: "Services", action: () => handleNavigation('/#services') },
     { label: "Projects", action: () => handleNavigation('/store') },
     { label: "Book", action: () => handleNavigation('/booking') },
     { label: "Profile", action: () => handleNavigation('/profile') },
@@ -99,7 +99,7 @@ const Navigation = () => {
 
   const pages = [
     { label: "Home", path: "/" },
-    { label: "Services", path: "/services" },
+    { label: "Services", path: "/#services" },
     { label: "Computer training", path: "/training" },
     { label: "Projects", path: "/store" },
     { label: "Book a service", path: "/booking" },

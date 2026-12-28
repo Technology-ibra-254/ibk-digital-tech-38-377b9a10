@@ -11,7 +11,7 @@ const CategoryTabs = () => {
   const routeMap: Record<string, string> = {
     home: "/",
     tools: "/tools",
-    services: "/services",
+    services: "/#services",
     booking: "/booking",
     faq: "/faq",
     projects: "/store",

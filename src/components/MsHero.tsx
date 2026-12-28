@@ -23,7 +23,7 @@ const slides: Slide[] = [
     title: "Websites that win you clients",
     sub: "Mobile-first, fast and secure websites engineered from Coast, Kenya and delivered worldwide.",
     cta: "See services",
-    action: "/services",
+    action: "/#services",
   },
   {
     image: projectPlanning,
