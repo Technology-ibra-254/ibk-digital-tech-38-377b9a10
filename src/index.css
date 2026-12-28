@@ -1317,3 +1317,17 @@ h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
 *::after {
   box-shadow: none !important;
 }
+
+/* Smooth text entrance (see TextMotion) and home slider text */
+@keyframes text-glide {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+[data-tx="wait"] { opacity: 0; }
+[data-tx="in"] { animation: text-glide 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide-text > * { animation: text-glide 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .slide-text > :nth-child(1) { animation-delay: 0.15s; }
+  .slide-text > :nth-child(2) { animation-delay: 0.3s; }
+  .slide-text > :nth-child(3) { animation-delay: 0.45s; }
+}

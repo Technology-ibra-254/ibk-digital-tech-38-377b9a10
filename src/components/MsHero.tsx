@@ -123,7 +123,7 @@ const MsHero = () => {
                   style={{ "--tint": TINTS[i] } as React.CSSProperties}
                 />
               </div>
-              <div className="flex flex-1 flex-col px-6 pb-10 pt-4 text-[#111] md:order-1 md:justify-center md:p-12">
+              <div className={`${i === active ? "slide-text " : ""}flex flex-1 flex-col px-6 pb-10 pt-4 text-[#111] md:order-1 md:justify-center md:p-12`}>
                 <Title className="text-[1.75rem] !leading-tight md:text-[2.75rem]">{s.title}</Title>
                 <p className="mt-4 text-base leading-relaxed md:text-lg">{s.sub}</p>
                 <div className="mt-7">

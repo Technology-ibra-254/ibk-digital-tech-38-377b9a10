@@ -810,7 +810,7 @@ const TechDetail = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <PageHero className="pt-[7.5rem]" image="/lovable-uploads/professional-workspace.jpg" alt="Developer working at a desk" title={tech.title}>
+      <PageHero className="pt-[7.5rem]" image={tech.heroImage} alt={`${tech.title} logo`} contain={["nodejs", "api", "ai"].includes(techId ?? "")} position="50% 50%" title={tech.title}>
         <p>{tech.description}</p>
         <p className="text-sm">{tech.category}</p>
       </PageHero>
