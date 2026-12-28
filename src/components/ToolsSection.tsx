@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
+import TechLogos from "@/components/TechLogos";
 
 const CategoryCarousel = ({
   images,
@@ -70,7 +71,7 @@ const TechCard = ({ title, description, techId, heroImage, index, buttonText = '
   );
 };
 
-const ToolsSection = () => {
+const ToolsSection = ({ showLogos = true }: { showLogos?: boolean }) => {
   const techCategories = [
     {
       category: "Programming Languages & Frameworks",
@@ -297,6 +298,8 @@ const ToolsSection = () => {
             ))}
           </div>
         </div>
+
+        {showLogos && <TechLogos className="max-w-7xl mx-auto -mt-8 mb-12" />}
 
         <div className="max-w-7xl mx-auto space-y-14">
           {techCategories.map((category, categoryIndex) => (
