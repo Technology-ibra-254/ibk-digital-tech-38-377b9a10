@@ -1348,4 +1348,4 @@ img, video, iframe, svg, canvas { max-width: 100%; }
   .floating-chat { transform-origin: bottom right; scale: 0.75; right: 0.5rem; bottom: 6rem; }
 }
 /* Very narrow screens: let long button labels wrap */
-@media (max-width: 340px) { main button, main a[class*="inline-flex"] { white-space: normal !important; height: auto !important; min-height: 2.5rem; max-width: 100%; text-align: center; } }
+@media (max-width: 340px) { main button, main a[class*="inline-flex"], section a[class*="inline-flex"], a[href*="whatsapp"][class*="inline-flex"], a[href*="wa.me"][class*="inline-flex"] { white-space: normal !important; height: auto !important; min-height: 2.5rem; max-width: 100%; text-align: center; } }
