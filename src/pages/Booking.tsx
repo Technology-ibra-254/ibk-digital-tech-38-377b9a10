@@ -3,13 +3,13 @@ import BookingForm from "@/components/BookingForm";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import bookingHero from "@/assets/booking-hero-windows.jpg";
+import bookingHero from "@/assets/booking-portrait.jpg";
 
 const Booking = () => (
   <div className="min-h-screen bg-background text-foreground">
     <Navigation />
     <main className="pt-[7.5rem]">
-      <PageHero image={bookingHero} alt="Booking a project with iBK Digital Tech" title={<>Let&apos;s build something remarkable together.</>}>
+      <PageHero image={bookingHero} alt="iBK Digital Tech developer holding a laptop" position="50% 8%" title={<>Let&apos;s build something remarkable together.</>}>
         <p>Tell us about your project and we&apos;ll personally respond in under 10 minutes during working hours — 24/7 from Coast, Kenya, delivered worldwide.</p>
         <ul className="grid gap-2 text-sm sm:grid-cols-2">
           {["Response under 10 minutes", "Pricing in KES & USD", "Free quote & consultation", "End-to-end build & deploy"].map((item) => (

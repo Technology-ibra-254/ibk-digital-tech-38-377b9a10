@@ -1,5 +1,5 @@
 import PageHero, { heroButton } from "@/components/PageHero";
-import heroImage from "@/assets/hero-service-agreement.jpg";
+import heroImage from "@/assets/terms-agreement.jpg";
 import React from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -35,7 +35,7 @@ const TermsOfService = () => {
 
 
       {/* Hero with agreement download */}
-      <PageHero className="pt-[7.5rem]" image={heroImage} alt="Handshake over a signed agreement" title="Terms of Service">
+      <PageHero className="pt-[7.5rem]" image={heroImage} alt="iBK Digital Tech service agreement on a laptop" position="50% 2%" title="Terms of Service">
         <p>Download our official Service Agreement PDF — the same document we use with every client before starting a project.</p>
         <div className="pt-4">
           <a href={AGREEMENT_PDF} onClick={downloadAgreement} className={heroButton}>

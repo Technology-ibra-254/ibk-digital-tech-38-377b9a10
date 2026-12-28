@@ -1,5 +1,5 @@
 import PageHero from "@/components/PageHero";
-import heroImage from "@/assets/hero-project-planning.jpg";
+import heroImage from "@/assets/privacy-agreement.jpg";
 import React from "react";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <PageHero className="pt-[7.5rem]" image={heroImage} alt="Planning a project on a laptop" title="Privacy Policy">
+      <PageHero className="pt-[7.5rem]" image={heroImage} alt="Printed iBK Digital Tech service agreement" position="50% 18%" title="Privacy Policy">
         <p>Last updated: March 5, 2026</p>
       </PageHero>
       <main className="container mx-auto px-6 md:px-8 lg:px-16 py-12">

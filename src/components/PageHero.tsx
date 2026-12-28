@@ -6,6 +6,8 @@ interface PageHeroProps {
   alt?: string;
   /** Show the whole picture (for posters and screenshots) instead of cropping */
   contain?: boolean;
+  /** Which part of a cropped picture stays in view, as CSS object-position */
+  position?: string;
   /** Replaces the picture, e.g. a slideshow */
   media?: React.ReactNode;
   title: React.ReactNode;
@@ -15,15 +17,16 @@ interface PageHeroProps {
 }
 
 /** Inside-page hero: edge-to-edge picture, then a soft blue panel with heading, text and buttons. */
-const PageHero = ({ image, alt = "", contain, media, title, children, className }: PageHeroProps) => (
+const PageHero = ({ image, alt = "", contain, position = "50% 25%", media, title, children, className }: PageHeroProps) => (
   <section className={cn("bg-[#a8c7d8] text-[#111]", className)}>
     <div className="md:grid md:grid-cols-2">
       <div className="relative aspect-[720/455] w-full overflow-hidden bg-white md:order-2 md:aspect-auto md:min-h-[26rem]">
         {media ?? (
           <img
             src={image}
+            style={{ objectPosition: position }}
             alt={alt}
-            className={cn("absolute inset-0 h-full w-full", contain ? "object-contain" : "object-cover object-[50%_25%]")}
+            className={cn("absolute inset-0 h-full w-full", contain ? "object-contain" : "object-cover")}
           />
         )}
       </div>
