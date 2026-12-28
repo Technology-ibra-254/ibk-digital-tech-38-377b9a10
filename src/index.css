@@ -1310,3 +1310,10 @@ h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
 
 .hero-fade { background: linear-gradient(180deg, transparent, var(--tint)); }
 @media (min-width: 768px) { .hero-fade { background: linear-gradient(270deg, transparent, var(--tint)); } }
+
+/* Flat look: no shadows on cards or anything else. Keyboard focus outlines are kept. */
+*:not(:focus-visible),
+*::before,
+*::after {
+  box-shadow: none !important;
+}
