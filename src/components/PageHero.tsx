@@ -33,7 +33,7 @@ const PageHero = ({ image, alt = "", contain, position = "50% 25%", media, title
         </div>
       )}
       <div className="flex min-w-0 flex-col justify-center px-5 pb-16 pt-10 md:px-10 md:py-16 lg:px-16">
-        <h1 className="mb-5 break-words text-[2rem] !leading-tight text-[#111] md:text-[2.75rem]">{title}</h1>
+        <h1 className="mb-5 break-words text-[1.6rem] !leading-tight text-[#111] md:text-[2.25rem]">{title}</h1>
         <div className="space-y-4 text-base leading-relaxed md:text-lg">{children}</div>
       </div>
     </div>

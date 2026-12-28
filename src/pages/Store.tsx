@@ -156,7 +156,7 @@ const Store = () => {
                       loading="lazy"
                     />
                   </div>
-                  <h3 className="text-xs font-semibold text-foreground line-clamp-1 w-full group-hover:text-primary transition-colors">
+                  <h3 className="text-xs font-semibold text-foreground line-clamp-2 break-words w-full group-hover:text-primary transition-colors">
                     {p.title}
                   </h3>
                   <div className="flex items-center gap-1 text-[10px] text-muted-foreground">

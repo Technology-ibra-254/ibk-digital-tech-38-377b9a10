@@ -1335,3 +1335,17 @@ h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
 /* Plain white sections: keep the coloured label, drop the wash and side word */
 .tone.tone-plain { background: #fff !important; }
 .tone.tone-plain::after { content: none; }
+
+/* ===== Fit every screen size, with smaller type ===== */
+body { font-size: 0.9375rem; }
+h1 { font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.5rem); }
+main h2 { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.9rem); }
+img, video, iframe, svg, canvas { max-width: 100%; }
+/* 16px in form fields stops phones zooming in when typing */
+@media (max-width: 767px) { input, select, textarea { font-size: 16px !important; } }
+/* Smaller floating chat buttons so they cover less text on phones */
+@media (max-width: 767px) {
+  .floating-chat { transform-origin: bottom right; scale: 0.75; right: 0.5rem; bottom: 6rem; }
+}
+/* Very narrow screens: let long button labels wrap */
+@media (max-width: 340px) { main button, main a[class*="inline-flex"] { white-space: normal !important; height: auto !important; min-height: 2.5rem; max-width: 100%; text-align: center; } }

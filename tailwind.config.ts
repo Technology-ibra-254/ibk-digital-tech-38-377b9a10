@@ -18,6 +18,18 @@ export default {
 			}
 		},
 		extend: {
+			// Slightly smaller type scale than Tailwind's default, site-wide
+			fontSize: {
+				base: ['0.9375rem', { lineHeight: '1.5rem' }],
+				lg: ['1rem', { lineHeight: '1.6rem' }],
+				xl: ['1.125rem', { lineHeight: '1.6rem' }],
+				'2xl': ['1.3rem', { lineHeight: '1.8rem' }],
+				'3xl': ['1.55rem', { lineHeight: '2rem' }],
+				'4xl': ['1.85rem', { lineHeight: '2.25rem' }],
+				'5xl': ['2.4rem', { lineHeight: '1.1' }],
+				'6xl': ['3rem', { lineHeight: '1.1' }],
+				'7xl': ['3.6rem', { lineHeight: '1.05' }],
+			},
 			fontFamily: {
 				sans: ['Archivo', 'sans-serif'],
 				poppins: ['Archivo', 'sans-serif'],

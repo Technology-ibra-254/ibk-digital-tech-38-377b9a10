@@ -20,8 +20,8 @@ const TestimonialCard = ({ name, company, projectType, testimonial, avatar }: Te
             <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-semibold">{name.charAt(0)}</div>
           )}
           <div className="min-w-0">
-            <p className="font-semibold text-sm text-foreground truncate">{name}</p>
-            <p className="text-xs text-muted-foreground truncate">{company}</p>
+            <p className="font-semibold text-sm text-foreground break-words">{name}</p>
+            <p className="text-xs text-muted-foreground break-words">{company}</p>
           </div>
         </div>
       </div>
