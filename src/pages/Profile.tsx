@@ -1,5 +1,4 @@
 import PageHero from "@/components/PageHero";
-import heroImage from "@/assets/ibk-company-hero.jpg";
 import Navigation from "@/components/Navigation";
 import SubpageFooter from "@/components/SubpageFooter";
 import { Link } from "react-router-dom";
@@ -13,13 +12,11 @@ import profilePortraitImage from "@/assets/profile-founder.jpg.asset.json";
 const Profile = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="fixed top-0 left-0 right-0 z-[100]">
-        <Navigation />
-      </div>
+      <Navigation />
 
       <main className="pt-[7.5rem]">
         {/* Hero */}
-        <PageHero image={heroImage} alt="iBK Digital Tech office" title="K. Ibrahim">
+        <PageHero title="K. Ibrahim">
           <div className="flex items-center gap-4">
             <img src={profilePortraitImage.url} alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech" className="h-20 w-20 shrink-0 rounded-full object-cover" />
             <p className="font-semibold">Founder and Lead Developer</p>

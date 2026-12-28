@@ -19,17 +19,19 @@ interface PageHeroProps {
 /** Inside-page hero: edge-to-edge picture, then a soft blue panel with heading, text and buttons. */
 const PageHero = ({ image, alt = "", contain, position = "50% 25%", media, title, children, className }: PageHeroProps) => (
   <section className={cn("bg-[#a8c7d8] text-[#111]", className)}>
-    <div className="md:grid md:grid-cols-2">
-      <div className="relative aspect-[720/455] w-full overflow-hidden bg-white md:order-2 md:aspect-auto md:min-h-[26rem]">
-        {media ?? (
-          <img
-            src={image}
-            style={{ objectPosition: position }}
-            alt={alt}
-            className={cn("absolute inset-0 h-full w-full", contain ? "object-contain" : "object-cover")}
-          />
-        )}
-      </div>
+    <div className={cn((image || media) && "md:grid md:grid-cols-2")}>
+      {(image || media) && (
+        <div className="relative aspect-[720/455] w-full overflow-hidden bg-white md:order-2 md:aspect-auto md:min-h-[26rem]">
+          {media ?? (
+            <img
+              src={image}
+              style={{ objectPosition: position }}
+              alt={alt}
+              className={cn("absolute inset-0 h-full w-full", contain ? "object-contain" : "object-cover")}
+            />
+          )}
+        </div>
+      )}
       <div className="flex min-w-0 flex-col justify-center px-5 pb-16 pt-10 md:px-10 md:py-16 lg:px-16">
         <h1 className="mb-5 break-words text-[2rem] !leading-tight text-[#111] md:text-[2.75rem]">{title}</h1>
         <div className="space-y-4 text-base leading-relaxed md:text-lg">{children}</div>
