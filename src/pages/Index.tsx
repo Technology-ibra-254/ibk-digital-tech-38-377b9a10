@@ -94,7 +94,7 @@ const Index = () => {
         </section>
 
         {/* Project Store */}
-        <section id="store" className="tone tone-violet" data-word="Projects">
+        <section id="store" className="tone tone-violet tone-plain">
           <HomeStoreSection />
         </section>
         <section id="testimonials" className="bg-band/60 border-y border-border">
@@ -102,7 +102,7 @@ const Index = () => {
         </section>
 
         {/* FAQ — clean paper */}
-        <section id="faq" className="tone tone-teal" data-word="Answers">
+        <section id="faq" className="tone tone-teal tone-plain">
           <FAQSection />
         </section>
 
