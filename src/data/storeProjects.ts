@@ -43,7 +43,7 @@ export const storeProjects: StoreProject[] = [
     size: 'Web',
     type: 'web',
     icon: '/lovable-uploads/contractor-iq.jpg',
-    banner: '/lovable-uploads/contractor-iq.jpg',
+    banner: '/lovable-uploads/contractor-iq-hero.jpg',
     shortDescription: 'Under development. One platform for everyone who touches the building.',
     description:
       'Under development.\n\nOne platform for everyone who touches the building.\nProperty owners, developers, general and specialty contractors, property managers and maintenance companies work from the same records, land and development through construction, handover, rental, maintenance and financial performance.',
