@@ -36,6 +36,24 @@ export type StoreProject = {
 
 export const storeProjects: StoreProject[] = [
   {
+    id: 'chimera-advocates',
+    title: 'Chimera, Kamotho & Company Advocates',
+    developer: 'iBK Digital Tech',
+    category: 'Legal',
+    size: 'Web',
+    type: 'web',
+    icon: '/lovable-uploads/chimera-advocates-card.jpg',
+    banner: '/lovable-uploads/chimera-advocates.jpg',
+    shortDescription: 'Law firm website for offices in Nairobi and Diani.',
+    description:
+      'Website for Chimera, Kamotho & Company Advocates LLP, a Kenyan law firm with offices in Nairobi and Diani. It presents the firm and its practice areas, including corporate and commercial law, real estate and conveyancing, employment and immigration, tax, IP and ICT law, dispute resolution, and succession and estate planning.',
+    link: 'https://chimera-advocates.vercel.app/',
+    features: ['Practice Areas', 'Nairobi & Diani Offices', 'Responsive Design'],
+    screenshots: ['/lovable-uploads/chimera-advocates.jpg'],
+    tags: ['Website', 'Law Firm'],
+    iconBg: 'bg-tech-yellow',
+  },
+  {
     id: 'matuga-in-focus',
     title: 'Matuga in Focus',
     developer: 'iBK Digital Tech',
