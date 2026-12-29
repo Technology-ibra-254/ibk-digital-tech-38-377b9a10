@@ -36,6 +36,24 @@ export type StoreProject = {
 
 export const storeProjects: StoreProject[] = [
   {
+    id: 'contractor-iq',
+    title: 'Contractor IQ',
+    developer: 'iBK Digital Tech',
+    category: 'Construction',
+    size: 'Web',
+    type: 'web',
+    icon: '/lovable-uploads/contractor-iq.jpg',
+    banner: '/lovable-uploads/contractor-iq.jpg',
+    shortDescription: 'Under development. One platform for everyone who touches the building.',
+    description:
+      'Under development.\n\nOne platform for everyone who touches the building.\nProperty owners, developers, general and specialty contractors, property managers and maintenance companies work from the same records, land and development through construction, handover, rental, maintenance and financial performance.',
+    link: '#',
+    features: [],
+    screenshots: ['/lovable-uploads/contractor-iq.jpg'],
+    tags: ['Under development', 'Construction', 'Property'],
+    iconBg: 'bg-tech-yellow',
+  },
+  {
     id: 'chimera-advocates',
     title: 'Chimera, Kamotho & Company Advocates',
     developer: 'iBK Digital Tech',

@@ -115,7 +115,7 @@ const StoreDetail = () => {
           <div className="grid md:grid-cols-3 gap-10">
             <div className="md:col-span-2">
               <h2 className="text-2xl text-foreground mb-4">About this {isApp ? 'app' : 'project'}</h2>
-              <p className="text-muted-foreground leading-relaxed text-base mb-10 break-words">{project.description}</p>
+              <p className="text-muted-foreground leading-relaxed text-base mb-10 whitespace-pre-line break-words">{project.description}</p>
 
               <h3 className="text-xl text-foreground mb-4">
                 {project.screenshots && project.screenshots.length > 1 ? 'Screenshots' : 'Screenshot'}
@@ -152,6 +152,7 @@ const StoreDetail = () => {
             </div>
 
             <aside>
+              {project.features.length > 0 && (<>
               <h3 className="text-xl text-foreground mb-4">Features</h3>
               <ul className="space-y-2 mb-8">
                 {project.features.map((f) => (
@@ -161,6 +162,7 @@ const StoreDetail = () => {
                   </li>
                 ))}
               </ul>
+              </>)}
 
               <h3 className="text-xl text-foreground mb-4">Tags</h3>
               <div className="flex flex-wrap gap-2 mb-8">
