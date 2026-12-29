@@ -49,10 +49,12 @@ const HomeStoreSection = () => {
                   <h3 className="line-clamp-2 min-w-0 text-base font-semibold text-foreground group-hover:text-primary sm:text-lg">
                     {p.title}
                   </h3>
-                  <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
+                  {p.rating && (
+<span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:text-sm">
                     <Star aria-hidden="true" className="h-3.5 w-3.5 fill-tech-yellow text-primary" />
                     {p.rating}
                   </span>
+)}
                 </div>
                 <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:line-clamp-3 sm:text-base">
                   {p.shortDescription || p.description}

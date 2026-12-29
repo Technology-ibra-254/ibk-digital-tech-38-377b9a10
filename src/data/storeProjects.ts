@@ -16,8 +16,8 @@ export type StoreProject = {
   title: string;
   developer: string;
   category: string;
-  rating: number;
-  reviews: string;
+  rating?: number;
+  reviews?: string;
   size: string;
   type: 'web' | 'app';
   icon: string;
@@ -35,6 +35,23 @@ export type StoreProject = {
 };
 
 export const storeProjects: StoreProject[] = [
+  {
+    id: 'matuga-in-focus',
+    title: 'Matuga in Focus',
+    developer: 'iBK Digital Tech',
+    category: 'Community',
+    size: 'Web',
+    type: 'web',
+    icon: '/lovable-uploads/matuga-in-focus-wide.jpg',
+    banner: '/lovable-uploads/matuga-in-focus-wide.jpg',
+    shortDescription: 'The Matuga in Focus website.',
+    description: 'Matuga in Focus is a website built by iBK Digital Tech. Open it live to explore.',
+    link: 'https://hontandanza.vercel.app/',
+    features: ['Responsive Design'],
+    screenshots: ['/lovable-uploads/matuga-in-focus.jpg'],
+    tags: ['Website', 'Community'],
+    iconBg: 'bg-tech-yellow',
+  },
   {
     id: 'lecqay',
     title: 'LECQAY VENTURES',

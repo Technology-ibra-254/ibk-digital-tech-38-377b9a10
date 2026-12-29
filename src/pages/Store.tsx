@@ -159,10 +159,12 @@ const Store = () => {
                   <h3 className="text-xs font-semibold text-foreground line-clamp-2 break-words w-full group-hover:text-primary transition-colors">
                     {p.title}
                   </h3>
-                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                  {p.rating && (
+<div className="flex items-center gap-1 text-[10px] text-muted-foreground">
                     <Star className="w-2.5 h-2.5 fill-tech-yellow text-primary" />
                     {p.rating}
                   </div>
+)}
                 </Link>
               ))}
             </div>

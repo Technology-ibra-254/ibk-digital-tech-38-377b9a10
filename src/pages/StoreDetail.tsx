@@ -64,11 +64,13 @@ const StoreDetail = () => {
 
               {/* Stats row */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#111]">
-                <span className="flex items-center gap-1">
+                {project.rating && (
+<span className="flex items-center gap-1">
                   <Star className="w-4 h-4 fill-tech-yellow text-primary" />
                   <strong className="text-[#111]">{project.rating}</strong>
                   <span className="text-xs">({project.reviews})</span>
                 </span>
+)}
                 <span><strong className="text-[#111]">{project.category}</strong></span>
                 <span className="text-sm">{project.size}</span>
               </div>
