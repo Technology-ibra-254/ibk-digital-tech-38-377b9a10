@@ -36,6 +36,24 @@ export type StoreProject = {
 
 export const storeProjects: StoreProject[] = [
   {
+    id: 'maleek-courier',
+    title: "Maleek's Courier",
+    developer: 'iBK Digital Tech',
+    category: 'Courier',
+    size: 'Web',
+    type: 'web',
+    icon: '/lovable-uploads/maleek-courier-logo.jpg',
+    banner: '/lovable-uploads/maleek-courier-hero.jpg',
+    shortDescription: 'Ship worldwide, delivered in record time.',
+    description:
+      "Ship worldwide, delivered in record time.\n\nMaleek's Courier connects you to the world with fast, reliable and secure deliveries from major global hubs.\n\n\"If it is not urgent, you don't need us.\"",
+    link: '#',
+    features: [],
+    screenshots: ['/lovable-uploads/maleek-courier-hero.jpg'],
+    tags: ['Courier', 'Shipping', 'Worldwide'],
+    iconBg: 'bg-tech-yellow',
+  },
+  {
     id: 'contractor-iq',
     title: 'Contractor IQ',
     developer: 'iBK Digital Tech',

@@ -34,7 +34,7 @@ const HomeStoreSection = () => {
             >
               <div className="aspect-[4/3] w-full overflow-hidden rounded-md border border-border bg-muted">
                 <img
-                  src={p.banner || p.icon}
+                  src={p.icon || p.banner}
                   alt={`${p.title} project preview`}
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
