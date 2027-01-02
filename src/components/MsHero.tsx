@@ -139,7 +139,7 @@ const MsHero = () => {
 
       <div className="mt-4 flex items-center justify-center gap-1">
         <button className={control} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[#111]">
+          <span className="flex h-9 w-9 items-center justify-center">
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </span>
         </button>

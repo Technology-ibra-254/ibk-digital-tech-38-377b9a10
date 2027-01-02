@@ -647,10 +647,11 @@ const FloatingChatbot = () => {
               <Button 
                 onClick={handleSendMessage} 
                 size="sm"
-                className="rounded-full bg-[#25D366] hover:bg-[#20BA5A] h-10 w-10 p-0"
+                variant="ghost"
+                className="h-10 w-10 p-0 text-[#128C4A] hover:bg-transparent"
                 disabled={!isAiChatMode && messages.length > 0 && messages[messages.length - 1].options !== undefined}
               >
-                <Send className="h-4 w-4 text-white" />
+                <Send className="h-5 w-5" />
               </Button>
             </div>
           </div>
@@ -674,10 +675,10 @@ const FloatingChatbot = () => {
           href="https://wa.me/254757033657"
           target="_blank"
           rel="noopener noreferrer"
-          className="h-14 w-14 md:h-16 md:w-16 rounded-full shadow-lg bg-[#25D366] hover:bg-[#20BA5A] flex items-center justify-center transition-all duration-300 hover:scale-105"
+          className="h-14 w-14 md:h-16 md:w-16 flex [filter:drop-shadow(0_0_2px_#fff)_drop-shadow(0_2px_4px_rgba(0,0,0,.35))] items-center justify-center transition-all duration-300 hover:scale-105"
           aria-label="Chat on WhatsApp"
         >
-          <FaWhatsapp className="h-8 w-8 md:h-9 md:w-9 text-white" />
+          <FaWhatsapp className="h-12 w-12 md:h-14 md:w-14 text-[#25D366]" />
         </a>
 
         {/* Chatbot Button with Avatar Image */}

@@ -84,7 +84,7 @@ const StartProjectPopup = () => {
       >
         <button
           onClick={close}
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#111] bg-white hover:bg-[#f2f2f2]"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center text-[#111] [filter:drop-shadow(0_0_3px_#fff)_drop-shadow(0_0_2px_#fff)] hover:scale-110"
           aria-label="Close"
         >
           <X className="h-5 w-5" strokeWidth={1.5} />

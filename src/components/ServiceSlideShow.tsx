@@ -48,8 +48,8 @@ const ServiceSlideShow = ({
         <CardContent className="p-8 relative z-10">
           <div className="flex items-start space-x-4 mb-6">
             {currentService.icon && (
-              <div className={`inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br ${currentService.color || 'from-foreground/80 to-foreground/50'} shadow-lg`}>
-                <currentService.icon className="h-8 w-8 text-white" />
+              <div className={`inline-flex items-center justify-center w-16 h-16`}>
+                <currentService.icon className="h-10 w-10 text-primary" />
               </div>
             )}
             <div className="flex-1">

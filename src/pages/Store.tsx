@@ -71,14 +71,14 @@ const Store = () => {
                 ))}
                 <button
                   onClick={() => setAdIdx((i) => (i - 1 + ads.length) % ads.length)}
-                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-sm bg-background/90 hover:bg-background text-foreground border border-border flex items-center justify-center transition-colors"
+                  className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-9 h-9 text-white hover:scale-110 [filter:drop-shadow(0_0_3px_#000)] flex items-center justify-center transition-colors"
                   aria-label="Previous ad"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setAdIdx((i) => (i + 1) % ads.length)}
-                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-sm bg-background/90 hover:bg-background text-foreground border border-border flex items-center justify-center transition-colors"
+                  className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 w-9 h-9 text-white hover:scale-110 [filter:drop-shadow(0_0_3px_#000)] flex items-center justify-center transition-colors"
                   aria-label="Next ad"
                 >
                   <ChevronRight className="w-4 h-4" />

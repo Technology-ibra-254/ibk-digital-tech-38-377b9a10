@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 import { Link } from "react-router-dom";
-import { X, Square, Minus, Briefcase, Download, Mail, FileText, CheckCircle2, DollarSign, Clock, TrendingUp, Users, ArrowLeft, ChevronLeft, ChevronRight, ShieldCheck, Globe2, Zap } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Fluent from "@/components/Fluent";
 import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
 const ibkLogo = "/lovable-uploads/ibk-logo-light.png";
@@ -270,7 +271,7 @@ const Apply = () => {
       <header className="sticky top-0 z-50 h-14 bg-[#0067b8] text-white">
         <div className="max-w-7xl mx-auto h-full px-4 flex items-center justify-between gap-3">
           <Link to="/" className="inline-flex items-center gap-2 h-9 px-3 border border-white hover:bg-[#005294] rounded-sm text-xs font-bold transition">
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to site
+            <Fluent name="arrow_left_20_regular" className="h-3.5 w-3.5" /> Back to site
           </Link>
           <div className="flex items-center gap-2 min-w-0">
             <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain bg-white rounded px-1" />
@@ -282,7 +283,7 @@ const Apply = () => {
             href="#application-form"
             className="inline-flex items-center gap-1.5 h-9 px-3 bg-white text-[#005a9e] text-xs font-bold uppercase tracking-wider rounded-sm hover:brightness-95 transition"
           >
-            <FileText className="h-3.5 w-3.5" /> Apply
+            <Fluent name="document_text_20_regular" className="h-3.5 w-3.5" /> Apply
           </a>
         </div>
       </header>
@@ -327,15 +328,15 @@ const Apply = () => {
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { icon: Users, t: "Refer a client", d: "Anyone who needs a website, app, branding or any iBK service." },
-              { icon: Zap, t: "We close & deliver", d: "Our team handles the pitch, design and delivery end-to-end." },
-              { icon: DollarSign, t: "You earn 30%", d: "Your commission is calculated on the full project value." },
-              { icon: Clock, t: "Instant payout", d: "Paid the moment the client's deposit lands. No waiting." },
-            ].map(({ icon: Icon, t, d }, i) => (
+              { icon: "people_48_color", t: "Refer a client", d: "Anyone who needs a website, app, branding or any iBK service." },
+              { icon: "briefcase_48_color", t: "We close & deliver", d: "Our team handles the pitch, design and delivery end-to-end." },
+              { icon: "coin_multiple_48_color", t: "You earn 30%", d: "Your commission is calculated on the full project value." },
+              { icon: "clock_48_color", t: "Instant payout", d: "Paid the moment the client's deposit lands. No waiting." },
+            ].map(({ icon, t, d }, i) => (
               <div key={t} className="bg-white border border-black/10 shadow-sm rounded-sm p-5 hover:border-[#0067b8]/60 transition-colors">
                 <div className="flex items-center justify-between mb-3">
                   <div className="text-[#0067b8]">
-                    <Icon className="h-8 w-8" />
+                    <Fluent name={icon} className="h-11 w-11" />
                   </div>
                   <span className="text-3xl font-black text-black/10 dark:text-white/10">0{i + 1}</span>
                 </div>
@@ -351,7 +352,7 @@ const Apply = () => {
             </div>
             <div className="bg-white border border-black/10 shadow-sm rounded-sm px-5 py-4">
               <div className="flex items-center gap-2 mb-1.5">
-                <Globe2 className="h-4 w-4 text-[#0067b8] dark:text-[#4aa3ff]" />
+                <Fluent name="people_community_48_color" className="h-7 w-7" />
                 <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
               </div>
               <p className="text-xs text-black/65 dark:text-white/65 leading-relaxed">
@@ -368,7 +369,7 @@ const Apply = () => {
           <div className="bg-white rounded-md border border-black/15 shadow-[0_14px_40px_rgba(0,0,0,0.12)] dark:border-black/20 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)] overflow-hidden">
             <div className="bg-gradient-to-r from-[#0067b8] to-[#005294] px-5 md:px-8 py-5 text-white">
               <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] bg-[#005294] px-2 py-0.5 rounded-sm mb-2">
-                <FileText className="h-3 w-3" /> Application Form
+                <Fluent name="document_text_20_regular" className="h-3 w-3" /> Application Form
               </div>
               <h2 className="text-xl md:text-2xl font-bold leading-tight">
                 Complete this form to generate your branded PDF application
@@ -463,7 +464,7 @@ const Apply = () => {
                     disabled={generating}
                     className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 bg-[#0067b8] hover:bg-[#005294] disabled:opacity-60 text-white text-sm font-bold rounded-sm shadow-sm transition-colors"
                   >
-                    <Download className="h-4 w-4" />
+                    <Fluent name="arrow_download_20_regular" className="h-4 w-4" />
                     {generating ? "Generating PDF…" : "Generate & Download PDF"}
                   </button>
                   <button
@@ -481,14 +482,14 @@ const Apply = () => {
                     disabled={!form.fullName}
                     className="sm:flex-none inline-flex items-center justify-center gap-2 h-11 px-4 bg-white border border-black/25 hover:bg-[#f3f6fb] disabled:opacity-60 text-[#1a1a1a] text-sm font-bold rounded-sm transition-colors"
                   >
-                    <Mail className="h-4 w-4" />
+                    <Fluent name="mail_20_regular" className="h-4 w-4" />
                     Send via Email
                   </button>
                 </div>
 
                 {pdfBlob && (
                   <div className="flex items-start gap-2 bg-[#e8f5e9] border-l-4 border-[#25D366] px-4 py-3 text-sm rounded-sm">
-                    <CheckCircle2 className="h-4 w-4 text-[#25D366] mt-0.5 shrink-0" />
+                    <Fluent name="checkmark_circle_32_color" className="h-5 w-5 mt-0.5" />
                     <span className="text-black/80">
                       PDF ready. After downloading, attach it in WhatsApp or your email when sending it to us.
                     </span>
@@ -498,7 +499,7 @@ const Apply = () => {
             </div>
 
             <div className="h-9 bg-[#f3f3f3] border-t border-black/15 px-4 flex items-center justify-between text-[11px] text-black/55">
-              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#0067b8]" /> Secure · Watermarked PDF · QR Verified</span>
+              <span className="inline-flex items-center gap-1.5"><Fluent name="shield_32_color" className="h-4 w-4" /> Secure · Watermarked PDF · QR Verified</span>
               <span className="hidden sm:inline">iBK Careers · Application</span>
             </div>
           </div>
