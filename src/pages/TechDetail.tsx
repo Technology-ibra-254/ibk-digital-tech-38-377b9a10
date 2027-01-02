@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -922,7 +923,7 @@ const TechDetail = () => {
                   <div className="grid md:grid-cols-2 gap-3">
                     {tech.advantages.map((advantage, index) => (
                       <div key={index} className="flex items-start gap-3 p-4 border border-border/20">
-                        <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: accentColor }}>✓</div>
+                        <Check className="w-6 h-6 flex-shrink-0" style={{ color: accentColor }} />
                         <span className="text-foreground/80 font-nunito">{advantage}</span>
                       </div>
                     ))}

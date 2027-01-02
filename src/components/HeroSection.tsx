@@ -34,13 +34,13 @@ const slides: Slide[] = [
     imageOverlay: {
       kicker: "iBK Digital Tech",
       heading: "Welcome",
-      sub: "Innovation & Technology — engineered from Coast, Kenya, delivered worldwide.",
+      sub: "Innovation & Technology, engineered from Coast, Kenya, delivered worldwide.",
       fontClass: "font-syne",
     },
     eyebrow: "iBK Digital Tech",
     title: "Innovation & Technology, built to perform",
     description:
-      "We design and engineer digital products — websites, mobile apps, branding and tech support — for ambitious businesses across Africa and beyond.",
+      "We design and engineer digital products (websites, mobile apps, branding and tech support) for ambitious businesses across Africa and beyond.",
     cta: { label: "Explore services", to: "/", scrollId: "services" },
     panelClass: "bg-[#dbe6f3] text-tech-navy",
     textClass: "text-tech-navy",
@@ -51,13 +51,13 @@ const slides: Slide[] = [
     imageOverlay: {
       kicker: "Book a Service",
       heading: "Your Idea. Our Desk.",
-      sub: "Skip the queue — reserve a build slot and let iBK Digital Tech engineer it for you, end to end.",
+      sub: "Skip the queue, reserve a build slot and let iBK Digital Tech engineer it for you, end to end.",
       fontClass: "font-syne",
     },
     eyebrow: "Book a Service",
-    title: "Ready when you are — book your build slot",
+    title: "Ready when you are, book your build slot",
     description:
-      "Pick a service, share your vision, and lock in a delivery date. From websites and apps to branding and support — one form, zero friction.",
+      "Pick a service, share your vision, and lock in a delivery date. From websites and apps to branding and support. One form, zero friction.",
     cta: { label: "Book a service", to: "/booking" },
     panelClass: "bg-tech-navy text-white",
     textClass: "text-white",
@@ -68,13 +68,13 @@ const slides: Slide[] = [
     imageOverlay: {
       kicker: "Service Agreement",
       heading: "Clear Terms. Honest Work.",
-      sub: "Every engagement starts with transparent terms — so you know exactly what we deliver.",
+      sub: "Every engagement starts with transparent terms, so you know exactly what we deliver.",
       fontClass: "font-syne",
     },
     eyebrow: "Our Terms",
     title: "Transparent terms for every engagement",
     description:
-      "Read the service agreement that governs every project — scope, timelines, deliverables, payment milestones and ownership rights, all in plain language.",
+      "Read the service agreement that governs every project: scope, timelines, deliverables, payment milestones and ownership rights, all in plain language.",
     cta: { label: "View our terms", to: "/terms-of-service" },
     panelClass: "bg-[#0a1628] text-white",
     textClass: "text-white",
@@ -85,7 +85,7 @@ const slides: Slide[] = [
     eyebrow: "Our Portfolio",
     title: "12+ projects shipped across industries",
     description:
-      "From construction and e-commerce to streaming, fintech and healthcare — explore the full collection of work we've delivered.",
+      "From construction and e-commerce to streaming, fintech and healthcare. Explore the full collection of work we've delivered.",
     cta: { label: "View all projects", to: "/store" },
     panelClass: "bg-primary text-white",
     textClass: "text-white",
@@ -96,13 +96,13 @@ const slides: Slide[] = [
     imageOverlay: {
       kicker: "The Foundation",
       heading: "K. Ibrahim",
-      sub: "Founder · iBK Digital Tech — a full-stack engineer and HCI specialist building digital products from the coast of Kenya to the world.",
+      sub: "Founder · iBK Digital Tech, a full-stack engineer and HCI specialist building digital products from the coast of Kenya to the world.",
       fontClass: "font-syne",
     },
     eyebrow: "Meet the Founder",
     title: "The vision behind iBK Digital Tech",
     description:
-      "Engineered by K. Ibrahim — a full-stack engineer and HCI specialist building digital products from the coast of Kenya to the world.",
+      "Engineered by K. Ibrahim, a full-stack engineer and HCI specialist building digital products from the coast of Kenya to the world.",
     cta: { label: "View founder profile", to: "/profile" },
     panelClass: "bg-primary text-primary-foreground",
     textClass: "text-tech-navy",

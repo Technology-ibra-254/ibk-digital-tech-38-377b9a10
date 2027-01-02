@@ -161,9 +161,11 @@ const Navigation = () => {
               </button>
             </div>
 
+            {location.pathname === "/" && (
             <button onClick={() => go("/")} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-label="Home">
               <img src="/lovable-uploads/ibk-logo-light.png" alt="iBK Digital Tech" className="h-12 md:h-14 w-auto max-w-[46vw] object-contain" />
             </button>
+            )}
 
             <button
               onClick={() => go("/profile")}

@@ -21,7 +21,7 @@ const Profile = () => {
             <img src={profilePortraitImage.url} alt="K. Ibrahim, Founder and Lead Developer of iBK Digital Tech" className="h-20 w-20 shrink-0 rounded-full object-cover" />
             <p className="font-semibold">Founder and Lead Developer</p>
           </div>
-          <p>Full-stack Software Engineer &amp; HCI specialist — building digital experiences that perform from day one at iBK Digital Tech.</p>
+          <p>Full-stack Software Engineer &amp; HCI specialist, building digital experiences that perform from day one at iBK Digital Tech.</p>
           <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" /> Coast, Kenya</span>
             <span className="inline-flex items-center gap-1.5"><Globe className="h-4 w-4" /> Worldwide delivery</span>
@@ -40,7 +40,7 @@ const Profile = () => {
                 K. Ibrahim is a full-stack software engineer and Human-Computer Interaction specialist based on the coast of Kenya. He founded iBK Digital Tech to bring world-class digital products to founders, brands and businesses who deserve more than a template.
               </p>
               <p>
-                Our focus is engineering websites, mobile apps and brand systems that load fast, rank on search, and convert visitors into customers — backed by 24/7 technical support and a personal commitment to every project we take on.
+                Our focus is engineering websites, mobile apps and brand systems that load fast, rank on search, and convert visitors into customers, backed by 24/7 technical support and a personal commitment to every project we take on.
               </p>
             </div>
 
@@ -95,7 +95,7 @@ const Profile = () => {
               iBK Digital Tech
             </h2>
             <p className="font-nunito text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl mb-8">
-              iBK Digital Tech is an independent digital studio delivering custom websites, mobile apps, brand systems and online IT services. We work with startups, SMEs and creators across Kenya and beyond — combining engineering depth with brand thinking to ship products that actually move the needle.
+              iBK Digital Tech is an independent digital studio delivering custom websites, mobile apps, brand systems and online IT services. We work with startups, SMEs and creators across Kenya and beyond, combining engineering depth with brand thinking to ship products that actually move the needle.
             </p>
 
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">

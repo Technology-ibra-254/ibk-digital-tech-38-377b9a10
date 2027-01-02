@@ -105,7 +105,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   doc.text("iBK Digital Tech", 96, 38);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
-  doc.text("Online Client Hunter — Application Form", 96, 56);
+  doc.text("Online Client Hunter: Application Form", 96, 56);
 
   // QR top right (sharp)
   doc.addImage(qrDataUrl, "PNG", pageW - 110, 12, 70, 70);
@@ -144,7 +144,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
     doc.text(`${k}:`, 40, y);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(20, 20, 20);
-    const lines = doc.splitTextToSize(v || "—", pageW - 220);
+    const lines = doc.splitTextToSize(v || "N/A", pageW - 220);
     doc.text(lines, 220, y);
     y += Math.max(18, lines.length * 14);
   });
@@ -160,7 +160,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   doc.setFont("helvetica", "normal");
   doc.setTextColor(20, 20, 20);
   doc.setFontSize(11);
-  const motiv = doc.splitTextToSize(data.motivation || "—", pageW - 80);
+  const motiv = doc.splitTextToSize(data.motivation || "N/A", pageW - 80);
   doc.text(motiv, 40, y);
   y += motiv.length * 14 + 24;
 
@@ -181,7 +181,7 @@ const generatePdf = async (data: FormData): Promise<Blob> => {
   y += decl.length * 12 + 20;
 
   doc.setFontSize(10);
-  doc.text(`Signed (typed): ${data.fullName || "—"}`, 40, y);
+  doc.text(`Signed (typed): ${data.fullName || "N/A"}`, 40, y);
   doc.text(`Date: ${new Date().toLocaleDateString()}`, pageW - 200, y);
 
   // Footer
@@ -246,13 +246,13 @@ const Apply = () => {
 
   const sendViaWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded — We will attach it here in WhatsApp. Please confirm receipt.`
+      `Hi iBK Digital Tech,\n\nI'd like to apply for the Online Client Hunter role.\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\n\nMy filled PDF application has just been downloaded, We will attach it here in WhatsApp. Please confirm receipt.`
     );
     window.open(`https://wa.me/254757033657?text=${text}`, "_blank");
   };
 
   const sendViaEmail = () => {
-    const subject = encodeURIComponent("Online Client Hunter Application — " + (form.fullName || ""));
+    const subject = encodeURIComponent("Online Client Hunter Application, " + (form.fullName || ""));
     const body = encodeURIComponent(
       `Hi iBK Digital Tech,\n\nPlease find attached our Online Client Hunter application PDF (downloaded from your site).\n\nName: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nCountry: ${form.country}, ${form.city}\nPreferred Payout: ${form.payoutMethod}\n\nMotivation:\n${form.motivation}\n\nKind regards,\n${form.fullName}`
     );
@@ -274,7 +274,6 @@ const Apply = () => {
             <Fluent name="arrow_left_20_regular" className="h-3.5 w-3.5" /> Back to site
           </Link>
           <div className="flex items-center gap-2 min-w-0">
-            <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain bg-white rounded px-1" />
             <span className="hidden sm:block text-sm font-bold tracking-tight truncate">
               Careers · Online Client Hunter
             </span>
@@ -306,7 +305,7 @@ const Apply = () => {
           </>
         }
       >
-        <p>Bring iBK Digital Tech clients and get paid the moment they pay their project deposit. Work from anywhere, at your own pace — no experience required.</p>
+        <p>Bring iBK Digital Tech clients and get paid the moment they pay their project deposit. Work from anywhere, at your own pace, no experience required.</p>
         <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
           <span>We&apos;re hiring · Remote · Worldwide</span>
           <span>30% commission</span>
@@ -348,7 +347,7 @@ const Apply = () => {
 
           <div className="mt-8 grid md:grid-cols-3 gap-4">
             <div className="md:col-span-2 bg-[#eaf4fc] border-l-4 border-[#0067b8] px-5 py-4 text-sm leading-relaxed text-black/80 dark:text-white/85">
-              <strong className="text-[#005a9e]">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit — no waiting, no delays. The more clients you bring, the more you earn.
+              <strong className="text-[#005a9e]">NOTE:</strong> You get paid <strong>immediately</strong> the client pays their project deposit, no waiting, no delays. The more clients you bring, the more you earn.
             </div>
             <div className="bg-white border border-black/10 shadow-sm rounded-sm px-5 py-4">
               <div className="flex items-center gap-2 mb-1.5">
@@ -356,7 +355,7 @@ const Apply = () => {
                 <span className="text-xs font-bold uppercase tracking-wider">Who Can Apply</span>
               </div>
               <p className="text-xs text-black/65 dark:text-white/65 leading-relaxed">
-                Students, freelancers, marketers, social media users — anyone with a network. Payouts via M-PESA, Bank, Binance or PayPal.
+                Students, freelancers, marketers, social media users, anyone with a network. Payouts via M-PESA, Bank, Binance or PayPal.
               </p>
             </div>
           </div>
@@ -420,7 +419,7 @@ const Apply = () => {
                   </div>
                   <div className="md:col-span-2">
                     <label className={labelCls}>Sales / Marketing Experience</label>
-                    <input className={inputCls} value={form.experience} onChange={(e) => set("experience", e.target.value)} placeholder="e.g. 2 years selling SaaS, or None — willing to learn" />
+                    <input className={inputCls} value={form.experience} onChange={(e) => set("experience", e.target.value)} placeholder="e.g. 2 years selling SaaS, or None, willing to learn" />
                   </div>
                   <div className="md:col-span-2">
                     <label className={labelCls}>Social / Network Reach</label>
@@ -507,7 +506,6 @@ const Apply = () => {
       </main>
 
       <footer className="bg-[#0b1220] border-t border-white/10 text-center py-8 px-4 dark:bg-[#070d18]">
-        <img src={ibkLogo} alt="iBK Digital Tech" className="h-9 w-auto object-contain mx-auto mb-3 opacity-80" />
         <p className="text-xs text-white/50">
           © iBK Digital Tech · Coast, Kenya · <a href="https://www.ibkdigitaltech.com" className="hover:underline">www.ibkdigitaltech.com</a>
         </p>

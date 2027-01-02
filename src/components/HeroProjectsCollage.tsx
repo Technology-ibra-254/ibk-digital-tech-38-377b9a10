@@ -50,7 +50,7 @@ const HeroProjectsCollage = () => {
               12+ projects shipped across Africa & beyond
             </h2>
             <p className="hidden sm:block text-sm md:text-base text-white/85 font-nunito mb-4">
-              Construction, e-commerce, streaming, fintech, healthcare, government — see what we've built.
+              Construction, e-commerce, streaming, fintech, healthcare, government, see what we've built.
             </p>
             <Link
               to="/store"

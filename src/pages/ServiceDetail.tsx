@@ -40,7 +40,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "Contact forms and interactive elements",
       "Analytics integration to track visitors"
     ],
-    price: "KES 20,000 – 35,000",
+    price: "KES 20,000 to 35,000",
     images: [
       "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
       "/lovable-uploads/3ad02aed-eb2d-4452-a90d-60aa8d6a7d07.png",
@@ -49,7 +49,7 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/845bf925-4841-42fe-9c34-a4be988d588c.png",
     whatsappMessage: "Hi! I'm interested in the Personal Brand Website service. Can you provide more details and a custom quote?",
-    extraContent: "Your website is your 24/7 salesperson. We make sure it represents you at your best — with fast load times, clean design, and clear messaging that converts visitors into clients."
+    extraContent: "Your website is your 24/7 salesperson. We make sure it represents you at your best, with fast load times, clean design, and clear messaging that converts visitors into clients."
   },
   "mobile-app-development": {
     title: "Mobile App Development",
@@ -58,18 +58,18 @@ const serviceData: Record<string, ServiceInfo> = {
     layoutStyle: "timeline",
     fullDescription: "Transform your ideas into powerful mobile applications that engage users and drive results. Our mobile app development services cover both iOS and Android platforms using cutting-edge cross-platform technologies. We focus on creating intuitive, user-friendly interfaces combined with robust backend systems to deliver exceptional mobile experiences. From concept to deployment, We handle every aspect of your app development journey, including design, development, testing, and app store submission.",
     features: [
-      "Discovery & Planning — Understanding your vision and goals",
-      "UI/UX Design — Crafting intuitive, beautiful interfaces",
-      "Cross-Platform Development — iOS and Android from one codebase",
-      "Backend Integration — Secure APIs and cloud services",
-      "User Authentication — Login, registration, and profiles",
-      "Push Notifications — Keep users engaged in real-time",
-      "Payment Integration — Seamless in-app transactions",
-      "Quality Testing — Thorough testing across devices",
-      "App Store Submission — Guided deployment to stores",
-      "Ongoing Support — Maintenance and feature updates"
+      "Discovery & Planning: Understanding your vision and goals",
+      "UI/UX Design: Crafting intuitive, beautiful interfaces",
+      "Cross-Platform Development: iOS and Android from one codebase",
+      "Backend Integration: Secure APIs and cloud services",
+      "User Authentication: Login, registration, and profiles",
+      "Push Notifications: Keep users engaged in real-time",
+      "Payment Integration: Seamless in-app transactions",
+      "Quality Testing: Thorough testing across devices",
+      "App Store Submission: Guided deployment to stores",
+      "Ongoing Support: Maintenance and feature updates"
     ],
-    price: "KES 35,000 – 50,000",
+    price: "KES 35,000 to 50,000",
     images: [
       "/lovable-uploads/mobile-app-food-ui-new.png",
       "/lovable-uploads/2a6a51f5-c09f-4ea2-83db-bd4f6e151b77.png",
@@ -79,7 +79,7 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/mobile-app-food-ui-new.png",
     whatsappMessage: "Hi! I'm interested in Mobile App Development services. Can you provide more details and a custom quote?",
-    extraContent: "We build apps that users love — fast, reliable, and designed for real-world use. Every app goes through rigorous testing before launch."
+    extraContent: "We build apps that users love: fast, reliable and designed for real-world use. Every app goes through rigorous testing before launch."
   },
   "e-commerce-solutions": {
     title: "E-Commerce Solutions",
@@ -99,7 +99,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "Email notifications and receipts",
       "Analytics and sales reporting"
     ],
-    price: "KES 25,000 – 45,000",
+    price: "KES 25,000 to 45,000",
     images: [
       "/lovable-uploads/630fb8b0-f132-4b6c-8709-2eb3de957b62.png",
       "/lovable-uploads/7961d3c3-7412-43b9-9403-6de69377afaa.png",
@@ -137,14 +137,14 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/c70be61e-8d81-42a2-98a3-12ecbadff340.png",
     whatsappMessage: "Hi! I'm interested in Professional Resume Design. Can you provide more details?",
-    extraContent: "A great resume gets you interviews. We design resumes that pass ATS filters AND impress human recruiters — the best of both worlds."
+    extraContent: "A great resume gets you interviews. We design resumes that pass ATS filters AND impress human recruiters, the best of both worlds."
   },
   "business-logo-branding": {
     title: "Business Logo & Branding",
     aboutTitle: "Crafting Your Brand Story",
     featuresTitle: "Deliverables",
     layoutStyle: "highlight",
-    fullDescription: "Create a memorable and impactful brand identity that resonates with your target audience. Our branding services go beyond just logo design – We develop comprehensive brand guidelines that ensure consistency across all your marketing materials. From color palettes to typography, We craft every element to reflect your brand's personality and values. Our designs are versatile, scalable, and timeless, ensuring your brand stands out in today's competitive market.",
+    fullDescription: "Create a memorable and impactful brand identity that resonates with your target audience. Our branding services go beyond just logo design, We develop comprehensive brand guidelines that ensure consistency across all your marketing materials. From color palettes to typography, We craft every element to reflect your brand's personality and values. Our designs are versatile, scalable, and timeless, ensuring your brand stands out in today's competitive market.",
     features: [
       "Custom logo design with multiple concepts",
       "Complete brand color scheme development",
@@ -157,7 +157,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "Unlimited revisions until satisfied",
       "Brand usage guidelines"
     ],
-    price: "KES 1,000 – 1,500",
+    price: "KES 1,000 to 1,500",
     images: [
       "/lovable-uploads/5433e737-ad07-4277-85f3-ac27a162b442.png",
       "/lovable-uploads/ebd6cf4c-ad01-468a-abd0-eee2743f305c.png",
@@ -214,7 +214,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "Professional guidance throughout",
       "Fast processing and delivery"
     ],
-    price: "KES 500 – 1,000",
+    price: "KES 500 to 1,000",
     images: [
       "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
       "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
@@ -223,7 +223,7 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?",
-    extraContent: "Don't waste hours navigating government portals. We handle the entire process — from application to delivery — so you can focus on running your business."
+    extraContent: "Don't waste hours navigating government portals. We handle the entire process, from application to delivery, so you can focus on running your business."
   },
   "online-services": {
     title: "Online Services",
@@ -243,7 +243,7 @@ const serviceData: Record<string, ServiceInfo> = {
       "Professional guidance throughout",
       "Fast processing and delivery"
     ],
-    price: "KES 500 – 1,000",
+    price: "KES 500 to 1,000",
     images: [
       "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
       "/lovable-uploads/45fce9f4-dc13-46ef-bbcf-24e54047a58b.png",
@@ -252,7 +252,7 @@ const serviceData: Record<string, ServiceInfo> = {
     ],
     heroImage: "/lovable-uploads/28c9adb2-d347-4180-beac-a6f844c16e21.png",
     whatsappMessage: "Hi! I'm interested in Online IT Services. Can you provide more details?",
-    extraContent: "Don't waste hours navigating government portals. We handle the entire process — from application to delivery — so you can focus on running your business."
+    extraContent: "Don't waste hours navigating government portals. We handle the entire process, from application to delivery, so you can focus on running your business."
   },
   "online-stream-service": {
     title: "Online Stream Service",
@@ -286,14 +286,14 @@ const serviceData: Record<string, ServiceInfo> = {
 const renderFeatures = (features: string[]) => (
   <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {features.map((feature, index) => {
-      const [title, ...rest] = feature.split(" — ");
+      const [title, ...rest] = feature.split(": ");
       return (
         <li key={feature} className="bg-card border border-border rounded-2xl p-5 shadow-sm">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground mb-3">
             {index + 1}
           </span>
           <p className="font-semibold text-foreground leading-snug">{title}</p>
-          {rest.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{rest.join(" — ")}</p>}
+          {rest.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{rest.join(": ")}</p>}
         </li>
       );
     })}

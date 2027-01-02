@@ -36,7 +36,7 @@ const TermsOfService = () => {
 
       {/* Hero with agreement download */}
       <PageHero className="pt-[7.5rem]" image={heroImage} alt="iBK Digital Tech service agreement on a laptop" position="50% 2%" title="Terms of Service">
-        <p>Download our official Service Agreement PDF — the same document we use with every client before starting a project.</p>
+        <p>Download our official Service Agreement PDF, the same document we use with every client before starting a project.</p>
         <div className="pt-4">
           <a href={AGREEMENT_PDF} onClick={downloadAgreement} className={heroButton}>
             <Download className="h-4 w-4" /> Download agreement

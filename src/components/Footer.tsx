@@ -34,7 +34,7 @@ const Footer = () => {
       title: "Work with us",
       links: [
         { name: "Book a Service", href: "/booking" },
-        { name: "Apply — Client Hunter", href: "/apply" },
+        { name: "Apply: Client Hunter", href: "/apply" },
         { name: "FAQs", href: "/faq" },
         { name: "Terms of Service", href: "/terms-of-service" },
       ],

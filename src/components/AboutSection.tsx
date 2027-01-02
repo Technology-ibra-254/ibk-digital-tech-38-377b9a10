@@ -44,7 +44,7 @@ const AboutSection = () => {
               <div className="space-y-4 text-lg text-foreground/80 leading-relaxed">
                 <p>
                   Driven by passion for digital transformation, We bring technical expertise 
-                  with a creative edge—crafting innovative solutions for startups, brands, and 
+                  with a creative edge, crafting innovative solutions for startups, brands, and 
                   businesses alike.
                 </p>
                 <p>

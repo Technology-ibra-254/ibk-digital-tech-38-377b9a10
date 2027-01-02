@@ -24,7 +24,7 @@ const formatBytes = (bytes: number) => {
 };
 
 const formatTime = (s: number) => {
-  if (!isFinite(s) || s <= 0) return "—";
+  if (!isFinite(s) || s <= 0) return "...";
   if (s < 60) return `${Math.ceil(s)} sec`;
   const m = Math.floor(s / 60);
   const sec = Math.ceil(s % 60);
@@ -141,7 +141,7 @@ const ApkDownloadModal = ({
               ? "The downloaded file is not a valid APK archive."
               : `Size mismatch: got ${formatBytes(size)}, expected ${formatBytes(expected)}.`
           );
-          toast.error("Download incomplete — please try again");
+          toast.error("Download incomplete, please try again");
           return;
         }
 
@@ -156,7 +156,7 @@ const ApkDownloadModal = ({
         setStatus("ready");
         setVerified(null);
         setFinalSize(totalSize || 0);
-        setNote("Progress tracking unavailable here — tap Install to save the APK.");
+        setNote("Progress tracking unavailable here, tap Install to save the APK.");
       }
     })();
 
@@ -240,7 +240,7 @@ const ApkDownloadModal = ({
     a.click();
     a.remove();
     setSaved(true);
-    toast.success("Saved APK — open it from your downloads to install");
+    toast.success("Saved APK, open it from your downloads to install");
   };
 
   return (
@@ -330,7 +330,7 @@ const ApkDownloadModal = ({
                 <ol className="mt-3 space-y-2">
                   {[
                     { icon: Settings, text: 'If Android blocks it, allow "Install unknown apps" for your browser.' },
-                    { icon: ShieldCheck, text: 'Play Protect may scan it — choose "Install anyway".' },
+                    { icon: ShieldCheck, text: 'Play Protect may scan it, choose "Install anyway".' },
                     { icon: Smartphone, text: `Open ${appName} from your app drawer.` },
                   ].map((s, i) => (
                     <li key={i} className="flex items-start gap-2.5">

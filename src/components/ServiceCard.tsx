@@ -96,14 +96,14 @@ const ServiceCard = ({
             <div className="absolute bottom-3 right-3 rounded-sm bg-white px-3 py-1.5 shadow-md dark:bg-card">
               <span className="text-sm font-semibold text-foreground">{price}</span>
               {(() => {
-                const match = price.match(/KES\s*([\d,]+)(?:\s*[–-]\s*([\d,]+))?/);
+                const match = price.match(/KES\s*([\d,]+)(?:\s*(?:to|-)\s*([\d,]+))?/);
                 if (!match) return null;
                 const rate = 130;
                 const low = Math.round(parseInt(match[1].replace(/,/g, '')) / rate);
                 const high = match[2] ? Math.round(parseInt(match[2].replace(/,/g, '')) / rate) : null;
                 return (
                   <span className="block text-[10px] text-muted-foreground font-medium">
-                    ≈ {high ? `$${low} – $${high}` : `$${low}`} USD
+                    ≈ {high ? `$${low} to $${high}` : `$${low}`} USD
                   </span>
                 );
               })()}

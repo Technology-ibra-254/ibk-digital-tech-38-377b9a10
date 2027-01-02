@@ -99,13 +99,13 @@ const ServicesSection = () => {
 ];
 
   const priceByTitle: Record<string, string> = {
-    "Personal Brand Website": "KES 20,000 – 35,000",
-    "Mobile App Development": "KES 35,000 – 50,000",
-    "E-Commerce Solutions": "KES 25,000 – 45,000",
+    "Personal Brand Website": "KES 20,000 to 35,000",
+    "Mobile App Development": "KES 35,000 to 50,000",
+    "E-Commerce Solutions": "KES 25,000 to 45,000",
     "Professional Resume Design": "KES 500",
-    "Business Logo & Branding": "KES 1,000 – 1,500",
+    "Business Logo & Branding": "KES 1,000 to 1,500",
     "Marketing Materials": "KES 1,000",
-    "Online Services": "KES 500 – 1,000",
+    "Online Services": "KES 500 to 1,000",
   };
 
   return (
@@ -115,7 +115,7 @@ const ServicesSection = () => {
           <p className="section-tab">Services</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">What we offer</h2>
           <p className="text-lg text-muted-foreground">
-            From custom websites and mobile apps to logos, resumes and online government services — we deliver end-to-end digital solutions with quality, affordability and timely delivery.
+            From custom websites and mobile apps to logos, resumes and online government services, we deliver end-to-end digital solutions with quality, affordability and timely delivery.
           </p>
         </div>
         <div className="scroll-zoom-settle relative h-56 md:h-72 overflow-hidden rounded-lg">
