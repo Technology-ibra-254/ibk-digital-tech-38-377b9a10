@@ -45,7 +45,7 @@ const Store = () => {
 
       <main className="pt-14 md:pt-16">
 
-        <PageHero image={heroImage} alt="Laptop showing iBK services" contain title="Every project. One catalogue.">
+        <PageHero image={heroImage} alt="Laptop showing iBK services" contain fullWidthMobile title="Every project. One catalogue.">
           <p>The iBK Project Store: a curated shelf of every app, website and platform built by iBK Digital Tech. Tap any tile to launch the live product or read the build story.</p>
         </PageHero>
 

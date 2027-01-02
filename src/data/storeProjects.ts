@@ -97,7 +97,7 @@ export const storeProjects: StoreProject[] = [
     size: 'Web',
     type: 'web',
     icon: '/lovable-uploads/matuga-in-focus-wide.jpg',
-    banner: '/lovable-uploads/matuga-in-focus-wide.jpg',
+    banner: '/lovable-uploads/matuga-in-focus.jpg',
     shortDescription: 'The Matuga in Focus website.',
     description: 'Matuga in Focus is a website built by iBK Digital Tech. Open it live to explore.',
     link: 'https://hontandanza.vercel.app/',
