@@ -512,15 +512,15 @@ All colors MUST be HSL.
 
   /* Editorial minimalist typography */
   body {
-    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    font-family: var(--win-font);
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     line-height: 1.5;
   }
   h1, h2, h3 {
-    font-family: 'Archivo', system-ui, sans-serif !important;
+    font-family: var(--win-font) !important;
     font-weight: 700 !important;
-    font-stretch: 122%;
+    font-stretch: normal;
     letter-spacing: -0.02em;
     line-height: 1.2;
   }
@@ -1285,7 +1285,7 @@ button:active { filter: brightness(.95); }
 }
 
 /* Wide letterforms across the whole site */
-body { font-stretch: 112%; }
+body { font-stretch: normal; }
 button, input, select, textarea { font-stretch: inherit; }
 h1, h2, h3 { overflow-wrap: break-word; }
 h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
@@ -1296,7 +1296,7 @@ h1 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
 .tone > section { background: transparent !important; }
 .tone::after { content: attr(data-word); position: absolute; z-index: -1; top: 5rem; right: -0.12em;
   writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(5rem, 16vw, 10rem); font-weight: 800;
-  font-stretch: 122%; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; color: transparent;
+  font-stretch: normal; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; color: transparent;
   -webkit-text-stroke: 2px rgba(255,255,255,0.9); pointer-events: none; white-space: nowrap; }
 .section-tab { position: relative; isolation: isolate; display: table; padding: 0.7rem 7rem 0.7rem 0;
   margin-bottom: 1.25rem; font-size: 1rem; font-weight: 500; color: #1a1a1a; }
@@ -1349,3 +1349,42 @@ img, video, iframe, svg, canvas { max-width: 100%; }
 }
 /* Very narrow screens: let long button labels wrap */
 @media (max-width: 340px) { main button, main a[class*="inline-flex"], section a[class*="inline-flex"], a[href*="whatsapp"][class*="inline-flex"], a[href*="wa.me"][class*="inline-flex"] { white-space: normal !important; height: auto !important; min-height: 2.5rem; max-width: 100%; text-align: center; } }
+
+/* ===== Windows type: Segoe UI where installed, Microsoft's open Selawik elsewhere ===== */
+@font-face { font-family: 'Selawik'; font-weight: 300; font-display: swap; src: url('/fonts/selawik-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Selawik'; font-weight: 400; font-display: swap; src: url('/fonts/selawik-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Selawik'; font-weight: 600; font-display: swap; src: url('/fonts/selawik-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Selawik'; font-weight: 700; font-display: swap; src: url('/fonts/selawik-latin-700-normal.woff2') format('woff2'); }
+:root { --win-font: "Segoe UI Variable Text", "Segoe UI", "Selawik", system-ui, sans-serif; }
+body, body *:not(code):not(pre):not(kbd):not(samp) { font-family: var(--win-font) !important; }
+
+/* ===== Windows accent colour heroes ===== */
+.accent-hero { background: var(--hero-bg); color: var(--hero-ink); }
+.accent-panel :is(h1, h2, h3, p, span, strong, li, div, label) { color: var(--hero-ink) !important; }
+.accent-panel :is(a, button)[class*="inline-flex"] { background: #fff !important; border: 1px solid #fff !important; color: #1b1b1b !important; }
+.accent-panel :is(a, button)[class*="inline-flex"] * { color: #1b1b1b !important; }
+.accent-panel :is(a, button)[class*="inline-flex"][class*="border-[#111]"] { background: transparent !important; border-color: var(--hero-ink) !important; color: var(--hero-ink) !important; }
+.accent-panel :is(a, button)[class*="inline-flex"][class*="border-[#111]"] * { color: var(--hero-ink) !important; }
+.accent-hero.on-light .accent-panel :is(a, button)[class*="inline-flex"]:not([class*="border-[#111]"]) { background: #1b1b1b !important; border-color: #1b1b1b !important; color: #fff !important; }
+.accent-hero.on-light .accent-panel :is(a, button)[class*="inline-flex"]:not([class*="border-[#111]"]) * { color: #fff !important; }
+.accent-panel a:not([class*="inline-flex"]) { color: var(--hero-ink) !important; text-decoration: underline; }
+
+.tone-orange { --tab: #f7894a; --wash: #ffe2cc; }
+.tone-blue   { --tab: #60abf0; --wash: #d2e9fc; }
+.tone-violet { --tab: #b4a0e0; --wash: #e9e1f7; }
+.tone-teal   { --tab: #4fc4c7; --wash: #d2f1f2; }
+.tone-pink   { --tab: #f279ac; --wash: #fbdbe8; }
+
+/* Text transitions by type */
+[data-tx="in"][data-style="wipe"] { animation-name: tx-wipe; }
+[data-tx="in"][data-style="slide"] { animation-name: tx-slide; }
+[data-tx="in"][data-style="step"] { animation-name: tx-step; }
+@keyframes tx-wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes tx-slide { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes tx-step { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* Press feedback and in-page scrolling */
+html { scroll-behavior: smooth; }
+main :is(a, button)[class*="inline-flex"] { transition: transform .15s cubic-bezier(.1,.9,.2,1), filter .15s; }
+main :is(a, button)[class*="inline-flex"]:active { transform: scale(.96); }
+.accent-panel svg:not([class*="fill-tech-yellow"]) { color: var(--hero-ink); }

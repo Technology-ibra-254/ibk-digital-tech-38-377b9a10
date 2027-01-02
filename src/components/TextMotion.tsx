@@ -31,6 +31,7 @@ const TextMotion = () => {
         if (seen.has(el)) return;
         seen.add(el);
         if (!el.textContent?.trim() || el.closest(SKIP) || el.parentElement?.closest("[data-tx]")) return;
+        el.dataset.style = el.matches("h1, h2") ? "wipe" : el.matches("h3, h4") ? "slide" : el.matches("li") ? "step" : "glide";
         el.dataset.tx = "wait";
         inView.observe(el);
       });

@@ -18,7 +18,7 @@ const ScrollToTop = () => {
       if (target) {
         // 120px keeps the section clear of the fixed header
         const top = target.getBoundingClientRect().top + window.scrollY - 120;
-        window.scrollTo({ top, left: 0, behavior: 'instant' });
+        window.scrollTo({ top, left: 0, behavior: 'smooth' });
       }
       if (target || ++tries > 50) window.clearInterval(timer);
     }, 100);

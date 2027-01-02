@@ -31,7 +31,7 @@ export default {
 				'7xl': ['3.6rem', { lineHeight: '1.05' }],
 			},
 			fontFamily: {
-				sans: ['Archivo', 'sans-serif'],
+				sans: ['"Segoe UI"', 'Selawik', 'sans-serif'],
 				poppins: ['Archivo', 'sans-serif'],
 				nunito: ['Archivo', 'sans-serif'],
 				space: ['"Space Grotesk"', 'sans-serif'],

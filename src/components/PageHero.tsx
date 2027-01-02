@@ -1,5 +1,7 @@
 import * as React from "react";
+import { useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { accentFor } from "@/lib/accents";
 
 interface PageHeroProps {
   image?: string;
@@ -19,8 +21,13 @@ interface PageHeroProps {
 }
 
 /** Inside-page hero: edge-to-edge picture, then a soft blue panel with heading, text and buttons. */
-const PageHero = ({ image, alt = "", contain, fullWidthMobile, position = "50% 25%", media, title, children, className }: PageHeroProps) => (
-  <section className={cn("bg-[#a8c7d8] text-[#111]", className)}>
+const PageHero = ({ image, alt = "", contain, fullWidthMobile, position = "50% 25%", media, title, children, className }: PageHeroProps) => {
+  const accent = accentFor(useLocation().pathname);
+  return (
+  <section
+    className={cn("accent-hero", accent.ink === "#ffffff" ? "on-dark" : "on-light", className)}
+    style={{ "--hero-bg": accent.bg, "--hero-ink": accent.ink } as React.CSSProperties}
+  >
     <div className={cn((image || media) && "md:grid md:grid-cols-2")}>
       {(image || media) && (
         <div className={cn("relative w-full overflow-hidden bg-white md:order-2 md:aspect-auto md:min-h-[26rem]", !fullWidthMobile && "aspect-[720/455]")}>
@@ -37,13 +44,14 @@ const PageHero = ({ image, alt = "", contain, fullWidthMobile, position = "50% 2
           )}
         </div>
       )}
-      <div className="flex min-w-0 flex-col justify-center px-5 pb-16 pt-10 md:px-10 md:py-16 lg:px-16">
+      <div className="accent-panel flex min-w-0 flex-col justify-center px-5 pb-16 pt-10 md:px-10 md:py-16 lg:px-16">
         <h1 className="mb-5 break-words text-[1.6rem] !leading-tight text-[#111] md:text-[2.25rem]">{title}</h1>
         <div className="space-y-4 text-base leading-relaxed md:text-lg">{children}</div>
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export const heroButton =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#0067b8] px-6 text-base font-semibold text-white hover:bg-[#005a9e] hover:text-white";

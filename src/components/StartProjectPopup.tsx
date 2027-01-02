@@ -78,7 +78,7 @@ const StartProjectPopup = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative flex max-h-[92dvh] w-full max-w-md flex-col overflow-y-auto rounded-2xl bg-[#a8c7d8] text-[#111] ${
+        className={`relative flex max-h-[92dvh] w-full max-w-md flex-col overflow-y-auto rounded-2xl bg-[#f3f2f1] text-[#111] ${
           closing ? "animate-out slide-out-to-bottom-4 duration-200" : "animate-in slide-in-from-bottom-8 duration-500"
         }`}
       >

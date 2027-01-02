@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import TextMotion from "./components/TextMotion";
+import PageMotion from "./components/PageMotion";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ChatbotProvider } from "@/contexts/ChatbotContext";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -43,6 +44,7 @@ const AppContent = () => {
       <Sonner />
       <ScrollToTop />
       <TextMotion />
+      <PageMotion />
       <div>
         <React.Suspense fallback={null}>
           <Routes>
