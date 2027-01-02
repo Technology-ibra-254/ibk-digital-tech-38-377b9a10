@@ -51,7 +51,7 @@ const StoreDetail = () => {
 
       <main className="pt-14 md:pt-16">
 
-        <PageHero image={project.banner} alt={`${project.title} preview`} contain fullWidthMobile title={project.title}>
+        <PageHero image={project.banner} alt={`${project.title} preview`} contain fullWidthMobile stacked title={project.title}>
           <div className="flex items-center gap-3">
             {/* Icon */}
             <div className={`w-20 h-20 md:w-24 md:h-24 ${project.iconBg} overflow-hidden flex-shrink-0 rounded-lg border border-border`}>

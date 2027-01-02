@@ -12,6 +12,8 @@ interface PageHeroProps {
   fullWidthMobile?: boolean;
   /** Which part of a cropped picture stays in view, as CSS object-position */
   position?: string;
+  /** Keep the text below the picture, for posters that must stay fully visible */
+  stacked?: boolean;
   /** Replaces the picture, e.g. a slideshow */
   media?: React.ReactNode;
   title: React.ReactNode;
@@ -21,16 +23,16 @@ interface PageHeroProps {
 }
 
 /** Inside-page hero: edge-to-edge picture, then a soft blue panel with heading, text and buttons. */
-const PageHero = ({ image, alt = "", contain, fullWidthMobile, position = "50% 25%", media, title, children, className }: PageHeroProps) => {
+const PageHero = ({ image, alt = "", contain, fullWidthMobile, position = "50% 25%", stacked, media, title, children, className }: PageHeroProps) => {
   const accent = accentFor(useLocation().pathname);
   return (
   <section
     className={cn("accent-hero", accent.ink === "#ffffff" ? "on-dark" : "on-light", className)}
     style={{ "--hero-bg": accent.bg, "--hero-ink": accent.ink } as React.CSSProperties}
   >
-    <div className={cn((image || media) && "md:grid md:grid-cols-2")}>
+    <div className={cn((image || media) && (stacked ? "md:grid md:grid-cols-2" : "hero-overlay"))}>
       {(image || media) && (
-        <div className={cn("relative w-full overflow-hidden bg-white md:order-2 md:aspect-auto md:min-h-[26rem]", !fullWidthMobile && "aspect-[720/455]")}>
+        <div className={cn("hero-media relative w-full overflow-hidden bg-white md:order-2 md:aspect-auto md:min-h-[26rem]", !fullWidthMobile && "aspect-[720/455]")}>
           {media ?? (
             <img
               src={image}
